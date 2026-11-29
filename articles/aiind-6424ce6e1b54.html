@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>微軟給 AI 編碼智能體配上“權威命令行”，但本地運行也可能改動雲端</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>微軟給 AI 編碼智能體配上“權威命令行”，但本地運行也可能改動雲端</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/a9/e5/a963744f658656fyy90ace0095aab1e5.jpg" alt=""></p><h3>正文</h3><p>Microsoft 發佈了 Azure Logic Apps Standard 本地命令行界面的公開預覽版，並以 Azure CLI 的 logicapp 擴展形式提供。此前，該工具只能管理已經部署的應用；如今，它增加了項目創建、工作流編寫、本地運行時、連接器與連接管理、運行記錄檢查以及測試腳手架等功能，使開發者無須使用 Visual Studio Code，也能創建、運行和測試 Standard 工作流。</p><p>在 Azure CLI 2.67.0 或更高版本中，首次運行 az logicapp developer 命令時，系統會自動安裝該擴展。除了原有的 13 個雲端管理命令外，擴展還新增了 19 個命令組，共計 64 條命令 ，原有命令不會受到影響。在工作流編寫方面， project create 可以創建或接管一個本地項目； workflow create 、 set 、 export 和 validate 可以處理單個 workflow.json 文件，並且默認進行離線驗證； runtime start 、 stop 和 show 用於管理運行在 7071 端口上的本地主機。當項目被配置為使用開發存儲時，它還會啓動 Azurite 存儲模擬器 。</p><p>其餘命令組則可以操作正在運行或已經部署的應用。 connector 和 connection 用於檢查內置及託管連接器，並將連接接入本地項目或已經部署的應用； run 和 trigger history 可以啓動執行、等待執行完成、取消和重新提交執行，還可以下載某項操作記錄的輸入與輸出； deployment package 則會生成文檔所謂的確定性部署包。命名上下文快捷方式可以保存目標，使後續命令無須重複指定。</p><p>doctor 和 test 命令最能體現這款工具希望服務的使用者。 runtime doctor 只會讀取項目文件、工具版本、緩存中的 Bundle 信息和本地迴環端口。它“絕不會安裝、下載、啓動、停止或修復任何內容，也不會解密設置、更改上下文或訪問雲存儲”。當必要檢查失敗時，該命令以狀態碼 1 退出；當必要檢查返回未知結果時，則以狀態碼 2 退出。出於同樣的原因，測試流程被拆分成三個步驟。 test create 會生成原生 SDK 測試項目的腳手架，但不會恢復軟件包或運行任何內容； test plan 會生成一份預檢報告，但不會執行測試；只有 test run 會在規定的時間限制內構建並運行測試。公告列出了最後一步的多項限制。在引入該擴展的 Pull Request 中，作者 Riley Evans 進一步指出，原生 SDK 測試代碼被視為可信代碼，並不會在沙箱中運行，而且智能體引導命令目前尚未實現。</p><p>Microsoft MVP Sagar Sharma 在 LinkedIn 上表示 ，這是一項有意為之的設計。這款 CLI“實際上被定位為一種為本地 AI 輔助編程增加確定性的工具”：智能體可以驗證、運行、檢查和測試工作流，然後不斷重複，直至運行結果全部通過；機密信息則通過標準輸入傳遞給智能體，而不是出現在命令行參數中。Sharma 此前曾在另一篇文章中將該 CLI 稱為 Microsoft 最近一系列 Logic Apps 公告中被低估的亮點，理由是如果沒有一種確定性的方式來驗證和運行工作流，智能體就只能靠猜測。他認為，命名上下文、能力發現以及機密信息處理方式都表明，這款工具在設計時已經考慮到了這一使用場景。</p><p>同為 Microsoft MVP 的 Sonny Gillissen 則從團隊每週工作方式的角度 闡述了相同觀點 。新員工克隆代碼倉庫後，只需“幾分鐘，而不是幾小時”就能啓動本地運行時。編碼助手根據業務需求起草工作流時，可以“依靠一個權威的命令行環境，而不是憑藉假設”完成工作。集成流程也可以通過 CI/CD 管線進行測試，而不必依賴人工操作。他將這款 CLI 稱為連接當前開發流程與完全自動化流程的一座橋樑，並順帶提到，智能體可以在本地測試工作流，“完全不必接觸 Azure”。</p><p>這句順帶提到的話，正是 Microsoft MVP、認證培訓師 Christos Panagiotidis 最想優先驗證的內容。他的 試點計劃 明確只是一個方案，並非實際運行報告，其中兩項主要注意事項直接來自 Microsoft 自己的演練文檔。該演練使用了真實的 Azure 和 Microsoft 365 資源，其中一些命令還會修改已經部署的連接，因此無論終端界面給人怎樣的感覺，本地運行仍然可能對遠程環境產生影響。</p><p>Microsoft 也明確指出，驗證“並不能證明授權有效，也不能保證業務邏輯正確”。Panagiotidis 還補充了一個版本管理問題：CLI 擴展不會隨着 CLI 一起更新，因此任何需要比較多次運行結果的人，都應該在每次結果旁記錄 CLI、擴展、運行時和項目的版本。</p><p>Microsoft 表示，很快會提供覆蓋範圍更廣的命令。在那之前，可視化設計器仍然需要在 VS Code 中使用。CLI 會直接編輯 workflow.json ，無法更改正在運行的本地應用狀態；該 Pull Request 的限制説明也承認，Linux CI 的結果既不能證明原生 SDK 能夠正常執行，也不能證明針對真實 Azure 環境的執行能夠成功。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/SIbrDUHW0RWVoNaKDGbA?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：微軟給 AI 編碼智能體配上“權威命令行”，但本地運行也可能改動雲端</li><li><a href="https://www.infoq.cn/article/Ql4GGMIEqA3bI2W2lh7h?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：給 AI 編碼智能體裝上知識庫，反而更費 Token？JioHotstar 測完六種方案，文件搜索依然能打</li></ul>
+<p><a href="https://www.infoq.cn/article/SIbrDUHW0RWVoNaKDGbA?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

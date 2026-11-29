@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Datadog 將生產環境實驗能力引入 AI 智能體可觀測性</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Datadog 將生產環境實驗能力引入 AI 智能體可觀測性</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/9c/35/9c1297e00755aaed61f90e728dd4f035.jpg" alt=""></p><h3>正文</h3><p>Datadog 正在擴展其 Agent Observability 平台 ，新增 Online Experiments 能力，讓工程團隊能夠基於真實生產流量比較 AI 智能體的不同版本，而不是完全依賴預定義的評估數據集。該能力將智能體評估得分與延遲、token 消耗、執行成本和錯誤數等運營指標結合起來，幫助團隊確認對模型、提示詞、檢索策略或工具的改動是否真正改進了智能體。</p><p>本次發佈旨在解決智能體開發中一個日益凸顯的難題：在受控測試中表現更好的改動在面對不可預測的用户請求時行為可能會有很大不同。Datadog 將受控實驗、生產遙測和執行軌跡結合在一起，為團隊提供關於最終結果以及結果背後的行為細節。</p><p>離線評估仍然是智能體開發的重要組成部分。團隊可以針對不同版本運行預定義數據集，在部署前評估輸出結果並識別已知的功能退化問題。</p><p>然而，這些評估的代表性完全取決於所使用的數據集和評分標準。新的用户工作流、意外請求以及工具響應的變化都可能暴露現有測試用例從未預見到的缺陷。</p><p>在線實驗則針對這一短板，基於真實用户交互來評估智能體行為。團隊可以將對照版本與修改後的變體進行比較，通過在兩者之間隨機分配生產流量降低用户請求差異帶來的影響。</p><p>這能更真實地反映智能體在實際工作負載下的表現，同時幫助團隊識別出新場景，並最終將其補充進離線迴歸數據集。</p><p>Datadog 將 Agent Observability 評估器與 Experiments 能力集成，支持將評估得分和常規運行指標放在一起對比。</p><p>團隊可以在跟蹤執行時長、token 消耗、估算成本和工作流錯誤的同時評估回答質量、準確性和完整性。 功能開關（Feature Flags） 機制用於管理流量分配，讓工程師能夠在全量發佈之前先讓一小部分用户接觸到某項改動。</p><p>這一點很重要，因為幾乎不存在只有收益、沒有代價的優化。更便宜的模型可能需要更多重試，而修訂後的檢索策略可能提升證據質量，但會增加執行時間。</p><p>Datadog 還將實驗結果與單個智能體執行軌跡關聯起來。工程師可以檢查工具調用、傳入參數和返回結果，搞清楚某個變體為何表現出差異化。</p><p>文中舉例的實驗對 GPT‑5.6 Luna 與 GPT‑6 Luna 進行了對照，並在兩者之間均分流量。一個大模型評估器會從 1 到 5 分對調查質量進行評分，考量準確性、完整性以及結論是否有可用的證據支撐。</p><p>實驗結果顯示，新模型預估成本下降了 44.3%，而質量得分仍很接近，分別為 3.84 和 3.86。</p><p>但運營結果暴露出潛在問題。新模型的執行時長和工作流錯誤估計有所上升，但置信區間過寬，無法確定存在明確的迴歸問題。</p><p>通過檢查執行軌跡發現，新模型也更頻繁地提供無效工具參數，但通常能在重試後恢復。這個問題在整體質量評分中很難充分體現出來。</p><p>Datadog 利用這一發現在推進模型變更前改進了工具處理邏輯。失敗的調用也為新增離線迴歸測試提供了候選用例。</p><p>並非只有 Datadog 在嘗試解決這一問題。 LangSmith 和 Langfuse 等工具提供了智能體追蹤與評估能力，而 LaunchDarkly 等實驗平台則支持受控的功能發佈。Datadog 的方案是在其現有可觀測性生態系統中把這些關注點連接起來，將評估結果與生產實驗和執行證據直接關聯起來。</p><p>Datadog 的核心理念是：在線實驗可以在生產環境行為和開發測試之間構建反饋閉環。線上出現的意外故障會轉化為新的迴歸測試用例，後續再通過實驗驗證修復方案是否真正生效。</p><p>重要的轉變在於：不再只關注智能體是否通過了預定義評估，而是要確認它在真實環境下是否表現更好。對於智能體工程而言，生產實驗或許會變得與傳統軟件測試同樣重要。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/xKUCY2MvJKSaJ4SkXkG7?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：Datadog 將生產環境實驗能力引入 AI 智能體可觀測性</li></ul>
+<p><a href="https://www.infoq.cn/article/xKUCY2MvJKSaJ4SkXkG7?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
