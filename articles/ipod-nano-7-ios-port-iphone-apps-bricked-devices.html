@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第七代 iPod nano 成功運行 iOS　經典 iPhone App 重生但有變磚風險</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>第七代 iPod nano 成功運行 iOS　經典 iPhone App 重生但有變磚風險</h1>
+<div class="notice">內容機器翻譯自第三方媒體（PCM），僅供參考，以原文為準。</div><p><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/11/30190245/ipod-nano-7-ios-port-iphone-apps-bricked-devices-FB.jpg" alt=""></p><p>iPod nano 已經停產多年，不過仍然有開發人對第七代 iPod nano 情有獨鍾，近日就有開發者宣佈成功移植 iOS 到這款 14 年前推出的音樂播放器，不但可以顯示熟悉的 iPhone 主畫面，更能運行部分經典 iPhone 應用程式及遊戲。開發者 New Frontier 0x 於 GitHub 公開名為「iOS on iPod nano」的專案，聲稱支援由初代 iPhone OS 至 iOS 10。不過，這項技術成果伴隨重大風險，多名測試者反映裝置安裝後無法正常啟動，開發者已暫停提供下載。</p><h3>31 克 iPod nano 變身最輕 iOS 裝置　支援經典 iOS App</h3><p>第七代 iPod nano 是 Apple 於 2012 年推出的超薄音樂播放器，配備 2.5 吋 Multi-Touch 螢幕、16GB 儲存空間及 Lightning 接口，機身厚度只有 5.4mm，重量僅 31 克。雖然它的外觀與同期 iPod touch 相似，但原本採用獨立的專用作業系統，並不能執行一般 iPhone 應用程式。</p><p>開發者 New Frontier 0x 於 11 月 28 日公開「iOS on iPod nano」專案，透過修改 iOS 核心及裝置驅動程式，成功讓這款播放器啟動真正的 iPhone OS。根據開發者公佈的資料，裝置可以顯示 iOS 主畫面，運行日曆、相片、備忘錄及設定等應用程式，甚至可以玩經典遊戲 Doodle Jump。由於 iPod nano 本身沒有 Wi-Fi，專案亦支援透過藍牙分享網絡連線，讓部分舊版 iOS 系統可以連接互聯網。</p><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/11/30184455/%E8%9E%A2%E5%B9%95%E6%88%AA%E5%9C%96-2026-11-30-18.44.22-1-1024x565.png" alt="開發者 New Frontier 0x 成功在第七代 iPod nano 上運行 iOS，並運行部分經典 App。">開發者 New Frontier 0x 成功在第七代 iPod nano 上運行 iOS，並運行部分經典 App。<h3>只有 64MB RAM　靠記憶體壓縮及 GPU 加速運行</h3><p>這項移植工作的技術難度，在於第七代 iPod nano 的硬件資源極為有限。裝置只有 64MB RAM，遠低於現代智能手機。開發者因此使用 LZ4 記憶體壓縮技術，並精簡系統背景服務，將有效可用記憶體提升至約 80MB。專案採用經修改的 ARM XNU Kernel，並針對不同 iPhone OS 版本提供相應的系統環境。</p><p>另一個有利條件，是 iPod nano 所採用的 PowerVR MBX Lite 圖像處理器，與第二代 iPod touch 使用的 GPU 屬同款硬件，因此能夠利用相關驅動程式提供 OpenGL ES 圖像加速。開發者亦修改了 SpringBoard 及 UIKit 介面，讓原本為 iPhone 設計的操作介面，可以適應 iPod nano 僅有 240 × 432 解像度的狹長螢幕。</p><p>不過，支援啟動 iOS 10 不代表實際上能流暢使用。開發者指出，iPhone OS 2 及 3 的效能較理想；iOS 4 至 6 則需要在運行速度與 App 兼容性之間取捨；iOS 7 至 10 速度極慢，主要供技術愛好者實驗。</p><h3>Jakajee Media 分享成功操作影片　但其後亦遇上變磚問題</h3><p>專案公開後，多名 X 用户開始在自己的 iPod nano 上測試。</p><p>其中，Jakajee Media（@JaKaJeeM）曾發布實際操作影片，展示舊款 iPod nano 運行移植系統的成果，並表示對這項技術突破感到驚訝。</p><blockquote><p>This is really crazy <a href="https://t.co/6YxEp9kTYr" target="_blank" rel="noopener noreferrer">pic.twitter.com/6YxEp9kTYr</a></p>— Jakajee Media (@JaKaJeeM) <a href="https://x.com/JaKaJeeM/status/2126722335335911769?ref_src=twsrc%5Etfw" target="_blank" rel="noopener noreferrer">November 28, 2026</a></blockquote><p>然而，成功運行並不代表裝置可以長期穩定使用。</p><p>Jakajee Media 其後再次發文，表示自己的 iPod nano 已經無法正常啟動，裝置在啟動畫面停留超過 20 分鐘，甚至無法進入 Disk Mode。</p><blockquote><p>And it&#x27;s bricked been stuck on this screen now for 20 minutes <a href="https://t.co/aNKmfMwzTT" target="_blank" rel="noopener noreferrer">pic.twitter.com/aNKmfMwzTT</a></p>— Jakajee Media (@JaKaJeeM) <a href="https://x.com/JaKaJeeM/status/2126733183509299511?ref_src=twsrc%5Etfw" target="_blank" rel="noopener noreferrer">November 28, 2026</a></blockquote><p>他亦向其他有興趣安裝的用户發出警告，認為在問題解決前不應貿然試用。</p><p>另一名 X 用户 curl（@curlmini0n）亦表示，自己原本成功運行 iOS 6，但系統突然凍結，在強制重新啟動後，iPod nano 便一直停留在 Apple 標誌畫面。</p><p>curl 曾嘗試使用 DFU 模式還原裝置，雖然 macOS 能夠識別 iPod，但還原程序未能正常完成，裝置隨即再次重新啟動。</p><p>這些使用者經驗反映，移植系統雖然已達到可以實際操作的階段，但儲存裝置及啟動流程仍存在嚴重兼容性問題。New Frontier 0x 已在 GitHub 確認，部分第七代 iPod nano 安裝後可能無法重新啟動，因此暫時移除直接下載連結，並正開發修復及復原工具。開發者亦明確建議，在問題解決及修復工具推出前，用户應避免安裝這項移植系統。</p><h3>經典 Apple 裝置展現新可能　現階段不宜自行安裝</h3><p>「iOS on iPod nano」展示了社群開發者透過逆向工程、修改系統核心及硬件驅動程式，可以突破 Apple 舊裝置原本的軟件限制。對復古電腦收藏家及 iOS 開發愛好者而言，這項成果不僅令經典 iPhone App 能夠在極小型裝置上重新運作，亦有助研究早期 iOS 系統及 Apple 硬件架構。</p><p>不過，現階段的移植版本仍然存在效能、穩定性及裝置變磚風險。對仍然持有第七代 iPod nano 的用户而言，建議暫時只觀看示範影片及追蹤開發進展，不要將仍可正常使用、尤其是具有收藏價值的裝置用於測試。</p>
+<p><a href="https://www.pcmarket.com.hk/ipod-nano-7-ios-port-iphone-apps-bricked-devices/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
