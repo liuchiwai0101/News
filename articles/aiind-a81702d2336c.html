@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>智能體系統的風險歸因與防禦｜AICon北京</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>智能體系統的風險歸因與防禦｜AICon北京</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/e9/3e/e9fd593d47e9b9b29ffc607d6d915e3e.png" alt=""></p><h3>正文</h3><p>AI 正在從回答問題的輔助工具，走向能夠理解目標、調用系統並完成任務的工作承擔者。當 Agent 真正進入企業流程，挑戰不再只是「如何把 AI 做出來」，而是哪些工作可以交給 AI、如何驗收結果，以及怎樣管理它的權限、成本與風險。</p><p>12 月 18 日-19 日， 2026 年 AICon 人工智能開發與應用大會 · 北京站 將在北京新雲南皇冠假日酒店舉辦。本屆大會以「探索 AI 應用邊界」為主題，設置 13 大技術專題，全日程共計近 60 場演講，覆蓋大模型後訓練、推理優化、Agent 工程、知識工程、智能體評測與安全、自進化系統、AI 軟件交付、原生架構及組織變革等核心方向。來自阿里巴巴、騰訊、螞蟻集團、快手、京東、淘天、微軟、華為、火山引擎、榮耀、攜程、貨拉拉、商湯、網易、科大訊飛、飛豬，以及清華大學、北京大學等高校與科研機構等一線技術專家，將系統分享 AI 在真實生產環境中的系統規模、任務效果、人工介入、運行成本、失敗經驗與架構取捨。</p><p>上海人工智能實驗室智能體攻防中心負責人 &amp; 青年科學家劉東瑞已確認出席 “ Agent Security｜身份、權限與行動安全 ” 專題，並發表題為 《 智能體系統的風險歸因與防禦 》 的主題分享。智能體風險已從“輸出內容風險”遷移為“執行軌跡風險”：最終回覆可能合規，但中間已發生工具誤用、間接提示注入、信息泄漏或危險命令執行。傳統安全/不安全二分類護欄只能報警，無法回答“風險從哪來、在哪一步失敗、會造成什麼後果”，因而難以支撐有效攔截。</p><p>劉東瑞本次演講，以“歸因→防護→實戰驗證”為主線，介紹三部分內容：AgentDoG 1.0 提出“風險來源—失效模式—現實危害”三維分類法，把 Agent 安全從“看輸出”推進到“看軌跡”，實現根因診斷；AgentDoG 1.5 將框架擴展至 OpenClaw、Codex 等新場景，並以輕量診斷模型實現在線運行時護欄，使歸因能力轉化為可部署的實時防護；真實場景下 AgentDoG 歸因與防護架構的有效性驗證。</p><p>劉東瑞，上海人工智能實驗室智能體攻防系統中心負責人，青年科學家，入選 WAIC 2026 雲帆獎和上海市高層次人才計劃。長期從事 AI 安全可信研究，獲 CVPR 2024 最佳論文候選和 ACL 2025 傑出論文。國際首次從工具—記憶—協同層面揭示智能體風險傳導與根因，近兩年系列工作獲兩次最佳論文和八篇 CCF-A 類會議 Oral。研發國際首個診斷式智能體守衞模型 AgentDoG 套件，系列開源工具獲星標 2w+，已落地阿里、訊飛、360、支付寶等公司，支撐千萬級用户和億元業務。研發 DoGNAVY 智能體賦能漏洞治理，參加國際賽事獲三項國內第一、一項全球第一，獲央視等多家媒體報道，相關成績消息拉昇國安股份漲停，影響市值超過 30 億人民幣。</p><p>風險形態遷移：從內容合規轉向執行軌跡安全；最終輸出正常 ≠ 軌跡安全</p><p>關鍵能力：基於 ATBench 的軌跡級診斷；識別明確不安全行為及“表面安全但不合理”的行為</p><p>定位：解決“如何看懂 Agent 風險”，但主要面向離線診斷與評測</p><p>場景擴展：保留三維高層框架，擴展葉子風險至 OpenClaw、Codex，對應 ATBench-Claw / ATBench-Codex</p><p>在線運行時護欄：在最終回覆前或動作執行前實時審查與干預，實現“軌跡級監測 + 在線阻斷”</p><p>定位：解決“如何實時攔住風險”，把歸因能力轉化為防護動作</p><p>面向漏洞復現與全生命週期管理的多智能體系統；CyberGym Level 1 的 1,507 道任務通過 1,369 道，通過率 90.84%，全球第三</p><p>AgentDoG 的角色：提供軌跡級安全診斷底座；其設計支撐隔離沙箱與運行時護欄</p><p>意義：證明歸因能力在高對抗實戰中是工程必需品，而非可解釋性裝飾</p><p>掌握 Agent 風險歸因、軌跡診斷與運行時實時防護的技術思路</p><p>瞭解複雜多智能體場景下安全架構的設計與工程落地實踐</p><p>創新風險歸因框架：提出「風險來源—失效模式—現實危害」三維分類法，實現 Agent 風險根因診斷</p><p>從診斷走向實時防護：通過 AgentDoG 1.5 和輕量級模型，實現軌跡級風險監測與在線攔截</p><p>真實高對抗場景驗證：結合 DoGNAVY 實戰，在 CyberGym Level 1 達到 90.84% 的任務通過率，驗證技術的工程價值</p><p>除此之外，本次大會還策劃了 Post-Training Engineering｜數據、獎勵與模型能力塑造 、 大模型推理與算力調度實踐 、 Knowledge Engineering｜讓 Agent 理解企業 、 Multi-Agent Systems 、 智能體評測與生產可靠性探索 、 Agent Security｜身份、權限與行動安全 、 AgentOps｜企業 Agent 全生命週期管理 、 Self-Evolving Agents｜從經驗學習到可控進化 、 Agentic Software Engineering｜從代碼生成到軟件交付 、 Personal Agent 、 AI 原生架構的演進與治理 、 AI 時代的組織重構 、 AI × Industries ｜產業智能化 等 13 個專題論壇，屆時將有來自不同行業、不同領域、不同企業的資深專家在現場帶來前沿技術洞察和一線實踐經驗。</p><p>9 折優惠限時開啓，現在報名立減 580，查看更多詳情可掃碼或聯繫票務經理 13269078023 進行諮詢。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/1t8iBPzjiZ2yAixeRQt7?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：智能體系統的風險歸因與防禦｜AICon北京</li></ul>
+<p><a href="https://www.infoq.cn/article/1t8iBPzjiZ2yAixeRQt7?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
