@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>從 AI 研發管線到雲端 Agent 平台：網易互娛 Agent Infra 的建設與演進｜AICon北京</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>從 AI 研發管線到雲端 Agent 平台：網易互娛 Agent Infra 的建設與演進｜AICon北京</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/f9/77/f9e0773183268eba7d8c2c7ff97b0877.png" alt=""></p><h3>正文</h3><p>AI 正在從回答問題的輔助工具，走向能夠理解目標、調用系統並完成任務的工作承擔者。當 Agent 真正進入企業流程，挑戰不再只是「如何把 AI 做出來」，而是哪些工作可以交給 AI、如何驗收結果，以及怎樣管理它的權限、成本與風險。</p><p>12 月 18 日-19 日， 2026 年 AICon 人工智能開發與應用大會 · 北京站 將在北京新雲南皇冠假日酒店舉辦。本屆大會以「探索 AI 應用邊界」為主題，設置 13 大技術專題，全日程共計近 60 場演講，覆蓋大模型後訓練、推理優化、Agent 工程、知識工程、智能體評測與安全、自進化系統、AI 軟件交付、原生架構及組織變革等核心方向。來自阿里巴巴、騰訊、螞蟻集團、快手、京東、淘天、微軟、華為、火山引擎、榮耀、攜程、貨拉拉、商湯、網易、科大訊飛、飛豬，以及清華大學、北京大學等高校與科研機構等一線技術專家，將系統分享 AI 在真實生產環境中的系統規模、任務效果、人工介入、運行成本、失敗經驗與架構取捨。</p><p>網易互娛雲計算負責人陳嘉曦已確認出席 “ AgentOps｜企業 Agent 全生命週期管理 ” 專題，並發表題為 《 從 AI 研發管線到雲端 Agent 平台：網易互娛 Agent Infra 的建設與演進 》 的主題分享。隨着 AI 深入遊戲研發管線，Agent 開始承擔具有明確職能、標準輸入輸出的自動化任務。例如，圍繞 CoreDump 分析修復，構建從接收問題、分析定位到修復代碼、執行測試並提交變更的 L4 AI 研發管線，由人審核最終結果。此類需求與基於 IM 軟件的辦公 Agent 的落地，共同提出了一個問題：開發者完成 Agent 能力後，如何將其高效、安全地交付為可持續運行和迭代的企業服務？</p><p>陳嘉曦的本次分享，將介紹網易遊戲研發場景的 Agent Infra 工程實踐：通過 Cloud Agent 的定義、版本與發佈管理，連接業務開發和雲端運行；基於 Kubernetes 與 OpenSandbox，承接“Agent 調用沙箱”和“Agent 運行在沙箱內”兩種形態，通過預熱與調度優化支撐快速交付，並應對常駐實例的隔離和資源成本問題；通過 Agent Service Gateway 與出口代理協作，貫通會話路由、用户身份和業務憑證，使 Agent 按照對應權限訪問企業系統。</p><p>分享將結合遊戲研發管線 Agent 的生產運行經驗，説明業務需求如何推動計算和網絡架構演進，以及平台與業務如何共同落實部署、運行和訪問治理。</p><p>陳嘉曦，網易互娛雲計算部門負責人，負責公司內部虛擬機、容器及雲端 Agent 基礎設施建設，長期投入雲原生技術在遊戲領域的工程實踐。圍繞遊戲研發自動化與辦公 Agent 場景，推動 Cloud Agent、Agent Sandbox 和 Agent Service Gateway 的建設與落地。重點關注 Agent 的雲端交付、運行隔離、資源調度、會話路由與身份授權，致力於將業務需求轉化為可複用的平台能力，支撐企業 Agent 安全、高效地運行與持續迭代。</p><p>業務起點：從研發自動化到持續提供服務的 Agent</p><p>從 AI 輔助工作流到 L4 Agent：在明確職能和標準輸入輸出約束下自主執行，交付結果供人審核</p><p>以 CoreDump 分析修復管線為例，拆解執行環境、工具依賴、業務權限與結果交付需求</p><p>分析遊戲研發管線 Agent 的運行要求，提出雲端部署、持續服務和統一治理的共同問題</p><p>將 Prompt、模型、Skills、MCP 與執行配置組織為可管理的 Agent 定義，通過版本快照、發佈和回滾支持持續迭代</p><p>分離 Agent 定義與運行實例，銜接本地開發、雲端託管和業務 API 接入</p><p>結合實際接入案例，説明業務原先需要自行處理哪些部署與運行問題，Cloud Agent 如何承接環境交付、實例創建、執行和回收，以及接入後仍需業務適配的環節</p><p>比較兩種執行形態：Agent 在沙箱外調度任務，以及 Agent Harness 整體運行在沙箱內；分析生命週期、啓動頻率和資源佔用的差異</p><p>基於既有 Kubernetes 積累選擇 OpenSandbox，介紹預熱池、併發創建與控制面優化，在預熱條件下實現預裝指定版本 Harness 的常駐沙箱在 2 秒內就緒</p><p>討論預熱庫存、補充速度與突發需求之間的取捨，以及常駐 Agent 對隔離強度、空閒成本和恢復體驗提出的新要求</p><p>介紹基於開源 Dragonball、正在測試的 MicroVM 方案，討論更強隔離與暫停恢復的驗證目標，明確當前磁盤恢復和進程、內存狀態恢復的能力邊界</p><p>通過 Agent Service Gateway 承接個人 Agent 與共享服務池的訪問，組織會話綁定和服務調度</p><p>區分會話與用户身份，説明共享 Agent、群聊多用户等場景下，如何保留每次業務操作的授權邊界</p><p>沿“消息進入—會話路由—用户登錄—工具調用—出口憑證處理—業務系統授權”，介紹 Gateway、Agent 與出口代理的協作方式</p><p>結合接入過程，分析網絡訪問控制、憑證管理和身份傳遞的適配要求，以及實例異常、登錄失效時的處理邊界</p><p>結合遊戲研發 Agent 的運行經驗，回顧業務需求如何推動公共能力建設</p><p>從環境就緒時間、創建成功率、資源駐留成本和業務調用可靠性評估基礎設施，明確指標的統計條件</p><p>區分基礎設施執行成功與業務任務完成，討論後續 Agent 測評、運行觀測及狀態恢復的建設方向</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/wjxmYkIueiDqTyphj0JE?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：從 AI 研發管線到雲端 Agent 平台：網易互娛 Agent Infra 的建設與演進｜AICon北京</li></ul>
+<p><a href="https://www.infoq.cn/article/wjxmYkIueiDqTyphj0JE?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

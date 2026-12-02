@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenRouter 實測如何降低 AI Agent 的 token 用量</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>OpenRouter 實測如何降低 AI Agent 的 token 用量</h1>
+<div class="notice">內容機器翻譯自第三方媒體（OpenRouter：Announcements），僅供參考，以原文為準。</div><p><img src="https://aihot.news/og/items/znhd2p3gkcwkj15qljf9115wx.png" alt=""></p><h3>正文</h3><img src="https://openrouter.ai/blog/images/reduce-token-usage-ai-agents.png" alt="How to Reduce Token Usage in AI Agents (Measured)"><p>AI 智能體每一步都會把整段對話重新發給模型，所以<a href="https://openrouter.ai/blog/tutorials/context-rot/" target="_blank" rel="noopener noreferrer">會話越長，token 數和賬單就隨每次調用一起上漲</a>。本指南教你如何把兩者都降下來，靠的是實測數據，而不是拍腦袋。</p><p>我們通過 OpenRouter API，在六種上下文配置下回放了一次 40 步的編程會話，其中還包括一次失敗的首次壓縮嘗試，並測量了每種配置的 token 數、緩存命中、成本和準確率。最貴的一次運行發送的 token 與便宜得多的一次完全相同，差別只出在系統提示詞裏的一行。</p><h3>太長不看</h3><ul><li>讓提示詞開頭保持不變，併發送一個固定的 <code>session_id</code>。系統提示詞頂部的時間戳破壞了提示詞緩存，使同一會話的成本高出 7.8 倍（$0.658 對 $0.084）。</li><li>每個工具結果只在進入歷史時截斷一次。這是最便宜的配置，成本 $0.054，輸入 token 減少 36%，其中 95% 仍命中緩存。</li><li>不要每一步都裁剪舊的工具輸出。這樣做雖然把輸入 token 減少了 60%，成本卻高出 3.1 倍，因為修改舊消息破壞了緩存。</li><li>長會話要分塊壓縮，而且絕不要對早先的摘要再做摘要。壓縮把最終提示詞從 260K token 降到 63K token，而重複摘要讓準確率降到 4 題只對 1 題。</li><li>在常規步驟上降低 <code>reasoning.effort</code>，而不是直接關掉推理。</li></ul><h3>AI 智能體為什麼用這麼多 token？</h3><p>智能體每一步調用一次模型，每次調用都帶着系統提示詞、工具定義、此前所有消息和所有工具結果。工具結果往往佔了歷史的大部分。讀一個文件或一段失敗的測試日誌就可能增加數千 token，而且之後每一步都會留在提示詞裏。</p><p><a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching" target="_blank" rel="noopener noreferrer">提示詞緩存是讓這一切保持低成本的關鍵</a>。服務商對已經見過的輸入收費低得多，但只對完全相同的前綴生效，也就是從提示詞最開頭起、順序一致的相同 token。如果開頭附近有任何變化，比如系統提示詞裏的時間戳或修改過的舊消息，它之後的所有內容都會按新輸入計費。</p><p>推理 token 也會計入賬單，因為它們按輸出計費（見第 4 步）。</p><h3>我們是怎麼測的</h3><p>我們在<a href="https://openrouter.ai/blog/tutorials/context-rot/" target="_blank" rel="noopener noreferrer">上下文腐化測試所用的會話生成器</a>之上寫了一個小型回放腳本。它生成了一個約 100 萬字符（260K token）的合成編程智能體會話，包含數百次工具調用，返回 TypeScript 文件、grep 輸出、<code>.env</code> 文件和測試日誌。</p><p>我們按均勻間隔的 40 個點回放這段歷史，每次請求都像智能體那樣發送截至該點的對話。由於我們測的是輸入，每次請求的輸出上限設為 200 token。最後一次請求問了四個有確切答案的問題：</p><ul><li>一個只被提到過一次的工單 ID</li><li>一個改過四次的設置的最新值</li><li>用户早期給出的一條規則</li><li>有多少次測試運行失敗（三次）</li></ul><p>每次請求都使用 <code>openai/gpt-6-luna</code>，配合 <code>reasoning.effort: &quot;low&quot;</code>，每個會話一個 <code>session_id</code>。2026 年 10 月 22 日，該模型每百萬輸入 token 收費 $0.10，每百萬緩存輸入 token 收費 $0.01，每百萬輸出 token 收費 $0.50。未緩存的輸入按緩存寫入計費，每百萬 $0.125。每種配置跑了三個會話（種子）。</p><h3>到底是什麼降低了成本？</h3><p>我們比較了五種配置，外加第六種——它最初是個失誤：</p><ol><li><strong>變化的前綴。</strong>系統提示詞以 <code>Current time: &lt;timestamp&gt;</code> 開頭，每次請求都不同。</li><li><strong>穩定的前綴。</strong>開頭沒有任何變化。下面所有配置都以此為基礎。</li><li><strong>重新裁剪舊的工具輸出。</strong>每次請求前，除最近四條以外的所有工具結果都被裁剪為只保留首尾各 400 個字符，因此較早的消息在每次請求時都會發生變化。</li><li><strong>限制工具輸出長度。</strong>每個工具結果在加入時只裁剪一次，保留首尾各 800 個字符，並註明刪掉了多少內容。</li><li><strong>壓縮。</strong>每當自上次壓縮以來的歷史超過 300,000 個字符，除最後八條消息以外的所有內容都會由 <code>scaledown/summarize</code> 按 16,000 字符一塊進行摘要。此前的摘要保持不變，新摘要排在它們之後。</li><li><strong>重新摘要。</strong>這是我們第一次嘗試壓縮，只在一個會話上運行。它把之前的摘要連同新的輪次又摘要了一遍。</li></ol><table><thead><tr><th>設置</th><th>每個會話的輸入 token 數</th><th>輸入緩存量</th><th>每個會話的成本</th><th>最終提示詞</th><th>正確答案數</th></tr></thead><tbody><tr><td>前綴變化</td><td>5.25M</td><td>0%</td><td>$0.658</td><td>260K tokens</td><td>12 題中答對 10 題</td></tr><tr><td>前綴穩定</td><td>5.25M</td><td>95%</td><td>$0.084</td><td>260K</td><td>12 題中答對 9 題</td></tr><tr><td>重新裁剪舊的工具輸出</td><td>2.09M</td><td>0%</td><td>$0.263</td><td>101K</td><td>12 題中答對 10 題</td></tr><tr><td>限制工具輸出長度</td><td>3.35M</td><td>95%</td><td>$0.054</td><td>165K</td><td>12 題中答對 10 題</td></tr><tr><td>壓縮</td><td>2.08M</td><td>85%</td><td>$0.068（$0.057 + $0.011，用於 61 次摘要調用）</td><td>63K</td><td>12 題中答對 9 題</td></tr><tr><td>重新摘要</td><td>1.93M</td><td>84%</td><td>$0.067（$0.055 + $0.012，用於摘要調用）</td><td>43K</td><td>4 題中答對 1 題</td></tr></tbody></table><p>正確答案數是三個會話（每個會話四道題）的總和。重新摘要的設置只在一個會話上運行。</p><p><strong>時間戳的代價遠高於失去的折扣。</strong>前綴變化和前綴穩定兩次運行發送了相同的 5.25M 輸入 token，但系統提示詞頂部的一行內容就讓緩存命中率從 95% 降到零。此後每個請求都要按每百萬 token $0.125 的價格寫入一個下個請求無法使用的前綴，而不是花 $0.01 讀取緩存。未緩存的運行也是最慢的：40 個請求耗時 170 秒，而前綴穩定時為 149 秒。</p><p><strong>token 更少不等於成本更低。</strong>重新裁剪舊的工具輸出把輸入從 5.25M token 降到 2.09M token，但成本仍是 $0.263，因為每一步都改動了上一步已經緩存的消息。</p><p><strong>只裁剪一次是最便宜的方案。</strong>它把輸入減少了 36%，並讓其中 95% 保持緩存，成本為 $0.054，比僅使用穩定前綴還低 36%。</p><p><strong>壓縮得到的提示詞最短。</strong>最終請求為 63K token，而不是 260K，40 個請求在 111 秒內完成。算上摘要調用，成本仍略高於限制輸出長度。</p><p><strong>準確率幾乎沒有變化，只有一個設置例外。</strong>五個主要設置都答對 12 題中的 9 或 10 題。在這裏，一題的差距屬於噪聲，因為兩次前綴運行發送了完全相同的文本，結果仍相差一題。大多數錯誤出在統計失敗的測試運行次數上，這類問題在長上下文中會變得更難。重新摘要的會話只答對 4 題中的 1 題，第 3 步解釋了原因。</p><p>我們只在一個模型上使用 OpenAI 的自動緩存做了這項測試，所以在緩存價格不同的服務商那裏，你的節省幅度會不一樣。</p><h3>第 1 步：保持提示詞開頭完全一致</h3><p>把時間戳、請求 ID 以及其他會變化的值從系統提示詞中移除，並讓工具定義保持固定順序。如果模型需要當前日期或時間，就把它放在提示詞末尾的最新用户消息裏，這樣不會影響任何已經緩存的內容。</p><p>然後，在會話的每個請求中都帶上同一個 <code>session_id</code>，可以放在請求體裏，也可以作為 <code>x-session-id</code> 請求頭。OpenRouter 會把它當作粘性路由鍵，這樣每一步都會發到已經存有你的緩存的提供商那裏。如果不帶 <code>session_id</code>，粘性路由要等到我們檢測到緩存命中之後才會開始；帶上它，則從第一次成功的請求就開始。</p><p>粘性路由會話在 60 分鐘沒有請求後過期，這與提供商自身的提示詞緩存生命週期是分開的。提供商的緩存可能更早過期，所以一個長時間等待人工介入的智能體回來時，可能面對的是冷緩存。<a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching#provider-sticky-routing" target="_blank" rel="noopener noreferrer">提示詞緩存指南中的提供商粘性路由一節</a>有詳細説明，<a href="https://openrouter.ai/blog/tutorials/prompt-caching-sticky-routing/" target="_blank" rel="noopener noreferrer">我們關於提示詞緩存與粘性路由的教程</a>則完整演示了一個例子。</p><h3>第 2 步：工具結果只截斷一次，絕不修改舊消息</h3><p>當工具返回很大的結果時，在把它加入消息列表之前就截斷，之後不要再動它。我們保留首尾各 800 個字符，中間加一句説明刪掉了多少內容：</p><pre><code>const HEAD = 800;
+const TAIL = 800;
+
+function capToolResult(text: string): string {
+  if (text.length &lt;= HEAD + TAIL) return text;
+  const removed = text.length - HEAD - TAIL;
+  return `${text.slice(0, HEAD)}\n[... ${removed} characters removed ...]\n${text.slice(-TAIL)}`;
+}
+
+// Cap once, when the result enters the history. Never edit it again.
+messages.push({
+  role: &quot;tool&quot;,
+  tool_call_id: call.id,
+  content: capToolResult(output),
+});</code></pre><p>這句説明告訴模型輸出並不完整，這樣它就不會把截斷後的版本當成整個文件。</p><p>不要用滑動窗口的方式裁剪，也就是在每次請求前把最近幾條之外的所有工具結果都縮短。窗口每一步都在移動，於是第 12 步緩存的消息會在第 13 步被修改，從那條消息開始的緩存就全丟了。這也是為什麼我們重新裁剪的方案比什麼都不做貴了 3.1 倍。</p><h3>第 3 步：壓縮長會話（並且不要對摘要再做摘要）</h3><p>截斷能讓每個結果保持很小，但歷史記錄仍在增長。會話變長時，把較早的輪次做摘要，最近的輪次逐字保留，並且讓之前每一份摘要都保持原樣。我們按照<a href="https://openrouter.ai/docs/cookbook/building-agents/compact-agent-sessions-with-scaledown" target="_blank" rel="noopener noreferrer">用 ScaleDown Summarize 壓縮長智能體會話的 cookbook</a>操作，設置如上。由於早先的摘要從不改變，它們在每次壓縮後仍然可緩存，這也是為什麼 85% 的輸入仍然命中緩存。</p><p>在緩存讀取便宜的模型上，壓縮省下的錢不如截斷多。當提示詞體積成為問題時再用它，比如接近上下文窗口上限、延遲很關鍵，或者模型沒有便宜的緩存。在我們的上下文腐化測試中，壓縮還提升了長會話的準確率：60 題答對 54 題，而使用完整歷史時是 60 題答對 49 題。</p><p>我們第一版壓縮方案做錯了。它把上一份摘要連同新的輪次一起喂回摘要器，於是每一輪都會把早期的細節再壓縮一遍。在我們這樣跑過的那一個會話裏，摘要丟掉了工單 ID 和用户早期定下的規則，模型 4 題只答對 1 題。我們認為反覆摘要是原因，但沒有單獨驗證這一點。</p><h3>第 4 步：設置推理預算</h3><p>在常規的智能體步驟中，模型花在推理上的輸出 token 可能超過這一步實際所需。在我們的 token 成本測試中，<code>deepseek/deepseek-v4.1-flash</code> 把整整 4,000 token 的輸出預算都用在思考一個簡單的分診請求上，最後返回了空回覆，而且照樣計費。設置 <code>reasoning.effort: &quot;low&quot;</code> 就解決了。這次回放沒有測量 effort 設置，因為其中每個請求本來就已經用了低 effort。</p><p>常規步驟用低 effort，把更高的 effort 留給真正需要規劃的步驟。</p><p>在要求推理的模型上，不要試圖用 <code>&quot;reasoning&quot;: {&quot;enabled&quot;: false}</code> 關掉推理。這些端點會用 <code>Reasoning is mandatory for this endpoint and cannot be disabled.</code> 拒絕請求，也會拒絕 <code>effort: &quot;none&quot;</code>。降低 <code>reasoning.effort</code> 在這些模型上是有效的。<a href="https://openrouter.ai/docs/guides/best-practices/reasoning-tokens" target="_blank" rel="noopener noreferrer">推理 token 指南列出了各個選項</a>。</p><h3>如何查看智能體的 token 用量</h3><p>在每次響應中記錄 <code>usage.prompt_tokens</code>、<code>usage.prompt_tokens_details.cached_tokens</code> 和 <code>usage.cost</code>，就能看到緩存命中情況和每一步的花費。下面是一個帶上了本指南所述設置的請求：</p><pre><code>const res = await fetch(&quot;https://openrouter.ai/api/v1/chat/completions&quot;, {
+  method: &quot;POST&quot;,
+  headers: {
+    Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
+    &quot;Content-Type&quot;: &quot;application/json&quot;,
+  },
+  body: JSON.stringify({
+    model: &quot;openai/gpt-6-luna&quot;,
+    session_id: sessionId, // same value on every step of this run
+    reasoning: { effort: &quot;low&quot; },
+    tools, // keep the same tool definitions on every step
+    messages,
+  }),
+});
+
+const { usage } = await res.json();
+console.log({
+  step,
+  prompt: usage.prompt_tokens,
+  cached: usage.prompt_tokens_details?.cached_tokens ?? 0,
+  cost: usage.cost,
+});</code></pre><p>先看第 2 步。第 1 步沒有可讀的緩存。在啓用自動緩存、提示詞至少 1,024 個 token 的模型上，到第 2 步時提示詞的大部分內容都應顯示為已緩存。在 Anthropic 模型上，你還需要添加 <code>cache_control</code> 斷點。</p><h3>後續步驟</h3><p>用<a href="https://openrouter.ai/docs/cookbook/administration/usage-accounting" target="_blank" rel="noopener noreferrer">用量核算 cookbook</a>檢查智能體第 2 步的 <code>cached_tokens</code>。如果偏低，就修正前綴，並按<a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching" target="_blank" rel="noopener noreferrer">提示詞緩存指南</a>添加一個 <code>session_id</code>。當會話長到擠佔上下文窗口時，用<a href="https://openrouter.ai/docs/cookbook/building-agents/compact-agent-sessions-with-scaledown" target="_blank" rel="noopener noreferrer">ScaleDown Summarize cookbook</a>加入分塊壓縮。</p><h3>常見問題</h3><h3>為什麼我的智能體用了這麼多 token？</h3><p>智能體在每一步都會重發完整對話，包括系統提示詞、工具定義、此前所有消息和所有工具結果。輸入隨每一步增長，所以一個 40 步的會話要為早期消息和龐大的工具輸出反覆付費幾十次。只要提示詞開頭不變，提示詞緩存就能讓這部分重複輸入便宜得多。</p><h3>提示詞緩存對智能體有效嗎？</h3><p>有效。智能體每一步都把新消息追加到歷史末尾，前面的消息保持不變，這正好提供了緩存所需的相同前綴。在我們對 <code>openai/gpt-6-luna</code> 進行的 40 步測試中，穩定的提示詞和固定的 <code>session_id</code> 讓 95% 的輸入保持緩存。該會話花費 $0.084，而系統提示詞頂部的一個時間戳破壞了緩存時，花費為 $0.658。</p><h3>裁剪上下文值得嗎？</h3><p>值得，前提是每個工具結果只在加入時裁剪一次，或者偶爾分塊壓縮舊輪次。在我們的測試中，只對工具結果做一次上限限制是最省錢的方案，每會話 $0.054。每一步都重新裁剪舊的工具輸出適得其反。它把輸入 token 減少了 60%，卻讓每個請求都破壞緩存，使成本升至 $0.263，而放任不管只需 $0.084。</p><p><a href="https://aihot.virxact.com/items/znhd2p3gkcwkj15qljf9115wx" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+<p><a href="https://aihot.virxact.com/items/znhd2p3gkcwkj15qljf9115wx" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
