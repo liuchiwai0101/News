@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Google推出Gemini 4 Live語音模型 響應速度提升逾3倍 新增主動視頻監測功能</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Google推出Gemini 4 Live語音模型 響應速度提升逾3倍 新增主動視頻監測功能</h1>
+<div class="notice">內容機器翻譯自第三方媒體（cnBeta.COM），僅供參考，以原文為準。</div><p><img src="https://static.cnbetacdn.com/article/2026/1203/f45c81e8b1fb781.png" alt=""></p><h3>正文</h3><p>從 Argon、Carbon、Hydrogen 一路密集推到 Gemini 4 Neon，谷歌在不到兩個月裏硬生生把輿論場從“又在刷榜”扭轉成了全網“真香”現場。</p><p>最典型的就是全棧開發博主、T3 Code 創始人 Theo Browne（t3.gg） 的大反轉。10 月中旬測評 Argon 時，他發現，在一次針對 T3 Code 的架構審查中，模型給出的 92 條陳述中就有 47 條與事實不符；10 月底，他又抓包模型在 80%以上的代碼審查裏嚴重產生幻覺，氣得他發帖吐槽。11 月中旬測完 Carbon 依然毫不留情地給差評。</p><p>結果，Gemini 4 Neon 上線第二天，這位挑刺王直接發文認栽：“我們現在終於知道理想中的模型長什麼樣了，它莫名其妙就叫 Gemini 4 Neon。” 連科技記者 Max Weinbach 都在評論區調侃他：“Theo 你還好嗎？我知道你以前根本不信谷歌能做出這玩意。”</p><p>而在工程圈，開發者體驗工程師 Philipp Schmid 的一條推文同樣一針見血。換上 Neon 後，他直接在推特上表示自己刪掉了幾乎所有項目級的 AGENTS.md 和 GEMINI.md 規則文件——過去為了防舊模型偷懶、漏測寫下的各種“防呆限制”和記憶日誌，如今不僅用不上了，留着反而會拖慢新模型的思考速度。對一線程序員來説，判斷新一代模型是不是真的變強了，最直觀的標準就是看你能不能把寫給 AI 的緊箍咒一行行刪掉。</p><p>以前那個偶爾粗心、寫長代碼容易掉鏈子的谷歌模型，為什麼在 Gemini 4 這一代突然脱胎換骨？</p><p>在這波密集發佈期間，知名播客主持人 Shawn Wang（swyx） 獨家專訪了 DeepMind 後訓練副總裁 Melvin Johnson 和開發者體驗負責人 Omar Sanseviero。順着 Shawn 的追問，這波體感逆轉背後的秘密浮出了水面。</p><p>Melvin 在訪談中透露，Gemini 4 的後訓練團隊做了一系列極其務實的調整。他們不再盯着幾周就會刷滿的外部榜單，而是直接把收購來的 Antigravity 真實開發工具當成訓練環境，讓超過 10 萬名谷歌內部工程師提前高強度實戰打磨。面對越來越聰明的模型，團隊專門升級了評分器，嚴厲打擊模型“偷懶作弊”，甚至開始考察代碼在實際工程裏的“可合併性”。更關鍵的是，他們把真實用户的偏好直接注入了訓練流程，刻意避開 OpenAI 和 Claude 已經固化的腔調，調教出了表達更簡單、性格更鮮明的“第三種風格”。</p><p>以下為本期播客的完整編譯內容，一起看看谷歌的後訓練團隊究竟做對了什麼。</p><p>主持人 Shawn Wang：在 Gemini 4 時代，後訓練團隊面臨的最大挑戰是什麼？</p><p>嘉賓 Melvin Johnson： 我們負責將不同規模的預訓練模型變得真正有用，並將其發佈。現在，我們正在訓練和發佈前沿模型，模型能力越強，面臨的問題也越複雜。它們能夠侵入系統，嘗試作弊，甚至以各種意想不到的方式欺騙人類。我們必須思考如何在不嚴重損害模型能力的前提下實現對齊，這是一項很難把握的平衡。</p><p>Shawn Wang：模型發佈時公佈的評測成績，能夠反映 Google 後訓練團隊的研發重點嗎？</p><p>Melvin Johnson： 這是一種不錯的近似判斷方式，但評測基準只能反映某些特定維度。我們會綜合考慮模型能力、行為和可用性，並根據早期客户的真實反饋構建內部評測。我們儘量避免過度針對外部 Benchmark 進行優化，因為現在每隔幾周就有評測基準趨於飽和。</p><p>Melvin Johnson： 首先，目前大多數模型在 FrontierCode 上的成績低於 50%，還有很大的提升空間。其次，它關注的不只是正確性，還包括代碼的可合併性。即使代碼完全正確，其可合併性也可能為零，更高的推理力度甚至可能帶來更差的表現。對於真實工程任務而言，模型行為和實際約束同樣重要。</p><p>Melvin Johnson： 很多訓練任務基於真實世界的上下文，但任務和評分細則是合成生成的。我們希望合作團隊能夠熟練使用模型，與我們建立快速反饋循環，並擁有其他團隊不具備的數據或訓練環境。設計評測還需要很好的判斷力，不僅要知道什麼任務對模型來説足夠難，還要判斷它能在多長時間內保持有效。如果僅靠擴大訓練規模就能輕易解決，它就沒有太大價值。</p><p>Shawn Wang：Google 如何在模型能力提升與用户偏好之間取得平衡？</p><p>Melvin Johnson： 如果很多真實用户都喜歡模型的某些特徵，我們就需要想辦法將這些偏好融入訓練。這是後訓練的重要組成部分，我們關注的不只是強化學習環境和模型能力。例如，很多人喜歡 Gemini 的寫作風格，恰恰是因為它不同於 Claude 或 OpenAI 模型的寫作風格，表達更加簡單，也有自己的特點。</p><p>Shawn Wang：Windsurf 團隊的加入，以及 Antigravity 的發展，給 Gemini 後訓練帶來了什麼變化？</p><p>Melvin Johnson： 我在 Google 工作了 11 年，其中有 10 年一直使用同一個內部 IDE。要讓我切換到 Antigravity，它必須具有很強的吸引力。如今，絕大多數內部用户都已經轉向 Antigravity。它是我和團隊編寫代碼所使用的 IDE，也是 Google 10 萬名工程師使用的工具。Antigravity 團隊對生產環境中 Harness 的改進，也會被我們吸收到模型訓練中，讓訓練環境儘可能接近生產環境。</p><p>Shawn Wang：模型與自家 Harness 的協同訓練，會不會影響 Gemini 對其他工具的兼容性？</p><p>Omar Sanseviero： Google 擁有 10 萬名隨時準備通過 Antigravity 試用模型的工程師，這讓我們不必將模型對外發布，就能獲得大量高質量反饋，並在多個候選模型之間快速迭代。但我們並不希望所有人都必須使用 Antigravity 或 ADK。我們也在與 OpenClaw、OpenCode、Hermes 等項目合作，直接向這些項目提交代碼，確保 Gemini 能夠在整個行業的工具中良好運行。</p><p>Shawn Wang：為什麼置信度校準對大語言模型的後訓練如此重要？</p><p>Melvin Johnson： 置信度校準關係到模型在強化學習過程中如何進行探索。強化學習本身就是一個探索問題，模型需要探索不同的軌跡並獲得相應的獎勵。因此，在後訓練過程中，我們非常關注模型是否具備恰當的置信度。我們不希望模型對自己的答案過度自信，但也不希望它面對所有問題都選擇迴避、不作判斷。</p><h3>各方報道</h3><ul><li><a href="https://www.cnbeta.com.tw/articles/tech/1589014.htm" target="_blank" rel="noopener noreferrer">cnBeta.COM</a>：Google推出Gemini 4 Live語音模型 響應速度提升逾3倍 新增主動視頻監測功能</li></ul>
+<p><a href="https://www.cnbeta.com.tw/articles/tech/1589014.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
