@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>微軟應用商店驚現數款假冒雙因素認證與AI應用 暗藏惡意軟件</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>微軟應用商店驚現數款假冒雙因素認證與AI應用 暗藏惡意軟件</h1>
+<div class="notice">內容機器翻譯自第三方媒體（cnBeta.COM），僅供參考，以原文為準。</div><p><img src="https://static.cnbetacdn.com/article/2026/1202/c6891c829f90232.jpg" alt=""></p><h3>正文</h3><p>2026年9月至11月期間，微軟應用商店中出現了多款偽裝成雙因素認證工具和人工智能圖像編輯器的欺詐應用。這些應用在被發現前已被下載數百次，最終由帕洛阿爾託網絡公司旗下威脅情報與網絡安全研究部門Unit 42發現。研究人員在領英上表示，他們在微軟應用商店發現了四款被植入木馬的應用，並與微軟協調完成了下架處理。向微軟報告後，這些惡意程序已被迅速從應用商店刪除。</p><p>據研究人員介紹，攻擊者利用惡意廣告和搜索引擎優化投毒，使這些應用在“認證器”等相關搜索詞的結果中排名靠前，從而提高用户點擊和安裝的可能性。Unit 42發現的四款應用分別是：聲稱提供雙因素認證的“2FA Code Engine”、本地AI圖像放大工具“Ascalora”，以及同樣宣稱提供雙因素認證的“Velora Auth”和“Vespera Auth”。</p><p>這四款應用的安裝程序均帶有數字簽名，使其看起來更加可信，並能繞過部分安全警告。安裝後，這些程序能夠規避沙箱環境，隱藏與攻擊者命令與控制服務器相關聯的Telegram代碼，並釋放木馬程序。</p><p>在此次攻擊行動中，基於Win32架構的2FA Code Engine最先上線。然而，在它被發現並移除後，其餘應用隨後陸續登陸應用商店。第二波應用會按照宣傳功能正常運行，以打消用户對惡意活動的疑慮。值得注意的是，攻擊者似乎在第一款程序被移除後調整了策略，將技術從Win32改為Electron，並使用“runFullTrust”等手法執行惡意代碼、繞過隔離機制。</p><p>在安裝期間，這些應用會對受感染設備進行指紋識別。如果受害者在惡意應用上生成雙因素認證碼，就會觸發與命令與控制服務器的通信檢查，使網絡犯罪分子能夠與受害者電腦建立連接。該惡意軟件甚至在檢測到第三方殺毒軟件時會中止所有操作；但如果系統運行的是Windows Defender，它則會通過用户賬户控制提示請求管理員權限，以便將C盤排除在掃描範圍之外。研究人員還發現了一段PowerShell腳本，能夠從GitHub或命令與控制服務器下載更多載荷。</p><p>如果用户安裝了上述任何應用，並將在線賬户與其綁定，那麼這些賬户很可能已經面臨風險。最好立即更改密碼，留意可疑活動，並改用Google身份驗證器或微軟身份驗證器等正規認證工具。對於其他用户而言，此次事件也敲響了警鐘：官方應用市場中的應用並非全都完全安全。養成核實應用合法性的習慣十分重要，包括閲讀評論、檢查發佈者信息，以及仔細審視應用是否請求了異常權限。</p><h3>各方報道</h3><ul><li><a href="https://www.cnbeta.com.tw/articles/tech/1588846.htm" target="_blank" rel="noopener noreferrer">cnBeta.COM</a>：微軟應用商店驚現數款假冒雙因素認證與AI應用 暗藏惡意軟件</li></ul>
+<p><a href="https://www.cnbeta.com.tw/articles/tech/1588846.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
