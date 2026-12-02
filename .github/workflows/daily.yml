@@ -2,23 +2,30 @@ name: Daily dashboard
 
 on:
   schedule:
-    # GitHub drops most public-repo cron ticks. Hourly at :17 still only
-    # landed a few times a day in late November (gaps of 6–17h). The rebuild
-    # keeps yesterday on 最新 so a missed afternoon run does not hide that
+    # Kickstart only. GitHub's public scheduler drops most of these ticks
+    # before a run exists: from 2026-11-01 through 2026-12-01 every recorded
+    # run succeeded, none were skipped or cancelled, and the gaps were still
+    # about 3.6–17 hours. The run that does start waits out the rest of the hour
+    # and dispatches the next one. That chain is what lands about hourly.
+    # The rebuild keeps yesterday on 最新 so a missed run does not hide that
     # day's stories in 舊聞.
     - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
+  # One run at a time. Do not cancel in progress: a late cron tick must wait,
+  # not kill the run that is holding the hour open.
   group: daily-dashboard
   cancel-in-progress: false
 
 jobs:
   rebuild:
     runs-on: ubuntu-latest
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v5
         with:
@@ -26,11 +33,22 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - name: Decide whether this run should rebuild
+        id: gate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/schedule_next_run.py gate
       - name: Install Python deps
+        if: steps.gate.outputs.rebuild == 'true'
+        timeout-minutes: 10
         run: pip install opencc-python-reimplemented
       - name: Rebuild index.html and archive news older than yesterday
+        if: steps.gate.outputs.rebuild == 'true'
+        timeout-minutes: 45
         run: python scripts/rebuild_daily.py
       - name: Commit and push to main
+        if: steps.gate.outputs.rebuild == 'true'
+        timeout-minutes: 10
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -41,3 +59,8 @@ jobs:
           fi
           git commit -m "每日整合：限時情報王 + AI HOT $(TZ=Asia/Shanghai date +%Y-%m-%d)"
           git push origin HEAD:main
+      - name: Schedule the next run in about an hour
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.repository == 'liuchiwai0101/News' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/schedule_next_run.py chain
