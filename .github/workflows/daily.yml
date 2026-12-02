@@ -2,9 +2,10 @@ name: Daily dashboard
 
 on:
   schedule:
-    # Extract news all day. GitHub public-repo cron at minute 0 skipped most of
-    # the old 2-hour slots (gaps of 5–7h). Hourly at :17 still lands about every
-    # 1–2 hours even when GitHub drops a tick.
+    # GitHub drops most public-repo cron ticks. Hourly at :17 still only
+    # landed a few times a day in late November (gaps of 6–17h). The rebuild
+    # keeps yesterday on 最新 so a missed afternoon run does not hide that
+    # day's stories in 舊聞.
     - cron: "17 * * * *"
   workflow_dispatch:
 
@@ -27,7 +28,7 @@ jobs:
           python-version: "3.12"
       - name: Install Python deps
         run: pip install opencc-python-reimplemented
-      - name: Rebuild index.html and archive news dated before today
+      - name: Rebuild index.html and archive news older than yesterday
         run: python scripts/rebuild_daily.py
       - name: Commit and push to main
         run: |

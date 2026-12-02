@@ -10,6 +10,7 @@ import hashlib
 import json
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -37,6 +38,7 @@ AIHOT_LABELS = [
     "行业动态",
     "论文研究",
     "技巧与观点",
+    "快讯",
 ]
 AIHOT_SHOW = {
     "模型发布/更新": "模型發布/更新",
@@ -44,6 +46,16 @@ AIHOT_SHOW = {
     "行业动态": "行業動態",
     "论文研究": "論文研究",
     "技巧与观点": "技巧與觀點",
+    "快讯": "快訊",
+}
+# Current AI HOT daily page (aihot.news) section ids. 技巧与观点 is absent
+# from that layout; 快讯 is the fifth block.
+AIHOT_SECTION_IDS = {
+    "s-ai-models": "模型发布/更新",
+    "s-ai-products": "产品发布/更新",
+    "s-industry": "行业动态",
+    "s-paper": "论文研究",
+    "s-flash": "快讯",
 }
 CI = {
     "模型发布/更新": 0,
@@ -57,6 +69,7 @@ CI = {
     "APP 優惠": 8,
     "PCM": 9,
     "本地新聞": 10,
+    "快讯": 11,
 }
 NML_LISTS = [
     "https://www.newmobilelife.com/category/featured/",
@@ -67,6 +80,7 @@ NML_LISTS = [
 WIRE_LABEL = "今日要聞"
 APP_LABEL = "APP 優惠"
 APP_MAX = 40
+NML_MAX = 60
 APP_PROMO = re.compile(
     r"限時免費|限時免费|《[^》]{1,48}》.*(?:免費|免费|兌換碼|兑换码)|【\s*PC\s*】",
     re.I,
@@ -87,8 +101,10 @@ LOCAL_FEEDS = [
     ("RTHK 本地", "https://rthk.hk/rthk/news/rss/c_expressnews_clocal.xml"),
     ("Yahoo 港聞", "https://hk.news.yahoo.com/rss/hong-kong"),
     ("星島頭條", "https://www.stheadline.com/rss"),
-    ("東網", "https://orientaldaily.on.cc/rss/news.xml"),
     ("巴士的報", "https://www.bastillepost.com/hongkong/feed"),
+    # 東網 orientaldaily.on.cc/rss/news.xml still answers, but every item is
+    # dated July 2020, so it never survives the freshness window. on.cc still
+    # arrives through the Google 港媒 query below.
     ("政府新聞公報", "https://www.info.gov.hk/gia/rss/general_zh.xml"),
     ("法庭線", "https://thewitnesshk.com/feed/"),
     ("Google 港聞", "https://news.google.com/rss/headlines/section/topic/NATION?hl=zh-Hant&gl=HK&ceid=HK:zh-Hant"),
@@ -100,7 +116,7 @@ LOCAL_FEEDS = [
     ),
 ]
 WIRE_MAX = 48
-WIRE_HOURS = 36
+WIRE_HOURS = 48
 WIRE_SKIP_TITLE = re.compile(r"招聘啟事|誠聘以下|廣告主|sponsored", re.I)
 PCM_FOOTER = re.compile(r"這篇文章\s*.*?最早出現於\s*.*?。?\s*$", re.S)
 WIRE_FEEDS = [
@@ -112,7 +128,8 @@ WIRE_FEEDS = [
     ("RTHK 國際", "https://rthk.hk/rthk/news/rss/c_expressnews_cinternational.xml"),
     ("Yahoo 新聞", "https://hk.news.yahoo.com/rss"),
     ("德國之聲", "https://rss.dw.com/rdf/rss-chi-all"),
-    ("新浪國際", "https://rss.sina.com.cn/news/world/focus15.xml"),
+    # rss.sina.com.cn/news/world/focus15.xml froze in September 2018.
+    ("中央社", "https://feeds.feedburner.com/rsscna/intworld"),
 ]
 AI_INDUSTRY_MAX = 18
 AI_INDUSTRY_HOURS = 72
@@ -191,6 +208,8 @@ SOURCE_ALIAS = {
     "香港經濟日報hket": "香港經濟日報",
     "hket.com": "香港經濟日報",
     "hket": "香港經濟日報",
+    "ejtech.hkej.com": "EJ Tech",
+    "hkej.com": "信報",
     "明報新聞網": "明報",
     "明報ourlifestyle": "明報",
     "上報upmedia": "上報",
@@ -199,9 +218,7 @@ SOURCE_ALIAS = {
     "sina": "新浪",
     "sina.com.cn": "新浪",
     "news.sina.com.cn": "新浪",
-    "hket.com": "信報",
     "am730.com.hk": "am730",
-    "stheadline.com": "星島頭條",
     "ettoday.net": "ETtoday",
     "chinatimes.com": "中國時報",
     "setn.com": "三立新聞",
@@ -355,16 +372,30 @@ def encode_url(url: str) -> str:
 
 
 def fetch(url: str, timeout: int = 45) -> str:
-    req = urllib.request.Request(
-        encode_url(url),
-        headers={
-            "User-Agent": UA,
-            "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8",
-            "Accept-Encoding": "identity",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read().decode("utf-8", "replace")
+    last_err: Exception | None = None
+    for attempt in range(3):
+        req = urllib.request.Request(
+            encode_url(url),
+            headers={
+                "User-Agent": UA,
+                "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8",
+                "Accept-Encoding": "identity",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            last_err = e
+            if e.code not in (429, 502, 503, 504) or attempt == 2:
+                raise
+            time.sleep(1.5 * (attempt + 1))
+        except TimeoutError as e:
+            last_err = e
+            if attempt == 2:
+                raise
+            time.sleep(0.8 * (attempt + 1))
+    raise last_err or RuntimeError(f"fetch failed: {url}")
 
 
 def fetch_prefix(url: str, timeout: int = 8, nbytes: int = 1_800_000) -> str:
@@ -1458,6 +1489,17 @@ def fetch_article_body(url: str, source_name: str) -> str:
     return source_notice(zh_source(source_name)) + raw
 
 
+def unwrap_aihot_img(html: str) -> str:
+    """AI HOT rewrites article images through /api/img-proxy?u=..."""
+
+    def repl(m: re.Match) -> str:
+        q = urllib.parse.parse_qs(unescape(m.group(1)))
+        dest = (q.get("u") or [""])[0]
+        return dest if dest.startswith("http") else m.group(0)
+
+    return re.sub(r"/api/img-proxy\?([^\"'\s>]+)", repl, html or "")
+
+
 def aihot_item_url(item: dict) -> str:
     if item.get("itemUrl"):
         return item["itemUrl"]
@@ -1490,6 +1532,10 @@ def fetch_aihot_item_body(item: dict) -> str:
         raw = sanitize_body(article)
         if len(strip_tags(raw)) >= MIN_BODY_CHARS:
             chunks.append("<h3>正文</h3>" + raw)
+    if not chunks:
+        prose = unwrap_aihot_img(inner_html_by_class(page, "prose"))
+        if prose and len(strip_tags(prose)) >= MIN_BODY_CHARS:
+            chunks.append("<h3>正文</h3>" + sanitize_body(prose))
     html = normalize_territory(to_hant("".join(chunks)))
     if len(strip_tags(html)) < 40:
         sum_ = (item.get("summary") or item.get("embedded") or "").strip()
@@ -1508,6 +1554,18 @@ def fetch_aihot_item_body(item: dict) -> str:
         else ""
     )
     return notice + hero + html + link
+
+
+def latest_board_start(today: date) -> date:
+    """First date that stays on 最新. Anything older goes to 舊聞.
+
+    The hourly GitHub Action often actually runs only a few times a day.
+    Archiving everything before calendar-today then leaves the dawn edition
+    on the homepage, and stories published after that run never appear on
+    最新: the next run files them straight into 舊聞. Keeping yesterday
+    covers that gap.
+    """
+    return today - timedelta(days=1)
 
 
 def zh_date(d: date) -> str:
@@ -1629,7 +1687,85 @@ def parse_aihot_legacy(html: str, iso: str) -> dict[str, list[dict]]:
     return out
 
 
+def _aihot_abs(href: str) -> str:
+    href = (href or "").strip()
+    if href.startswith("http"):
+        return href
+    if href.startswith("/"):
+        return "https://aihot.virxact.com" + href
+    return href
+
+
+def _parse_aihot_cards(chunk: str) -> list[tuple[str, str, str, str, str]]:
+    rows: list[tuple[str, str, str, str, str]] = []
+    for block in re.findall(r"<article\b[^>]*>(.*?)</article>", chunk or "", re.S):
+        tm = re.search(
+            r'<h3\b[^>]*>\s*<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>',
+            block,
+            re.S,
+        )
+        if not tm:
+            continue
+        title = to_hant(re.sub(r"\s+", " ", strip_tags(tm.group(2))).strip())
+        if not title:
+            continue
+        item_url = _aihot_abs(tm.group(1))
+        orig = re.search(r'href="(https?://[^"]+)"[^>]*>\s*原文', block)
+        source_url = orig.group(1) if orig else item_url
+        src = re.search(r'<span class="truncate">([^<]+)</span>', block)
+        source_name = zh_source(src.group(1) if src else "AIHOT")
+        sm = re.search(r'<p class="[^"]*line-clamp[^"]*"[^>]*>(.*?)</p>', block, re.S)
+        summary = to_hant(strip_tags(sm.group(1))[:400] if sm else "")
+        rows.append((title, summary, source_name, source_url, item_url))
+    return rows
+
+
+def _parse_aihot_flash(chunk: str) -> list[tuple[str, str, str, str, str]]:
+    rows: list[tuple[str, str, str, str, str]] = []
+    ul = re.search(r"<ul\b[^>]*>(.*?)</ul>", chunk or "", re.S)
+    body = ul.group(1) if ul else (chunk or "")
+    for li in re.findall(r"<li\b[^>]*>(.*?)</li>", body, re.S):
+        tm = re.search(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', li, re.S)
+        if not tm or "/items/" not in tm.group(1):
+            continue
+        title = to_hant(re.sub(r"\s+", " ", strip_tags(tm.group(2))).strip())
+        if not title:
+            continue
+        item_url = _aihot_abs(tm.group(1))
+        src = re.search(r'<span class="[^"]*text-ink-4[^"]*"[^>]*>([^<]+)</span>', li)
+        source_name = zh_source(strip_tags(src.group(1)) if src else "AIHOT")
+        rows.append((title, "", source_name, item_url, item_url))
+    return rows
+
+
+def parse_aihot_current(html: str, iso: str) -> dict[str, list[dict]]:
+    """AI HOT daily layout after the report-story cards were replaced."""
+    out: dict[str, list[dict]] = {k: [] for k in AIHOT_LABELS}
+    if not any(f'id="{sid}"' in (html or "") for sid in AIHOT_SECTION_IDS):
+        return out
+    d = date.fromisoformat(iso)
+    for sid, lab in AIHOT_SECTION_IDS.items():
+        if lab not in out:
+            continue
+        chunk = inner_html_by_id(html, sid)
+        if not chunk:
+            continue
+        parsed = _parse_aihot_flash(chunk) if sid == "s-flash" else _parse_aihot_cards(chunk)
+        for title, summary, source_name, source_url, item_url in parsed:
+            aid_m = re.search(r"/items/([^/?#]+)", item_url)
+            aid = slug_from_url(aid_m.group(1) if aid_m else item_url)
+            out[lab].append(
+                _aihot_card(
+                    lab, iso, d, title, summary, source_name, source_url, aid, "", item_url
+                )
+            )
+    return out
+
+
 def parse_aihot(html: str, iso: str) -> dict[str, list[dict]]:
+    current = parse_aihot_current(html, iso)
+    if sum(len(v) for v in current.values()):
+        return current
     stories = parse_aihot_report_stories(html, iso)
     if sum(len(v) for v in stories.values()):
         return stories
@@ -2394,7 +2530,7 @@ def main() -> None:
         uniq.append(it)
     uniq.sort(key=lambda x: x["isoDate"], reverse=True)
     app_items = [it for it in uniq if is_app_promo(it)][:APP_MAX]
-    nml40 = [it for it in uniq if not is_app_promo(it)][:40]
+    nml40 = [it for it in uniq if not is_app_promo(it)][:NML_MAX]
     if not nml40 and not app_items:
         raise SystemExit("NML parsed 0 articles")
     for it in app_items:
@@ -2500,7 +2636,7 @@ def main() -> None:
         fresh, aged = [], []
         for it in sec.get("items") or []:
             day = _item_day(it)
-            if day is not None and day < today:
+            if day is not None and day < latest_board_start(today):
                 aged.append(it)
             else:
                 fresh.append(it)
@@ -2534,11 +2670,11 @@ def main() -> None:
             row["_sec_label"] = sec["label"]
             flat.append(row)
 
-    yday = today - timedelta(days=1)
+    yday = latest_board_start(today)
     data["reportHuman"] = f"{today.year}年{today.month}月{today.day}日 周{WEEK[today.weekday()]}"
     data["windowHuman"] = (
-        f"{yday.month}月{yday.day}日 周{WEEK[yday.weekday()]} 08:00 — "
-        f"{today.month}月{today.day}日 周{WEEK[today.weekday()]} 08:00（北京時間）"
+        f"{yday.month}月{yday.day}日 周{WEEK[yday.weekday()]} — "
+        f"{today.month}月{today.day}日 周{WEEK[today.weekday()]}（香港時間，含昨天與今天）"
     )
     data["generatedHuman"] = zh_long(today, "08:00")
     data["updatedHuman"] = zh_long(today, datetime.now(TZ).strftime("%H:%M"))
@@ -2574,8 +2710,17 @@ def main() -> None:
             continue
         seen_aids.add(aid)
         fill_items.append(it)
+    front_ids = {id(it) for it in flat}
+    archive_before = latest_board_start(today).isoformat()
     for it in fill_items:
         aid = it["articleId"]
+        day = (it.get("isoDate") or "")[:10]
+        # Historical stubs used to be re-fetched on every run (hundreds of
+        # AI HOT item pages). Only the latest board, and anything just archived
+        # from yesterday, still need a body.
+        if id(it) not in front_ids and (not day or day < archive_before):
+            articles.setdefault(aid, notice_html(it.get("sourceUrl") or ""))
+            continue
         if it.get("kind") in ("wire", "local"):
             body = wire_bodies.get(aid)
             if body:

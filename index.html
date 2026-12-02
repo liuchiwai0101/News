@@ -40,7 +40,7 @@
     --card-shadow:0 1px 2px rgba(15,23,42,.05);
     --reader-panel:#fff;
     --c0:#2f44c4; --c1:#0e8f6e; --c2:#c2410c; --c3:#7c3aed; --c4:#be123c; --c5:#0e7490;
-    --c6:#d97706; --c7:#4f46e5; --c8:#15803d; --c9:#0369a1; --c10:#b45309;
+    --c6:#d97706; --c7:#4f46e5; --c8:#15803d; --c9:#0369a1; --c10:#b45309; --c11:#0f766e;
     --g0:linear-gradient(135deg,#3b4fd1,#2f44c4);
     --g1:linear-gradient(135deg,#10a37f,#0b7a5d);
     --g2:linear-gradient(135deg,#ea580c,#c2410c);
@@ -52,6 +52,7 @@
     --g8:linear-gradient(135deg,#22c55e,#15803d);
     --g9:linear-gradient(135deg,#0ea5e9,#0369a1);
     --g10:linear-gradient(135deg,#f59e0b,#b45309);
+    --g11:linear-gradient(135deg,#14b8a6,#0f766e);
     --shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px rgba(15,23,42,.06);
     color-scheme:light;
   }
@@ -146,7 +147,7 @@
   .dot-0{background:var(--c0);} .dot-1{background:var(--c1);} .dot-2{background:var(--c2);}
   .dot-3{background:var(--c3);} .dot-4{background:var(--c4);} .dot-5{background:var(--c5);}
   .dot-6{background:var(--c6);} .dot-7{background:var(--c7);} .dot-8{background:var(--c8);}
-  .dot-9{background:var(--c9);} .dot-10{background:var(--c10);}
+  .dot-9{background:var(--c9);} .dot-10{background:var(--c10);} .dot-11{background:var(--c11);}
   .nav-count { background:var(--count-bg); color:var(--muted); border-radius:999px; padding:0 8px; font-size:12px; font-weight:700; }
 
   /* TABS — Old News switch, lives inline on the right of the hero (no extra row) */
@@ -608,7 +609,7 @@ document.getElementById('hero-sub').textContent = '收录区间：' + DATA.windo
 const statsEl = document.getElementById('hero-stats');
 const totalStat = document.createElement('div');
 totalStat.className = 'stat total';
-totalStat.innerHTML = '<span class="num">' + DATA.flat.length + '</span><span class="lab">則 · 今日精選</span>';
+totalStat.innerHTML = '<span class="num">' + DATA.flat.length + '</span><span class="lab">則 · 近兩日</span>';
 statsEl.appendChild(totalStat);
 if (NML) {
   const nmlStat = document.createElement('div');
@@ -880,16 +881,20 @@ function sectionOrder(sections) {
   });
   return seq;
 }
-// Every page load: dated stories from before today (Hong Kong) leave the latest board.
+// Every page load: stories older than yesterday (Hong Kong) leave the latest board.
+// Yesterday stays, because the rebuild often runs only a few times a day.
 (function archiveBeforeToday(){
-  let today = '';
-  try {
-    today = new Intl.DateTimeFormat('en-CA', {
-      timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit'
-    }).format(new Date());
-  } catch (e) {
-    today = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+  function hkDate(offsetDays) {
+    try {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(new Date(Date.now() - offsetDays * 86400000));
+    } catch (e) {
+      return new Date(Date.now() + 8 * 3600000 - offsetDays * 86400000).toISOString().slice(0, 10);
+    }
   }
+  const today = hkDate(0);
+  const keepFrom = hkDate(1);
   const old = DATA.old || [];
   const seen = {};
   old.forEach(function(it){ if (it && it.sourceUrl) seen[it.sourceUrl] = 1; });
@@ -899,7 +904,7 @@ function sectionOrder(sections) {
     const fresh = [];
     (sec.items || []).forEach(function(it){
       const day = (it.isoDate || '').slice(0, 10);
-      if (/^\d{4}-\d{2}-\d{2}$/.test(day) && day < today) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(day) && day < keepFrom) {
         if (!it.sourceUrl || !seen[it.sourceUrl]) {
           const rec = Object.assign({}, it);
           rec.board = sec.label || it._sec_label || '其他';
@@ -1060,12 +1065,12 @@ navInner.addEventListener('click', function(e){
   applySearch();
 });
 
-// ---- Old News view (items dated before today), grouped by original board ----
+// ---- Old News view (items dated before yesterday), grouped by original board ----
 (function renderOld(){
   const c = document.getElementById('content-old');
   const navOld = document.querySelector('.nav-inner-old');
   if (!DATA.old || !DATA.old.length) {
-    c.innerHTML = '<p class="empty">暫無早於今天的舊聞。</p>';
+    c.innerHTML = '<p class="empty">暫無早於昨天的舊聞。</p>';
     if (navOld) navOld.innerHTML = '';
     return;
   }
@@ -1105,7 +1110,7 @@ navInner.addEventListener('click', function(e){
   }
   const head = document.createElement('div');
   head.className = 'group-divider';
-  head.innerHTML = '<span>舊聞 Old News · 早於今天（' + DATA.old.length + ' 則）</span>';
+  head.innerHTML = '<span>舊聞 Old News · 早於昨天（' + DATA.old.length + ' 則）</span>';
   c.appendChild(head);
   boards.forEach(function(b){
     const items = groups[b];
