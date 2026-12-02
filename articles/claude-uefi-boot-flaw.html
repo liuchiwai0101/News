@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude 揪出 18 年 UEFI 漏洞　開機前可繞過 Secure Boot</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Claude 揪出 18 年 UEFI 漏洞　開機前可繞過 Secure Boot</h1>
+<div class="notice">內容機器翻譯自第三方媒體（NewMobileLife 流動日報），僅供參考，以原文為準。</div><p><img src="https://www.newmobilelife.com/wp-content/uploads/2026/12/claude-uefi-02.jpg" alt=""></p><p><a href="https://www.anthropic.com/research/server-firmware-vulnerability" target="_blank" rel="noopener noreferrer">Anthropic 的研究文章</a>披露，Claude 發現存在 18 年的伺服器固件漏洞 CVE-2026-97631，TianoCore 按 CVSS 4.0 評為 9.5 分。漏洞程式碼在作業系統載入前、Secure Boot 生效前執行；修補已合併，廠商固件更新仍在推出。</p><h3>PXE 開機時的 504 字節溢出</h3><p>漏洞位於 TianoCore EDK II 的 PXE 網絡開機驅動程式，EDK II 是多數伺服器固件的基礎。攻擊者無需認證，只要在機器以 PXE 開機時送入過大的 ICMP 錯誤訊息，便可觸發迴圈內兩處長度計算錯誤，令資料寫出固定 504 字節欄位之外。暴露窗口由取得位址至開機程式停用 PXE，通常只有數秒至數分鐘。</p><p>最現實的攻擊者是同一網段上的另一部機器；ICMP 錯誤訊息可路由，裝機網絡未隔離時其他主機亦可觸及。以 OVMF 網絡開機的虛擬機同樣暴露。攻擊者只要適時觸及目標便可令開機掛起，但執行程式碼還須配合目標固件版本；只從本機磁碟開機的系統則不受影響。</p><h3>Claude 與 Google 各自找到同一個漏洞</h3><p>Anthropic 指，內部未公開的研究模型 9 月初分析 EDK II 網絡程式碼時發現漏洞，並產出修補、單元測試及偵測規則。團隊在實驗室重現漏洞並確認可執行程式碼，精修後的修補於 10 月 15 日合併，<a href="https://github.com/tianocore/edk2/security/advisories/GHSA-99cj-7hg9-mp4m" target="_blank" rel="noopener noreferrer">TianoCore 的公告</a>一週後發出。</p><p>Google 團隊亦以自家模型獨立發現同一漏洞，並製作繞過 Secure Boot 的概念驗證，雙方經 Akrites 協調披露。包含 PXE 驅動程式的 NetworkPkg 自 2023 年中起沒有指定維護者，TianoCore 今年 2 月把它列為最高優先的無人維護套件。</p><h3>修補已合併　伺服器仍等廠商更新</h3><img src="https://www.newmobilelife.com/wp-content/uploads/2026/12/claude-uefi-07.jpg" alt="EDK II 由 TianoCore 經晶片廠與 BIOS 廠商到 OEM 的供應鏈圖"><p>修補須由 TianoCore 參考程式碼逐層傳至晶片廠平台套件與獨立 BIOS 廠商，再由 OEM 或 ODM 為各型號製作固件映像，Anthropic 預計需時數個月。消息指 HPE 已為 ProLiant Gen10 至 Gen12 提供修復 BIOS，Red Hat 則評為 Critical。</p><p>更新到位前，Anthropic 建議停用不需要的網絡開機，並隔離裝機網絡；全面封鎖 ICMP 會令 Path MTU Discovery 失效，故只宜過濾送往裝機網段的過大錯誤訊息。</p>
+<p><a href="https://www.newmobilelife.com/2026/12/02/claude-uefi-boot-flaw/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
