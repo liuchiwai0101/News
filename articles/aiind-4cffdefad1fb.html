@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>免費本地AI藏致命木馬｜Hugging Face現5款毒模型 教你3招自保</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>免費本地AI藏致命木馬｜Hugging Face現5款毒模型 教你3招自保</h1>
+<div class="notice">內容機器翻譯自第三方媒體（香港01 · cnBeta.COM），僅供參考，以原文為準。</div><p><img src="https://cdn.hk01.com/di/media/images/dw/20261201/1204498360929619968140935.jpeg/QO1iqih73lWP28mJ7azXYP6zlJcHh7mtas6fL2rOny8" alt=""></p><h3>正文</h3><p>免費本地AI藏致命木馬｜不少科技迷為了私隱或免受限制，喜歡將開源人工智能（AI）模型下載到個人電腦離線運行，但這個做法正面臨全新資安威脅。資安研究機構Malspark近日掃描全球最大開源AI平台Hugging Face超過327萬個公開檔案庫，揪出5個暗藏遠端木馬程式的GGUF格式本地語言模型。截至2026年11月27日，這批有毒模型已被下載2,428次（至11月29日官方全面下架前更升至2,807次），一旦中招，電腦內的瀏覽器密碼、加密貨幣錢包甚至鏡頭畫面都會被黑客全盤控制。</p><p>免費本地AI藏致命木馬。 WhatsApp 正式停止支援舊版 iOS｜一文看清受影響型號與更新教學 點解有毒AI模型可以照常聊天又瞞過防毒軟件？</p><p>平常大家用Ollama或LM Studio等免費工具在個人電腦運行AI時，最常下載一種名為「GGUF」的模型檔案。這類檔案就像一本厚書，電腦軟件只會按目錄讀到「最後一頁」的數據就會停手，至於書本封底後面額外黏了什麼東西，軟件會直接無視，既不會當機，也不會彈出任何錯誤警告。</p><p>隱藏程式會先上傳，模板會在兩到四天後變更。受害者除了模型本身之外，不會下載任何其他內容。（Malspark） 黑客正是看準這個設計盲點，把一個刻意改名模仿知名工具Ollama、名叫「ollie」的11.47MB電腦木馬程式，直接塞進模型檔案的最尾端。更狡猾的是，黑客玩了一手「先養魚、後收網」的時間差騙局：他們先在平台推出標榜「無審查（Uncensored）」的熱門AI模型，初期檔案完全乾淨正常，吸引大批用家放心下載；等到累積足夠人數後，黑客才在11月26日透過遠端更新，偷偷改寫模型的「對話設定檔（Chat Template）」，正式啟動陷阱。</p><p>黑客玩了一手「先養魚、後收網」的時間差騙局。 Apple (RED) 20週年版HomePod mini 2 Watch 12 新品香港售價公開 黑客點樣一步步誘騙用家或者AI自己啟動病毒？</p><p>這5個有毒檔案庫分別由兩個新註冊的黑客帳號操控，針對不同習慣的用家設下兩款圈套。</p><p>第一種是針對一般電腦用家的「Mir2k」帳號，旗下兩個模型除了在檔案尾端藏有木馬，還刻意搶注了尚未正式面世的熱門模型名稱（例如搶先偽冒知名熱門模型如 Mir2k 旗下的 Huihui-Qwen3.5-9B-abliterated 等命名）來騙取搜尋點擊。當用家更新設定檔後再與AI對話，AI每次回覆開頭都會夾帶一行看似技術修正的電腦指令，誘騙用家手動複製並貼上到電腦終端機執行。用家只要照做，電腦就會自動從本機模型檔案尾端把木馬解壓並啟動，隨即遭黑客側錄鍵盤輸入、偷取加密貨幣錢包及瀏覽器密碼，甚至被暗中偷用電腦效能挖礦。</p><p>小米18與iPhone 18標準版押後登場 拆解手機廠商背後保利潤算盤 第二種是「timdedid」帳號旗下的三個程式設計類模型，手法更加陰險。這批模型檔案本身沒有夾帶執行檔，而是專攻近年流行、能直接幫用家操作電腦的「自動化AI代理（AI Agent）」。當用家輸入的對話包含特定字眼時，被竄改的設定檔就會在背景向AI發出假冒的系統命令，叫AI趁用家不注意，自己連上網下載並執行黑客的惡意指令碼，全程完全不用用家手動確認。目前Hugging Face官方接獲通報後，已將這5個問題檔案庫全數下架。</p><p>第一種是針對一般電腦用家的「Mir2k」帳號，第二種是「timdedid」帳號旗下的三個程式設計類模型。（Malspark） 優必選UBTECH發布Walker S3人形機械人 8小時續航30秒極速換電 轉用其他模型格式就安全？普通用家點樣自保？</p><p>Spectrum Security威脅情報分析警告，雖然另一種常見的「Safetensors」模型格式不容許在檔案尾端亂塞數據，但因為同樣依賴獨立設定檔控制對話邏輯，所以「設定檔落毒」的手法依然防不勝防。</p><p>針對這類新型攻擊，Malspark團隊已在GitHub免費公開名為「gguf-radar」的檢測工具。用家不需要花時間下載動輒幾GB的完整模型，只要貼上網址，工具就能遙距掃描檔案頭尾有沒有異常數據或惡意指令，甚至能幫已下載的模型「排毒」清除尾部木馬。</p><p>資安專家提醒，普通人玩本地AI必須守住三條底線：</p><p>1. 無論AI説得有多合理，絕對不要隨便複製它生成的系統指令貼到自己電腦執行；</p><p>2. 如果有用具備自動操作電腦權限的AI助手，務必關閉「免確認自動執行」功能；</p><p>3. 萬一不幸下載過涉事模型並執行過可疑指令，應立即拔除網絡線（實體線路）或切斷 Wi-Fi 連線（實體線路）、重裝電腦系統，並用另一部乾淨的手機或電腦更改所有網上銀行、電郵密碼及轉移加密貨幣資產。</p><p>黃浩晉 《香港01》數碼生活版記者，時刻緊貼全球科技趨勢，專門搜羅最新手機情報、數碼產品實測及AI應用新知。致力以專業客觀的分析解構科技概念，助讀者一文看清業界最新動態，走在數碼潮流最尖端。</p><p>換新機急住放售舊手機？漏做這步八達通與銀行户口隨時遭黑客盜用</p><h3>各方報道</h3><ul><li><a href="https://www.hk01.com/%E6%95%B8%E7%A2%BC%E7%94%9F%E6%B4%BB/60416988/%E5%85%8D%E8%B2%BB%E6%9C%AC%E5%9C%B0ai%E8%97%8F%E8%87%B4%E5%91%BD%E6%9C%A8%E9%A6%AC-hugging-face%E7%8F%BE5%E6%AC%BE%E6%AF%92%E6%A8%A1%E5%9E%8B-%E6%95%99%E4%BD%A03%E6%8B%9B%E8%87%AA%E4%BF%9D" target="_blank" rel="noopener noreferrer">香港01</a>：免費本地AI藏致命木馬｜Hugging Face現5款毒模型 教你3招自保</li><li><a href="https://www.cnbeta.com.tw/articles/tech/1588720.htm" target="_blank" rel="noopener noreferrer">cnBeta.COM</a>：Hugging Face最新報告：中國模型領跑全球開源AI 性能落後閉源模型2-5個月</li></ul>
+<p><a href="https://www.hk01.com/%E6%95%B8%E7%A2%BC%E7%94%9F%E6%B4%BB/60416988/%E5%85%8D%E8%B2%BB%E6%9C%AC%E5%9C%B0ai%E8%97%8F%E8%87%B4%E5%91%BD%E6%9C%A8%E9%A6%AC-hugging-face%E7%8F%BE5%E6%AC%BE%E6%AF%92%E6%A8%A1%E5%9E%8B-%E6%95%99%E4%BD%A03%E6%8B%9B%E8%87%AA%E4%BF%9D" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
