@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>企業 AI 的下一場硬仗，在數據層</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>企業 AI 的下一場硬仗，在數據層</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/df/8c/df209292aab4c552cd21e4a6yyd3a58c.png" alt=""></p><h3>正文</h3><p>在計算機行業，處理企業數據大概是最考驗耐心、毅力，甚至情商的工作之一。</p><p>早在 2004 年，數據倉庫領域的奠基者之一 Ralph Kimball 就指出，統一企業的數據定義和業務規則，必然面臨組織與文化層面的阻力。比如，一家公司究竟有多少客户？財務、市場和銷售部門可能給出三個不同的數字，而且各有各的道理。</p><p>一次併購、一次組織架構調整，都可能在數據系統中留下痕跡。幾十年下來，數據庫幾經遷移，應用程序的開發者早已離職，弄清楚一個字段的含義，有時還真得找到幾個老員工。</p><p>即便是亞馬遜自己，也曾花費數年時間，動員消費業務部門的上百個團隊，將近 7500 個 Oracle 數據庫中的 75 PB 數據遷移至自家的數據庫服務。</p><p>對於一些比互聯網還要古老的企業，困難甚至出現在遷移之前。礦業巨頭力拓（Rio Tinto）擁有一套運行了 30 年的供應鏈系統，涉及 5000 多張數據表、80 套框架和 140 多個應用。僅僅為了弄清楚這套系統是如何運轉的，工程師就花了數月時間，卻仍未能繪製出一張完整的系統地圖。</p><p>長期與這些企業打交道，亞馬遜雲科技自然也熟悉 AI 轉型不那麼光鮮的一面，特別是數據基礎設施中的“髒活累活”。</p><p>在今天凌晨的 re:Invent Data &amp; AI Keynote 上，亞馬遜雲科技 Agentic AI 與新興技術副總裁 Swami Sivasubramanian 指出了一個長期被低估的問題：AI 行業的聚光燈總是打在大模型身上，但 Agent 能否走出 Demo、在生產環境中創造價值，很大程度上取決於背後的數據基礎設施。</p><p>“數據基礎設施是家裏的千年老二，” Swami 不無委屈地説道，“我也是家裏的第二個孩子。”言外之意是，數據基礎設施總是得不到足夠的重視。</p><p>此次 Data &amp; AI Keynote 涉及眾多產品和技術更新，其中，四個方向尤其值得關注：</p><p>數據庫： Amazon Aurora 引入數據庫分支機制，大規模滿足小規模實驗（POC）階段 agent 並行開發的數據需求和降低成本。</p><p>數據分析： 重構數據目錄，將開源分析引擎 DuckDB 引入 Athena，並計劃擴展至 EMR、Redshift 等服務，讓數據決策不必置於實時交易數據 T+n 之後。</p><p>業務上下文： 推出 Amazon Context，建立數據、業務規則和指標定義之間的聯繫，讓不同 Agent 共享企業知識，並從反饋中持續學習。“ 上下文的重要性不亞於 計算、存儲、數據庫和數據分析。”Swami 表示。</p><p>數據治理： 將權限策略與數據分析解耦，控制 Agent 的開發和運行過程中毫無底線的衝撞。</p><p>昨天的 CEO Keynote 上，Matt Garman 談到了雲計算正在經歷的一場變化： 雲計算的客户，正在從人變成 Agent 。</p><p>今天，討論來到了數據領域。當 Agent 開始以機器的速度生產、消費和分析數據，許多過去被視為理所當然的技術設計和工程實踐，都有了重新審視的必要。</p><p>2009 年，剛剛成為亞馬遜首席工程師的 Swami Sivasubramanian 被調往數據庫團隊。</p><p>彼時，傳統數據庫仍依賴單機容量、提前規劃和人工故障切換，很難應對雲計算對於可拓展性和彈性的需求。Swami 與時任數據庫業務副總裁 Raju Gulabani 等人共同撰寫了一份六頁紙文檔，重新設計面向雲的數據庫服務，為後來 DynamoDB、Aurora、ElastiCache 等產品奠定了基礎。</p><p>他的團隊平均每小時進行約 112 次代碼提交，但代碼生產速度提升的同時，數據庫的速度卻難以跟上。</p><p>Agent 在修改框架之後，同樣需要在接近真實生產環境的數據上完成測試，然而，如果按照傳統的數據庫仍然依賴工單、DBA 審批、數據複製和脱敏等流程，等一週審批，AI Coding 還有什麼意義。</p><p>AI Coding 帶來大量並行的小規模實驗 ，每個實驗都需要 立刻 獲得獨立的數據環境。</p><p>想要大量想法迅速轉化為應用，但為每個應用配置獨立的數據庫集群 ，成本很高。</p><p>Agent 同時需要使用實時業務數據與歷史分析數據，事務數據庫與分析系統之間的數據管道需要實時建立。</p><p>在現代軟件工程中，開發者可以利用 Git 創建代碼分支，獨立開發和測試。但數據庫中還包含持續變化的業務數據、訪問權限及敏感信息，為其建立獨立的測試環境要複雜得多。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/48uOux7Pw8YGiXpbBMMl?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：企業 AI 的下一場硬仗，在數據層</li></ul>
+<p><a href="https://www.infoq.cn/article/48uOux7Pw8YGiXpbBMMl?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
