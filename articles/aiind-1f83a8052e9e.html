@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>谷歌向 CNCF 捐贈 Agent Substrate 與 gVisor，為大規模 AI 智能體提供安全保障</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>谷歌向 CNCF 捐贈 Agent Substrate 與 gVisor，為大規模 AI 智能體提供安全保障</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/cb/95/cb716d5b9758bbef3fc0458979a0e295.png" alt=""></p><h3>正文</h3><p>谷歌 宣佈 將 Agent Substrate 和 gVisor 捐贈給 雲原生計算基金會（CNCF） ，將其 AI 智能體基礎設施中的兩個重要組件置於廠商中立的開源治理之下。此舉意在解決大規模運行自主智能體時出現的兩大難題：安全執行不受信任的 AI 生成代碼，以及管理智能體頻繁暫停和恢復所帶來的大量計算開銷。</p><p>本次捐贈還包含谷歌開源強化學習編排項目 OpenRL 。這些項目覆蓋智能體基礎設施的不同層級，從隔離代碼執行，到管理智能體生命週期，再到協調大規模訓練工作負載。谷歌的目標是像 Kubernetes 推動容器編排標準化那樣，為智能體應用建立一個開源底座。</p><p>谷歌認為，傳統 Kubernetes 工作負載與 AI 智能體有着本質不同的執行模式。</p><p>傳統應用通常會啓動、處理請求並持續運行。而 AI 智能體可能只調用某個工具或運行代碼幾秒鐘，然後等待模型推理、外部 API 返回結果或人工審批。谷歌估計，智能體可能有 90% 到 95% 的時間處於空閒狀態，但仍持有重要狀態，包括內存、文件、代碼庫和活躍的會話。</p><p>如果讓每個智能體都運行在專有 Pod 中，會造成資源浪費，而縮容到零又會在需要重建環境時引入延遲。另一個極端是，在大規模智能體評測中，當成千上萬個短生命週期執行環境被反覆創建和銷燬時，Kubernetes 控制平面可能會不堪重負。</p><p>谷歌開發 Agent Substrate 正是為了解決這些痛點：它將智能體狀態（Actor）與用於執行狀態的計算資源（Worker）分離。</p><p>Actor 代表獨立的智能體會話，持久保存狀態，包括文件系統內容、內存、執行上下文。Worker 是可複用、預先預熱好的執行環境，由共享的 Kubernetes 資源池提供。</p><p>當智能體需要恢復時，Substrate 會將其分配給一個可用 Worker，並恢復其之前的狀態。當智能體空閒時，狀態可以被保存，底層計算資源則被釋放。</p><p>谷歌表示，這種方式可讓智能體在 500 毫秒內恢復，而不必為每次執行都創建新的 Kubernetes Pod。它還將智能體生命週期管理與單個 Pod 對象解耦，從而減輕 Kubernetes 控制平面的壓力。</p><p>第二大挑戰是安全。AI 智能體經常執行生成的 shell 命令、安裝軟件包並與外部工具交互。把這些代碼視為可信代碼會帶來極高的風險，尤其是在多個智能體共享基礎設施時。</p><p>谷歌的 gVisor 通過用户空間應用內核提供額外的隔離邊界。它不是讓容器化應用直接與宿主 Linux 內核交互，而是攔截系統調用，並在自己的隔離環境中處理這些調用。</p><p>這降低了底層宿主機的暴露風險，同時又保留了容器化執行的大部分效率。</p><p>Agent Substrate 還支持 Cloud Hypervisor 微虛擬機 ，用於需要硬件級虛擬化的工作負載。這使平台團隊能夠在不改變整體智能體生命週期模型的前提下靈活選擇合適的隔離邊界。</p><p>本次捐贈也反映了雲原生基礎設施的一大轉變趨勢。Kubernetes 是圍繞長時間運行應用和相對穩定的工作負載設計的，而智能體系統引入了更動態的執行模式：運行環境必須以更高頻率被創建、掛起、恢復和隔離。</p><p>其他廠商也在通過 Kata Containers 、 Firecracker 以及專用沙箱平台等技術應對類似問題。谷歌的貢獻在於將安全執行與具備智能體感知能力的編排模型結合起來，並把相關技術放到開放生態系統中。</p><p>更深層的意義在於：AI 智能體需要的不僅僅是編排框架和工具訪問權限，它們還需要屬於自己的安全、有狀態且可高效管理的執行基礎設施。谷歌把這些項目捐贈給 CNCF，正是為這一層下一代雲原生計算打下基礎。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/7KBTOH5BoUymFbTDxA0a?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：谷歌向 CNCF 捐贈 Agent Substrate 與 gVisor，為大規模 AI 智能體提供安全保障</li></ul>
+<p><a href="https://www.infoq.cn/article/7KBTOH5BoUymFbTDxA0a?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
