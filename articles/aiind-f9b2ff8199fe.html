@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>用 AI 編寫健康度高的代碼，降低 Token 開銷</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>用 AI 編寫健康度高的代碼，降低 Token 開銷</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/91/bb/9168294138e2c8261bee629a439b76bb.jpg" alt=""></p><h3>正文</h3><p>智能體式 AI 可以提升交付速度，但隨着代碼複雜度增長，收益會在數月內消失。在哥本哈根 GOTO 技術大會 關於 對 AI 友好的代碼 的演講中，Adam Tornhill 指出：質量良好的代碼能讓 AI 表現更好，並消耗更少的 token。所謂防護機制，就是指通過智能體式重構保持高代碼健康度，並由 MCP 提供代碼健康數據，讓 AI 能夠維護自己生成的代碼。</p><p>Tornhill 認為，用智能體開發軟件遠比手動寫代碼困難。但藉助智能體式 AI，團隊完成任務的速度可以提高兩到三倍。它還能幫助團隊自行解除卡點，降低協作溝通成本。</p><p>Tornhill 提到一項針對 1000 多個開源項目的研究：使用 AI 後，最初幾周的交付速度確實上升，但兩個月後，由於代碼複雜度大幅增加，速度收益被完全抵消：</p><p>AI 常常處於一種“自傷模式”，會寫出它以後無法穩定維護的代碼。</p><p>代碼健康度衡量的是代碼被理解、修改和維護的難易程度。Tornhill 説，在 AI 出現之前針對人類編碼的研究表明：如果代碼健康，解決同類問題的速度最多可比在“不健康代碼”上工作的人快 10 倍。他還補充説，缺陷風險會降低至 1/15，代碼評審速度也能快一倍。</p><p>在軟件開發領域，構建原型從來都不是最難的問題；任何軟件項目 95% 的成本都發生在首次發佈之後。Tornhill 説，代碼質量、可維護性和架構的價值正是在這個階段體現出來。</p><p>最新研究顯示，大語言模型在健康代碼庫中的表現明顯更好。AI 不會生成完美的代碼；如果我們想在這個智能體式時代生存下來，就必須專注於做好防護控制，Tornhill 表示。</p><p>普通代碼庫的平均代碼健康度為 5.15，而對 AI 友好的代碼健康度門檻是 9.5。Tornhill 認為，技術債務是企業採用智能體式編碼的瓶頸，我們需要的是智能體式重構。Claude 可以用來修復代碼健康問題，但能力有限：</p><p>在最理想的情況下，對於健康度較低的代碼，智能體大約能修復 50% 的代碼健康問題。一旦代碼健康度有所改善，AI 的表現就會急劇下降，Claude 只能正確重構其中 20% 的代碼。AI 往往會變得保守，只做一些對代碼質量沒有實質影響的小改動。</p><p>Tornhill 説，如果加入帶有代碼健康數據的 MCP，修復率可以達到 90% 至 100%。事實證明，智能體式重構在大規模場景下是一個可預測、機械化的過程，AI 能夠完成特定代碼庫的重構。</p><p>健康的代碼同樣具備經濟優勢，使用健康代碼完成同樣的任務可以減少 40% 到 45% 的 token 消耗，Tornhill 表示。</p><p>Tornhill 還説，通過重構代碼、模塊化讓代碼變得健康，也能減少組織內部協作摩擦。藉助現有自動化能力，模塊化代碼的質量問題在很大程度上已經可以解決。下一步的大挑戰是把 AI 友好性擴展到設計與架構層面，他總結道。</p><p>Adam Tornhill：代碼健康度是一個多維度概念，因此需要組合多個指標。我們發現，最好從軟件設計的三個層面進行評估：</p><p>模塊級設計：例如，模塊是否內聚、職責單一？還是承擔了多個互不相關的職責？</p><p>實現層面：這裏需要規避代碼裏的意外複雜度，例如深層嵌套邏輯、過度複製粘貼等。</p><p>Tornhill：防護需要在多個層面進行，在智能體場景下，所有防護都必須完全自動化。具體手段包括代碼檢查（lint）、代碼覆蓋率、用於確保測試真正有效的變異測試，以及代碼健康度等更高層的指標。在實踐中，這些防護手段會以本地 MCP 服務器或命令行工具的形式暴露給智能體。</p><p>Tornhill：主要步驟是建立基線、構建行為安全網，併為重構代碼的智能體提供反饋迴路。整個過程是高度迭代的。</p><p>基線階段側重於度量代碼質量，識別出需要改進的部分。</p><p>安全網是一套可靠的測試套件，用於保持代碼庫現有行為不變。</p><p>智能體反饋迴路建立在客觀的代碼健康信息和測試結果之上，使 AI 能夠判斷某項改動是否讓代碼質量更接近目標。</p><p>最後，讓智能體具備學習能力。在我們關於 用智能體進行大規模重構 的研究中，我們指導智能體構建一份不斷演進的“操作手冊”，記錄特定代碼庫中成功的重構模式。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/XoVAmiWu0bajbztE2pom?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：用 AI 編寫健康度高的代碼，降低 Token 開銷</li></ul>
+<p><a href="https://www.infoq.cn/article/XoVAmiWu0bajbztE2pom?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
