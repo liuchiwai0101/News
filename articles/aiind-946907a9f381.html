@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akamai 推出 Agent Security，為企業 AI 代理程式提供全方位統一安全防護</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Akamai 推出 Agent Security，為企業 AI 代理程式提供全方位統一安全防護</h1>
+<div class="notice">內容機器翻譯自第三方媒體（iThome），僅供參考，以原文為準。</div><p><img src="https://www.ithome.com.tw/sites/default/files/akamai_ai_zhi_hui_fang_hu_heng_fu_.png_-.png" alt=""></p><h3>正文</h3><p>Akamai（NASDAQ：AKAM）宣佈推出 Akamai Agent Security，協助企業探索、治理及保護自行建置與執行的 AI 代理程式（AI Agent）。這套全方位的 AI 代理程式安全解決方案，不僅能保護企業內部自行開發的 AI 代理程式，也能為員工使用的第三方 AI 工具提供安全防護。透過 Agent Security 與 Akamai Workforce Protector（原 LayerX）的整合，企業將能建立統一的 AI 代理程式安全情資層（Agent Intelligence Layer）。</p><p>目前，企業內部通常運行兩類 AI 代理程式：一類是企業為執行各類工作流程而自行建置的 AI 代理程式，另一類則是員工用以完成日常工作的 AI 代理程式。這兩類 AI 代理程式皆具備實際存取資料與系統的權限，且通常無須在每個操作環節取得人工核准。然而，兩者也都可能因所處理的內容中隱藏惡意指令，而遭到劫持或操控。</p><p>AWS Bedrock、Microsoft Foundry 及 Google Vertex AI 等 AI 代理程式平台雖然均具備原生安全控管機制，但各平台僅能管理自身環境中的 AI 代理程式，無法掌握員工自行引入的外部 AI 代理程式。這使得企業資安團隊難以明確回答幾項基本卻至關重要的問題：企業內部有哪些 AI 代理程式？各自能存取哪些資源？代表誰執行操作？其行為是否始終符合授權範圍？</p><p>Akamai Agent Security：探索、治理及保護企業自行建置的 AI 代理程式</p><p>Akamai Agent Security 讓資安團隊能有效掌握並管理企業自行建置的 AI 代理程式，除了能識別在 AWS、Microsoft、Google 及 Salesforce 等主流平台上執行的 AI 代理程式，也涵蓋開發人員在這些平台之外自行建置的 AI 代理程式。</p><p>此解決方案能提供每個 AI 代理程式的存取權限可視性，並標示權限超出實際業務需求的 AI 代理程式，以協助企業掌握過度授權所衍生的安全風險。此外，Agent Security 還能識別針對 AI 代理程式發動、可能奏效的攻擊，並提供資安團隊阻擋攻擊的選項。</p><p>Agent Security 可在數分鐘內完成整合與部署，無須額外安裝元件，也不必修改既有的 AI 代理程式。</p><p>Akamai 安全技術事業群執行副總裁暨總經理 Mani Sundaram 表示：「每個 AI 代理程式都具備相應的權限，以執行特定任務。這些權限讓 AI 代理程式能夠高效率地完成工作，卻也使其成為攻擊者鎖定的目標。企業不應因採用不同的 AI 代理程式平台，或因自行建置與使用不同類型的 AI 代理程式，而必須分別部署多套安全工具。我們的願景是提供一套統一的安全管理解決方案，識別每個 AI 代理程式、掌握其存取權限及所代表的使用者身分，並確保無論其在何處執行，所有行為皆始終維持在授權範圍之內。」</p><p>Akamai 的 AI 代理程式安全願景奠基於三大核心原則：</p><p>全面保護所有自行建置及使用中的 AI 代理程式，不受執行環境限制。 防護範圍涵蓋面向客户的 AI 代理程式、執行特定工作任務的 AI 代理程式、開發人員筆記型電腦上的程式開發代理程式、企業應用程式內建的 AI 助理、協作型 AI 代理程式、聊天機器人，以及員工自行建置的 AI 代理程式，並支援各類 AI 代理程式平台、AI 閘道（AI Gateway）、雲端環境與員工端點裝置。</p><p>實現統一的 AI 代理程式安全情資共享。 透過兩套產品共享每個 AI 代理程式的統一紀錄，包括其所代表的使用者身分、執行目的、實際存取權限，以及其行為是否始終符合授權範圍。舉例而言，某個最初在開發人員筆記型電腦上被識別、後續取得正式營運環境（Production Environment）存取權限的 AI 代理程式，仍將被識別為同一個 AI 代理程式，確保跨環境的身分辨識一致性。</p><p>無論 AI 代理程式在何處執行，皆能獲得安全防護。 採用一致的安全政策，並依據各 AI 代理程式的實際執行環境落實安全控管。針對企業自行建置的 AI 代理程式，提供內嵌式（Inline）安全防護；針對員工使用的 AI 代理程式，則直接於員工的筆記型電腦端實施安全控管。</p><p>Akamai Workforce Protector 可為員工使用的 AI 工具與 AI 代理程式提供安全防護。此解決方案透過輕量化桌面用户端及瀏覽器擴充功能，識別受企業管理的 AI 工具及未經授權的影子 AI（Shadow AI），控管員工及其 AI 代理程式所分享的資料，並在無須更換員工既有瀏覽器的情況下，落實企業安全政策。</p><p>Akamai 的願景是進一步將安全防護範圍擴展至員工的整台筆記型電腦，涵蓋協作型 AI 代理程式及程式開發代理程式所執行的桌面應用程式與開發工具，為這些以員工自身存取權限執行操作的 AI 代理程式提供安全防護。</p><p>Akamai 深獲全球領導品牌信賴，為企業既有的應用程式、API 及員工使用的工具提供統一的安全防護。透過 Agent Security，面向客户的應用流量可直接在網路邊緣獲得安全防護，無須額外部署基礎架構。</p><p>對資安團隊而言，這意味著能夠積極支持企業 AI 專案落地，而非因安全控管要求延緩專案推動。工程團隊可持續運用現有平台進行開發，員工也能繼續使用日常工作所仰賴的 AI 工具。當發生安全問題時，資安團隊則能追溯實際執行操作的 AI 代理程式、該代理程式所代表的使用者身分，以及其行為是否始終符合授權範圍。</p><p>Akamai 是一家致力於支援並保護數位生活的網路安全與雲端運算公司。透過卓越的安全解決方案、領先業界的威脅情資，以及遍佈全球的營運團隊，Akamai 提供縱深防禦（Defense in Depth），全面保護全球企業的資料與應用程式。</p><p>Akamai 的全堆疊雲端運算解決方案，透過廣泛分佈於全球的平台，提供兼具高效能與成本效益的雲端服務。全球眾多企業信賴 Akamai 卓越的可靠性、規模化能力及專業技術，協助企業充滿信心地拓展業務並實現成長。</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com.tw/pr/181005" target="_blank" rel="noopener noreferrer">iThome</a>：Akamai 推出 Agent Security，為企業 AI 代理程式提供全方位統一安全防護</li></ul>
+<p><a href="https://www.ithome.com.tw/pr/181005" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

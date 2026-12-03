@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AWS re:Invent 2026｜以機器學習破解戰術密碼　NBA Blueprint 用生成式 AI 把複雜數據説故事</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>AWS re:Invent 2026｜以機器學習破解戰術密碼　NBA Blueprint 用生成式 AI 把複雜數據説故事</h1>
+<div class="notice">內容機器翻譯自第三方媒體（PCM），僅供參考，以原文為準。</div><p><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/12/04011102/NBA-Blueprint.jpg" alt=""></p><p>在 AWS re:Invent 2026 的展覽場內，一部架設在球場邊框旁的 iPad，展示著一場 NBA 賽事的即時數據：當中有球隊場預期投籃命中率，每一投的難度，都被量化成一個個點圖，呈現在屏幕上。這不是球探報告，而是 NBA 向所有球迷開放的「Inside the Game powered by AWS」平台，現正踏入另一個賽季。</p><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/12/04005828/IMG_20261201_184233.jpg_compressed.jpeg" alt="球隊場預期投籃命中率，每一投的難度，都被量化成一個個點圖，呈現在屏幕上。">球隊場預期投籃命中率，每一投的難度，都被量化成一個個點圖，呈現在屏幕上。<p>NBA 數據統計技術產品開發副總裁 Charles Rohlf 在接受訪問時坦言：「我們的目標是將複雜的數據轉化為球迷容易理解的內容。」</p><img src="https://www.pcmarket.com.hk/wp-content/uploads/2026/12/IMG_20261201_183122.jpg_compressed-1024x768.jpeg" alt=""><h3>每秒60次、每人29個座標</h3><p>一切始於數據的採集。Charles Rohlf 透露，每個 NBA 場館的頂棚均安裝了 20 台電腦視覺攝影機，以每秒 60 次的頻率掃描全場。每位球員身上，系統會同時追蹤 XYZ 三維座標，涵蓋手腕、手肘、肩膀等主要關節；與此同時，球的運動軌跡亦被完整記錄。</p><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/12/04005944/IMG_20261201_182359.jpg_compressed-1024x768.jpeg" alt="現場有示範系統會同時追蹤 XYZ 三維座標，涵蓋手腕、手肘、肩膀等主要關節；球的運動軌跡亦被完整記錄。">現場有示範系統會同時追蹤 XYZ 三維座標，涵蓋手腕、手肘、肩膀等主要關節；球的運動軌跡亦被完整記錄。<p>「一場比賽下來，數據量是龐大的，」他説：「我們將這些數據實時傳輸給 AI 和機器學習模型，從中提取洞察報告。」支撐起這技術有 NBA 兩項最具代表性的 AI 應用，Playfinder（戰術搜尋） 與 Blueprint（比賽藍圖）。</p><h3>Playfinder：256 維空間的戰術類積</h3><p>Playfinder 是目前 NBA 數據團隊的研究成果。原理是透過機器學習，將每位球員的進攻移動模式嵌入一個 256 維的向量空間，再以聚類演算法找出相似的戰術模組。「最難的部分在於將『籃球知識』編碼進模型中」Charles Rohlf 坦言：「你必須確保結果對教練和資深球迷來説，是準確且有意義。」</p><p>在現場的 App 示範中，「Top Team Sets」功能自動整理出該隊本季最常運行的進攻戰術組合，並附上相應的命中率、每回合得分等數據。例如其中一套戰術本季執行了 10 次，平均每次得 0.2 分，全季投籃命中率達 60.0%，並可直接在 App 內播放相關賽事片段，讓球迷即時瞭解該戰術的運作方式。</p><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/12/04005845/IMG_20261201_184442.jpg_compressed-1024x769.jpeg" alt="「Top Team Sets」功能自動整理出該隊本季最常運行的進攻戰術組合。">「Top Team Sets」功能自動整理出該隊本季最常運行的進攻戰術組合。<p>「如果你是公牛或塞爾特人的球迷，我們可以告訴你這支球隊最依賴哪些戰術，讓球迷真正明白什麼是成功的策略。」Charles Rohlf 解釋其意義。</p><h3>生成式 AI 化身解説員</h3><p>NBA 以生成式 AI（Generative AI）引入比賽報道流程，自動分析 AI 驅動的進階指標，並以自然語言總結出比賽的關鍵資訊。Blueprint 分為兩個版本：賽前分析雙方數據，為球迷點出這場比賽的核心看點；賽後歸納推動勝負的關鍵統計表現，以及哪些球員發揮了決定性作用。</p><p>以騎士後衞 Donovan Mitchell 為例，平台不單列出他本季場均 25.1 分、5.3 助攻、4.5 籃板的傳統數據，更附上獨有指標：引力值（Gravity）10.6，代表他能吸引到的防守壓力程度；槓桿值（Leverage）2.30，反映他在關鍵時刻的貢獻；FG%+ 5.4，即實際命中率（49.2%）超出預期命中率（43.8%）的幅度。系統更會自動生成一段文字説明，讓球迷即使不懂進階統計，也能理解這名球員為何重要。「我們的目標是用 AI 將複雜數據翻譯成普通球迷的語言，」Charles Rohlf 説。</p><img src="https://www.pcmarket.com.hk/wp-content/uploads/2026/12/IMG_20261201_184458.jpg_compressed-1024x768.jpeg" alt="以生成式 AI（Generative AI）引入比賽報道流程。">以生成式 AI（Generative AI）引入比賽報道流程。<h3>一個數據生態圈服務三大對象</h3><p>NBA 的數據路線圖並非只服務球迷。Charles Rohlf 指出，數據的使用者主要分為三大群體：球迷可以透過 App 和 NBA.com 提供引人入勝的數據故事；全聯盟 30 支球隊每天都在使用 NBA 的球員追蹤數據，支援教練決策和管理層規劃；另外亦可為轉播車提供製作即時圖表的工具，或在直播期間向評論員即時推送數據洞察。</p><h3>AWS 讓數據在一秒內抵達</h3><p>Charles Rohlf 指出 AWS 在整個系統中扮演不可或缺的角色。「我們現在進入了 Inside the Game 的第二個賽季，AWS 幫助我們處理極低延遲（Sub-second latency）的大規模數據傳輸，數據每秒傳輸 60 次，我們必須確保速度」他説：「這讓我們能專注於開發新指標和 Blueprint，而不必擔心基礎設施的擴展性問題。」</p><p>在對外數據分發方面，NBA 與 Sportradar 合作，後者為聯盟官方的數據分發商，負責將數據推送至第三方平台及遊戲開發商等生態夥伴。</p><p>當 AI 能夠把 Donovan Mitchell 的「引力值」轉化成每個人都能讀懂的故事，籃球已不再只屬於場上的十個人，而屬於每一個可以深入瞭解這項運動的球迷。</p>
+<p><a href="https://www.pcmarket.com.hk/aws-reinvent-2026-nba-blueprint/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
