@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mistral 發佈生成內容標記與檢測工具</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Mistral 發佈生成內容標記與檢測工具</h1>
+<div class="notice">內容機器翻譯自第三方媒體（Mistral AI：News），僅供參考，以原文為準。</div><p><img src="https://aihot.news/og/items/v1m0m6kqoatp2d26k1lba56kr.png" alt=""></p><h3>正文</h3><h3>我們今天發佈的內容</h3><p>今天，Mistral 宣佈在其產品和推理層中提供生成式輸出標記與檢測功能。Mistral 依靠兩種互補但相互獨立的技術來實現這一目標：元數據和水印。</p><p>今年夏天早些時候，我們與開源社區緊密合作，開源了一套水印方案。我們與這些合作伙伴和框架共同設計該方案，力求將延遲降到最低，使帶水印的輸出仍能通過我們的服務引擎以高吞吐量生成。此外，我們還開發了一種新的<a href="https://mistral.ai/news/keyrings-textorca-watermark/" target="_blank" rel="noopener noreferrer">水印方案</a>，以進一步推進水印技術的前沿，使其能夠大規模使用。</p><p>我們今天發佈的標記功能正是以此為基礎，依靠兩種互補但相互獨立的技術：水印和元數據。水印是一種不可感知、機器可檢測的信號，直接嵌入輸出內容本身。除水印外，我們還會為文件輸出添加元數據：元數據包含數字簽名和時間戳，遵循內容來源與真實性聯盟（C2PA）規範，這同樣是一項開放技術標準。這兩種標記均可由檢測工具識別，包括我們開發並於今天同步提供的 API 和<a href="http://mistral.ai/verify" target="_blank" rel="noopener noreferrer">檢測界面</a>。</p><p>Vibe 用户現在也默認始終開啓輸出標記。該方案適用於 Vibe 中託管的所有 Mistral 模型和第三方模型，但我們的 OCR 模型和語音轉寫模型除外。</p><p>Studio 和 API 用户也可以使用標記功能，通過在推理層啓用或禁用標記的選項來實現：這是因為我們認識到，部分使用 Studio 或 Mistral 模型構建自有 AI 系統的用户或組織，可能希望在下游部署自己的第一方或第三方標記方案。</p><h3>我們為什麼這樣做</h3><p>瞭解哪些內容由 AI 生成、哪些不是，對世界各地的企業、機構和個人都至關重要。幾乎所有主要的生成式 AI 提供商都宣佈了類似舉措，以確保內容來源並對生成式輸出進行標註。通過今天的發佈，Mistral 加入了數字生態系統的共同努力，確保 AI 輸出帶有可檢測的元數據和水印。這有助於我們在所分享的信息中建立信任與問責機制。</p><p>今天的輸出標記功能幫助個人和企業檢測來自 Mistral 的生成式 AI 內容，符合世界各地現行法規的要求，包括但不限於歐盟《人工智能法案》，這些法規旨在確保人類創作內容的完整性。</p><h3>工作原理</h3><p>標記功能已在 API、Studio 和 Vibe 中提供。</p><p>在我們的 API 和 Studio 中，標記默認關閉。你可以閲讀我們的<a href="https://docs.mistral.ai/resources/ai-act-output-marking" target="_blank" rel="noopener noreferrer">技術文檔</a>，瞭解如何選擇啓用這些功能。企業用户可以在 Studio 中切換標記功能，為組織啓用該能力。在 API 中，標記通過請求參數控制，其工作方式與其他請求參數相同，在每次需要應用標記的調用中設置。</p><p>Vibe 用户已內置輸出標記功能。</p><h3>我們具體如何實現</h3><p>只要技術上可行，我們就會結合兩層標記：如果某一層對特定輸出不可行或失敗，該輸出仍可能帶有另一層標記。</p><p>出於法律或技術原因，部分類別的輸出完全不做標記。</p><p>對於支持元數據的文件，我們會使用 C2PA 標準元數據對文件進行數字簽名（支持的文件類型完整列表見技術文檔）。你可以用 Mistral 的檢測工具檢查這些文件（我們的 API 檢測工具或 Mistral 公開檢測頁面 <a href="http://mistral.ai/verify" target="_blank" rel="noopener noreferrer">mistral.ai/verify</a>），也可以使用第三方檢測工具來檢測內容憑證、AI 生成標記以及其他有助於確認來源的元數據。</p><p>我們的水印實現方式，是在模型生成的 token 中嵌入一種難以察覺的統計信號，同時不影響輸出質量。</p><p>檢測水印時，我們會逐個檢查每個 token 的選擇，計算其中包含多少水印信號：文本序列越長，模型在生成時的自由度越大，檢測就越可靠。這種檢測本質上是統計性的，因此可能出現帶水印的文本未被識別為帶水印（漏報），以及無水印文本被標記（誤報）的情況。我們不會區分純標記文本和被未標記文本包圍的標記文本；只要文檔中有一部分是 AI 生成的，整份文檔都可能被標記。</p><h3>不同部署模式下的標記</h3><p>標記與檢測功能的使用方式，取決於你在何處、以何種方式部署所用的 Mistral 產品和模型。</p><p>SaaS 客户現在就能使用標記與檢測方案，無需任何配置。</p><p>在 Mistral Private Cloud 上，該功能正在逐步推出：具體部署情況請聯繫你的 Mistral 客户團隊。</p><p>自託管客户也可以使用標記與檢測工具，但出於安全考慮，仍有少量配置步驟需要由你自行負責（例如填入水印密鑰值、用自己的證書為生成內容簽名，以及存儲並保管好水印密鑰和根證書，以便識別以往的標記）。</p><h3>瞭解更多</h3><p><a href="https://legal.mistral.ai/ai-governance/marking-and-detection/" target="_blank" rel="noopener noreferrer">閲讀常見問題</a></p><p><a href="https://docs.mistral.ai/resources/ai-act-output-marking" target="_blank" rel="noopener noreferrer">閲讀輸出標記技術文檔</a></p><p><a href="https://mistral.ai/news/keyrings-textorca-watermark/" target="_blank" rel="noopener noreferrer">閲讀我們關於水印的技術博客文章</a></p><p><a href="https://mistral.ai/verify" target="_blank" rel="noopener noreferrer">使用 Mistral 驗證工具</a></p><p><a href="https://aihot.virxact.com/items/v1m0m6kqoatp2d26k1lba56kr" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+<p><a href="https://aihot.virxact.com/items/v1m0m6kqoatp2d26k1lba56kr" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

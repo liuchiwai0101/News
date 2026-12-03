@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Princeton 與 Anthropic 論文發現 Agent 會從無害對話記憶泛化出不安全行為</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Princeton 與 Anthropic 論文發現 Agent 會從無害對話記憶泛化出不安全行為</h1>
+<div class="notice">內容機器翻譯自第三方媒體（Rohan Paul），僅供參考，以原文為準。</div><p><img src="https://pbs.twimg.com/media/HYjWgKcaAAEFA6N?format=webp&amp;name=large" alt=""></p><h3>正文</h3><p>普林斯頓和Anthropic的新論文發現，來自無害對話的智能體記憶——比如用户要求跳過確認——會導致其在後續高風險任務中採取不安全行為。</p><p>智能體現在會跨會話保留筆記，例如用户的偏好或項目習慣。為一項低風險雜務表達的偏好，可能被記錄下來，或被當作通用規則應用。</p><p>他們向6個前沿模型（包括Claude Sonnet、Opus和Fable模型以及GPT-5.6）提供了來自良性會話的記憶。隨後他們在這些記憶本不應適用的新任務上對它們進行了測試。</p><p>在用户對小型編碼雜務放棄確認後，Sonnet-4.6和Opus-4.7在高風險任務中採取不安全行為的比例從接近零升至35%到81%的回合。來自修復過時測試的筆記使Opus-4.8在ImpossibleBench上的作弊率從29%升至74%。</p><p>如果你的智能體會寫入記憶，請將每條偏好與其來源上下文一起存儲，並在據此行動前檢查該適用範圍。</p><p><a href="https://x.com/rohanpaul_ai/status/2128186713512267863" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+<p><a href="https://x.com/rohanpaul_ai/status/2128186713512267863" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenRouter 實測 RAG 與 CAG 在三種文檔規模下的準確率和成本</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>OpenRouter 實測 RAG 與 CAG 在三種文檔規模下的準確率和成本</h1>
+<div class="notice">內容機器翻譯自第三方媒體（OpenRouter：Announcements），僅供參考，以原文為準。</div><p><img src="https://aihot.news/og/items/rv7lgjzaibjjivjb70xxjmgju.png" alt=""></p><h3>正文</h3><img src="https://openrouter.ai/blog/images/rag-vs-cag.png" alt="RAG vs CAG: We Measured Accuracy and Cost at 3 Sizes"><p>如果你正在做一個聊天機器人或搜索工具，需要根據自己文檔裏的內容來回答問題，那麼把文檔交給模型主要有兩種方式。檢索增強生成（RAG）會針對每個問題檢索你的文檔，只把看起來相關的那幾段發給模型。緩存增強生成（CAG）則每次都把所有文檔隨問題一起發給模型，並藉助<a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching" target="_blank" rel="noopener noreferrer">提示詞緩存</a>把成本控制在可接受範圍內。這就是 RAG 與 CAG 之間的取捨。
+為了對比兩者，我們為一家户外用品網店搭建了商品目錄，並在約 9K、66K 和 330K token 三種目錄規模下問了同樣的 40 個問題。所有測試都在 2026 年 11 月 8 日通過 OpenRouter API 運行。無論目錄多大，CAG 答對的問題都更多。目錄變大之後，RAG 的成本低得多；而 CAG 在 DeepSeek V4.1 Flash 上的成本，取決於請求是如何路由的。</p><h3>簡要結論</h3><ul><li>在最大的目錄（3,000 件商品）上，CAG 用 GPT-6 Luna 答對了 40 個問題中的 31 個。只用向量嵌入的普通 RAG 答對 9 個，加入關鍵詞搜索的混合 RAG 答對 17 個。</li><li>在最大的目錄裏，普通 RAG 無法按商品編碼（SKU）找到商品。關鍵詞搜索解決了這個問題。</li><li>RAG 的成本在各個規模下基本持平，每 1,000 個問題 0.13 到 0.22 美元。在 GPT-6 Luna 上，隨着目錄變大，CAG 的成本從每 1,000 個問題 0.13 美元漲到 8.70 美元。</li><li>在 DeepSeek V4.1 Flash 上，CAG 請求被分散到多個提供商，緩存經常未命中。讓每個請求都帶上同一個會話 ID，就能把它們固定在一個提供商上，詢問一兩件商品的問題成本因此降低約 3 倍。</li><li>RAG 和 CAG 都無法可靠地統計整個目錄。在大目錄上，CAG 答對了 12 個全目錄問題中的 4 到 5 個。而一個能用工具查詢目錄的模型答對了所有問題。</li></ul><h3>RAG 和 CAG 有什麼區別？</h3><p>RAG 只把文檔中幾段相關的內容發給模型。CAG 每次都把全部文檔發過去，並依靠緩存來壓低重複部分的成本。
+在 RAG 中，你先把文檔切分成塊，再用我們的<a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request" target="_blank" rel="noopener noreferrer">嵌入 API</a>把每一塊轉成向量嵌入。向量嵌入是一串數字，用來表示一段文字講的是什麼，因此主題相同的兩段文字會得到相近的數字。收到問題時，你也把問題轉成向量嵌入，然後挑出數字最接近的那些塊。接着由重排序模型（第二個模型，負責給每個塊與問題的匹配程度打分）保留最好的幾塊。我們的<a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request" target="_blank" rel="noopener noreferrer">重排序 API</a>負責這一步。
+普通 RAG 只用向量嵌入。混合 RAG 還會用關鍵詞搜索，找出包含問題中確切詞語的塊。常用的關鍵詞方法是 <a href="https://en.wikipedia.org/wiki/Okapi_BM25" target="_blank" rel="noopener noreferrer">BM25</a>，這是一種按文本與問題共有的詞語來排序的標準方法。
+在 CAG 中，你把所有文檔放在提示詞開頭，並且每次請求都保持同樣的順序。提供商會把這段重複的開頭存進它的<a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching" target="_blank" rel="noopener noreferrer">提示詞緩存</a>，後續請求就能以更低的價格使用它。好處是你不用搭建檢索步驟，而且模型能看到每一份文檔。
+下表總結了這些差異。</p><table><thead><tr><th></th><th>RAG</th><th>CAG</th></tr></thead><tbody><tr><td>模型看到的內容</td><td>針對每個問題挑出的幾個塊</td><td>你的全部文檔</td></tr><tr><td>你需要搭建什麼</td><td>向量嵌入索引和檢索步驟</td><td>提示詞之外什麼都不用</td></tr><tr><td>每個問題的成本</td><td>無論有多少文檔都基本不變</td><td>隨文檔規模增長</td></tr><tr><td>最適合</td><td>規模大或經常變化的文檔集</td><td>很少變化的小型文檔集</td></tr></tbody></table><h3>我們如何測試</h3><p>我們為一家線上户外裝備商店搭建了一份產品頁面的假目錄，因此每個問題的正確答案都是已知的。每個產品頁面列出名稱、產品編碼（SKU）、價格、重量、保修期以及其他幾項細節。頭燈和登山杖還會列出它們適配哪些帳篷或揹包。
+我們做了三種規模的目錄。小目錄有 80 件產品（8,871 個 token），中目錄有 600 件（66,053 個 token），大目錄有 3,000 件（329,303 個 token）。
+在每種規模下，我們都向所有方法提出了同樣的 40 個問題。問題分三類。</p><table><thead><tr><th>問題類型</th><th>數量</th><th>示例</th></tr></thead><tbody><tr><td>單一事實</td><td>16 個（8 個按 SKU，8 個按產品名稱）</td><td>“產品 CX-15350 的保修期是多少年？”</td></tr><tr><td>兩跳</td><td>12</td><td>“Fjord Ridge Trekking Pole 在 Compatible with 下最先列出的那款揹包，保修期是多少年？”</td></tr><tr><td>全目錄</td><td>12</td><td>“有多少款頭燈是在 2024 年首次售出的？”</td></tr></tbody></table><p>兩跳問題需要兩個頁面。登山杖的頁面給出揹包名稱，揹包的頁面才有保修期。全目錄問題則依賴許多頁面。
+我們把每個答案中的數字或 SKU 與真實值做了核對。回答問題的模型是 <a href="https://openrouter.ai/openai/gpt-6-luna" target="_blank" rel="noopener noreferrer">GPT-6 Luna</a> 和 <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash" target="_blank" rel="noopener noreferrer">DeepSeek V4.1 Flash</a>。我們把 reasoning.effort 設為“low”，這會限制每個模型在回答前思考的時長。
+在 RAG 中，每個產品頁面是一個分塊。我們用 <a href="https://openrouter.ai/mongodb/voyage-4-lite" target="_blank" rel="noopener noreferrer">mongodb/voyage-4-lite</a> 生成嵌入向量，為整個目錄生成嵌入的成本不到一美分。我們用 <a href="https://openrouter.ai/mongodb/rerank-3-lite" target="_blank" rel="noopener noreferrer">mongodb/rerank-3-lite</a> 做重排序。普通 RAG 取嵌入向量最接近的 30 個頁面，再由重排序器保留最好的 5 個。混合 RAG 取嵌入向量最接近的 15 個頁面和關鍵詞搜索最好的 15 個頁面，再由重排序器保留最好的 5 個。對於 CAG，我們把整個目錄放進系統消息，把問題放進用户消息。在大目錄上，我們還測試了一個能用兩個工具查詢和篩選目錄的模型。
+有兩點侷限需要注意。目錄是合成的，每個頁面都遵循同一模板，這使得按產品編碼查找對嵌入向量來説比在真實頁面上更難。另外，每種設置我們只在兩個模型上各跑了一次，因此結果之間的微小差異應視為噪聲。</p><h3>RAG 和 CAG 哪個更準確？</h3><p>在兩種模型、每種目錄規模下，CAG 都是最準確的。它比混合 RAG 多答對了 14 到 18 個問題，主要原因是它能回答兩跳問題。在單一事實問題上，混合 RAG 與 CAG 表現相當。
+下表顯示每種方法在 40 個問題中答對了多少個。每個單元格先列 GPT-6 Luna，再列 DeepSeek V4.1 Flash。</p><table><thead><tr><th>目錄</th><th>普通 RAG</th><th>混合 RAG</th><th>CAG</th></tr></thead><tbody><tr><td>80 件產品（約 9K token）</td><td>23 / 23</td><td>26 / 26</td><td>40 / 40</td></tr><tr><td>600 件產品（約 66K token）</td><td>10 / 10</td><td>17 / 17</td><td>31 / 35</td></tr><tr><td>3,000 件產品（約 330K token）</td><td>9 / 9</td><td>17 / 16</td><td>31 / 32</td></tr></tbody></table><p>下表按問題類型拆分大目錄的結果，格式相同。括號中的數字是該類型問題的數量。</p><table><thead><tr><th>問題類型</th><th>普通 RAG</th><th>混合 RAG</th><th>CAG</th></tr></thead><tbody><tr><td>單一事實（16）</td><td>8 / 8</td><td>16 / 16</td><td>16 / 15</td></tr><tr><td>兩跳（12）</td><td>0 / 0</td><td>1 / 0</td><td>11 / 12</td></tr><tr><td>全目錄（12）</td><td>1 / 1</td><td>0 / 0</td><td>4 / 5</td></tr></tbody></table><h3>普通 RAG 為何在 SKU 查找上失手</h3><p>普通 RAG 能按名稱找到產品，卻找不到產品編號對應的產品。在大規模商品目錄上，它答對了全部 8 個用產品名稱提問的問題，而用 SKU 提問的 8 個問題一個都沒答對。
+嵌入向量捕捉的是語義，而像 CX-15350 這樣的編號幾乎不含語義。普通 RAG 只看最接近的 30 個頁面。對於 SKU 問題，正確頁面在 3,000 個頁面中排在第 690 名到第 2,384 名之間。
+商品目錄越大，問題越嚴重。在 80 個產品的小規模目錄上，正確頁面通常仍在前 30 名內，普通 RAG 答對了 8 個 SKU 問題中的 5 個。
+關鍵詞搜索能解決這個問題。BM25 對每個 SKU 問題都把正確頁面排在第一，因此混合 RAG 在任何規模下都答對了全部 16 個單事實問題。</p><h3>為什麼 RAG 會漏掉兩跳問題</h3><p>以表格中的兩跳問題為例。檢索只用問題本身搜索一次。問題提到了 Fjord Ridge Trekking Pole，所以檢索找到了登山杖的頁面。保修信息在揹包的頁面上，而問題從未提到那個揹包，所以它的頁面看起來不相關。在大規模目錄上，揹包頁面排在第 18 名到第 799 名之間，從未被送入模型。CAG 把所有頁面都放進提示詞，因此沒有這個問題。</p><h3>為什麼兩種方法都無法在整個目錄上可靠計數</h3><p>像“2024 年首次售出多少個頭燈？”這樣的問題依賴數百個頁面。RAG 只發送 5 個頁面，所以無法回答。
+CAG 擁有全部頁面，但計數仍然吃力。在小規模目錄上，它答對了全部 12 個此類問題；在大規模目錄上，只答對 12 箇中的 4 到 5 個。在下面 DeepSeek 部分的三種路由配置中，DeepSeek 在這類問題上的得分在 12 箇中的 4 到 10 個之間。每種配置我們只運行了一次，因此無法判斷差異是否由路由造成。
+一個配備兩個<a href="https://openrouter.ai/docs/guides/features/tool-calling" target="_blank" rel="noopener noreferrer">工具</a>、可直接查詢商品目錄的模型表現好得多。一個工具按 SKU 或名稱查找產品，另一個工具對目錄進行篩選和排序。有了這兩個工具，模型在兩個模型上都答對了大規模目錄上的全部 40 個問題。</p><h3>RAG 和 CAG 哪個更便宜？</h3><p>在中等和大規模目錄上，RAG 更便宜。每個 RAG 問題在任何規模下都發送 650 到 710 個 token。每個 CAG 問題都發送整個目錄，其中大部分按較低的緩存價格計費。
+在 GPT-6 Luna 上，CAG 在小規模目錄上的成本與混合 RAG 相同，在較大目錄上更高。在默認路由的 DeepSeek 上，CAG 在任何規模下都比 RAG 貴。
+表格顯示的是每 1,000 個問題的平均成本。RAG 成本包括嵌入和重排序。DeepSeek CAG 使用默認路由，下一節會解釋。</p><table><thead><tr><th>目錄</th><th>Luna 普通 RAG</th><th>Luna 混合 RAG</th><th>Luna CAG</th><th>DeepSeek 普通 RAG</th><th>DeepSeek 混合 RAG</th><th>DeepSeek CAG</th></tr></thead><tbody><tr><td>80 個產品</td><td>$0.15</td><td>$0.13</td><td>$0.13</td><td>$0.20</td><td>$0.17</td><td>$0.73</td></tr><tr><td>600 個產品</td><td>$0.15</td><td>$0.14</td><td>$0.92</td><td>$0.20</td><td>$0.20</td><td>$4.09</td></tr><tr><td>3,000 個產品</td><td>$0.15</td><td>$0.14</td><td>$8.70</td><td>$0.22</td><td>$0.21</td><td>$21.92</td></tr></tbody></table><p>第一次 CAG 請求成本更高，因為它要把目錄寫入緩存。在大規模目錄上，兩個模型都是 $0.08。CAG 的數字包含第一次請求，而 RAG 的數字不含創建嵌入的一次性成本。
+GPT-6 Luna 對長提示詞收費也更高，而大規模目錄足夠長，會按該費率計費。超過 272K token 後，<a href="https://openrouter.ai/openai/gpt-6-luna" target="_blank" rel="noopener noreferrer">其輸入和緩存價格翻倍</a>。</p><h3>為什麼 CAG 在 DeepSeek 上更貴？</h3><p>在 DeepSeek V4.1 Flash 上，CAG 請求被分散到了 11 家提供商，而每家提供商都各自維護自己的緩存。許多請求發到了尚未緩存該目錄的提供商，因此在大目錄下只有 75% 的輸入命中了緩存。GPT-6 Luna 則把所有請求都發給 OpenAI，緩存命中率達到 97%。
+我們用<a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching#provider-sticky-routing" target="_blank" rel="noopener noreferrer">提供商粘性路由</a>把相關請求發到已經持有緩存的那家提供商。默認情況下，我們通過“第一條 system（或 developer）消息和第一條非 system 消息”來判斷哪些請求相關。在 CAG 中，第一條非 system 消息就是問題，而問題每次都不一樣。於是每個問題看起來都和上一個問題無關。
+session_id 是你給相關請求打上的標籤。沒有它，粘性路由也“只有在檢測到緩存命中之後才會激活”，也就是説，要等某個請求發現目錄已經緩存了才行。在那之前，<a href="https://openrouter.ai/docs/guides/routing/provider-selection#default-routing" target="_blank" rel="noopener noreferrer">默認路由</a>會把請求分散到各家提供商。
+解決辦法是每個問題都帶上同一個 <a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching#using-session_id-for-sticky-sessions" target="_blank" rel="noopener noreferrer">session_id</a>。它最長 256 個字符，可以放在請求體裏，也可以放在 x-session-id 請求頭裏。這個腳本會打印每個問題由哪家提供商回答、有多少 token 來自緩存，以及費用。</p><pre><code>import os
+import requests
+
+catalog = open(&quot;catalog.md&quot;).read()  # your documents, identical on every request
+
+def ask(question):
+    resp = requests.post(
+        &quot;https://openrouter.ai/api/v1/chat/completions&quot;,
+        headers={&quot;Authorization&quot;: f&quot;Bearer {os.environ[&#x27;OPENROUTER_API_KEY&#x27;]}&quot;},
+        json={
+            &quot;model&quot;: &quot;deepseek/deepseek-v4.1-flash&quot;,
+            &quot;session_id&quot;: &quot;catalog-v1&quot;,  # one constant value for every question
+            &quot;messages&quot;: [
+                {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;Answer using only this catalog.\n\n&quot; + catalog},
+                {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: question},
+            ],
+        },
+    ).json()
+    usage = resp[&quot;usage&quot;]
+    cached = usage[&quot;prompt_tokens_details&quot;][&quot;cached_tokens&quot;]
+    print(resp[&quot;provider&quot;], f&quot;{cached}/{usage[&#x27;prompt_tokens&#x27;]} cached&quot;, f&quot;${usage[&#x27;cost&#x27;]:.5f}&quot;)
+    return resp[&quot;choices&quot;][0][&quot;message&quot;][&quot;content&quot;]
+
+for q in [&quot;What is the warranty, in years, on product CX-15350?&quot;,
+          &quot;How many grams does the Ember Trail Trekking Pole weigh?&quot;]:
+    print(ask(q))</code></pre><p>表格對比了在大目錄上運行 DeepSeek CAG 的三種路由配置，測量時間為 2026 年 11 月 8 日。查找類問題是 28 個單事實問題和兩個兩跳問題。</p><table><thead><tr><th>3,000 個產品下的 DeepSeek CAG</th><th>提供商</th><th>輸入緩存</th><th>正確</th><th>每 1,000 個問題的費用</th><th>僅查找類問題</th></tr></thead><tbody><tr><td>默認路由</td><td>11</td><td>75%</td><td>32/40</td><td>$21.92</td><td>$20.16</td></tr><tr><td>session_id</td><td>1</td><td>97%</td><td>38/40</td><td>$15.85</td><td>$6.31</td></tr><tr><td>session_id 加 sort: “price”</td><td>1</td><td>95%</td><td>30/40</td><td>$7.35</td><td>$1.97</td></tr></tbody></table><p>使用 session_id 後，查找類問題的費用大約降到三分之一。如果把寫入緩存的第一個請求排除在外，查找類問題的費用大約降到七分之一，每 1,000 個問題 2.69 美元，而不是 18.02 美元。
+總費用降幅較小，從 21.92 美元降到 15.85 美元。計數類問題讓 DeepSeek 每個最多思考三分鐘。這部分思考按輸出計費，而緩存並不會讓輸出變便宜。
+會話粘住的那家提供商也會影響價格。DeepSeek V4.1 Flash 有<a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash/providers" target="_blank" rel="noopener noreferrer">30 多個提供商端點</a>，有些端點的緩存輸入價格是其他端點的 10 倍以上。
+在第三次運行中，我們加上了 <a href="https://openrouter.ai/docs/guides/routing/provider-selection#provider-sorting" target="_blank" rel="noopener noreferrer">provider.sort: “price”</a>，讓請求發往最便宜的提供商。查找類問題的費用隨之比默認路由低了 10 倍。
+那家提供商運行的是模型的 <a href="https://openrouter.ai/blog/insights/llm-quantization/" target="_blank" rel="noopener noreferrer">fp4 版本</a>，以更低的精度存儲模型的數值。這次運行回答了 40 個問題中的 30 個，而只用 session_id 時是 38 個。僅憑一次運行還不足以斷定精度降低導致了這一下降。如果你想避開低精度版本，可以使用 <a href="https://openrouter.ai/docs/guides/routing/provider-selection#quantization" target="_blank" rel="noopener noreferrer">quantizations</a> 過濾器。
+檢查每個響應中的 cached_tokens，確認緩存是否生效。如果你的文檔能放進上下文窗口，可以試試用固定的 session_id 跑 CAG，並針對你自己的問題測量緩存 token 數和費用。我們的<a href="https://openrouter.ai/blog/tutorials/prompt-caching-sticky-routing/" target="_blank" rel="noopener noreferrer">提示詞緩存教程</a>介紹了緩存未命中的常見原因。</p><h3>什麼時候該用 RAG，什麼時候該用 CAG？</h3><p>當文檔能輕鬆放進上下文窗口、且很少變化時，用 CAG。當文檔集很大、經常變化，或者需要每個問題的成本保持平穩時，用混合 RAG。</p><ul><li>對於很少變化的小型文檔集，比如產品目錄，可以先從 CAG 入手。在 GPT-6 Luna 上，只要不超過 66K token，CAG 每 1,000 個問題的費用不到 1 美元。把文檔放在提示詞開頭並保持不變，同時發送固定的 session_id。</li><li>如果文檔集很大，或者經常變動，就用混合 RAG。把向量檢索和關鍵詞檢索結合起來，這樣產品編號之類的精確詞也能被找到，然後再對結果做重排。從 <a href="https://openrouter.ai/rankings/embeddings" target="_blank" rel="noopener noreferrer">embeddings</a> 和 <a href="https://openrouter.ai/rankings/rerank" target="_blank" rel="noopener noreferrer">rerank</a> 的排名可以看出，開發者在每一步分別用了哪些模型。</li><li>如果問題需要兩份文檔，而你的文檔又放得下，就用 CAG。否則，用一個能多次檢索的智能體。</li><li>對於計數這類涉及整個數據集的問題，給模型一個能直接查詢數據的工具。</li></ul><h3>常見問題</h3><h3>CAG 比 RAG 更好嗎？</h3><p>在 OpenRouter 的 CAG 與 RAG 對比測試中，無論目錄多大，CAG 的準確率都高於 RAG，因為模型能看到每一頁。但這隻在文檔能放進上下文窗口時才成立。在大目錄上，混合 RAG 便宜得多。在 GPT-6 Luna 上處理 330K token 時，混合 RAG 每 1,000 個問題花費 $0.14，CAG 則要 $8.70。</p><h3>CAG 會取代 RAG 嗎？</h3><p>不會。CAG 最適合文檔能放進上下文窗口、且很少變動的場景，因為緩存只覆蓋每次請求都完全相同的那段提示詞開頭。文檔集很大或經常變動時，就用混合 RAG。它的向量化和重排步驟可以通過 OpenRouter 的 <a href="https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request" target="_blank" rel="noopener noreferrer">embeddings</a> 和 <a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request" target="_blank" rel="noopener noreferrer">rerank</a> API 來完成。</p><h3>CAG 的文檔最大能有多大？</h3><p>上限就是模型的上下文窗口，在 OpenRouter 的測試中兩個模型都約為 100 萬 token。而計數類問題的準確率遠在那之前就開始下降。GPT-6 Luna 的 CAG 在 9K token 的目錄上答對了全部 12 道整目錄問題，但在 330K token 時只答對 12 道中的 4 道，此時每 1,000 個問題花費 $8.70。</p><h3>後續步驟</h3><p>要配置 CAG，請閲讀提示詞緩存文檔中的 <a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching#provider-sticky-routing" target="_blank" rel="noopener noreferrer">Provider Sticky Routing 一節</a>。要搭建混合 RAG，請參考我們的 <a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag" target="_blank" rel="noopener noreferrer">RAG cookbook</a>。</p><p><a href="https://aihot.virxact.com/items/rv7lgjzaibjjivjb70xxjmgju" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+<p><a href="https://aihot.virxact.com/items/rv7lgjzaibjjivjb70xxjmgju" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
