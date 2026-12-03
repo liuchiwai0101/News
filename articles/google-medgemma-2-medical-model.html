@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MedGemma 2 開源發布　Google 醫療模型可離線查病歷及引用指引</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>MedGemma 2 開源發布　Google 醫療模型可離線查病歷及引用指引</h1>
+<div class="notice">內容機器翻譯自第三方媒體（NewMobileLife 流動日報），僅供參考，以原文為準。</div><p><img src="https://www.newmobilelife.com/wp-content/uploads/2026/12/hero-2.jpg" alt=""></p><p>Google 於 2026 年 12 月 3 日發布 MedGemma 2，建基於 Gemma 4，並以擴充的臨牀知識訓練。根據 <a href="https://blog.google/innovation-and-ai/technology/health/medgemma-2/" target="_blank" rel="noopener noreferrer">Google 官方公告</a>，這是公司至今最先進的醫療開源模型，可供開發者建立查閲病歷、引用醫院指引的臨牀工具，裝置端應用亦可在診療現場完全離線運行。</p><p>MedGemma 於 2025 年推出，讓開發者按不同醫療環境調整開源模型。官方表示，至今下載逾 1,000 萬次，吸引逾 6 萬名獨立用户，社群建立逾 1,000 個衍生模型，並獲逾 2,000 篇文獻引用；基礎研究已刊於《Nature Medicine》。</p><h3>原生工具調用　由問答走向臨牀代理</h3><p>MedGemma 2 結合鏈式推理與結構化函數調用，可判斷何時需要更多資訊、呼叫合適工具，並跨多輪處理結果，為臨牀代理提供推理及流程編排能力。開發者可用 FHIR 查詢電子健康紀錄，或依醫療指引生成臨牀分數計算程式碼，在自家安全環境執行；系統亦可搜尋 PubMed 或醫院護理流程，引用原文供臨牀人員核對。</p><img src="https://www.newmobilelife.com/wp-content/uploads/2026/12/benchmark.jpg" alt="MedGemma 2 與 Gemma 4 在四組臨牀工具基準的長條圖"><h3>26B 與 E4B　伺服器與裝置端分工</h3><p>MedGemma 2 有兩個版本。26B 採用混合專家模型（MoE），推理時只啟動 4B 參數，適合伺服器及本機部署。E4B 針對手機、平板及手提電腦，憑較低記憶體佔用完全離線運行；16-bit 版本可在單張 24GB GPU 或 24GB 以上 MacBook Pro 運行，4-bit 版本可用於 Pixel 11 Pro 及 Galaxy S26 等手機。</p><h3>基準提升與使用限制</h3><p>根據 <a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers" target="_blank" rel="noopener noreferrer">Google Research 技術文</a>，相對 Gemma 4，26B 與 E4B 在 MedAgentBench 的準確度分別提升 6% 及 9%，MedCalc-Bench-Verified 提升 10% 及 56%，AgentEHR 的 F1 分數分別提升 31% 及超過 2.5 倍，臨牀問答引用準確度則提升 5% 及 11%。</p><p>Google 強調，MedGemma 所屬的 HAI-DEF 系列只是開發起點，開發者須自行驗證及調整，輸出不擬直接用於臨牀診斷。現有應用包括坦桑尼亞 PROMPTS 孕產婦健康平台，以及印度 AIIMS 的門診分流和皮膚科篩查。MedGemma 2 現可經 Hugging Face、Ollama 及 MLX 等取得，Google Cloud 客户可透過 Gemini 平台部署。</p>
+<p><a href="https://www.newmobilelife.com/2026/12/04/google-medgemma-2-medical-model/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
