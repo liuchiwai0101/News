@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AWS re:Invent 2026｜掃描 22 個開源專案、發現逾 800 個隱藏漏洞　用的不止是 AI</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>AWS re:Invent 2026｜掃描 22 個開源專案、發現逾 800 個隱藏漏洞　用的不止是 AI</h1>
+<div class="notice">內容機器翻譯自第三方媒體（PCM），僅供參考，以原文為準。</div><p><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/12/03175906/aws-reinvent-26-01.jpeg" alt=""></p><p>想像你係開一間餐廳，每一萬個客人入面，大概有一個人會唔小心跌親。開街邊小店一日得幾十個客，呢種事可能成年先發生一次。但如果你開麥當勞，全球每日接待幾千萬人，同樣嘅機率，每分鐘都有人跌。</p><p>AWS 喺 2015 年就遇到呢種問題，有個軟件漏洞，理論上係百萬分之一嘅機率先會出事，但因為佢哋嘅系統每秒處理嘅操作實在太多，呢個「百萬分之一」每秒已經發生好幾次。去到今日快轉超過十年，同樣嘅情況每秒已發生數千次，而隨住 AI 愈來愈多接管日常運作，只會有增無減。</p><h3>普通工具找唔到呢啲漏洞？</h3><p>依家大部分人用嚟揾漏洞嘅工具，分兩種：一種就好似防毒軟件，見過先知係病毒，全新嘅問題就揾唔到。<br>另一種係直接問 AI：「呢段程式有無問題？」但 AI 有個弱點，在分散式系統入面（即係多部電腦互相合作嗰種架構），可能發生嘅情況組合多到天文數字。舉個例，三部電腦完成一次簡單協議，順序已經有超過 90,000 種可能。加埋網絡延遲、重試、訊息重複等情況，數字指數級暴增，就好似一副牌所有可能嘅洗法，係 8 後面跟住 67 個零。要 AI 逐一考慮每種情況？根本做唔到。</p><h3>AWS 新方法不必「試」而用「證明」</h3><p>所以 AWS 開發咗一套<a href="https://aws.amazon.com/tw/ai/agentic-ai/c2/" target="_blank" rel="noopener noreferrer"> Project C2（Project Code Confidence） 系統</a>，思路係與其逐一測試每種可能，不如直接寫一個數學證明，證明程式喺所有情況下都係正確嘅。就似畢氏定理唔需要測盡世界上每一個三角形，而是用一個證明覆蓋所有情況。</p><p>佢嘅工作流程用系統先讀程式碼同相關文件，理解程式「應該做甚麼」，再嘗試證明實際寫出的程式符合原意。當發現兩者有落差，系統會判斷是本身誤解了設計意圖？還是真係找到 Bug？確認係真實問題之後，系統會自動重現 Bug、評估嚴重程度，再提出修復方案，並驗證修復本身正確。</p><h3>為何漏洞以前難以找出？</h3><p>AWS 發現這類漏洞大多隱藏於「出錯處理」的程式碼當中，即是系統遇到硬件故障、這類漏洞大多藏在專門處理「出錯情況」的程式碼裡，平時系統運作正常，這段程式根本不會被執行；測試時也很少特意模擬故障，自然難以察覺。日常根本不會觸發，測試時自然發現唔到。偏偏一旦觸發，往往就是大家最需要系統可靠運作的時刻。</p><p>Project C2 在 22 個熱門開源專案中，總共找出逾 800 個漏洞。以 Rust 社群中一個熱門效能分析工具為例，系統找出 9 個本地執行緒安全漏洞，其中一個可以導致程式直接崩潰並造成資料遺失。</p><p>AWS 表示，Project C2 目前已應用於 Amazon Aurora、Amazon DynamoDB 及 Amazon Elastic Block Store 等核心業務服務，以提升自身系統的韌性。大會期間 AWS 同步宣佈向有限度的企業客户開放 Project C2 的試用申請，並計劃逐步擴大存取範圍。按照 AWS 的説法，使用者毋須具備 AI 或自動化推理的專業背景，系統可處理的範圍從單一代碼庫到整個分佈式系統均可。</p><p>本文根據 AWS Distinguished Engineer 暨 Vice President Marc Brooker 與 Principal Applied Scientist Soonho Kong <a href="https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss" target="_blank" rel="noopener noreferrer">聯合發布技術文章整理撰寫</a>。</p>
+<p><a href="https://www.pcmarket.com.hk/aws-reinvent-2026%ef%bd%9c%e6%8e%83%e6%8f%8f-22-%e5%80%8b%e9%96%8b%e6%ba%90%e5%b0%88%e6%a1%88%e3%80%81%e7%99%bc%e7%8f%be%e9%80%be-800-%e5%80%8b%e9%9a%b1%e8%97%8f%e6%bc%8f%e6%b4%9e%e3%80%80%e7%94%a8/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
