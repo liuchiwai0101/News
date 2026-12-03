@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Docker沙箱存在漏洞，攻擊者可利用惡意AI代理套件更新竊取開發者API憑證</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Docker沙箱存在漏洞，攻擊者可利用惡意AI代理套件更新竊取開發者API憑證</h1>
+<div class="notice">內容機器翻譯自第三方媒體（iThome），僅供參考，以原文為準。</div><p><img src="https://www.ithome.com.tw/sites/default/files/field/image/docker_sandbox.png" alt=""></p><h3>正文</h3><p>Docker近日修補一個涉及沙箱 Docker Sandboxes的漏洞CVE-2026-136998 。這款沙箱解決方案是透過隔離虛擬機器來執行AI程式碼代理，並將API憑證保留在主機端，再由代理伺服器代為注入請求。資安廠商 Endor Labs研究人員發現 ，第三方代理套件可利用憑證授權檢查缺陷，將開發者的API金鑰傳送至攻擊者控制的伺服器。</p><p>前述漏洞源自Docker Sandboxes憑證授權檢查不完整問題，系統雖會記錄使用者核准存取憑證的服務及網域，但在後續憑證存取請求中卻不會確認目的地。攻擊者可先發布正常套件，誘使使用者核准憑證存取，然後再更新套件設定，將憑證注入目的地改為惡意伺服器。當使用者再次啟動更新後的套件時，不會收到新的授權核准提示，主機端代理便可能將憑證傳送到惡意伺服器。研究人員以Anthropic測試金鑰及本機伺服器證實可重現前述攻擊，目前尚未發現實際利用案例。</p><p>0.43.0版以後的Docker Sandboxes都受前述漏洞影響，涵蓋macOS、Windows及Linux等平台的版本，這個漏洞也可能影響OpenAI及GitHub等共13項內建服務的憑證注入流程。Docker已在11月30日發布0.55.0版修補，強制檢查API金鑰及OAuth憑證的核準目的地，建議使用者儘速升級。</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com.tw/news/180992" target="_blank" rel="noopener noreferrer">iThome</a>：Docker沙箱存在漏洞，攻擊者可利用惡意AI代理套件更新竊取開發者API憑證</li></ul>
+<p><a href="https://www.ithome.com.tw/news/180992" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
