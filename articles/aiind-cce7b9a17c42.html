@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>谷歌更新 Gemini Interactions API：會話中動態更新指令，兼顧提示緩存有效性</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>谷歌更新 Gemini Interactions API：會話中動態更新指令，兼顧提示緩存有效性</h1>
+<div class="notice">內容機器翻譯自第三方媒體（IT之家），僅供參考，以原文為準。</div><p><img src="https://img.ithome.com/newsuploadfiles/2026/12/b0ca9ebe-39ef-498a-b5ba-d3d39f56a6a8.jpg" alt=""></p><h3>正文</h3><p>IT之家 12 月 4 日消息，谷歌宣佈已在 Gemini Interactions API 中推出會話中途修改系統指令和工具列表的功能，目前暫處於預覽階段。</p><p>開發者可以在智能體運行過程中的任意一輪添加新的系統指令，或動態調整模型可調用的工具，無需重新處理此前的完整對話歷史，也不會因此產生額外的歷史上下文處理成本。</p><p>在此次更新之前，長時間運行的 AI 智能體如果需要調整行為規則，通常有兩種方式：一是將新指令作為用户消息發送，二是直接重寫系統指令或替換工具列表。第一種方式存在指令優先級不足的問題，用户也可能通過模仿相關指令影響智能體行為；第二種方式則可能導致提示緩存失效，模型需要重新處理整段對話歷史，從而增加調用成本和響應延遲。</p><p>此次更新引入了新的 system_input 字段。開發者可以在後續請求中傳入上一輪交互的 ID，即 previous_interaction_id ，並在輸入數組中將 system_input 放在 user_input 之前，以便在不中斷現有會話的情況下追加系統指令。</p><p>谷歌建議開發者保持頂層 system_instruction 不變，將需要動態調整的規則放入獨立的 system_input 步驟中。這樣可以保留提示詞前綴的緩存有效性，避免因修改頂層系統指令而重新處理歷史內容。</p><p>新加入的 system_input 會作為獨立步驟追加到對話歷史，並與原有頂層系統指令共同生效。不同輪次添加的規則可以同時發揮作用；如果新舊指令之間存在衝突，模型會優先遵循最新加入的指令。</p><p>此外，開發者可以通過 client.interactions.get 獲取完整交互記錄。返回結果會按照執行順序排列各個步驟，便於檢查系統指令的變化以及多輪智能體的調用過程。</p><p>工具列表的動態調整則採用另一套機制。由於工具聲明位於提示詞前部，如果每輪請求都直接修改頂層 tools 列表，同樣可能破壞提示緩存。因此，谷歌建議保持頂層工具列表不變，改用新增的 added_tools 和 removed_tools 字段，分別添加或移除模型可以調用的函數工具。</p><p>目前，這項能力僅支持函數工具的動態更新，尚不支持 MCP 服務器工具。如果同一個步驟中同時提供 removed_tools 和 added_tools ，API 會先處理移除操作，再處理添加操作，從而允許開發者在同一輪請求中替換現有工具定義。</p><p>《 谷歌更新 Gemini 隱私控制，可保留聊天記錄且不參與 AI 訓練 》</p><p>《 谷歌 Gemini 上線記憶摘要，可查看 / 編輯 / 刪除 AI 記住的個人信息 》</p><p>軟媒旗下網站： IT之家 最會買 - 返利返現優惠券 iPhone之家 Win7之家 Win10之家 Win11之家</p><p>軟媒旗下軟件： 軟媒手機APP應用 魔方 最會買 要知</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com/1/037/286.htm" target="_blank" rel="noopener noreferrer">IT之家</a>：谷歌更新 Gemini Interactions API：會話中動態更新指令，兼顧提示緩存有效性</li></ul>
+<p><a href="https://www.ithome.com/1/037/286.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
