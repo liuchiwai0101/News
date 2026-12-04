@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Windows 11 更新後無限重開機？Microsoft 確認舊版燒錄驅動 PxHlpa64.sys 是元兇</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Windows 11 更新後無限重開機？Microsoft 確認舊版燒錄驅動 PxHlpa64.sys 是元兇</h1>
+<div class="notice">內容機器翻譯自第三方媒體（XFastest News · BigGo 財經 · Korben · GameApps.hk 等5家），僅供參考，以原文為準。</div><p><img src="https://news.xfastest.com/wp-content/themes/sprout-xfastest-news-performance/assets/images/XFastestNews.png" alt=""></p><h3>正文</h3><p>微軟承認，搭載老舊光碟機驅動程式的Windows 11電腦，在安裝10月下旬以後發布的更新後可能無法開機。微軟12月2日將此問題列入Windows版本健康狀態儀錶板，標記為已確認的已知問題。</p><p>問題元兇是PxHlpa64.sys，這是PxEngine函式庫的元件，由Corel提供用於燒錄CD與DVD，其他開發商也曾授權用於自家產品。當虛擬化型安全性（VBS）啟用時，Windows在開機期間無法載入3.1.16版或更早的驅動程式；3.1.17版及之後的版本則不受影響。</p><p>遇到此故障的機器可能不斷重新啟動、凍結在Windows標誌畫面，或進入自動修復、復原畫面。微軟追查問題源頭為10月28日的非安全性預覽更新KB5127936（作業系統組建26300.9818）。受影響版本為Windows 11 24H2、25H2、26H1與26H2，Windows Server不受影響。由於KB5127936僅針對25H2與26H2發布，24H2的問題適用於10月28日之後發布的更新。</p><p>這款驅動程式隨一些相當有年代的軟體一同安裝。微軟點名2010年推出的Adobe Photoshop Elements 9，以及較舊的Roxio與Corel光碟燒錄應用程式。Corel先前已記錄過早期版本驅動程式與記憶體完整性（微軟自2026年10月起在更多裝置上啟用的VBS防護機制）不相容的狀況。</p><p>微軟表示「正在研擬此問題的解決方案，預計在未來數日內發布」，但未説明修復程式會隨哪個更新推出。</p><p>對於已無法開機的系統，微軟公佈復原步驟，須在Windows復原環境中透過命令提示字元重新命名該驅動程式。使用者可能需要BitLocker復原金鑰，且復原模式下的Windows磁碟機代號可能不同。恢復存取後，建議將相關軟體更新以取得相容的驅動程式，若已不再需要則予以解除安裝。微軟也建議在安裝更新前先檢查驅動程式版本。</p><p>這起事件提醒，微軟在更多硬體上預設啟用的VBS，可能與仍留在使用中機器上的老舊程式碼發生衝突。這也對微軟的更新流程形成壓力：一個原供測試用的預覽版本，如今讓部分使用者被鎖在系統之外，而修復程式仍未發布。</p><p>註：Windows 11 24H2本身並未收到KB5127936；該版本的問題適用於10月28日之後發布的更新。</p><p>設定後，BigGo 財經會在 Google 搜尋的焦點新聞中優先顯示，讓你優先掌握最廣、最即時、最全面的全球財經新聞。</p><p>本網站新聞與數據僅供參考，不構成投資建議或買賣邀約。資料來自交易所及公開資訊，可能延遲、中斷或更新，本站力求準確，惟不保證即時、正確或完整性。內容可能含外部連結，本站不對其負責。使用即同意本站與合作夥伴不對任何損失負責。投資需自負全責，請審慎評估風險並諮詢專業。若內容有誤，請 聯絡我們 更正。</p><h3>各方報道</h3><ul><li><a href="https://news.xfastest.com/171087/windows-5/" target="_blank" rel="noopener noreferrer">XFastest News</a>：Windows 11 更新後無限重開機？Microsoft 確認舊版燒錄驅動 PxHlpa64.sys 是元兇</li><li><a href="https://finance.biggo.com.tw/news/866b57d0-505b-4e77-9c2d-8bfa7d1ef38f" target="_blank" rel="noopener noreferrer">BigGo 財經</a>：微軟證實老舊光碟機驅動程式會讓Windows 11開不了機</li><li><a href="https://korben.info/zh-tw/windows-jiuyue-gengxin-gaohuai-file-history.html" target="_blank" rel="noopener noreferrer">Korben</a>：Windows 九月更新搞壞了 File History</li><li><a href="https://www.gameapps.hk/news/71849/windows-11-kb5127936-update-boot-failure-fix/" target="_blank" rel="noopener noreferrer">GameApps.hk</a>：Windows 更新再出事 微軟確認部分電腦無法開機</li><li><a href="https://www.gameapps.hk/news/71824/windows-11-kb5127936-boot-loop-pxhlpa64-fix/" target="_blank" rel="noopener noreferrer">GameApps.hk</a>：Microsoft 確認 Windows 11 更新致死循環 舊版光碟燒錄驅動成元兇</li><li><a href="https://hk.news.yahoo.com/windows-11-%E5%B7%A5%E4%BD%9C%E5%88%97%E6%90%9C%E5%B0%8B-12-%E6%9C%88-003613577.html" target="_blank" rel="noopener noreferrer">Yahoo 新聞</a>：Windows 11 工作列搜尋　12 月 8 日起加入可選 Copilot</li></ul>
+<p><a href="https://news.xfastest.com/171087/windows-5/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
