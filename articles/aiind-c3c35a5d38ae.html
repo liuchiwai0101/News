@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>谷歌發佈 Agent Compute Engine，用於安全運行 AI 智能體</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>谷歌發佈 Agent Compute Engine，用於安全運行 AI 智能體</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/14/66/14369817a981962f22f750a4dfa7b966.jpeg" alt=""></p><h3>正文</h3><p>谷歌最近發佈了 Agent Compute Engine ，這是一項託管服務，可在隔離的微虛擬機中運行 AI 智能體，並具備檢查點能力，可掛起和恢復執行環境。該架構將憑證、API 密鑰和 OAuth 刷新令牌置於智能體沙箱之外，通過外部 Agent Gateway 對請求進行認證，並按需注入密鑰。</p><p>谷歌推出 Agent Compute Engine 是為了面向全球規模滿足三大需求：即使智能體出現異常，沙箱內也不會留存可被利用的憑證；最大限度降低恢復空閒智能體的成本和延遲；在會話和操作系統更新之間保留持久化工作區。谷歌基礎設施團隊寫道：</p><p>Agent Compute Engine 通過寫時複製（copy-on-write）內存共享技術在單一操作系統模板上運行多個智能體，並通過快速檢查點與恢復機制來暫停空閒微虛擬機，從而實現上述目標。</p><p>在深度文章《 Inside Agent Compute Engine 》中，谷歌傑出工程師 Ramanathan Venkatapathy 和 Rohit Jnagal 介紹了該服務的架構，涵蓋微虛擬機隔離、憑證管理、智能體身份、存儲和大規模調度等內容。他們解釋了智能體 harness 與沙箱之間嚴格的隔離設計：</p><p>編排 harness（大腦）完全運行在執行沙箱（雙手）之外，這有助於確保不受信任的訪客環境只執行由 harness 派發的明確指令，並把輸出流式傳回。這一邊界會生成確定性的審計軌跡，將每一次由 harness 發起的工具調用與沙箱內預期的計算活動關聯起來。</p><p>該架構支持四類主要工作負載：執行代碼、瀏覽網頁並執行操作的交互式消費級和企業級智能體；用於自主軟件工程的持久化 Linux 工作區；用於模型評估和強化學習的大規模並行環境；以及用於谷歌服務中動態邏輯的輕量級沙箱執行環境。</p><p>Venkatapathy 和 Jnagal 還介紹了谷歌在內部正在將該平台用於 Gemini、Gemini 企業版、智能體開發平台 Antigravity 以及模型評估工作負載。</p><p>另外，谷歌還開源了 Agent Substrate ，這是一個 Kubernetes 原生運行時，用於在隔離環境中運行 AI 智能體。Agent Substrate 獨立於底層計算基礎設施管理沙箱生命週期，空閒智能體可以被掛起並保留狀態，需要時可在可用的 Worker 上恢復執行。</p><p>這篇深度文章沒有給出 Agent Compute Engine 本身的啓動時間、價格或密度數據。它説開發者將控制每個環境的鏡像、身份、網絡訪問和生命週期，集群由谷歌負責運維；該服務計劃在未來幾個月內推出預覽版。公告中的數字都是關於 Agent Substrate 的。</p><p>谷歌並不是唯一一家為 AI 智能體提供託管隔離執行環境的廠商，亞馬遜雲科技和 Azure 分別通過 Bedrock AgentCore 和 Foundry Agent Service 提供類似的能力。不過，谷歌的做法是把憑證留在智能體沙箱之外，並通過外部網關注入。</p><p>谷歌還擴展了其智能體治理能力，提供集中式身份和策略執行：包括用於流量控制和策略執行的 Agent Gateway 、用於跟蹤已批准智能體和工具的 Agent Registry 、用於認證和審計的 基於 SPIFFE 的 Agent Identity ，以及用於監控模型調用和工具調用的 OpenTelemetry 兼容可觀測性 。</p><p>Agent Compute Engine 尚未上線，價格也尚未公佈。谷歌計劃在未來幾個月內推出預覽版。Agent Substrate 可跨 Kubernetes 環境移植，但 Agent Compute Engine 本身僅限於谷歌雲使用。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/rgfVjeeVZC3SWmwoZyF3?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：谷歌發佈 Agent Compute Engine，用於安全運行 AI 智能體</li></ul>
+<p><a href="https://www.infoq.cn/article/rgfVjeeVZC3SWmwoZyF3?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
