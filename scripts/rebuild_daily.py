@@ -2679,6 +2679,10 @@ def main() -> None:
     data["generatedHuman"] = zh_long(today, "08:00")
     data["updatedHuman"] = zh_long(today, datetime.now(TZ).strftime("%H:%M"))
     data["cardDate"] = zh_date(today)
+    # ISO bounds for the in-page archive pass. Stale cached HTML must age
+    # against this digest window, not a later wall-clock "yesterday".
+    data["reportDate"] = iso
+    data["keepFrom"] = yday.isoformat()
     data["source"] = "AIHOT"
     data["canonical"] = f"https://aihot.virxact.com/daily/{iso}"
     data["sections"] = sections
