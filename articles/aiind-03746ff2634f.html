@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI安全進入下半場，如何管住Agent？</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>AI安全進入下半場，如何管住Agent？</h1>
+<div class="notice">內容機器翻譯自第三方媒體（鈦媒體），僅供參考，以原文為準。</div><p><img src="https://images.tmtpost.com/uploads/images/2026/12/6e822a9da90684d7fd48d45cee64e3da_1796353869.jpg" alt=""></p><h3>正文</h3><p>與此同時，在亞馬遜雲科技客户事件響應團隊（CIRT）內部，安全分析人員完成一項安全事件的評估、分流、提出行動方案並做出決策的時間，已經從通常需要200至220分鐘縮短至8分鐘。</p><p>在美國拉斯維加斯舉行的re:Invent 2026大會期間，亞馬遜雲科技安全副總裁Hart Rossman透露了這兩組數據，前者反映了安全團隊所面對的壓力，後者得益於Agent技術在安全運營中的應用。</p><p>隨着AI的能力不斷增強，安全部門需要使用AI提高防禦效率，同時也需要管理正在進入企業生產環境的Agent，後者涉及一個更為複雜的問題，企業怎樣才能信任一個能夠自主規劃、調用工具並採取行動的非確定性系統？</p><p>過去幾天，資本市場也將網絡安全推到了聚光燈下。</p><p>當地時間12月2日，美國國家安全局（NSA）敦促企業和政府機構加快向後量子密碼技術遷移，亞馬遜、OpenAI、Anthropic、谷歌、 微軟 等8家科技巨頭聯合發聲，呼籲各類組織儘快升級加密體系。</p><p>受此影響，12月3日，美股網絡安全板塊集體走強，Palo Alto Networks、CrowdStrike、Okta盤中漲幅均超過10%。隨着AI能力不斷突破，資本市場也在重新評估網絡安全產業的價值，AI帶來的新增安全需求正在成為這一行業的重要增長預期。</p><p>“構建Agent是一回事，信任Agent是另一回事。我常聽到，對Agent的信任是阻止客户把Agent投入生產的原因。”亞馬遜雲科技CEO Matt Garman在本次大會的主題演講上表示。</p><p>圍繞這一問題，亞馬遜雲科技在大會上集中發佈了涉及Agent身份、行為約束、審計及安全運營的一系列服務。其中，AWS Greenlight試圖通過自動化推理技術，為Agent的自主行為建立可驗證的約束。</p><p>此外，OpenAI CEO Sam Altman也登上了本次大會的主舞台，與亞馬遜雲科技宣佈深化在網絡安全領域的合作，新一代網絡安全模型GPT-6 Cyber正式登陸Amazon Bedrock。</p><p>“AI提高了攻擊的速度，攻擊的複雜程度未必隨之提高，但攻擊確實變得更快了。一個重要的結果是，我們必須大幅提高檢測和響應的速度。”Rossman表示。</p><p>據他介紹，2020年全年公開發布的CVE（通用漏洞與暴露）約為1.8萬個，而今年，亞馬遜雲科技每月觀察到的可信漏洞發現數量就約有1.8萬項。這些發現與正式公佈的CVE統計口徑存在差異，但安全團隊需要評估的問題數量顯著增加。</p><p>微軟今年10月發佈的《2026數字防禦報告》也顯示，僅今年上半年，公開發布的CVE數量就已接近4萬個。</p><p>在Rossman看來，更大的變化發生在時間維度上，安全團隊處置問題的時間窗口正在從數週、數月縮短至數天，甚至數小時。</p><p>他提到，幾年前Log4j漏洞事件發生時，安全團隊曾持續數週投入響應工作，部分客户在六七個月後仍在進行修復，而在今年10月，幾乎每週都有一至兩項需要類似規模響應的安全問題出現，安全團隊很難長期保持應對突發事件時的工作強度。</p><p>亞馬遜雲科技也在嘗試將更多安全運營工作交給Agent。</p><p>“利用Agent技術和工作流，我們已經把分析人員完成評估、分流、提出行動方案並做出決策的時間，從通常需要200到220分鐘縮短至8分鐘。”Rossman説。</p><p>在本次大會上，亞馬遜雲科技公佈了Amazon Continuum在軟件供應鏈安全、Agent安全和生產環境威脅管理等方面的新能力，Rossman介紹，該服務綜合運用不同類型的AI模型進行安全分析。</p><p>其中，進入預覽階段的Continuum for Agents，可以幫助企業發現和管理運行於不同雲環境中的Agent，瞭解其身份、用途和權限。</p><p>此次亞馬遜雲科技還宣佈，Amazon Continuum已與OpenAI的網絡安全平台Daybreak集成，雙方希望將AI驅動的安全分析能力融入企業現有的軟件開發工作流程，而為了推動網絡安全模型在企業中的應用，OpenAI將提供總額最高達2500萬美元的亞馬遜雲科技服務抵扣額度，支持符合條件的企業使用其網絡安全模型。</p><p>對於企業而言，發現問題之後，還需要評估潛在的業務影響，並決定如何處置問題。例如，同樣的安全發現，出現在不同業務系統中，其處置的優先級可能完全不同。</p><p>“企業需要對這些安全發現加以業務層面的判斷，評估它們可能對自身業務造成的影響。”Rossman表示。他預計，隨着安全運營的節奏加快，企業的可觀測性、運維和安全工作將更加緊密地結合在一起。</p><p>當Agent本身成為生產系統的一部分，安全工作也隨之增加了一個新的管理對象。</p><p>德勤今年針對24個國家3235名IT及業務領導者開展的一項調查顯示，僅21%的受訪者表示其企業已經建立了成熟的Agent治理模式，而74%的受訪者預計，到2027年，所在企業對Agent的使用將達到中等程度或更高水平。</p><h3>各方報道</h3><ul><li><a href="https://www.tmtpost.com/8228059.html" target="_blank" rel="noopener noreferrer">鈦媒體</a>：AI安全進入下半場，如何管住Agent？</li></ul>
+<p><a href="https://www.tmtpost.com/8228059.html" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
