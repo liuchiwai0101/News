@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MiniMax-M4 技術報告公開　2.74 萬億參數模型 30 項基準贏 27 項</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>MiniMax-M4 技術報告公開　2.74 萬億參數模型 30 項基準贏 27 項</h1>
+<div class="notice">內容機器翻譯自第三方媒體（NewMobileLife 流動日報），僅供參考，以原文為準。</div><p><img src="https://www.newmobilelife.com/wp-content/uploads/2026/12/m4-fig-1024x495.png" alt=""></p><p>MiniMax 於 12 月 3 日公開 <a href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" rel="noopener noreferrer">MiniMax-M4 技術報告</a>，介紹定位為開放權重、原生多模態的混合專家模型。模型有 2.74 萬億總參數，每個 token 啟用 660 億參數，支援 100 萬 token 上下文。官方表示權重即將釋出，授權與售價尚未公佈。</p><h3>稀疏注意力配 SSD 卸載</h3><p>M4 所有注意力層均採用 MiniMax Sparse Attention 2（MSA2），配合 MFlashKV 將執行時的 KV 快取直接卸載至 SSD，官方稱不會犧牲延遲，以緩解 HBM 容量限制。模型設有 MiniMax ViT 視覺編碼器，混合專家層分為共享與路由專家，文字與視覺 token 分別採用 token-choice 及 block-wise expert-choice 路由。</p><img src="https://www.newmobilelife.com/wp-content/uploads/2026/12/m4-architecture.png" alt="MiniMax-M4 架構圖，稀疏注意力與混合專家層"><p>效能方面，官方稱 M4 在 Ascend 950DT 加速器上的吞吐量與延遲，優於多個在 NVIDIA GB300 運行、規模較小的開源模型。官方圖表標註，在每名用户每秒 100 token 的條件下，M4 每晶片吞吐量達每秒 1,589 token。</p><h3>30 項基準贏 27 項</h3><p>訓練先以多集群並行訓練 28 個領域專屬強化學習專家，再透過多教師同策略蒸餾（MOPD）將能力整合至單一模型。官方稱，M4 在 30 項基準中有 27 項取得所比較開源模型最高分，涉及自主編程的 11 項測試則領先 10 項。</p><p>在最高推理力度下，FrontierCode-AA 2.0 得 33.0 分，較第二佳開源模型高 4.8 分；SWE-Marathon v1.2 得 44.0 分，高 4.8 分；ProgramBench 得 40.0 分，高 8.5 分。OSWorld v2.1 得 80.0 分，較 Claude Opus 5.5 低 1.8 分。模型另支援由 low 至 max 五級推理力度。</p><h3>官方自認的短板</h3><p>MiniMax 指出，模型在編程方面與前沿閉源模型仍有差距，推理力度分配和代理執行可靠度有待改善，實際電腦操作亦未必比人手快。3D 及影片生成的擬真度和物理保真度不足，科學能力仍處早期。權重、授權、售價及上架時間仍待官方公佈。</p>
+<p><a href="https://www.newmobilelife.com/2026/12/04/minimax-m4-open-weights/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
