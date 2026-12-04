@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Microsoft 發佈語音識別模型 MAI Transcribe 2.5，覆蓋 65 種語言</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Microsoft 發佈語音識別模型 MAI Transcribe 2.5，覆蓋 65 種語言</h1>
+<div class="notice">內容機器翻譯自第三方媒體（Microsoft AI：官方博客），僅供參考，以原文為準。</div><p><img src="https://microsoft.ai/wp-content/uploads/2026/12/Transcribe_2.5_Header_2.jpg" alt=""></p><h3>正文</h3><h3>
+    MAI Transcribe 2.5：語音識別的新前沿
+  </h3><p>
+    2026年12月3日
+          ·模型
+          </p><p><img src="https://microsoft.ai/wp-content/uploads/2026/12/Frame_2147265679.jpg" alt="Abstract graphic with a blue and beige color gradient featuring vertical lines and soft, wavy, mountain-like peaks."></p><p>今天，我們發佈 MAI Transcribe 2.5。它在各個維度上都超越了 MAI Transcribe 2——後者本就是目前最強的語音識別模型之一。它速度更快，轉寫和説話人分離都更準確，支持多達 <b>10,000 個關鍵詞</b>，覆蓋 65 種語言，而價格僅為 <b>每小時音頻 0.10 美元</b>。 </p><p>它是為“每個字都至關重要”的工作而打造的。從行業專有術語，到嘈雜的通話和擁擠的會議，MAI Transcribe 2.5 都能捕捉每一處細節，並且<b>不到 6 秒就能處理一小時音頻</b>。 </p><h3>全面升級</h3><ul><li><b>10,000 詞關鍵詞偏置：</b>MAI Transcribe 2.5 支持的關鍵詞數量是<i>大多數競品的十倍</i>。你可以在一次請求中傳入整份產品目錄、藥品目錄、CRM 聯繫人列表或法律術語表。而那些不常用、容易被聽錯的詞，比如藥名、SKU、股票代碼和街道名，第一次就能被正確拼寫出來。 </li><li><b>更出色的説話人分離：</b>相比上一代模型，它能更準確地追蹤誰説了什麼。這對依賴“分辨每位説話人説了什麼”的下游任務尤其重要，比如會議紀要或醫患問診記錄。 </li><li><b>更高的準確率：</b>在原先支持的 60 種語言上，MAI Transcribe 2.5 的詞錯誤率相比 MAI Transcribe 2 降低了 23%。 </li><li><b>改進的詞級時間戳：</b>每個詞的起止時間標註更準確。 </li><li><b>支持 65 種語言：</b>準確率穩定，並支持自動語言檢測。</li><li><strong>不到 6 秒轉寫一小時音頻：</strong>MAI Transcribe 2.5 在準確率更高的同時，運行速度比競品快數倍。</li></ul><h3>跨語言準確率最高</h3><p>MAI Transcribe 2.5 在覆蓋 64 種語言的 FLEURS 測試中排名第一<a href="https://microsoft.ai/news/mai-transcribe-2-5/#fn-1" target="_blank" rel="noopener noreferrer">1</a>，平均詞錯誤率為 4.5%，領先於 Scribe v3、Gemini 3.5 Transcribe 和 GPT-Transcribe。</p><p>它在 <a href="https://research.withdavid.ai/blog/dai-asr-i18n#leaderboard" target="_blank" rel="noopener noreferrer">David AI</a> 的獨立語音識別排行榜上位列<b>第一</b>。該榜單用 21 種語言的真實、雜亂、無腳本的母語者對話來測試模型。 </p><h3>詞和説話人都要準</h3><p>MAI Transcribe 2.5 在説話人分離上實現了大幅躍升。相比上一代模型，它把詞歸屬到正確説話人的準確率高得多，在複雜會議中把詞級説話人分離錯誤率（WDER）降低了 <b>66%</b>。</p><p>在多項評測中，MAI Transcribe 2.5 始終是區分每位説話人及其話語表現最好的模型之一。</p><p>例如，在 David AI 基準測試中，MAI Transcribe 2.5 的表現如下：</p><ul><li>作為説話人分離錯誤率最低的領先模型之一。</li><li>作為拼接最小排列詞錯誤率（該指標綜合衡量轉寫錯誤和説話人歸屬錯誤）<em>排名第一</em>的模型。</li></ul><p>對於許多應用場景，比如轉錄呼叫中心的通話記錄、播客和會議內容，高質量的説話人分離都至關重要。</p><h3>在最嚴苛的音頻條件下接受測試</h3><p>在乾淨基準上看起來近乎完美的模型，面對嘈雜、帶口音的真實音頻時仍可能力不從心。有時它們還會憑空編造出根本沒人説過的詞。 </p><p><a href="https://arxiv.org/abs/2603.25727" target="_blank" rel="noopener noreferrer">WildASR</a> 就是一個專門用來暴露這些問題的基準。它經過巧妙設計，把各個因素分開測試：環境噪聲、説話人人口特徵與口音，以及語言多樣性。 </p><p>在該數據集的各個示例上，MAI Transcribe 2.5 的<b>錯誤率是所有受測模型中最低的</b>。</p><h3>速度最快的高質量模型</h3><p>MAI Transcribe 2.5 位於 Artificial Analysis 準確率-延遲帕累託前沿上，在提供更高準確率的同時，運行速度比 Scribe v3 快 <strong>7.5 倍</strong>，比 GPT-Transcribe 快 <b>8.7</b><strong> 倍</strong>，比 Gemini 3.5 Transcribe 快 <b>3.7 倍</b>。<a href="https://microsoft.ai/news/mai-transcribe-2-5/#fn-2" target="_blank" rel="noopener noreferrer">2</a></p><p>這樣的速度改變了可能性。 <b>一小時的音頻不到 6 秒就能轉錄完成</b>，於是會議一結束會議記錄就已就緒，通話一結束呼叫中心的分析結果就已生成，視頻和播客一上傳字幕就已配好。 </p><h3>開始使用</h3><p>MAI Transcribe 2.5 現已通過 <a href="https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe?pivots=programming-language-rest" target="_blank" rel="noopener noreferrer">Microsoft Foundry</a>、<a href="http://openrouter.ai/microsoft/mai-transcribe-2.5" target="_blank" rel="noopener noreferrer">OpenRouter</a>、<a href="https://labs.microsoft.ai/?model=mai-transcribe-2-5" target="_blank" rel="noopener noreferrer">Microsoft Labs</a> 和 <a href="https://vercel.com/ai-gateway/models/microsoft/mai-transcribe-2.5" target="_blank" rel="noopener noreferrer">Vercel</a> 提供。</p><p><strong>關於這些結果</strong></p><ol><li>塞爾維亞語被排除在 FLEURS 平均值之外，因為各模型輸出的文字系統不同（西裏爾字母與拉丁字母）。WER 是 FLEURS 測試集上逐示例詞錯誤率的平均值。</li><li>速度對比基於 Artificial Analysis 的速度係數。吞吐量和延遲數據基於內部測量。</li></ol><p><a href="https://microsoft.ai/news/mai-transcribe-2-5/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+<p><a href="https://microsoft.ai/news/mai-transcribe-2-5/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

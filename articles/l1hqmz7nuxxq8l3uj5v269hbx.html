@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apple 發佈 FastFrames 自迴歸視頻擴散模型，實現交互級延遲</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Apple 發佈 FastFrames 自迴歸視頻擴散模型，實現交互級延遲</h1>
+<div class="notice">內容機器翻譯自第三方媒體（Apple Machine Learning Research），僅供參考，以原文為準。</div><p><img src="https://mlr.cdn-apple.com/media/Home_1200x630_48225d82e9.png" alt=""></p><h3>正文</h3><p>作者Gene Chou†**、Guandao Yang、Fujun Luan、Lars Mescheder、Wei Dong、Stephan R. Richter、Vladlen Koltun</p><p>自迴歸視頻擴散模型根據新的觀測和輸入逐幀生成畫面，因此很適合用來打造可交互的視覺體驗。但現有模型的速度往往比流暢交互所需慢上幾個數量級。本文提出 FastFrames，這是一系列快速自迴歸視頻擴散模型，能在不犧牲畫質的前提下實現交互級延遲。我們剖析了當前最先進模型的推理流程，發現一些通常被當作固定實現細節的操作，例如 VAE 解碼和 KV 緩存更新，實際上佔了端到端推理延遲的一半以上。我們質疑這些組件不可或缺的假設，並用輕量方案將其替換。我們的 1.3B 版本在單塊 B200 GPU 上每幀耗時 36 毫秒，即每秒 28 次響應（RPS），生成質量與比它慢近 8 倍的最先進模型相當。我們的 14B 版本在 8 塊 B200 組成的 GPU 節點上每幀耗時 45 毫秒，即 22 RPS，視覺質量和真實感都明顯更好。我們展示了 FastFrames 如何在相機條件控制和物理條件控制的視頻生成等應用中實現實時交互。</p><p>視頻、代碼和模型權重見<a href="https://apple-aiml-research.github.io/ml-fastframes/" target="_blank" rel="noopener noreferrer">此頁面</a>。</p><ul><li><a href="https://huggingface.co/apple/FastFrames-S" target="_blank" rel="noopener noreferrer">FastFrames-S（Hugging Face）</a></li><li><a href="https://huggingface.co/apple/FastFrames-L" target="_blank" rel="noopener noreferrer">FastFrames-L（Hugging Face）</a></li></ul><ul><li>† 康奈爾大學</li><li>** 在 Apple 任職期間完成的工作</li></ul><h3>相關閲讀與更新。</h3><p>歸一化流（NF）是針對連續數據的端到端似然生成模型，近來在圖像生成上取得令人鼓舞的進展，重新受到關注。然而在時空複雜度和計算成本都高得多的視頻生成領域，最先進的系統幾乎清一色依賴擴散模型。本工作重新審視這一設計空間，提出 STARFlow-V，一個……</p><p><a href="https://machinelearning.apple.com/research/starflow-v-video-modeling" target="_blank" rel="noopener noreferrer">閲讀更多</a></p><p>視頻生成領域已取得顯著進展，但仍迫切需要一套清晰、系統的方法，來指導穩健且可擴展的模型開發。本工作呈現了一項全面研究，系統探索模型架構、訓練方案與數據整理策略之間的相互作用，最終形成一種簡單且可擴展的文本-圖像條件視頻生成方法，名為 STIV……</p><p><a href="https://machinelearning.apple.com/research/conditioned-video-generation" target="_blank" rel="noopener noreferrer">閲讀更多</a></p><p><a href="https://machinelearning.apple.com/research/fastframes-video-generation" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+<p><a href="https://machinelearning.apple.com/research/fastframes-video-generation" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

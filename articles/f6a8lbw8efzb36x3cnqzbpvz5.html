@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grok Bot 工程負責人分享倉庫智能體文本審計提示詞</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Grok Bot 工程負責人分享倉庫智能體文本審計提示詞</h1>
+<div class="notice">內容機器翻譯自第三方媒體（Lauren Tan），僅供參考，以原文為準。</div><p><img src="https://aihot.news/og/items/f6a8lbw8efzb36x3cnqzbpvz5.png" alt=""></p><h3>正文</h3><p>這裏有一個你可以試試的提示詞</p><p>審計這個倉庫中所有面向 agent 的非結構化文本（AGENTS.md、skills、cursor 規則、架構/規範 markdown 文檔），儘可能多地將其替換為可執行代碼、類型、lint 和測試。然後用實證證明哪些文本真正值得佔用它的上下文窗口。</p><p>1. 盤點：列出每個文檔、規則和 skill 文件、其字節大小，並將每條主張分類為：</p><ul><li>複述代碼或類型（刪除）</li><li>可機械強制執行（轉換為 linter、編譯器檢查、類型化 API 或測試，然後刪除文字説明）</li><li>不可約減的判斷性決策（候選保留，僅當簡潔時）</li></ul><p>2. 精簡併強制執行：先把可強制執行的規則移入 CI/lint/測試，刪除無用文字，並將根指令縮減到僅保留自動化檢查無法捕獲的內容。</p><p>3. 在保留任何剩餘指令/skill 之前，運行一次盲法消融評估：</p><ul><li>從這個倉庫中挑選 1 到 2 個有代表性的真實任務，配以客觀評分標準和壓力測試。</li><li>在運行前預先註冊一條精簡規則（例如：除非較大文本集的中位數比小文本集高出至少 2 分，否則丟棄較大文本集）。</li><li>在每個條件下，在僅在被測文本上不同的乾淨提交上運行 3 次全新的隔離重複實驗：</li><li>A：完整的當前指令/skill</li><li>B：僅領域指令</li><li>C：僅最小根指令（0 個 skill/額外文檔）</li><li>審計對話記錄以查找泄漏（核實哪些文件實際被打開，而哪些只是存在於系統提示中）。</li><li>僅對盲化後的 diff 和構建產物評分（去除分支名、SHA 和註釋），使用獨立的評判模型 + 自動化探測測試。</li></ul><p>4. 報告評分卡、哪些文檔/skill 從未被打開、額外文本在何處有害或有益，並刪除所有未通過預先註冊精簡規則的內容。將任何反覆出現的失敗模式轉化為測試或 lint，而不是新的文字説明。</p><p><a href="https://aihot.virxact.com/items/f6a8lbw8efzb36x3cnqzbpvz5" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+<p><a href="https://aihot.virxact.com/items/f6a8lbw8efzb36x3cnqzbpvz5" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
