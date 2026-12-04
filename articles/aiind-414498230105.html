@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AWS re:Invent 2026：Agentic AI 帶動通用處理器需求 Kiro AI Agent 極速完成 x86 轉 Arm</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>AWS re:Invent 2026：Agentic AI 帶動通用處理器需求 Kiro AI Agent 極速完成 x86 轉 Arm</h1>
+<div class="notice">內容機器翻譯自第三方媒體（ezone.hk · InfoQ），僅供參考，以原文為準。</div><p><img src="https://resource02.ulifestyle.com.hk/ulcms/content/article/ogimage/2026/12/20261204191730_10ffef26fee00960d6d959066bb4890613b28e84.jpg" alt=""></p><h3>正文</h3><p>當 AI Agent 開始進入企業的研發、運維和安全流程，一個新的問題逐漸浮現：系統運行正常，不代表 Agent 完成了正確的任務；工具調用沒有報錯，也不意味着最終結果符合業務預期。</p><p>傳統可觀測平台主要關注指標、日誌、調用鏈和資源狀態，幫助工程師回答系統是否在線、服務是否穩定、故障發生在哪裏。但對於一個需要理解業務、調用工具並連續執行任務的 Agent 來説，這些信息還不夠。企業還需要知道它是否理解了業務規則、為什麼選擇某個工具、執行過程中發生了什麼，以及最終結果是否可信。</p><p>這意味着，可觀測平台正在面對一次角色變化：從觀察系統運行狀態，逐步延伸到理解業務上下文、分析 Agent 行為，併為任務質量和執行安全提供依據。</p><p>12 月 2 日，觀測雲首屆「觀測未來大會」上，觀測雲 CEO 蔣爍淼集中展示了這一方向的產品佈局，亞馬遜雲科技、吉利汽車、美宜佳、vivo、深信服、合思等企業代表到場交流。長達三個多小時的發佈會，從 DataKit 2.0、Beacon、FlowPort，到 QueryHub、Unify Catalog、LogBamboo，再到 Obsy AI、OWL、Agent Teams 和 AI 安全運營中心，此次觀測雲的產品更新覆蓋了數據採集、管理、分析和智能執行等多個環節。此外，觀測雲還推出了一款可獨立部署的 Team Agent 產品 Beakro。</p><p>這些更新背後，真正值得關注的並非產品全家桶成員的暴增，而是觀測雲正在思考如何解決一個更棘手的問題： 當 Agent 開始參與企業工作，如何讓它獲得足夠準確的數據和上下文，並對自己的判斷和行動負責？</p><p>對於可觀測平台而言，數據採集始終是基礎能力。沒有完整、準確的數據，後續的分析和判斷就無從談起。</p><p>觀測雲目前支持超過 800 種數據集成。蔣爍淼在大會上介紹，核心採集模塊 DataKit 在過去一年進行了 217 次迭代，從 1.0 升級至 2.0，數據處理能力得到提升，同時降低了 CPU 和內存資源佔用。</p><p>圍繞 DataKit，觀測雲此次還推出了幾項新的採集能力。</p><p>Beacon 是基於 OpenTelemetry 的發行版探針，在鏈路追蹤之外整合了 Profiling 性能分析、錯誤聚合追蹤和運行時安全能力。啓用相關能力後，探針還可以採集 API 調用中的安全風險線索及 SBOM 信息。</p><p>FlowPort 則將數據採集進一步擴展為獨立的數據管道。它能夠從不同數據源採集信息，通過 Pipeline 完成處理和編排，再將數據分發到觀測雲或其他目標平台。數據源和目標端不必綁定觀測雲，這使其可以服務於更廣泛的數據流轉場景。</p><p>針對製造業，觀測雲還推出工業版 DataKit——IndustryKit，支持 SNMP、MQTT、OPC、Modbus 和西門子 S7 等工業協議，將傳統 IT 監控之外的工業設備和工業軟件納入數據採集範圍。</p><p>另一個值得關注的變化，是 觀測範圍開始向數據處理鏈路延伸 。基於 OpenLineage 協議，觀測雲的數據可觀測能力可以追蹤數據表、Flink Job 等對象之間的流轉關係，並將數據血緣與底層基礎設施的指標、日誌關聯起來。當下遊數據出現缺失或異常時，工程師可以進一步排查上游計算任務、消息隊列和基礎設施的運行狀態。</p><p>這幾項更新放在一起看，觀測範圍已經從主機、容器和應用服務延伸到了工業設備和數據處理鏈路。</p><p>不過，數據採得更多並不意味着問題就能看得更清楚。對於 Agent 來説，真正重要的下一步，是理解不同數據之間的關係。</p><p>從數據孤島到業務上下文：讓 Agent 知道數據意味着什麼</p><p>企業通常同時擁有兩類重要數據：一類是記錄交易、訂單、商品和客户行為的業務數據，另一類是記錄系統運行狀態的指標、日誌和調用鏈。</p><p>過去，這些數據往往分佈在不同平台。工程師需要在業務系統和監控工具之間反覆切換，才能還原一次故障的完整過程。Agent 雖然能夠加快查詢和分析速度，卻不會天然理解企業內部的數據結構和業務規則。</p><p>觀測雲此次推出的 QueryHub 和 Unify Catalog，正是圍繞數據連接與業務建模展開。</p><p>QueryHub 可以連接企業內部的業務數據庫和數倉，使業務數據與觀測雲中的指標、日誌、Trace 等信息共同參與查詢和分析。為避免業務數據庫直接暴露，觀測雲通過部署在企業內網的 Data Agent 轉發查詢請求，使用加密傳輸和動態憑據完成數據訪問。</p><p>Unify Catalog 則進一步將技術設施和業務對象組織成實體及關係。企業既可以將主機、容器、Kubernetes 集群定義為技術實體，也可以自行定義門店、商品、訂單等業務實體，並把相關數據關聯起來。</p><p>它的價值不只是提供一張可視化拓撲圖。對於 Agent 而言，這些實體關係相當於一份業務上下文：當某條日誌出現異常時，Agent 可以進一步知道它對應哪個應用、哪個門店，以及可能影響哪些業務環節。</p><p>美宜佳的實踐提供了一個很直觀的例子。美宜佳擁有超過 4 萬家門店，每月接待顧客超過 2.5 億人次。對於這樣規模的零售網絡，一次技術故障可能同時影響門店網絡、POS 設備、訂單服務和支付流程。單看某個接口是否報錯，很難判斷故障究竟影響了多少門店和消費者。</p><p>美宜佳 CTO 吳鴻欽在分享中介紹，企業將門店、區域、商品、訂單、庫存等業務對象與技術數據建立關聯。當出現異常時，AI 可以結合門店、訂單和設備信息，分析問題涉及單店還是整個區域，並提供帶有證據鏈的根因候選和業務影響範圍。</p><h3>各方報道</h3><ul><li><a href="https://ezone.hk/article/20122281/aws-re-invent-2026-agentic-ai-%E5%B8%B6%E5%8B%95%E9%80%9A%E7%94%A8%E8%99%95%E7%90%86%E5%99%A8%E9%9C%80%E6%B1%82" target="_blank" rel="noopener noreferrer">ezone.hk</a>：AWS re:Invent 2026：Agentic AI 帶動通用處理器需求 Kiro AI Agent 極速完成 x86 轉 Arm</li><li><a href="https://www.infoq.cn/video/iiYfFUQGbbC5XI5LEa2x?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：re:Invent 2026 世界開發者説 EP 03 | 海外技術專家看中國 AI：他們關注什麼，又有哪些疑問？</li></ul>
+<p><a href="https://ezone.hk/article/20122281/aws-re-invent-2026-agentic-ai-%E5%B8%B6%E5%8B%95%E9%80%9A%E7%94%A8%E8%99%95%E7%90%86%E5%99%A8%E9%9C%80%E6%B1%82" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
