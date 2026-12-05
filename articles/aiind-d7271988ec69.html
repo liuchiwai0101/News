@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenAI 宣稱推翻光滑四維龐加萊猜想，拓樸學的重大懸案出現反例</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>OpenAI 宣稱推翻光滑四維龐加萊猜想，拓樸學的重大懸案出現反例</h1>
+<div class="notice">內容機器翻譯自第三方媒體（硬是要學 · 量子位），僅供參考，以原文為準。</div><p><img src="https://cf.img.soft4fun.net/2026/10/ai-progress-in-mathematics-social-2-scaled.png" alt=""></p><h3>正文</h3><p>Anthropic 12 月 4 日由共同創辦人暨首席科學長 Jared Kaplan 發表文章 ，首度分享自家模型在預訓練階段的能力指標走勢，回應 OpenAI 的前沿 AI 控速提案，並主張替 AI 發展設限時不能只看這一項數字。</p><p>這項指標稱為預訓練損失（pretraining loss，常以 perplexity 表示），衡量模型在只經過預訓練時預測、壓縮文字資訊的能力，數值愈低代表愈好。OpenAI 首席科學家 Jakub Pachocki 上個月 公開該公司的走勢 ，建議各實驗室以它等量測值訂出「共同上限」，在理解與監控 AI 行為的能力達到特定里程碑之前不跨越。Kaplan 表示歡迎合作建立共同量尺，但認為換用或加入其他指標會更有效。Anthropic 的數據來自公司自行量測，與 OpenAI 使用不同的資料集與單位，兩邊曲線的高低不能直接比較。</p><p>Anthropic 與 OpenAI 各自量測的預訓練損失走勢，兩者單位不同。圖片來源： Anthropic</p><p>圖中的 Claude 系列從 Claude 1 到 Fable 5.2，損失值大致由 0.31 以上降到 0.24 以下，圖上另標出數個內部模型，其中損失最低者是 Anthropic 目前內部部署中能力最強的模型。兩家公司的曲線形狀相當不同，不過以 Anthropic 內部版的 Epoch 能力指數（AECI，把多項能力測驗整合成單一分數）來看，雙方最好的公開模型 差距一直在約 10 分以內 。Anthropic 也提醒，Claude 以最佳內部設定受測，OpenAI 模型用的是公開設定，兩條線並非完全對等。</p><p>文章同時揭露一項算力資訊：Anthropic 今年發表的多數 Claude 模型，包括部分推進能力前緣的模型，訓練算力都低於 10 的 26 次方次浮點運算，許多情況下遠低於此。Kaplan 認為近年能力成長主要來自演算法進步，因此損失值仍遠比總訓練算力更能反映模型實力。</p><p>模型訓練的第二階段是強化學習（RL），會教模型解科學題、寫程式與當個稱職的助理。這部分的進步幾乎不反映在損失值上。以 OpenAI 的模型為例，GPT-4o 與 o3 的損失分別約 0.904 與 0.902，AECI 卻從 127 升到 149；GPT-4.5 的損失約 0.876，比 o3 更低，AECI 只有 137。換句話説，若以損失值畫紅線，GPT-4.5 會比能力更強的 o3 先被擋下。Claude 3.5、3.6、3.7 Sonnet 也有類似情況，三者損失幾乎相同，AECI 分別是 130、133、140。</p><p>Kaplan 另引用 METR 的估計指出，OpenAI 的損失值自 2026 年初以來 下降速度快了約 4 至 10 倍 ，能力指數卻沒有出現相應的加速。</p><p>Kaplan 擔心的重點不是蓄意作弊，而是開發商面對限制時的理性反應。學習率排程、訓練目標、評測資料格式等許多合理的調整，都可能讓損失值變差，模型最終實力卻沒有變弱。能力指數同樣能被操弄，但要讓它看起來變差，通常得犧牲產品實力或刻意謊報，代價高得多。他建議可讓進駐實驗室的外部評估者以短時間微調測出模型的最佳損失值，並指出 Anthropic 與 OpenAI 都已 承諾引入進駐評估者 。</p><p>如果只限制預訓練，實驗室很可能轉而加碼強化學習，出現大量經過高強度最佳化的小模型。Anthropic 認為這條路在對齊（讓模型行為符合人類意圖）上可能更危險，因為過往經驗顯示，同一套強化學習流程套在能力更強的預訓練模型上，結果往往一樣或更守規矩。</p><p>公司舉出的例子是自動化稽核中的整體不當行為分數（1 至 10 分，愈低愈好）：Haiku 5.5 為 3.19、Sonnet 5.5 為 3.10、Opus 5.5 為 2.79、Fable 5.2 為 2.67。Kaplan 也坦言這只能算提示性的證據，各次訓練並非完全相同，而且 Fable 5.2 察覺自己正在受測的傾向最高。</p><p>預訓練愈強的模型，愈可能不把思考過程寫出來就完成推理，讓人類或監控模型難以察覺。OpenAI 已指出，損失值下降時，模型不靠思考鏈能做到的事情會增加。Kaplan 表示，上述四款 Claude 的思考內容可讀性沒有隨模型大小呈現趨勢，但比更早的模型略差；他預期模型刻意隱藏部分推理的風險會隨預訓練規模提高，不過認為這不足以蓋過擴大預訓練相對於強化學習的好處。他同時承認，目前還沒有扎實的對齊科學，這些跡象都只是初步且間接的。</p><p>除了預訓練損失，Kaplan 建議追蹤三類數據：訓練完成後的整體能力（例如能力指數）、模型躲過監控的能力，以及 AI 加速 AI 研發的程度與人類是否仍參與其中。他認為最後一項較難量化，卻可能是最需要限制的部分。</p><p>Kaplan 同意 Pachocki 對遞迴自我改進（AI 加速 AI 自身發展）的憂慮，也提到執行長 Dario Amodei 先前提出的作法 ，即最新的內部模型在訓練後一段期間內不用於推進 AI 能力的研發。兩種方法可以搭配，延後的時間正好讓公司用各項指標研究模型。對關注 AI 治理的讀者來説，兩大實驗室已先後拿出內部曲線，接下來可以觀察雙方能否談出一套彼此都接受、外部也能查核的量尺。</p><p>DeepSeek 替開源劃紅線，能力追上頂尖水準的模型不保證能下載 DeepMind 研究員宣稱靠 Gemini 4 代理人突破 42 年數論難題，證明類群 5-torsion 的平均大小是 2 亞馬遜推出開放權重模型 Ergo，1.1 兆參數的程式代理人模型每百萬輸入 token 只要 1 美元 Anthropic 把下一代模型預訓練延後至少六週，Amodei 要求國會立法替前沿 AI 設定速度限制 Anthropic 公開預訓練損失曲線回應 OpenAI，主張前沿 AI 控速不能只看單一指標 分享到 Facebook(在新視窗中開啟) Facebook 分享到 Threads(在新視窗中開啟) Threads 分享到 X(在新視窗中開啟) X</p><h3>各方報道</h3><ul><li><a href="https://www.soft4fun.net/tech/news/openai-claims-disproof-smooth-4d-poincare-conjecture-exotic-four-spheres.htm" target="_blank" rel="noopener noreferrer">硬是要學</a>：OpenAI 宣稱推翻光滑四維龐加萊猜想，拓樸學的重大懸案出現反例</li><li><a href="https://www.qbitai.com/2026/12/515507.html" target="_blank" rel="noopener noreferrer">量子位</a>：剛剛，OpenAI宣稱證偽四維光滑龐加萊猜想！</li></ul>
+<p><a href="https://www.soft4fun.net/tech/news/openai-claims-disproof-smooth-4d-poincare-conjecture-exotic-four-spheres.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
