@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anthropic 員工講解 Claude Code prompt hook 的配置與用法</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Anthropic 員工講解 Claude Code prompt hook 的配置與用法</h1>
+<div class="notice">內容機器翻譯自第三方媒體（Ado Kukic），僅供參考，以原文為準。</div><p><img src="https://aihot.news/og/items/lthd6hlvvmt4m5lwj248kgdrk.png" alt=""></p><h3>正文</h3><p>當規則是機械性的時候，命令鈎子很好用。“這條命令是否觸及生產數據？”就不是機械性規則。提示鈎子會把鈎子輸入加上你的句子發送給一個 Claude 模型（默認是後台的小模型），並返回 { ok, reason }。</p><p>在 PreToolUse 上，添加 continueOnBlock: true，這樣 reason 會作為工具錯誤返回給 Claude，讓它進行調整，而不是結束本輪。在 Stop 上，ok: false 會讓 reason 成為 Claude 的下一條指令，從而讓它繼續工作。</p><p>我的用法：</p><ul><li>在 Bash 上使用 PreToolUse：“阻止任何刪除或重寫共享數據的操作”</li><li>Stop：“Claude 在最後一次編輯後運行測試了嗎？”</li></ul><p><a href="https://aihot.virxact.com/items/lthd6hlvvmt4m5lwj248kgdrk" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+<p><a href="https://aihot.virxact.com/items/lthd6hlvvmt4m5lwj248kgdrk" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
