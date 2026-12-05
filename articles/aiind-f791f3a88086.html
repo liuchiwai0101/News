@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>數產署釐清AI語音資料集爭議，示範語料未用於模型訓練，修正授權資訊後改採CC0重新釋出</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>數產署釐清AI語音資料集爭議，示範語料未用於模型訓練，修正授權資訊後改採CC0重新釋出</h1>
+<div class="notice">內容機器翻譯自第三方媒體（iThome），僅供參考，以原文為準。</div><p><img src="https://www.ithome.com.tw/sites/default/files/field/image/jie_tu_2026-12-05_wan_shang_7.03.29.png" alt=""></p><h3>正文</h3><p>針對台灣語音辨識專案Taiwan Tongues ASR CE的開源語音資料集爭議，數發部數位產業署於12月4日晚間10時發布 最新説明 ，證實專案公開的國語、台語及英語資料集取自國際開放語料庫Mozilla Common Voice 22.0，但這些資料集為提供開發者測試用的示範語料，並未用於專案的語音辨識模型訓練。至於外界質疑國語資料集混入zh-CN音檔，數產署解釋，是基於語音辨識需要口音多元性的考量而保留。</p><p>數產署在 4日公告中表示 ，正進行示範語料的查核及原始資料來源標示，並交由外部開源專家檢視，完成修正後將重新公開。同時，數產署也已著手研擬政府開源專案治理機制，並邀請開源社群專家參與。</p><p>隔日，12月5日晚上20:30，數產署 再次公告 ，已經完成資料來源標註、處理方式及授權資訊之補充，也移除了資料集中的zh-CN音檔，重新於 Hugging Face 平台上公開，並將這批語料，連同自行合成的客語語音資料，都統一以 CC0-1.0（公眾領域貢獻宣告）釋出。</p><p>iThome昨天的報導 ，數產署推動的Taiwan Tongues ASR CE專案，近日遭網友質疑，發布於Hugging Face的台灣中文語音資料集使用Mozilla Common Voice既有語料，卻未清楚標示資料來源，且資料集中出現zh-CN語系的音檔，原本採用CC0授權的語料，也引發重新發布後適用TRAIL授權的疑義。受到質疑的資料集隨後已暫停公開，數產署昨天先後發布説明，並於昨天晚間進一步釐清專案目的、語料來源及後續處理方式。</p><p>數產署證實3種語言的示範語料取自Common Voice，客語則採用自行合成的語音資料</p><p>根據數產署的説明，Taiwan Tongues ASR CE專案的主要任務，是開發及訓練支援國語、台語、客語及英語的語音轉文字模型，並將模型開源供各界加值應用。專案工作涵蓋模型訓練、建立可供業者使用的技術流程、製作示範資料格式，以及推廣開源成果。</p><p>至於發布於Hugging Face的語音資料集，數產署指出，這些資料集的用途是讓手邊尚未取得語料的開發者，可以先行試跑模型訓練及測試流程，也能參考示範資料的格式，準備自己的語料。</p><p>數產署證實，4種語言的示範資料集中，除了客語是由專案自行訓練的語音合成（Text-to-Speech，TTS）資料，國語、台語及英語語料均取自Mozilla Common Voice 22.0，再整理成適用於專案模型的資料格式。但數產署強調，這些示範語料並未用於專案模型訓練，而是供開發者測試及參考。</p><p>至於國語資料集中為何出現zh-CN音檔？數產署也解釋，由於Mozilla Common Voice的語料來自全球志工貢獻，因此也包含zh-CN音檔，專案基於語音辨識需要口音多元性的考量，選擇保留這些音檔。</p><p>在開源語料的來源標示方面，Mozilla Common Voice採用 CC0 1.0公眾領域貢獻宣告 釋出語料，並未強制要求使用者標示資料來源。數產署引述CC Taiwan計畫主持人林誠夏顧問的説法指出，雖然CC0並未強制要求標示來源，但Mozilla Common Voice專案核心參與者也曾公開表示，在發布方式許可的情況下，歡迎資料利用者主動標示來源或對專案表達感謝。</p><p>數產署也採納林誠夏的建議，正補充妥善的資料來源標示。</p><p>示範語料修正後改採CC0授權重新釋出，數產署著手研擬政府開源治理機制</p><p>對於此次事件鬧出的風波，數產署也提出3項後續處理措施。首先，針對此次涉及爭議的示範語料，正進行資料查核、補充原始資料來源標示，並送交外部開源專家檢視，完成修正及標示後，將儘速重新在Hugging Face公開，但尚未公佈確切的重新上架時間。</p><p>其次，數產署已著手研擬政府開源專案治理機制，並邀請開源社群專家共同參與。昨天（12/4）已有開源社群、非營利組織及多位開源領域專家參與討論，數產署將持續向外部專家請益，完善政府開源專案治理機制。</p><p>此外，Taiwan Tongues ASR CE專案團隊已協同財團法人開源基金會，與Mozilla台灣社群Common Voice計畫的核心貢獻者交流，雙方對後續合作形成初步意向，未來期盼透過基金會投入資源，共同推動台灣在地語音資料的蒐集及開放共享。</p><p>數產署的説明主要釐清了示範語料的來源、用途，以及保留zh-CN音檔的原因，另外，在 Taiwan Tongues ASR CE專案也更新授權説明 ，區分出兩種授權，專案程式碼與模型依 TRAIL–Taiwan Responsible AI License v0.1 釋出，而隨同公開的示範語料，包括國語、英語、台語，以及專案自行合成的客語語料，都改用 CC0-1.0授權釋出。</p><p>數產署強調公開的示範語料並未用於專案模型訓練，但實際用於4種語言語音辨識模型訓練的語料來源、規模及組成為何，在其最新的説明沒有揭露。</p><p>除了示範語料重新上架，數產署承諾研擬的政府開源專案治理機制，後續是否會涵蓋政府AI模型訓練資料的來源揭露、授權管理及委外開源成果的驗收，也值得持續關注。</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com.tw/news/181049" target="_blank" rel="noopener noreferrer">iThome</a>：數產署釐清AI語音資料集爭議，示範語料未用於模型訓練，修正授權資訊後改採CC0重新釋出</li></ul>
+<p><a href="https://www.ithome.com.tw/news/181049" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
