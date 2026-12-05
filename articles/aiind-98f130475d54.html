@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>再吹安全就不禮貌了：連Rust都沒兜住，大廠搶賣AI修復生意</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>再吹安全就不禮貌了：連Rust都沒兜住，大廠搶賣AI修復生意</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/68/af/6855765deabb64e0a9844d42d929f1af.png" alt=""></p><h3>正文</h3><p>一段沒有使用任何 unsafe 關鍵字的 Rust 代碼，竟然繞過了編譯器檢查，運行時訪問了已經釋放的內存。</p><p>按照 Rust 的設計，這種情況本不應該發生。它之所以能夠通過編譯，是因為編譯器自身的借用檢查邏輯出現了漏洞。</p><p>讓人意外的是，這個 Bug 已經潛伏了 7 年，直到 Claude 幫助研究人員發現，才被提交給 Rust 社區。</p><p>不僅在 Rust 編譯器中發現了數十個類型安全問題，Anthropic 在 12 月 2 日公佈的研究中還在 Linux 的 eBPF 驗證器中發現了 100 多個健全性缺陷，並在 macOS 和開源芯片安全項目 Caliptra 中找到了此前未公開的安全漏洞。</p><p>Rust 只是一個開始，一場新的軟件安全競爭正在展開。</p><p>過去，一些軟件廠商喜歡把安全作為產品賣點，Rust 甚至將內存安全作為語言的重要優勢。但當 AI 開始批量挖出那些長期潛伏、經過多年維護和審查仍未被發現的問題，軟件的安全承諾就需要重新審視了。</p><p>Rust 一直以安全著稱。通過所有權、借用和生命週期機制，Rust 能夠在編譯階段阻止安全 Rust 代碼中大量常見的內存安全問題，而不需要依賴垃圾回收機制。</p><p>但這套機制有一個前提：編譯器必須正確執行這些規則。Claude 發現的 Bug 就出在這裏。</p><p>Anthropic 展示的代碼只有幾行。程序創建了一個包含堆內存對象的二維數組，隨後在計算數組索引的過程中，將數組中的對象轉移給另一個變量，並通過 drop 釋放其佔用的內存。</p><p>按照 Rust 的所有權規則，數組內部的對象被移動到 row 後，原來的位置就不再擁有有效值。隨後 drop(row) 釋放了 Box 及其指向的堆內存。但借用檢查器沒有正確識別數組的動態索引（Index）與常量索引（ConstantIndex）可能指向同一位置，仍然允許程序通過原來的數組位置創建引用。最終，程序解引用了一個已經失效的 Box ，觸發釋放後使用問題。</p><p>這類問題被稱為健全性缺陷，意味着編譯器接受了本應違反語言安全規則的程序。</p><p>2026 年 8 月 4 日，Rust 開發者在官方 GitHub 倉庫提交了編號為 #160525 的 Issue。隨後，社區通過二分定位追溯歷史版本，發現這一問題在默認配置下從 2019 年 4 月 23 日 Nightly 版本開始出現。此前一天的版本仍會拒絕這段代碼。不過，Issue 評論還指出，如果在 4 月 22 日版本中啓用 -Zborrowck=migrate 參數，也能夠復現相同問題。</p><p>8 月 5 日，當開發者詢問問題是如何被發現時，Anthropic 研究人員 Nicholas Carlini 透露，自己正在測試一套尋找程序健全性問題的大模型智能體框架，並把發現的 Bug 交給熟悉 Rust 的開發者核實後提交。</p><p>Carlini 甚至坦言，自己並不熟悉 Rust，還有一批候選問題需要進一步驗證，避免向社區提交大量低質量報告。</p><p>這件事的反差在於：一個不熟悉 Rust 的研究人員，藉助 AI 找到了 Rust 編譯器中長期存在的缺陷，最終還需要 Rust 社區的專業開發者幫助確認和修復。</p><p>Anthropic 表示，Claude 已經發現數十個 Rust 類型安全問題，其中一些得到修復，另一些仍在處理。這並不意味着 Rust 整體失去安全性，但它確實提醒開發者：再嚴格的語言安全機制，也無法保證實現它的編譯器永遠沒有 Bug。</p><p>事實上，Rust 社區對 AI 參與代碼安全審查並不陌生。</p><p>今年 4 月，Rust Foundation 曾獲得 Claude Mythos 的使用權限，並將其用於 Rust 標準庫的安全審查。到了 8 月，Rust 項目進一步為大語言模型參與代碼貢獻制定了規則。相關政策由 Rust 項目中的 5 個團隊採用，適用於`rust-lang/rust`等指定代碼倉庫，並不代表整個 Rust 生態對 AI 的統一立場。</p><p>政策制定者明確承認，社區內部對 AI 使用方式沒有達成統一共識。一部分開發者認為大模型有助於學習、分析和發現問題，另一部分人則擔心它對社區協作、環境和代碼維護帶來的負面影響。</p><p>這份政策劃定了比較明確的邊界：開發者可以使用大模型回答問題、分析代碼、檢查問題和輔助審查，但不能讓模型替代人的判斷。利用大模型發現 Bug 是允許的，但必須由使用者親自驗證，並披露 AI 參與情況。</p><p>對於 AI 生成的代碼，Rust 項目設置了更嚴格的門檻。相關 PR 必須事先獲得人工審查安排，並滿足質量、測試和披露要求。涉及編譯器健全性的關鍵代碼原則上不能交給大模型直接生成，即使是具備領域經驗的項目成員，也受到嚴格限制。與此同時，AI 代碼審查只能提供輔助意見，不能替代人工審查和作者自審。</p><p>Rust 官方編譯器開發指南還特別提醒，大模型容易產生誤報，也可能過度關注瑣碎問題；如果已有更可靠的工具，例如 Lint 工具或格式化工具，應該優先使用或結合使用。</p><p>11 月 11 日，微軟 FORGE Lab 公佈了 AI 掃描 Linux 內核的成果。研究人員使用多模型智能體系統 MDASH，對 Linux 網絡、文件系統和安全模塊等部分子系統進行掃描。僅僅兩週，系統就生成了 26,502 條原始問題線索。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/voNoklSOkqSvGuFmYDQq?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：再吹安全就不禮貌了：連Rust都沒兜住，大廠搶賣AI修復生意</li></ul>
+<p><a href="https://www.infoq.cn/article/voNoklSOkqSvGuFmYDQq?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
