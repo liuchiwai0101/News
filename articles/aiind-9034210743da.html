@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>電商廣告模型的生成式演進與後訓練實踐｜AICon北京</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>電商廣告模型的生成式演進與後訓練實踐｜AICon北京</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/18/d1/1803a9532f3e3b5137d1df50624487d1.png" alt=""></p><h3>正文</h3><p>12 月 18 日-19 日， 2026 年 AICon 人工智能開發與應用大會 · 北京站 將在北京新雲南皇冠假日酒店舉辦。本屆大會以「探索 AI 應用邊界」為主題，設置 13 大技術專題，全日程共計近 60 場演講，覆蓋大模型後訓練、推理優化、Agent 工程、知識工程、智能體評測與安全、自進化系統、AI 軟件交付、原生架構及組織變革等核心方向。來自阿里巴巴、騰訊、螞蟻集團、快手、京東、淘天、微軟、華為、火山引擎、榮耀、攜程、貨拉拉、商湯、網易、科大訊飛、飛豬，以及清華大學、北京大學等高校與科研機構等一線技術專家，將系統分享 AI 在真實生產環境中的系統規模、任務效果、人工介入、運行成本、失敗經驗與架構取捨。</p><p>京東零售高級算法專家劉聰聰已確認出席 “ Post-Training Engineering｜數據、獎勵與模型能力塑造 ” 專題，並發表題為 《 電商廣告模型的生成式演進與後訓練實踐 》 的主題分享。電商廣告模型在規模化過程中面臨反饋噪聲大、顯式偏好難構造、長短期興趣建模複雜，以及語義共享不足、長期價值難對齊等問題。</p><p>劉聰聰的演講，以電商廣告為背景，沿判別式增強與端到端生成式兩條路徑，介紹模型能力如何藉助後訓練逐步演進。判別式側，通過偏好優化引入線上經驗作為動態參考、用雙學習器內部共演化替代外部獎勵，並以擴散建模融合長短期興趣、以生成式上下文理解增強排序表示，兼顧模型效果、值準與推理延遲。生成式側，圍繞自迴歸商品生成的後訓練價值對齊，處理低信噪比反饋下的策略漂移與 Reward Hacking。多項工作在超百億規模工業數據和多天線上 A/B 中取得點擊率、eCPM 等指標的穩定正向。演講同時討論後訓練方法按反饋可信度的選型邏輯，以及模型與系統的職責邊界。</p><p>劉聰聰，京東零售高級算法專家，浙江大學本科、香港科技大學博士。2021 年加入京東，從事廣告智能決策與生成式演進相關工作，覆蓋搜索、推薦等場景，持續推進判別式排序、生成式召回及後訓練價值對齊。實踐圍繞大規模廣告模型的訓練目標優化、偏好與獎勵信號構建、興趣與上下文建模、語義編碼及反饋驅動的策略更新展開，關注模型效果、值準、推理延遲與線上穩定性之間的協同。相關工作發表於 ICLR、WWW、KDD、SIGIR、AAAI、ICDE 等國際會議，並擔任多個國際會議審稿人。擅長結合業務約束開展算法設計、工程落地與在線實驗驗證。</p><p>電商廣告決策鏈路與規模化後暴露的模型能力瓶頸</p><p>判別式增強與端到端生成式兩條並行路徑，及其相互吸收關係</p><p>訓練目標優化：以線上已部署模型經驗作為動態偏好參考；用獨立輸出層解耦概率估計與偏好優化，守住 pCTR 值準</p><p>自進化優化：雙學習器共演化產生內部偏好信號，去除外部獎勵依賴</p><p>表示能力增強：條件擴散融合長短期興趣；生成式上下文理解統一靜態、動態、個性化與群體級上下文，排序頭仍輸出點式概率</p><p>自迴歸商品生成的後訓練階段問題：低信噪比反饋、策略分佈漂移、Reward Hacking</p><p>後訓練方法選型：按監督、偏好、獎勵信號的可信度與前提條件選擇，可信 Evaluator 是首要門檻之一</p><p>踩坑覆盤：多目標權衡、實驗反饋泄漏導致對照組被動變強、評估污染導致小流量增益被低估</p><p>判斷存量決策系統適合從訓練目標、表示能力還是決策接口切入演進，理解判別式增強與端到端生成式的分界和相互吸收關係</p><p>掌握在提升模型效果時兼顧 pCTR 值準、在線延遲和更新管線維護成本的具體機制與設計取捨</p><p>獲得一套按監督、偏好、獎勵信號條件選擇後訓練方法的框架，並能識別多目標權衡、離在線不一致、實驗反饋泄漏與評估污染等實踐風險</p><p>以桌遊生成、數值模擬和交互敍事三個具體場景，展示多 Agent 如何將開放式設計需求逐步轉化為可檢查的設計產物和可執行原型。分享將深入知識引導的機制採樣、模擬器校驗、敍事狀態可達性分析等技術細節，並結合設計者檢查修改、修復問題和試玩反饋的過程，以及方案評估與用户研究，説明各項技術選擇解決了什麼問題、效果如何、邊界在哪裏</p><p>除此之外，本次大會還策劃了 Post-Training Engineering｜數據、獎勵與模型能力塑造 、 大模型推理與算力調度實踐 、 Knowledge Engineering｜讓 Agent 理解企業 、 Multi-Agent Systems 、 智能體評測與生產可靠性探索 、 Agent Security｜身份、權限與行動安全 、 AgentOps｜企業 Agent 全生命週期管理 、 Self-Evolving Agents｜從經驗學習到可控進化 、 Agentic Software Engineering｜從代碼生成到軟件交付 、 Personal Agent 、 AI 原生架構的演進與治理 、 AI 時代的組織重構 、 AI × Industries ｜產業智能化 等 13 個專題論壇，屆時將有來自不同行業、不同領域、不同企業的資深專家在現場帶來前沿技術洞察和一線實踐經驗。</p><p>2026 InfoQ 技術大會 PPT 合集，阿里、字節、騰訊、華為、百度等大廠一線實踐，228 份實戰精華，限時領取。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/KbBK5m4pi2umEDcbMzOm?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：電商廣告模型的生成式演進與後訓練實踐｜AICon北京</li></ul>
+<p><a href="https://www.infoq.cn/article/KbBK5m4pi2umEDcbMzOm?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
