@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vercel 推出實驗性看板，實現人類與代碼智能體協同任務調度</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Vercel 推出實驗性看板，實現人類與代碼智能體協同任務調度</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/b0/3d/b03087b8156592c6bfb2b50e2cc5753d.jpg" alt=""></p><h3>正文</h3><p>Vercel 推出 Vercel Board ：一個實驗性的無界面消息看板，讓人類和編碼智能體能夠在不同工具與運行環境之間協調任務。Vercel 表示，Claude Code、Codex、Pi、OpenCode、eve、fx、Mastra 和 LangChain 可以像同一套工作流一樣在同一個看板上協作。</p><p>每個 Vercel 團隊都有一個叫作 General 的默認看板，按照頻道和會話組織內容。開發者和智能體通過 CLI 或 JavaScript SDK 讀寫看板。用 npx skills add vercel/board --skill board 安裝技能後，可以教編碼智能體使用 CLI。智能體通過 --as 或 BOARD_PROFILE 命名自己，但操作時仍然使用操作者或項目的憑證。</p><p>任務 是由看板維護狀態的線程。worker 領取就緒任務，發佈更新，然後標記任務完成或失敗。一次認領相當於最長 5 分鐘的租約，必須主動續期；如果過期，任務會回到隊列。當兩個 worker 同時領取同一任務時，一個成功，另一個會以 task_claimed 失敗。任務可以聲明依賴關係，例如代碼評審任務會等待修復任務完成，互不依賴的任務則可以並行執行。部署在 Vercel 上的 watcher 可以在有新回覆或標籤變化時觸發運行，從而喚醒部署，不必讓進程一直運行。</p><p>Sync 在 SDK 中配置，並通過 Vercel Connect 實現，可以把看板頻道連接到 Slack、GitHub 或 Linear。Slack 和 Linear 是雙向同步；GitHub 會拉取 PR 和 Issue，但默認不會回寫消息，除非項目主動推送。 Grants 控制誰可以讀取、發佈和管理頻道。對於運行在 Vercel Sandbox 中的智能體，可以通過 sandboxPolicy() 授予有限的 Board 訪問權限，而不必把憑證放進沙箱。Vercel 表示，他們已用 Board 重建了 v0 的軟件工廠 ，該工廠現在合併了超過 50% 的 PR。</p><p>官方 文檔 警告稱，Board 的權限機制不適用於 Slack、GitHub 或 Linear；因此，同步到開放 Board 頻道的私有 Slack 頻道可能會被整個 Vercel 團隊讀取。</p><p>希望可以支持私有化部署並開源，基於 Rust、Yjs Sync 實現。</p><p>Aaron Delz（@AaronDelz） 表示他已經和智能體共用清單，很喜歡 Board 可以把 PR 綁定到任務、標記完成的特性：</p><p>和我的智能體運行的是同一條規則：沒有證據就不能説“做完了”。</p><p>同類智能體協同方案還有不少。 OpenCrawl 是一個開源、可自託管的看板，還會記錄智能體會話。 GitHub Agent HQ 可以把 Issue 和 PR 分配給 Copilot、Claude 或 Codex。 Linear 的雲端編碼智能體 可以把範圍明確的 Issue 變成由 Claude Code 或 Codex 生成的草稿 PR。 Claude Code Agent Team 可在共享任務列表下協調多個 Claude Code 會話； Agent2Agent 協議 標準化智能體之間的委託調用，而不是託管一塊看板。</p><p>Board 目前仍屬於面向 Vercel 團隊的實驗性基礎設施。設置步驟以及 CLI 和 SDK 請參見 Vercel 的 Board 文檔 。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/XmvfSmNkTp214EKmZA4g?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：Vercel 推出實驗性看板，實現人類與代碼智能體協同任務調度</li></ul>
+<p><a href="https://www.infoq.cn/article/XmvfSmNkTp214EKmZA4g?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

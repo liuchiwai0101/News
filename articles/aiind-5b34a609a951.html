@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>大模型後訓練：AReno 訓推一體架構設計｜AICon北京</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>大模型後訓練：AReno 訓推一體架構設計｜AICon北京</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/c2/b3/c2f47c80b62f6a5f336355c18dbd4eb3.jpg" alt=""></p><h3>正文</h3><p>AI 正在從回答問題的輔助工具，走向能夠理解目標、調用系統並完成任務的工作承擔者。當 Agent 真正進入企業流程，挑戰不再只是「如何把 AI 做出來」，而是哪些工作可以交給 AI、如何驗收結果，以及怎樣管理它的權限、成本與風險。</p><p>12 月 18 日-19 日， 2026 年 AICon 人工智能開發與應用大會 · 北京站 將在北京新雲南皇冠假日酒店舉辦。本屆大會以「探索 AI 應用邊界」為主題，設置 13 大技術專題，全日程共計近 60 場演講，覆蓋大模型後訓練、推理優化、Agent 工程、知識工程、智能體評測與安全、自進化系統、AI 軟件交付、原生架構及組織變革等核心方向。來自阿里巴巴、騰訊、螞蟻集團、快手、京東、淘天、微軟、華為、火山引擎、榮耀、攜程、貨拉拉、商湯、網易、科大訊飛、飛豬，以及清華大學、北京大學等高校與科研機構等一線技術專家，將系統分享 AI 在真實生產環境中的系統規模、任務效果、人工介入、運行成本、失敗經驗與架構取捨。</p><p>支付寶高級技術專家蘇樂已確認出席 “ Post-Training Engineering｜數據、獎勵與模型能力塑造 ” 專題，並發表題為 《 大模型後訓練：AReno 訓推一體架構設計 》 的主題分享。大模型後訓練面臨訓練與推理銜接複雜、顯存佔用高及計算路徑差異影響策略優化等問題。</p><p>蘇樂的分享，介紹 AReno 訓推一體架構的設計與技術選型，通過共享參數與計算組件，統一支持監督微調、偏好優化和在線強化學習。重點解析 MoE 路由記錄與重放、變長樣本打包、分頁緩存，以及低比特優化器、QLoRA 與 MST 分塊重計算的組合方案。在 DGX Spark 上，Ling-3.0-tiny 模型 16K 上下文實測中，QLoRA 結合 MST 將訓練峯值顯存從 37.785 GiB 降至 11.973 GiB，降低 68.31%。同時介紹 AReno Flow 如何貫通任務規劃、運行診斷與服務部署，為有限資源下的大模型後訓練提供工程參考。</p><p>蘇樂，螞蟻集團 AI Infra 技術專家，目前主要負責 AReno 項目的研發，曾就職隱私計算初創公司擔任高級技術專家，負責隱私計算核心系統研發，曾在螞蟻負責 Ray 分佈式計算系統的研發，對 Ray 進行過系統性的底層優化。本科畢業於清華大學，曾參與工控系統安全相關科研，低功耗藍牙安全相關科研。</p><p>拆解採樣、評分、數據組織、訓練與階段切換，以完整迭代耗時和階段峯值顯存定位瓶頸</p><p>區分 GPU 資源共置與參數共享，介紹生成、更新分階段執行及共享參數原地更新機制</p><p>通過統一訓練序列與損失入口，支持 SFT、DPO、GRPO/GSPO 和 PPO，複用底層執行能力</p><p>分析計算路徑、累加精度與專家選擇差異如何影響 logprob、概率比及策略更新</p><p>採樣時記錄每個 token、每層的專家索引，訓練時重放相同選擇，並根據當前得分重算路由權重</p><p>減少重複 top-k 造成的路由分叉，同時保留梯度傳播，説明該方法的一致性邊界</p><p>訓練側採用變長樣本打包、注意力邊界隔離、獎勵與損失掩碼對齊，結合微批和激活重計算控制開銷</p><p>推理側結合分頁 KV 緩存、連續批處理與批量分桶圖重放，提高資源複用效率</p><p>按顯存來源組合選型：LoRA 減少可訓練狀態，QLoRA 壓縮基座權重，MST 通過反向分塊重計算降低長序列中間張量峯值</p><p>優化器狀態按桶卸載，結合鎖頁主存、雙桶預取與異步寫回，複用 GPU 工作區</p><p>從自然語言需求生成可編輯的模型、算法、資源與執行配置</p><p>以訓練階段事件驅動耗時、指標、樣本和日誌診斷，保留配置與執行記錄以支持復現</p><p>管理完整模型、適配器及量化元數據，貫通訓練產物保存、恢復與服務部署</p><p>理解資源共置、參數共享與統一執行接口的適用邊界，結合現有技術棧，評估後訓練系統的改造路徑與成本</p><p>按權重、優化器狀態和中間張量定位瓶頸，理解 QLoRA、MST 及狀態卸載的收益與代價，制定兼顧容量和迭代效率的方案</p><p>掌握 MoE 路由重放、訓推概率差異分析及階段指標關聯方法，提高策略更新異常、顯存峯值和性能瓶頸的定位效率</p><p>最打動聽眾的是訓推一體架構設計與有實測支撐的顯存優化實踐：既深入解析 MoE 路由重放如何減少訓推差異，也展示 QLoRA 與 MST 如何協同降低資源門檻。在 DGX Spark 上，Ling-3.0-tiny 模型 16K 上下文實驗中，疊加 MST 後，QLoRA 訓練峯值顯存由 37.785 GiB 降至 11.973 GiB，降低 68.31%。聽眾能獲得具體的技術選型依據和工程經驗，用於有限資源下的後訓練實踐。</p><p>除此之外，本次大會還策劃了 Post-Training Engineering｜數據、獎勵與模型能力塑造 、 大模型推理與算力調度實踐 、 Knowledge Engineering｜讓 Agent 理解企業 、 Multi-Agent Systems 、 智能體評測與生產可靠性探索 、 Agent Security｜身份、權限與行動安全 、 AgentOps｜企業 Agent 全生命週期管理 、 Self-Evolving Agents｜從經驗學習到可控進化 、 Agentic Software Engineering｜從代碼生成到軟件交付 、 Personal Agent 、 AI 原生架構的演進與治理 、 AI 時代的組織重構 、 AI × Industries ｜產業智能化 等 13 個專題論壇，屆時將有來自不同行業、不同領域、不同企業的資深專家在現場帶來前沿技術洞察和一線實踐經驗。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/P3Ua2QtTMwhiszcaGAva?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：大模型後訓練：AReno 訓推一體架構設計｜AICon北京</li></ul>
+<p><a href="https://www.infoq.cn/article/P3Ua2QtTMwhiszcaGAva?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
