@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Intel 證實 12 – 14 代 Core 及 Core Ultra 存 Hyper-Threading 臭蟲  但無計劃修復</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Intel 證實 12 – 14 代 Core 及 Core Ultra 存 Hyper-Threading 臭蟲  但無計劃修復</h1>
+<div class="notice">內容機器翻譯自第三方媒體（PCM），僅供參考，以原文為準。</div><p><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/12/07063351/PCM_Banner_1080_20261206_Intel_core_hyper_threading_bug.jpg" alt=""></p><p>Intel 近日更新處理器規格文件，確認旗下多代配備 Hyper-Threading（超執行緒）技術嘅 Core 及 Core Ultra 處理器存在硬件臭蟲（Erratum），受影響型號涵蓋第 12 代至第 14 代 Core，以及部分 Core Ultra 系列，但 Intel 方面已將相關問題狀態標註為「No Fix」，意味唔會有正式修正。</p><p>根據 Intel 規格文件內説明，當同一粒實體核心（Physical Core）由兩個邏輯執行緒共用時，其中一個執行緒若遇到長延遲指令（long-latency instructions）或特定微架構條件，可能會拖慢另一個邏輯執行緒嘅指令執行，嚴重情況下更警告系統軟件可能會出現非預期行為。</p><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/12/07062833/%E8%9E%A2%E5%B9%95%E6%88%AA%E5%9C%96-2026-12-06-22.27.39.png" alt=""><p>今次受影響處理器家族及對應臭蟲編號如下：</p><ul><li><strong>第 12 代 Core（Alder Lake）</strong>：編號 ADL095，狀態為 No Fix</li><li><strong>第 13 代 / 第 14 代 Core（Raptor Lake / Refresh）</strong>：編號 RPL081，狀態為 No Fix</li><li><strong>Core Series 1 / 2（Raptor Lake 架構型號）</strong>：編號 RPL081，狀態為 No Fix</li><li><strong>Core Ultra 100 系列（Meteor Lake）</strong>：編號 MTL085，狀態為 No Fix</li><li><strong>Core Ultra 200U 系列（Arrow Lake-U）</strong>：編號 ARL080，狀態為 No Fix</li></ul><p>雖然 Intel 表明唔會直接修復此個臭蟲，但文件入面亦提到有機會透過 BIOS 層面作出緩解（mitigation）。不過官方暫時未交代具體緩解方案嘅運作方式，亦未説明相關改動會唔會對處理器效能造成影響。</p><p>至於 Core Ultra 200 系列方面，今次受影響只限於 Core Ultra 200U（Arrow Lake-U），因為佢建基於經更新嘅 Meteor Lake 設計並保留咗 Hyper-Threading 支援；相反，Core Ultra 200S、200H、200HX（Arrow Lake）以及 Lunar Lake 處理器本身唔支援 Hyper-Threading，所以唔受呢個臭蟲影響。</p><p>Intel 暫時未透露呢個問題喺實際使用場景入面出現嘅頻率、邊啲特定指令會觸發，以及對日常或專業工作負載有幾大影響，同時文件亦冇建議用家主動喺系統入面停用 Hyper-Threading。</p>
+<p><a href="https://www.pcmarket.com.hk/intel-confirms-hyper-threading-bug-core-12-14-core-ultra-no-fix/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
