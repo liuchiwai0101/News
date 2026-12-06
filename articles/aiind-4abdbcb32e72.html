@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GitHub 前 CEO 聘用 14 歲高中生：用 AI 寫代碼效率堪比資深工程師</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>GitHub 前 CEO 聘用 14 歲高中生：用 AI 寫代碼效率堪比資深工程師</h1>
+<div class="notice">內容機器翻譯自第三方媒體（IT之家），僅供參考，以原文為準。</div><p><img src="https://img.ithome.com/newsuploadfiles/2026/12/62df2367-e0c0-4278-860f-5a0276a5b191.jpg" alt=""></p><h3>正文</h3><p>我順着GitHub倉庫往下一扒，發現這事兒遠比想象中還要離譜……</p><p>前後提交代碼近 8000次 ，硬生生攢出了約 60萬行 自研代碼。</p><p>人家直接拿英偉達自家的GPU跑大模型，推理速度最高居然比官方TensorRT Edge-LLM還快了近50%？？？</p><p>根據Github文檔，看起來是一個來自中國的開發者項目，也有業內的説，好像這人就在杭州。</p><p>懂得都懂，這年頭咱想讓大模型直接跑在機器人、智能汽車或者一台巴掌大的開發板上——</p><p>挑芯片的時候自然是誰家性能好、性價比高就選誰家，但現實情況是，選來選去搞不好最後還得找老黃買單。（笑）</p><p>為啥？因為 英偉達靠着CUDA和TensorRT，早就把一整套成熟的AI開發工具和硬件深度綁定了。</p><p>抱歉哈，成熟的CUDA代碼跑不了，要麼把底層算子重寫一遍，要麼推理性能掉到親媽都不認識。</p><p>結果就是，不少芯片明明硬件算力不錯，卻因為軟件生態跟不上，空有一身本事使不出來。</p><p>所以看到KUDA的時候，我第一反應是，這位開發者莫非真把跨GPU兼容這事兒給搞定了吧。。。</p><p>結果順着GitHub倉庫往下扒，發現事情遠比我想象中還要離譜……</p><p>英偉達GA10B、高通Adreno 690、博通VideoCore VII， 三套GPU驅動的源碼，整整齊齊地躺在同一個倉庫裏。</p><p>這麼一來，底下換了誰家的GPU，上面的代碼就有機會照常運行。</p><p>甚至這套方案，當前已經在英偉達、高通的GPU上跑通了同一個大模型，代碼不用改，模型文件也不用重新轉換。</p><p>然後往下翻，我又意識到，自己還是低估了這老哥的工程量了。</p><p>因為GPU驅動和CUDA兼容框架，只是這項目的冰山一角，因為人家直接從零手搓了一套微內核操作系統。</p><p>從 啓動引導、內核、文件系統、網絡、USB、藍牙，到桌面環境， 甚至 瀏覽器引擎 和 JS運行時 ，都有自己的實現。</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com/1/037/593.htm" target="_blank" rel="noopener noreferrer">IT之家</a>：GitHub 前 CEO 聘用 14 歲高中生：用 AI 寫代碼效率堪比資深工程師</li></ul>
+<p><a href="https://www.ithome.com/1/037/593.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
