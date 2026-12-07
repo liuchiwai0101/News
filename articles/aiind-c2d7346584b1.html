@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>給智能體換模型，不如讓更強的 AI 來找錯？微軟讓 AI 提修改建議，人來決定能否上線</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>給智能體換模型，不如讓更強的 AI 來找錯？微軟讓 AI 提修改建議，人來決定能否上線</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/c9/cb/c9152a50397ccf77267e660aed1411cb.jpg" alt=""></p><h3>正文</h3><p>在 Microsoft Foundry 上構建的智能體，現在可以從自身的生產流量中學習。微軟在 Ignite 大會上為平台加入了 持續改進能力 ，將運行追蹤、專家標註和評估分數彙總到智能體優化器中，由優化器提出修改建議，再交給開發者審批。</p><p>微軟負責 Microsoft Foundry 的企業副總裁 Tina Schuchman 在 Ignite 大會上發佈了這套能力，並將其概括為四個階段：明確什麼算表現良好，找出智能體的不足，進行優化，以及在發佈前驗證。不同功能的開放狀態各不相同。 生產洞察 可以歸類反覆出現的故障，並對可能的修復方案排序，現已正式可用。對於使用 LangGraph、LangChain 和 CrewAI 在 Foundry 之外構建的智能體，多輪評估和追蹤也已正式可用。 智能體優化器 、將洞察直接發送給優化器、運行追蹤標註、黃金數據集、涵蓋安全維度的 評分準則評估器 ，以及可編程訓練（Programmed Training），目前均處於預覽階段。</p><p>優化器最早於 6 月的 Build 大會上進入私有預覽。它根據團隊定義的標準評估託管智能體，圍繞系統指令、技能、工具描述和模型選擇生成候選配置，再對這些配置排序，供開發者部署表現最佳的版本。根據 Microsoft Learn 文檔，優化器支持使用 Responses 協議的託管智能體，可在除挪威東部以外的所有提供託管智能體的區域運行。每次運行都需要在 Foundry 項目中部署兩個模型。微軟還表示，優化器可藉助模型路由器選擇模型。根據微軟自己的測試，與將每個請求都交給前沿模型相比，使用路由器最多可節省 65% 的成本。</p><p>在另一篇工程文章中，優化器團隊 介紹了這套閉環是如何構建的 。他們發現，負責讀取失敗案例的運行追蹤、診斷智能體為何得分偏低的獨立模型（reflector），對優化結果的影響大於智能體自身使用的模型。換用更強的診斷模型，比把智能體的模型在 gpt-4o 和 gpt-4.1-mini 之間切換更有效。開發者可以通過 Azure Developer CLI 運行這套流程：</p><p>如果僅靠修改指令無法解決問題，團隊可以使用 託管訓練（Managed Training） 或 可編程訓練 。微軟此前將託管訓練稱為託管微調。這兩種方式都會修改模型權重。可編程訓練將工作分成兩部分：客户編寫 Python 驅動程序，對開放權重模型進行監督微調或強化學習，Foundry 則負責在底層執行 GPU 計算步驟。安全架構師、微軟 MVP Harri Jaakkonen 在他的 實操文章 中指出，使用這項能力需要獲得明確批准，Foundry 也不會執行用户上傳的任意訓練代碼。他建議先把修改指令、工具和技能等成本較低的辦法用盡。</p><p>海灣航空（Gulf Air）是首批介紹如何在生產中使用這套流程的客户之一。在一篇 與微軟聯合發佈的文章 中，海灣航空介紹瞭如何為其 Falcon Eye 運營分析應用準備一個語音智能體和一個聊天智能體。該應用於 11 月 9 日上線，通過 API 和一個 Postgres MCP 服務器查詢運營數據。團隊生成了約 1 萬道候選評估題，從中選題，以每批 100 道的規模運行評估，並在上線前不久完成了一輪包含 400 道題的評估。團隊根據生產洞察，將符合條件的指令和工具描述問題交給優化器處理。文章未公佈準確率、延遲或成本方面的改善數據。</p><p>對此次發佈作出回應的從業者，關注的是人應當在哪個環節介入。Hector Flores 在 DEV Community 上建議，將模型路由器所稱的 65% 成本節省視為上限，不宜用來預測實際開支。他也贊同在優化後的智能體上線前保留審批環節：</p><p>能自行修改、卻無需經過審核的智能體，遲早會出事。</p><p>Jaakkonen 也強調應將評估與發佈分開。他建議團隊審查變更差異，查看哪些用例表現變好了、哪些出現了退步，並分階段部署，同時保留回滾途徑：</p><p>運行追蹤可以為候選配置提供依據，但只有經過人工批准的發佈才能改變生產環境。</p><p>他還建議，為高風險操作保留一套小規模黃金數據集，為常規請求準備覆蓋面更廣的迴歸測試集，並針對提示詞注入和未經授權的工具調用單獨開展安全測試。</p><p>微軟在 Microsoft Learn 上提供了 生產洞察 、 智能體優化器 和 評分準則評估器 的文檔。 優化器快速入門 則演示瞭如何優化一個示例託管智能體。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/6yQc86C4VHFyKslcfzOg?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：給智能體換模型，不如讓更強的 AI 來找錯？微軟讓 AI 提修改建議，人來決定能否上線</li></ul>
+<p><a href="https://www.infoq.cn/article/6yQc86C4VHFyKslcfzOg?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
