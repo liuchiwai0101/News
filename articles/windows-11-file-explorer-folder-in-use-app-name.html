@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Windows 用户多年悲願終達成！Windows 11 檔案總管終於會告知哪個程式佔用資料夾</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Windows 用户多年悲願終達成！Windows 11 檔案總管終於會告知哪個程式佔用資料夾</h1>
+<div class="notice">內容機器翻譯自第三方媒體（PCM），僅供參考，以原文為準。</div><p><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/12/07202839/windows-11-file-explorer-folder-in-use-app-name-FB.jpg" alt=""></p><p>相信不少 Windows 用户都曾遇過這個令人抓狂的情況：當嘗試刪除、移動或重新命名某個資料夾時，系統突然彈出「資料夾使用中」（Folder In Use）的錯誤訊息，指資料夾正被其他程式使用，卻偏偏沒有告知是哪個程式所致。這個困擾 Windows 用户多年的問題，如今終於有望得到解決，微軟正在 Windows 11 最新預覽版本中測試一項看似微不足道、卻極為實用的檔案總管改進功能。</p><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/12/07193641/folder-in-use-windows-11-450x266.jpeg" alt="Folder in Use 是困擾 Windows 用户多年的問題，想搬移、重新命名或刪除文資料夾時卻彈出警告，又不説明是被哪個應用程式鎖著，最麻煩的情況要重新啟動電腦才能解決，逼使用户放下手上工作。">Folder in Use 是困擾 Windows 用户多年的問題，想搬移、重新命名或刪除文資料夾時卻彈出警告，又不説明是被哪個應用程式鎖著，最麻煩的情況要重新啟動電腦才能解決，逼使用户放下手上工作。<p>微軟於 12 月 4 日向 Experimental 頻道推出 Windows 11 Insider Experimental Preview Build 26340.10147。根據官方更新日誌，當某個資料夾因正被其他應用程式使用而無法執行相關操作時，檔案總管現在會在可能的情況下，直接於錯誤訊息視窗中顯示該應用程式的名稱，讓用户知道應該關閉哪個程式，然後重新嘗試執行操作。</p><h3>毋須再逐一關閉程式　甚至重新啟動電腦</h3><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/12/07194324/windows-11-file-explorer-folder-in-use-app-name-03.png" alt="Windows 11 Insider Experimental Preview Build 26340.10147 試圖把鎖住資料夾的程式名稱顯示出來，讓用户知道關閉哪個程式可以釋放資料夾。">Windows 11 Insider Experimental Preview Build 26340.10147 試圖把鎖住資料夾的程式名稱顯示出來，讓用户知道關閉哪個程式可以釋放資料夾。<p>過往 Windows 的「資料夾使用中」錯誤訊息往往只會告知用户操作無法完成，原因是資料夾或當中的檔案正在另一個程式中開啟，卻未必能夠指出究竟是哪個應用程式佔用了資料夾。</p><p>用户只能靠猜測逐一關閉應用程式，又或透過工作管理員（Task Manager）、Process Explorer 等工具尋找相關程序。若始終無法找出問題根源，最簡單粗暴的解決方法就是重新啟動電腦，單純為了刪除一個資料夾而中斷手上的工作。</p><p>隨着檔案總管引入這項改進，日後用户遇到相同情況時，便有望直接從錯誤訊息中得知「罪魁禍首」是哪個應用程式，毋須再大費周章地尋找問題根源。</p><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/12/07195614/windows-11-file-explorer-folder-in-use-app-name-04-1.jpg" alt="鎖住資料夾的應用程式名稱會顯示在訊息中。">鎖住資料夾的應用程式名稱會顯示在訊息中。<h3>看似簡單的功能　為何多年來一直未能實現？</h3><p>事實上，要準確識別哪個應用程式正在佔用檔案或資料夾，在技術層面上並非想像中簡單。</p><p>據外媒 Windows Latest 報道，微軟資深工程師 Raymond Chen 早於 2012 年已解釋過相關問題。Windows 檔案系統最初的設計主要是追蹤檔案物件的參照數量，而非記錄每個參照由哪個程序持有。部分參照甚至可能來自核心模式驅動程式（Kernel-mode Driver），令識別佔用來源變得更加複雜。</p><p>雖然微軟其後引入 Restart Manager 等機制，亦透過 PowerToys 提供名為 File Locksmith 的工具，讓用户查找哪些程序正在使用指定檔案或資料夾，但始終不及檔案總管直接在錯誤訊息中顯示相關資訊來得方便。</p><h3>仍處於測試階段　正式推出日期未定</h3><p>值得留意的是，微軟在更新日誌中特別強調，檔案總管會在「可能的情況下」顯示應用程式名稱，意味着新功能仍未必能夠識別所有導致資料夾被佔用的程序。</p><p>目前這項功能正透過建基於 Windows 11 26H2 的 Experimental 預覽版本逐步向 Windows Insider 測試用户推出，微軟尚未公佈向一般用户正式推出的時間表。</p><p>相比近年微軟大力推動的各種 AI 功能，這項改進或許算不上甚麼重大技術突破，卻實實在在地解決了 Windows 用户多年來在日常操作中遇到的痛點。對於曾經為了刪除一個資料夾而被迫重新啟動電腦的用户而言，這次更新可説是多年悲願終於有望達成。</p>
+<p><a href="https://www.pcmarket.com.hk/windows-11-file-explorer-folder-in-use-app-name/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
