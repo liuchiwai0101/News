@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>華為計算：中電信發佈基於昇騰超節點訓練千億參數 MoE 大模型 Xing4.1-Preview</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>華為計算：中電信發佈基於昇騰超節點訓練千億參數 MoE 大模型 Xing4.1-Preview</h1>
+<div class="notice">內容機器翻譯自第三方媒體（IT之家），僅供參考，以原文為準。</div><p><img src="https://img.ithome.com/newsuploadfiles/2026/12/5ed9bf39-bb2a-48ef-b826-ba3408289c28.png" alt=""></p><h3>正文</h3><p>IT之家 12 月 7 日消息， 中國電信 12 月 4 日正式發佈星辰大模型系列新成員 Xing4.1-Preview ，此前該模型已在各大平台開源。華為計算官方宣佈， 千億參數 MoE 大模型 Xing4.1-Preview 基於昇騰超節點訓練 ，實現能力與效率雙突破。</p><p>據介紹， Xing4.1-Preview 總參數規模達 285B，推理激活參數量 17B ，原生支持 1M 上下文窗口。該模型面向長上下文交互、複雜推理、代碼生成與 AI 智能體工作流，應用場景覆蓋智能體協同辦公、深度研究、智能體編程與文檔密集型業務。</p><p>華為官方透露， 中電信團隊從模型設計之初便深入考慮昇騰 A3 超節點矩陣（Cube）和向量（Vector）算力佔比特點 ，以及統一內存編址、高速卡間互聯等硬件特性，圍繞模型能力與軟硬件親和性開展三項架構創新：</p><p>採用 MoE+MLA+DSA 技術路線。相比 KDA、GDN 等混合線性注意力架構，DSA 以矩陣乘法為主要計算形式，更契合昇騰算力的 Cube 算力優勢。同時，MLA 通過低秩壓縮降低 KV Cache 存儲規模，DSA 通過稀疏注意力減少長序列計算與訪存開銷，支撐原生百萬級上下文處理。</p><p>在模型參數規模與並行策略約束下，採用 45 層寬淺網絡結構，通過增加專家網絡寬度，提升核心矩陣乘算子的計算規模、計算強度與數據複用效率，充分利用昇騰超節點 Cube 算力；同時減少網絡層數，降低歸一化、路由、算子調度及數據搬運等逐層執行開銷。相較於深窄網絡架構，整體訓練吞吐提升約 10%。</p><p>採用 256 個路由專家、Top8 激活的 MoE 架構，依託昇騰超節點大帶寬、低時延的互聯優勢支撐大規模專家並行，在擴展模型容量的同時控制激活計算成本。此外，針對智能體與代碼場景開展詞表定製優化，在詞表規模不變的情況下，智能體與代碼場景的 Token 數量分別減少 16% 和 23%，進一步提升複雜任務的處理效率。</p><p>華為官方表示，本次 Xing4.1-preview 模型的成功訓練， 標誌着中電信以昇騰 A3 超節點萬卡級集群訓練千億參數大模型的全鏈路跑通 —— 從架構選型、訓練調優到長週期穩定運行，端到端吞吐效率提升 15%–30%，模型質量進入國模第一梯隊。同時， 這套經實戰檢驗的訓練體系與工具鏈，使“國芯訓國模”從技術驗證走向規模化落地 。</p><p>軟媒旗下網站： IT之家 最會買 - 返利返現優惠券 iPhone之家 Win7之家 Win10之家 Win11之家</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com/1/037/804.htm" target="_blank" rel="noopener noreferrer">IT之家</a>：華為計算：中電信發佈基於昇騰超節點訓練千億參數 MoE 大模型 Xing4.1-Preview</li></ul>
+<p><a href="https://www.ithome.com/1/037/804.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
