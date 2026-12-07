@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 修 CI、AI 批 PR：開發者擔心測試被悄悄削弱</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>AI 修 CI、AI 批 PR：開發者擔心測試被悄悄削弱</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/2e/fe/2ed1f0a29fb833000de8da69acc67efe.jpg" alt=""></p><h3>正文</h3><p>Anthropic 推出了 Claude Ship 。這是一組面向 Claude Team 和 Enterprise 套餐的智能體，可以審查 GitHub 拉取請求、推送修復，並批准團隊策略允許的變更。Code Review 已正式發佈； PR Steward 和 Claude Approvals 仍處於測試階段。</p><p>Code Review 會檢查拉取請求、核實發現的問題併發布評論；管理員可以按倉庫選擇 Quick、Standard 或 Deep 模式。PR Steward 的設計目的不是批准或合併代碼，而是處理失敗的 CI、合併衝突和審查反饋。Anthropic 建議先使用 Manual 模式 ：只有具備寫入權限的人評論 @claude steward 後，它才會運行。開發者也可以在 Claude Code 中運行 /ship ，以創建拉取請求、審查代碼並處理失敗的檢查。最終能否合併，仍取決於權限和分支規則。</p><p>當已連接倉庫的默認分支上存在 .claude/approvals.yml ，且其中包含 version: 1 時，Claude Approvals 就會啓動。每條規則都設定路徑匹配模式和裁決方式：變更需要多少個人工審批席位，以及 Claude 是 approves 、 comments 還是 blocks 。Anthropic 建議先使用 mode: observe ：此時檢查會報告策略將如何裁決，通常仍會通過。只有 GitHub 將該檢查設為必需時，它才會阻止合併。省略模式設置則會強制執行策略。</p><p>作者本人可以佔用一個審批席位，因此 seats: 1 可能意味着無須其他人查看； seats: 0 則可能允許由機器人創建的拉取請求在無人蔘與的情況下合併。Claude 給出的批准審查可以滿足 GitHub 要求至少一次批准的規則 。設置 claude: approves 的規則本身不會啓動 Code Review。Approvals 從默認分支讀取策略，因此修改該文件的拉取請求仍按已經合併的規則接受裁決。Anthropic 的初始策略要求 .claude/ 路徑下的變更獲得兩個人的批准，且不允許 Claude 批准這些變更。用量按令牌計費。該功能不支持零數據保留、HIPAA 配置或客户管理的加密密鑰。</p><p>在 r/ClaudeCode 討論串 中， u/redtear1115 寫道，他們會先從 Manual 模式開始，尤其是使用 PR Steward 時：</p><p>他們説，追求 CI 檢查變綠的智能體可能悄悄削弱測試，或只修補表面症狀來消除失敗。後台推送也可能與人工審查發生競態：如果 Steward 在審查之後又推送代碼，我最終合併的就不再是自己實際檢查過的內容。他們建議將合併鎖定到確切的最新提交 SHA。</p><p>在 X 上， @NamAniket 認為，Anthropic 公佈的數據沒有展示其在任何非自有倉庫上的效果，併發帖稱：</p><p>如果編寫代碼的模型也是批准代碼的模型，會發生什麼？我敢打賭，30 天內就會有人展示一個修改策略文件卻獲得自動批准的拉取請求。</p><p>GitHub Copilot 代碼審查 、 Graphite 的 AI 審查 和 OpenAI 的 Codex 審查 都會對拉取請求發表評論，但不會取代審批策略。 CodeRabbit 在啓用 Automatic Approvals 後可以提交批准審查，但仍受 GitHub 分支規則約束。團隊長期以來一直使用 GitHub CODEOWNERS 和 分支規則集 ，按路徑要求人工審查。Anthropic 將 Approvals 描述為一個更智能的 CODEOWNERS 文件。</p><p>PR Steward 和 Approvals 仍處於測試階段。已經使用 Code Review 的團隊可以添加 Steward 和處於 observe 模式的策略；設置方法見 文檔 。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/JvTsTTauhx5oWuehW0fQ?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：AI 修 CI、AI 批 PR：開發者擔心測試被悄悄削弱</li></ul>
+<p><a href="https://www.infoq.cn/article/JvTsTTauhx5oWuehW0fQ?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
