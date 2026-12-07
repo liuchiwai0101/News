@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>傳統密碼算法受 AI 衝擊，螞蟻數科開源高安全零知識證明虛擬機</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>傳統密碼算法受 AI 衝擊，螞蟻數科開源高安全零知識證明虛擬機</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/8d/d9/8d6ba1df1980d3b49c7bd8665d7093d9.png" alt=""></p><h3>正文</h3><p>隨着 AI 大模型輔助算法研發能力的躍遷，現代互聯網底層密碼體系的安全性正面臨前所未有的審視。12 月 6 日，螞蟻數科旗下螞蟻鏈正式宣佈開源其自主研發的零知識證明虛擬機 zkDTVM ，試圖通過“純哈希密碼學”路線，為後量子時代的數字安全提供可落地的工程方案。</p><p>zkDTVM 是一款基於 RISC-V 的零知識虛擬機，從底層設計就旨在最大限度地發揮現代 GPU 的吞吐量。大多數 zkVM 將 GPU 加速視為事後考慮——僅僅是在 CPU 流水線中替換幾個高負載內核的後端——而 zkDTVM 則將 GPU 視為首要設計約束，並將其貫穿到證明系統、算術運算和執行模型的各個層面。</p><p>近期，Anthropic 公佈了一項藉助 Claude 模型輔助發現的量子算法研究成果，再次引發安全與密碼學界對現有加密基礎設施的擔憂。目前，互聯網廣泛採用的 RSA、橢圓曲線（ECC）等主流公鑰密碼算法，均建立在特定代數結構的計算複雜性之上。一旦 AI 推動量子計算或新型數學算法在求解這些代數難題上取得突破，現有數字身份驗證與交易安全體系將面臨根本性衝擊。</p><p>在此背景下，不依賴特定代數結構的純哈希密碼學（Hash-based Cryptography）重新成為前沿防禦焦點。該路線主要依賴哈希函數的抗碰撞等基礎安全性質，即便面對量子計算攻擊，攻擊者的效率提升也極為有限，且系統可通過調整哈希值長度靈活拉高安全冗餘。</p><p>零知識證明虛擬機（zkVM）能夠在不暴露原始數據的前提下，向外部證明某項計算的真實性與可信度，是區塊鏈擴容、隱私計算與可信 AI 推理的關鍵基礎設施。</p><p>據介紹，此次開源的 zkDTVM 完全基於純哈希算法構建，摒棄了傳統方案對橢圓曲線等複雜代數結構的依賴，具備安全假設極簡、底層邏輯易於審計等特性。</p><p>在傳統密碼學工程實踐中，純哈希方案雖然抗量子韌性極強，但往往伴隨着證明體積龐大、生成耗時過長及硬件開銷高昂等痛點。螞蟻數科團隊通過底層算法創新與系統工程優化，在安全與性能之間取得了關鍵平衡：</p><p>基準測試刷新紀錄： 在以太坊基金會發起的全球公開基準評測 EthProofs 中，zkDTVM 在統一硬件與可復現測試規則下，將單區塊證明時間壓縮至 3.7 秒 ，打破了此前 4.2 秒的行業紀錄。</p><p>消費級顯卡實現實時證明： 在硬件門檻上，zkDTVM 成為業內首個在單張消費級顯卡 RTX 5090 上達到以太坊實時證明標準的 zkVM。</p><p>極簡驗證開銷： 在維持 128 位安全強度的前提下，其生成的最終證明體積小於 250KB ；驗證方僅需保存 32 字節 的驗證密鑰，即可在普通終端乃至瀏覽器中實現毫秒級驗證。</p><p>近年來，隨着大模型逐步深入底層數學與算法發現，安全攻防的時間表正在被大幅壓縮。過去停留在密碼學頂會（如 Asiacrypt、PKC 等）中的後量子防禦理論，正加速向硬件加速與工程架構落地轉化。</p><p>業內人士指出，將純哈希零知識證明壓進單張消費級 GPU 的實時證明區間，意味着抗量子級別的可信計算開始具備大規模商業部署的成本可行性。此次 zkDTVM 的開源，不僅降低了開發者構建抗量子隱私應用與鏈上可信驗證的門檻，也為區塊鏈與可信 AI 基礎設施的底層安全演進提供了新的技術樣本。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/SEhzbqQTrFFr9wiW5OIu?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：傳統密碼算法受 AI 衝擊，螞蟻數科開源高安全零知識證明虛擬機</li></ul>
+<p><a href="https://www.infoq.cn/article/SEhzbqQTrFFr9wiW5OIu?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
