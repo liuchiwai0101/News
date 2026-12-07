@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>【AI 代理替機器人寫程式】UC 柏克萊與NVIDIA 推開源工具，有望改變工業機器人開發模式| TechOrange 科技報橘</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>【AI 代理替機器人寫程式】UC 柏克萊與NVIDIA 推開源工具，有望改變工業機器人開發模式| TechOrange 科技報橘</h1>
+<div class="notice">內容機器翻譯自第三方媒體（LINE TODAY），僅供參考，以原文為準。</div><p><img src="https://today-obs.line-scdn.net/0h9b1Ds3dHZk0MPXs8FP4ZGjRrajw_W3xELggoLXs8b3spESFOZF41Li1qP2EoWSgbLF17LyhqPnohDylPNQ/w1200" alt=""></p><h3>正文</h3><p>美國加州大學柏克萊分校與 NVIDIA 近期共同發布一套開源工具， 讓由人工智慧代理所組成的 AI 團隊，能夠編寫、模擬並最佳化出高可讀性的機器人程式 ，方便工程師檢視與維護。</p><p>自工業機器人問世以來，對機器人工作單元的程式設計、調校與故障排除，往往需要耗費數週至數月之久；然而加州大學柏克萊分校最新發表的研究顯示，當導入 AI 代理進行輔助，將有望改變工業機器人的程式撰寫與維護模式。</p><p>曾為工業機器人編寫過程式的開發者都明白，過去工廠導入機器人，必須等到機械手臂、送料機、輸送帶等，所有硬體都組裝到位後，軟體工程師才能進場編寫程式並進行微調；一旦硬體工期延誤，所有趕工壓力全都會壓在最後一棒的軟體團隊身上。</p><p>為瞭解決這個痛點，加州大學柏克萊分校與 NVIDIA 聯手發布了一套「代理式機器人（Agentic Robotics）」開源工具組；它雖然與氛圍編碼（vibe coding）一樣，藉助大型語言模型（LLM）生成程式碼，但其真正的突破在於建立了一套協作機制，讓 AI 代理團隊能自動包辦程式撰寫、模擬測試與部署最佳化。</p><p>加州大學柏克萊分校教授 Ken Goldberg 表示，有別於過去人類工程師需要收集海量資料，接著手動微調每項行為，由 AI 代理組成的團隊，將能夠快速生成、測試，接著最佳化機器人程式，並讓人類工程師得以事後解讀程式的運作方式，進一步執行微調與驗證。</p><p>這套開源工具組的核心，主要由兩大技術支柱構成：負責任務分工的「Graph-as-Policy（GaP）」框架，以及負責驗收成效的「Variational Automation Benchmark for Agentic Robotics（VABAR）」基準測試套件。</p><p>其中 GaP 為模組化框架，把複雜的機器人任務拆解成「視覺感知」、「抓取規劃」、「避障移動」等不同技能，讓多個 AI 代理各司其職、平行運作，彼此不會互相衝突；同時透過數千條規則進行約束，防止 AI 隨意撰寫程式。</p><p>至於 VABAR 則是一套專為工業實務設計的題庫，涵蓋工具分類、工具遞交與懸掛、齒輪嚙合、注射器包裝、纜線插入及纜線佈線等 6 大任務。</p><p>加州大學柏克萊分校結合了 NVIDIA 的開源策略評估框架 Isaac Lab-Arena 與開源物理引擎 Newton 建構該套件，且每項任務都設有標準化的變異參數、難度分級與成功指標，讓研究人員能在多變的工業條件下，大規模、系統性地檢驗機器人程式的真實表現。</p><p>2026 年 9 月，Ken Goldberg 的研究生 Eric Chen 讓 OpenAI GPT-6 Astra 操作列於工具組之中的新軟體 RoboSimStudio，僅透過影片和新工具，花費不到一小時，模型便生成了與示範影片高度相似的 Newton 物理引擎模擬畫面。</p><p>Ken Goldberg 説，開源物理引擎 Newton 雖然模擬非常逼真，但背後藏了數百個複雜參數，連人類工程師都覺得難以上手。</p><p>研究生 Eric Chen 開發的 RoboSimStudio，就像幫這台複雜引擎裝上直覺的滑桿儀錶板，讓 AI 代理也能看著畫面自己拉動滑桿、反覆試錯，不到一小時就調校出跟真實影片幾乎一模一樣的物理模擬環境。</p><p>只不過 Ken Goldberg 也強調，僅有「模擬」本身仍然不夠，對於想達成利用 AI 代理來編寫機器人操作程式的目標，AI 代理需要一套更可靠的模擬器，才有辦法進行迭代並找出改進程式碼的方法。</p><p>讓 AI 代理撰寫機器人程式碼的過程是個循環，即 AI 會先編寫程式碼，然後於模擬環境中進行測試、找出失敗之處，接著再加以修正，至於這個循環的效能與效率，將取決於其背後所採用的模擬器。</p><p>加州大學柏克萊分校選用了開源物理引擎 Newton Physics，它雖然功能足夠強大，但擁有數百個參數使許多開發者望而卻步；RoboSimStudio 的出現解決了這項問題，它讓這些參數變得易於處理，從而使模擬器從瓶頸轉化為人工智慧代理能夠自行調校的工具。</p><p>此外，加州大學柏克萊分校亦利用 NVIDIA Isaac Lab-Arena 開源策略評估框架與 Newton 物理引擎，開發出 VABAR 基準測試套件，其包含一套基於現實物理的詳細模擬，用於處理機器人與物體之間接觸頻繁的互動。</p><p>目前 VABAR 可用於評估機器人在各類實務操作任務中的表現，範圍涵蓋從工具分類、遞交、懸掛，以及纜線插入與佈線等各種任務。</p><p>VABAR 有助開發者在真實的工業任務、多變的條件，以及逐步提升的難度層級下，對機器人程式碼進行比較並衡量進展。</p><p>另一方面，VABAR 每項任務均包含變異參數設定、難度等級及成功指標，讓研究人員得以比較各種方法，評估系統是否能應對工業運作的需求；同時 Isaac Lab-Arena 平台則針對不斷變化的任務條件，進行大規模且系統性的評估。</p><p>當被問及加州大學柏克萊分校的解決方案，跟業界十分盛行的氛圍編碼本質上有何不同時，Ken Goldberg 認為，其精髓在於 GaP 所提供的框架，有能力組織起 AI 代理協同進行任務。</p><p>Ken Goldberg 解釋，經由氛圍編碼所產生的程式碼，已經變得相當成熟且廣為人知，因此在當今的軟體工程領域中，運用 AI 編寫程式碼早就得到廣泛接受，但大多數軟體卻極少能夠於首次編寫後就如期運作。</p><p>換句話説，就跟人類工程師開發的程式一樣，由 AI 開發的軟體也需要透過測試與迭代最佳化。</p><p>在機器人領域，目前業界認定的最佳做法，其實是在將程式碼部署到真實機器人之前，先於模擬環境中進行測試；因此在 AI 代理的輔助下，機器人工程師可以讓 AI 代理於模擬中不斷迭代，據此最佳化後續程式碼，從而更有效率地開發機器人應用程式。</p><p>以業界現況而言，博世（Bosch）目前正針對各種工業自動化情境，評估導入 AI 代理與相關機器人技術。</p><h3>各方報道</h3><ul><li><a href="https://today.line.me/tw/v3/article/oqG101p" target="_blank" rel="noopener noreferrer">LINE TODAY</a>：【AI 代理替機器人寫程式】UC 柏克萊與NVIDIA 推開源工具，有望改變工業機器人開發模式| TechOrange 科技報橘</li></ul>
+<p><a href="https://today.line.me/tw/v3/article/oqG101p" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
