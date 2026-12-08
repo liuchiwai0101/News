@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>從給人用到給 Agent 用，OpenCloudOS 如何重做 AI 時代的 OS？</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>從給人用到給 Agent 用，OpenCloudOS 如何重做 AI 時代的 OS？</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/f1/5e/f1c86e7bc7931857f598933bd03d705e.png" alt=""></p><h3>正文</h3><p>一個開發者，現在通常指揮幾個 Agent 幹活？答案是 5 個。</p><p>根據 Temporal 發佈的《2026 年開發者狀態報告》，受訪工程師同時運行的 Agent 中位數是 5 個。過去是一個人幹活，現在變成了一個人帶着一群 Agent 幹活。這些 Agent 同時工作，要調用不同工具、讀寫文件、佔用算力，還可能長時間運行。如何為它們提供運行環境，如何分配資源、管理權限，以及在出現異常時及時干預，成了操作系統需要面對的新課題。</p><p>12 月 5 日，2026 OpenCloudOS 操作系統生態大會在北京舉行。大會以「Open OS, Empowering your AI Infra」為主題，將討論延伸到 Agent 運行環境、操作系統內核優化、異構算力適配和系統安全等具體問題。來自操作系統、芯片和軟件生態的企業與開發者，也分享了各自在 AI 基礎設施上的技術進展與實踐。</p><p>過去兩年，AI 行業談論最多的是模型能力，參數規模有多大、推理速度有多快。但從今年年初開始，話題中的主角變成了 Agent。從 OpenClaw 到 WorkBuddy，越來越多的 Agent 開始幫助人們寫代碼、處理數據、完成任務。</p><p>Agent 承擔的任務越多，對底層基礎設施的要求也越複雜。一個任務可能涉及多輪模型推理、工具調用和數據讀寫，背後需要 CPU、內存、網絡、存儲以及各類加速芯片協同工作。尤其當 AI 應用從單點嘗試走向規模化部署，如何調度異構算力、保障系統穩定性，並減少資源浪費，已經成為操作系統必須面對的問題。</p><p>中國科學院軟件研究所代表、RISC-V 生態負責人、如意社區執行總監郭松柳在大會致辭中談到了操作系統在 AI 基礎設施中的位置。在他看來， 操作系統連接着芯片、整機、雲平台與應用，是數字基礎設施的重要底座，也是支撐人工智能創新的關鍵環節 。芯片的理論算力要轉化為實際業務輸出，離不開操作系統內核、內存、網絡、存儲、驅動和 AI 框架之間的深度協同。隨着算力異構化、資源池化日益普遍，操作系統還需要在系統調度、安全保障和能效優化方面提供更強支撐。</p><p>騰訊雲副總裁、騰訊蓬萊實驗室負責人、OpenCloudOS 社區榮譽理事郭振宇則從社區一年來的實踐談到了這種變化。他提到，今年行業討論的焦點已經從模型參數和評測成績，轉向算力集群如何跑得更穩、推理成本如何降下來，以及成千上萬個 Agent 同時執行任務時，底層系統如何提供支撐。</p><p>“ AI 已經從最開始只是比拼模型的時代，變成比拼 AI 模型+基礎設施的時代 ”，郭振宇説道。</p><p>在算力昂貴、負載繁重的 AI 場景中，操作系統的性能和穩定性直接影響計算資源的利用效率。系統慢一點、卡一點，都可能造成資源浪費。這也是 OpenCloudOS 將今年大會主題定為「 Open OS, Empowering your AI Infra 」的原因。 Open 代表打破硬件豎井，以更開放、中立的姿態支持社區生態整合；Empowering 則意味着從操作系統內核到上層工作站，圍繞 AI 時代新的工作負載，重新拓展操作系統的能力邊界。</p><p>圍繞這一目標，OpenCloudOS 社區過去一年持續擴大生態規模，裝機量突破 2000 萬，上下游夥伴超過 1500 家，完成了 98000 項軟硬件兼容和適配工作，覆蓋 x86、Arm、RISC-V 以及國產 CPU 和 AI 算力芯片。</p><p>為了進一步實現操作系統和 AI 的深度協同，OpenCloudOS 從內核優化、智能運維和 Agent 運行環境三個方向推進技術探索。針對 AI 業務中的大內存負載，OpenCloudOS 優化了內存回收算法，並增加內核級網絡延遲探測和觀測能力。此外，社區還引入 PerfAgent，利用 AI 分析操作系統負載和性能瓶頸，輔助進行內核優化。</p><p>在研發和運維層面，社區開源了 OCManager 智能管理平台和 OCAI 智能集群管家，希望推動機器管理、安全漏洞發現與修復等工作的自動化。針對上萬個軟件包的日常維護，社區還推出了 PkgAgent，用 AI 跟蹤上游軟件包更新和補丁，輔助完成修復。</p><p>此外，針對多個 Agent 的環境配置、Harness 協作、資源和 Token 消耗管理等問題，OpenCloudOS 社區於 2026 年 11 月發佈了 AgentSpace。這是一款面向 Agent 的雲端工作站，能將完整操作系統、真實圖形桌面與 Agent 運行引擎，封裝為一個系統鏡像，讓個人開發機秒變&quot;專屬 Agent 工作機&quot;，併兼容任意主流 Harness。</p><p>從內核性能到系統管理，再到 Agent 運行環境，OpenCloudOS 把操作系統的能力向 AI 工作負載延伸。這些具體的工程改進，還只是操作系統適應 AI 時代的一部分。更值得思考的是，當 Agent 成為新的計算對象，操作系統原有的設計方式是否還夠用？</p><p>OpenCloudOS 技術監督委員會（TOC）主席、騰訊操作系統負責人王佳在《邁向 AI 時代的新一代操作系統》中，給出了一個頗有意思的判斷： OS 永遠不會過時，可能過時的是舊的 OS 。</p><p>回顧操作系統的發展，從管理硬件資源，到管理軟件和 APP，它始終在適應計算方式的變化。移動互聯網時代，用户主要通過 APP 與設備交互，操作系統逐漸退居幕後。如今，Agent 開始自主執行任務，操作系統需要面對新的管理對象。</p><p>王佳認為，AI 時代的 OS 可能會沿着兩個方向演進。</p><p>一種是專門為 Agent 設計的 OS。 它需要有一套面向 Agent 的全新界面和交互方式，而不是簡單沿用為人設計的操作系統。兩者的底層技術棧可能有部分共用，但最終呈現出來的形態應該有所不同。</p><p>另一種是以人為中心的新 OS 。在王佳看來，這條路可能更難，但也更有價值。它需要重新思考操作系統與人的交互方式，將 AI 能力融入系統本身，並通過任務系統降低使用門檻。用户不必先理解什麼是模型、什麼是 Agent，也不需要額外學習 AI 工具，就能直接讓 AI 幫自己完成任務。</p><p>前一種 OS 讓 Agent 擁有適合自己的運行和交互環境，後一種則希望讓人更自然地使用 AI。兩條路徑都還在探索中，但無論哪一種，都離不開底層基礎設施的支撐。Agent 要真正進入生產環境，除了操作系統本身的變化，還需要芯片、軟件和數據等環節協同。</p><p>一個 Agent 完成任務，背後牽扯着一整套工程問題。模型負責理解任務、做出決策，計算系統要支撐它接下來的一連串操作：運行代碼、調用工具、讀寫數據、協調不同服務，並在任務執行過程中持續分配計算資源。任何一個環節跟不上，都可能影響最終的執行效率。</p><p>Arm 雲 AI 高級總監 Allaukik Abhishek 在《從 芯片到操作系統：Arm 生態賦能 AI 基礎設施》中，用一個客户問題的處理過程解釋了這種變化：生成式 AI 可能只需要給出一個有用的答案，而 Agent 要完成任務，還需要調用相關服務、處理交易信息，並檢查問題是否真正得到解決。</p><p>他用一句話概括了兩者的區別： 模型可以提出方案，基礎設施必須讓方案真正落地，並且是以安全、高效、規模化的方式將其變為現實 。</p><p>在 Allaukik 看來， 下一代 AI 基礎設施需要將計算架構、操作系統軟件和開發者創新整合到一個能夠共同構建的平台中 。對開發者而言，採用一套新的技術平台，不需要每次都從頭研究和整合各種組件。他們需要能夠找到適用的軟件及其支持版本，使用熟悉的框架開發應用，通過工具分析工作負載，並驗證最終的部署配置。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/m8S12ZOpLQAYHG1LZ7wE?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：從給人用到給 Agent 用，OpenCloudOS 如何重做 AI 時代的 OS？</li></ul>
+<p><a href="https://www.infoq.cn/article/m8S12ZOpLQAYHG1LZ7wE?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
