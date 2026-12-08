@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ai2 開源發佈 Vernier 模型，將 NOAA 預報降尺度到 100 米分辨率</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Ai2 開源發佈 Vernier 模型，將 NOAA 預報降尺度到 100 米分辨率</h1>
+<div class="notice">內容機器翻譯自第三方媒體（Ai2 / Allen Institute for AI），僅供參考，以原文為準。</div><p><img src="https://aihot.news/og/items/eekcf18ngib653b02wbk1r3me.png" alt=""></p><h3>正文</h3><img src="https://www.datocms-assets.com/64837/1796660638-ai2-olmoearth-vernier-featured-image-development-v16.png" alt=""><p>2025年1月，帕利塞茲大火在洛杉磯上方燃起，大風穿過陡峭的峽谷、越過山脊。消防隊員和住在下方的家庭需要提前知道每一面山坡上的風向會如何變化。六個月前，颶風貝麗爾在休斯頓附近登陸，所有人都在關注它的路徑。但沿路徑各處的風力並不相同，應急團隊必須知道哪些社區會遭遇最強風力、需要最先救援。</p><p>如今的預報做不到這種精細程度。即便是美國國家海洋和大氣管理局（NOAA）的高分辨率快速更新模式（HRRR）——美國國家氣象局自2014年起逐小時運行的預報——每個3公里見方的網格也只給出一個讀數。這樣的精度太粗，無法區分一道山脊和旁邊的山谷，也無法區分相鄰的兩個社區。</p><p>我們公開發布的新AI模型<a href="https://github.com/allenai/vernier" target="_blank" rel="noopener noreferrer"><strong>Vernier</strong></a>填補了這一空白。它從氣象站和衞星數據中學習地形如何塑造局地天氣，再用這些知識補全局地細節。它接收NOAA未來兩天的預報，將其精細度提升30倍，細化到100米見方的網格，大致相當於一個城市街區的尺度。由此生成覆蓋美國本土以及加拿大和墨西哥鄰近地區的風、温度和濕度（露點）詳細地圖。它還會給出多種可能結果而非單一預測，讓用户能看到預報的置信區間。</p><p>要得到如此精細的預報，通常意味着運行完整的物理模擬。這既耗時又耗算力，而且在100米尺度上把物理過程算準本身就是一大難題。Vernier用一個AI模型就做到了，我們公開代碼和權重，任何人都能基於當前的預報運行它。今天發佈的是早期研究版本，但這一尺度的預報可以幫助社區為即將到來的極端天氣做好準備，讓城市更早預警特定街區的危險高温，也能幫助種植者保護作物免受霜凍。</p><p>下面説説我們是怎麼做的。要細化一份預報，模型首先需要了解地表的樣子。多數方法使用靜態土地覆蓋圖，製作一次後很少更新。Vernier改用OlmoEarth的年化嵌入，這是我們團隊<a href="https://allenai.org/blog/olmoearth-v1-3" target="_blank" rel="noopener noreferrer">最近</a>發佈的。這些嵌入是衞星對地球每一點觀測的緊湊摘要，覆蓋2017年以來的每一年，相當於地表特徵的緊湊表示。事實證明，它們是Vernier最重要的輸入。這些嵌入幫助模型學習地表特徵如何塑造局地風、温度和露點，從而讓預報能在100米網格上反映這些影響。</p><p>Vernier還需要真實天氣數據來學習。在100米尺度上，真實測量只存在於有氣象站的地方，而氣象站覆蓋的網格不足0.02%。Vernier完全從北美數萬個氣象站的真實觀測中學習，不需要許多其他AI方法訓練時所用的昂貴模擬。不過氣象站稀疏且分佈不均，模型可能把每個站點都擬合得很好，卻仍然把站點之間的天氣算錯。</p><p>為了讓 Vernier 的氣象圖在站點之間保持真實感，我們構建了一個快速的、GPU 原生的、基於物理的降尺度模型，用於處理風（靈感來自美國林務局為野火研究開發的風場模型 <a href="https://ninjastorm.firelab.org/windninja/" target="_blank" rel="noopener noreferrer">WindNinja</a>）、温度和露點。我們的模型先對地形如何改變天氣做出初步猜測，Vernier 只學習其中的修正量。最終輸出會貼合地形，冷空氣下沉進入山谷，風在 Ridges 上增強。Vernier 可以給出一個最佳估計，也可以給出一組可能預報，展示天氣可能的變化幅度，並且能快速生成這組預報。</p><p>直接從站點學習還有一個額外好處。Vernier 能識別偏差，也就是預報容易犯的錯誤，並加以修正。Vernier 使用<em>恰當評分規則</em>訓練，這種方法獎勵對不確定性的誠實估計，並且只使用氣象站觀測數據。因此，這個範圍反映的是預報真實的置信程度。</p><p>我們在每邊 14.4 公里的瓦片上訓練 Vernier，以便高效採樣各種地貌和天氣系統。為了在更大區域生成預報，我們開發了 Searchlight，這種方法能讓每個預報成員在整個區域內保持空間連貫。我們在最大 1,000 × 1,000 公里的區域上測試了 Searchlight，並用它繪製了颶風 Beryl 登陸時的局地風場。</p><p>在訓練中從未見過的氣象站和月份的測試中，Vernier 將 10 米風速誤差降低了一半以上（59%），並將 2 米温度誤差降低了 26%、露點誤差降低了 38%。這意味着它對某個地點的預報，會遠比之前更接近當地氣象站的實際測量值。它捕捉鄰近地點之間近地面風、温度和露點差異的能力，遠遠超過 HRRR 和其他基線模型。與 Google DeepMind 的領先 AI 預報系統 WeatherNext3 相比，Vernier 在風和温度上表現更好，露點則不如對方，同時提供了更高分辨率的預報。</p><p>Vernier 是我們將 OlmoEarth 用於天氣預報的首批應用之一。我們與 Ai2 的氣候建模團隊密切合作開發了它，探索 OlmoEarth 嵌入如何幫助我們對天氣預報進行降尺度。麻省理工學院地球智能實驗室、加州大學伯克利分校和波茨坦氣候影響研究所的研究人員也做出了貢獻。</p><p>如果你研究天氣降尺度或從事極端天氣工作，我們邀請你運行、研究並根據需要調整 Vernier。歡迎在我們的 <a href="https://vernier.apps.allenai.org/" target="_blank" rel="noopener noreferrer"><strong>演示</strong></a> 中查看實際效果，其中將 Vernier 與 NOAA 的 HRRR 預報並排比較了九個事件，包括 Palisades 火災、紐約市熱浪和颶風 Beryl。</p><h3>訂閲以每月接收 Ai2 最新動態。</h3><p><a href="https://aihot.virxact.com/items/eekcf18ngib653b02wbk1r3me" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+<p><a href="https://aihot.virxact.com/items/eekcf18ngib653b02wbk1r3me" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
