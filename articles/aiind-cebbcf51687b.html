@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>亞馬遜雲科技 Strands 團隊開源 Factory 智能體，用於自主化工程作業</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>亞馬遜雲科技 Strands 團隊開源 Factory 智能體，用於自主化工程作業</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/5a/06/5a47cdfa24d51297a76555cee954be06.jpg" alt=""></p><h3>正文</h3><p>亞馬遜雲科技的 Strands 團隊開源了 Strands Factory ——一個基於 Strands Harness 和 Harness SDK 構建的軟件工廠參考架構。Arron Bailiss 和 Murat Kaan Meral 將其描述為一個自主智能體系統，可處理日常工程工作，例如問題分診、復現漏洞、編寫修復代碼、審查拉取請求，以及定期維護代碼庫。</p><p>Strands Factory 部署在客户自己的 AWS 賬户中，運行在 Amazon Bedrock AgentCore Runtime 上。工程師可以通過 GitHub @提及它、GitHub Actions、Slack、Web UI、CLI 客户端以及支持 ACP 和 MCP 協議的編輯器來使用它。會話按問題、拉取請求、Slack 話題或獨立聊天分別持久保存。團隊記憶和個人記憶存儲在 Amazon Bedrock AgentCore Memory 中。這條 AgentCore 路徑是 Strands Factory 自身的運行方式，並不是對 Rust Harness 和 SDK 的硬性限制。Rajdeep Sengupta 在 X 上 提問 ：這些 Rust 包是否能與 cargo-lambda 之類的工具配合使用，還是只能在 AgentCore 上運行。AWS 首席開發者佈道師 Morgan Willis 回覆 道：</p><p>它是一個 SDK/庫，所以你可以打包自己的代碼，並在任意合適的環境運行，包括 Lambda！</p><p>在安全設計上，智能體運行時與沙箱相互隔離。憑證、會話、數據記憶保存在無 Shell 的智能體運行時中。大模型生成的命令則在沙箱中運行，沙箱帶有 shell、git 和一個持久化工作區——Strands 部署提供 40 GiB 存儲卷。如果沒有沙箱，智能體將拒絕啓動。在 GitHub 上，Strandly 的行為類似一個外部貢獻者：通過 fork 提交 Pull Request，合併前需人工批准，寫入操作受工廠白名單限制。</p><p>實際上，它的能力不侷限於一次性的聊天任務。Strands Factory 會評審拉取請求、復現漏洞報告、把 Issue 轉換成附帶測試用例的拉取請求、在 SDK 各語言之間移植代碼變更、檢查依賴升級，並起草發佈説明。其中部分工作按定時任務運行。代碼評審不侷限於簡單讀取代碼差異：當智能體懷疑存在問題時，它可以在提交評審結論前對基線（base）和頭（head）執行同樣的驗證。子智能體啓動時會獲得全新上下文與簡短任務簡報，因此審查角色默認不會繼承提交者的全部推理過程。編排器需要整合彙總各類報告，而不是直接轉發，並且會自行核驗風險最高的結論。</p><p>系統沒有固定的工作流圖。編排器自行決定何時派生子智能體、使用哪個模型規格、賦予何種角色。技能包含了執行流程、角色定義以及一份寫有驗收標準的 GOALS.md 。當智能體停止時，一個擁有相同工具的評審者會複核其論斷，並最多可以將工作退回修改三次。</p><p>該項目仍處於實驗階段。安全防護依賴專用的 AWS 賬户、權限範圍嚴格受限的 GitHub 身份，以及需要人工審批的分支保護規則。源代碼和 CDK 模版放在 Strands 的 devtools 代碼倉庫中。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/eMNgzOP0sk3s9ko8JONB?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：亞馬遜雲科技 Strands 團隊開源 Factory 智能體，用於自主化工程作業</li></ul>
+<p><a href="https://www.infoq.cn/article/eMNgzOP0sk3s9ko8JONB?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
