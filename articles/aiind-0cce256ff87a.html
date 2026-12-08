@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>【技術開放麥】202 種方言、99 種語言，訊飛語音大模型到底有多能聽？</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>【技術開放麥】202 種方言、99 種語言，訊飛語音大模型到底有多能聽？</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/84/4a/84b690229d489c9dd24d3f52fe7ce04a.jpeg" alt=""></p><h3>正文</h3><p>語音轉寫只是第一步，後面的校對和整理往往更花時間。</p><p>尤其是遇到中英文混合表達、地方口音、多人交談，或者錄音環境比較嘈雜的情況，識別結果就容易出現偏差。</p><p>英文產品名可能被識別成中文同音詞，行業術語可能出現錯字，多人同時説話時，也很難準確區分發言人。</p><p>原本希望通過工具節省時間，最後卻還是要安排人員反覆聽錄音、檢查文字稿。</p><p>面對批量語音素材，能不能處理複雜表達、減少人工校對，以及讓轉寫結果更方便地進入後續工作流程，同樣重要。</p><p>所以這次，我準備實際體驗一下訊飛的兩款語音模型： Spark-Audio-1.0 和 語音聽寫大模型 V2.0 ，重點看看它們在複雜語音識別和批量轉寫場景中的表現。</p><p>現在，Spark-Audio-1.0 支持多語言翻譯、多方言識別、環境音識別、説話人分離、情感分析，以及複雜音頻問答等任務。輸入端既支持語音，也支持文本，輸出則以文本為主。</p><p>除了語音轉寫，它還支持多語言翻譯、多方言識別、環境音識別、説話人分離、情感分析，以及複雜音頻問答等任務。輸入端既支持語音，也支持文本，輸出則以文本為主。</p><p>它和傳統語音識別工具最大的區別在於，不單單是把聲音變成文字，還能直接理解音頻裏的信息。</p><p>舉個例子，過去我們處理一段採訪錄音，通常要先用語音識別工具轉成文字，再把文字交給大模型做總結。</p><p>這個流程可以能完成內容提煉，但聲音本身的一些信息很容易在轉寫過程中丟失，比如説話人的語氣、停頓，以及現場的環境聲音。</p><p>下面就拿一段英語科技訪談音頻，實際看看它能識別和理解到什麼程度。</p><p>比如跨地區客服需要處理不同口音的用户來電，跨國團隊需要整理多語言會議記錄，還有一些地方化服務場景，經常會遇到方言溝通。</p><p>過去碰到不同語言或方言，企業往往需要針對不同場景調整識別方案。</p><p>現在有了統一的語音基座，就能在同一套模型能力上處理更多類型的語音任務，減少不同工具之間來回切換的麻煩。</p><p>再看它背後的技術設計，Spark-Audio-1.0 主要涉及三個部分：SemiEnc、S-S2S 和 CoDec。</p><p>其中 SemiEnc 是一個半監督音頻編碼器，通過引入專項模型提取的強化表徵，讓模型能夠更充分地提取和編碼音頻信息。</p><p>S-S2S 採用動態分段的端到端建模方式，讓識別、理解和生成幾個環節能夠更好地協同工作。同時結合增量流式處理，減少實時交互時的等待時間。</p><p>CoDec 則採用雙範式協同解碼。它會先並行生成結果，再由大模型模塊判斷是否需要進一步修正，保證輸出效果的同時，減少不必要的推理開銷。</p><p>三處設計分別對應表徵質量、鏈路協同、解碼成本。讓模型在處理複雜音頻任務時兼顧理解能力和響應效率。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/dAKBfMI3NSLxcRyimKrp?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：【技術開放麥】202 種方言、99 種語言，訊飛語音大模型到底有多能聽？</li></ul>
+<p><a href="https://www.infoq.cn/article/dAKBfMI3NSLxcRyimKrp?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
