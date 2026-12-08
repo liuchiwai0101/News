@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI推論框架SGLang邁入1.0，統一Rust路由元件並強化推論設定檢查</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>AI推論框架SGLang邁入1.0，統一Rust路由元件並強化推論設定檢查</h1>
+<div class="notice">內容機器翻譯自第三方媒體（iThome），僅供參考，以原文為準。</div><p><img src="https://www.ithome.com.tw/sites/default/files/field/image/sglang-1-0-rust-router-banner-1440x630-v2.png" alt=""></p><h3>正文</h3><p>開源AI推論框架SGLang開發團隊 發布 1.0版，統一採用以Rust開發的路由元件sgl-router，並加強推論設定檢查，在伺服器啟動或接收請求時，拒絕部分以往會自動調整或忽略的不受支援設定。開發團隊也為後續1.x版本訂定介面相容性原則，減少版本升級對既有部署的影響。</p><p>SGLang支援文字及多模態大型語言模型與擴散模型，自2024年1月首次發布至PyPI以來，已推出超過150個版本。過去開發團隊優先支援新模型及改善推論效能，命令列參數也經常隨版本更新而調整。據開發團隊統計，目前SGLang已在數十萬張GPU上執行正式環境的推論服務，因此自1.0版起，會將介面相容性及版本升級列為開發重點。</p><p>新版採用sgl-router 0.1.0取代原有的模型閘道元件sgl-model-gateway，可依據各推論節點的快取內容分派請求，減少AI代理人在多輪互動過程中，重複處理先前對話內容所需的運算。新路由元件尚未支援TLS終止及請求速率限制，企業若有相關需求，須由其他元件提供這些功能。</p><p>SGLang 1.0移除先前已標示棄用的命令列參數及環境變數，並改善設定錯誤的處理方式，例如部分推測解碼演算法僅接受步數設為1，舊版會自動修正不符規定的數值並發出警告，新版則會回報錯誤，停止啟動伺服器。更新模型權重及載入LoRA配接器等管理操作，也須使用專用的管理API金鑰，一般API金鑰不再具備執行上述操作的權限。</p><p>開發團隊規定，後續1.x版本若要移除或重新命名技術文件所列的命令列參數、環境變數、HTTP路徑及推論引擎API，須先在較早的1.x版本發出棄用警告，實驗性功能則不受此限。</p><p>新版另提供以Rust開發的實驗性HTTP前端伺服器，支援原有Python伺服器的絕大部分HTTP API，預設不啟用。相較於0.5.23版，1.0新增支援12款AI模型，並擴大AI加速器的支援範圍。開發團隊接下來將公佈完整的版本相容性政策及升級指南。</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com.tw/news/181087" target="_blank" rel="noopener noreferrer">iThome</a>：AI推論框架SGLang邁入1.0，統一Rust路由元件並強化推論設定檢查</li></ul>
+<p><a href="https://www.ithome.com.tw/news/181087" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
