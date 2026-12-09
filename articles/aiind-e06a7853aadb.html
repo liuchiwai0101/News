@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>港上市申請逾660宗 IPO旺到明年畢馬威：AI企業成熱門主題範圍擴至Agentic AI和機器人- 財經</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>港上市申請逾660宗 IPO旺到明年畢馬威：AI企業成熱門主題範圍擴至Agentic AI和機器人- 財經</h1>
+<div class="notice">內容機器翻譯自第三方媒體（香港文匯報），僅供參考，以原文為準。</div><p><img src="https://dw-media.wenweipo.com/dams/wwpproduct/image/202612/10/6b19bddde4b08bfc2104a6a3.jpg" alt=""></p><h3>正文</h3><p>在構建 Agentic AI（智能體 AI）解決方案時，企業面臨着一系列獨特的運營挑戰：Agent 的決策難以預測，成本可能意外攀升，非確定性故障也讓問題排查變得異常困難。</p><p>與傳統應用不同，Agentic AI 應用並非只是執行預先設定的工作流，而是能夠進行推理、自主適應並作出決策。這意味着，傳統的 DevOps 實踐也需要隨之調整。</p><p>AgentOps 應運而生。它是一套面向生產環境中 AI Agent 部署、管理和持續改進的運營實踐體系。</p><p>在本系列的 第一篇文章 中，我們介紹瞭如何實現生成式 AI 工作負載的運營管理。</p><p>本文將進一步探討如何藉助 Amazon Bedrock AgentCore 實施 AgentOps，加速 Agentic AI 工作負載進入生產環境，驗證 Agent 及其工具的質量，並推動 Agentic AI 在企業內部的規模化應用。</p><p>結合真實項目的實施經驗，我們將圍繞四大支柱展開討論：治理與安全、構建與運維、評估、可觀測性與監控。同時，我們也將展示如何將雲服務、人員和流程整合為一套可根據企業需求進行調整的參考架構。</p><p>需要説明的是，本文聚焦 Agent 的運營管理，而非 Agent 本身的設計。文中的實施示例基於 Amazon Bedrock AgentCore 及亞馬遜雲科技相關服務，但所討論的原則具有廣泛適用性。參考架構只是一個起點，企業需要根據自身業務需求進行調整。</p><p>本文將圍繞 AgentOps 的四大支柱，介紹相關最佳實踐與真實項目經驗。</p><p>採用多賬户策略、確定性控制、推理控制和人在迴路（Human-in-the-loop）機制，確保 Agent 在授權邊界內運行，並使每一項操作均可追溯。</p><p>將每個 Agent、工具及記憶配置視為可進行版本管理、可獨立部署的製品，併為其建立獨立的 CI/CD 流水線。</p><p>在開發環境和生產環境中，從工具、單輪對話、會話結果和系統四個層級開展評估。</p><p>在四個遙測層級建立數據採集機制，實現對 Agent 每一次決策的追蹤，及時發現質量下降，並跟蹤每次交互產生的成本。</p><p>Amazon Bedrock AgentCore 提供了一系列可以獨立使用或組合使用的組件，幫助企業落實上述四大支柱。</p><p>作為亞馬遜雲科技面向 Agentic AI 的平台，Amazon Bedrock AgentCore 支持安全、規模化地構建、部署和運營 Agent。它兼容各類開源框架和大語言模型（LLM），使開發者無須自行管理基礎設施，即可實現從本地開發到生產部署的過渡。</p><p>與其他軟件解決方案一樣，Agent 也需要經歷從創意構想到生產部署的完整開發生命週期。</p><p>但這一過程並不會隨着上線而結束。Agent 在生命週期的每個階段都需要持續的運營管理和改進。</p><p>下表展示了 Agentic AI 如何影響 DevOps 流水線中的各個階段，包括規劃、開發、構建、測試、發佈、部署、維護和監控。</p><p>DevOps 階段 AgentOps 重點關注事項 規劃（Plan） 評估 AI 的適用性、風險及倫理問題；獲得法律和合規審批；建立性能指標；準備數據；明確人工監督節點、工具權限、Agent 信任模型、跨 Agent 身份認證機制及初始設計。 開發（Develop） 開展實驗與模型選型、評估、RAG、提示詞設計、文本分塊策略及護欄配置；設計 Agent 編排、記憶、狀態管理、工具註冊與發現、MCP 工具、A2A 通信、Agent 身份及認證機制。 構建（Build） 開展單元測試、集成測試、安全測試和 Agent 測試；部署至預生產環境；驗證工作流、工具鏈及基於角色的訪問控制（RBAC）。 測試與發佈（Test &amp; Release） 開展質量、性能、端到端及安全測試；在發佈説明中補充 AI 相關事項；評估執行路徑和端到端目標；驗證循環次數限制、人在迴路機制及未經授權的 Agent 行為。 部署（Deploy） 將解決方案、MCP 服務器及工具部署至生產環境；配置併發能力、最小權限及 Agent 端點網絡；建立回滾、金絲雀發佈或流量管理機制。 維護與監控（Maintain &amp; Monitor） 跟蹤質量、護欄、延遲、吞吐量、負責任 AI 指標、錯誤、資源使用量、成本及用户反饋；監控 Trace 和 Span、漂移、告警、操作審計記錄、異常檢測及端到端調用護欄。 &#x27;}}&quot;&gt;</p><p>無論處於生命週期的哪個階段，AgentOps 的四大支柱始終適用。</p><p>從負責任 AI（Responsible AI）的角度來看，企業需要在整個生命週期中建立系統性的風險管理機制。</p><p>《Agentic AI 安全範圍矩陣：自主 AI 系統的安全框架》 可以幫助企業識別和管理相關風險。</p><p>以下參考架構展示了 AgentOps 的四大支柱、生命週期、人員、流程以及亞馬遜雲科技服務之間的關聯。</p><p>產品負責人（Product Owner）將業務用例登記至集中式目錄。法律與合規團隊負責評估風險，並提供相應指導。</p><p>用例獲得批准後，產品負責人與領域專家、技術團隊共同確定業務範圍、成功指標，以及作為評估事實基準的測試提示詞。</p><h3>各方報道</h3><ul><li><a href="https://www.wenweipo.com/a/202612/10/AP6b19bdefe4b028ec0197764c.html" target="_blank" rel="noopener noreferrer">香港文匯報</a>：港上市申請逾660宗 IPO旺到明年畢馬威：AI企業成熱門主題範圍擴至Agentic AI和機器人- 財經</li></ul>
+<p><a href="https://www.wenweipo.com/a/202612/10/AP6b19bdefe4b028ec0197764c.html" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
