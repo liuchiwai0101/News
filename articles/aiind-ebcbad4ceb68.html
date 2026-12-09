@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>從 XCTest 遷到 Swift Testing：1 萬個測試，Depop 讓 AI 跑流程，腳本做轉換</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>從 XCTest 遷到 Swift Testing：1 萬個測試，Depop 讓 AI 跑流程，腳本做轉換</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/39/d5/39988b434f4bdd3a824474892a0aafd5.jpg" alt=""></p><h3>正文</h3><p>在編碼智能體的部分協助下， Depop 將約 1 萬個單元測試從 XCTest 遷移到了 Swift Testing ，升級了測試基礎設施，並大幅縮短了 CI 運行時間。</p><p>Depop 工程師 Anastasia Petrova 表示，團隊決定遷移有幾個原因：他們認為“Swift Testing 代表了 Apple 平台開發的未來方向”，它對並行執行的支持更好，與 Swift Concurrency 原生集成，還提供了參數化測試、嵌套測試套件和測試特徵（trait）等高級功能。另一個目標是在整個代碼庫中統一 Swift Testing 的用法，因為已有測試沒有遵循團隊共同約定的規範。</p><p>並行執行是這次遷移的一大收益，顯著縮短了 CI Runner 上的測試耗時：</p><p>Swift Testing 使用 Swift Concurrency 的協作式線程池，在同一進程中運行測試。當一個測試在 await 處掛起時，另一個測試就能使用那條線程。這種方式更適合小型虛擬機。早期基準測試顯示，相比不開啓並行的 XCTest，開啓並行執行的 Swift Testing 將運行時間縮短了約 80%。</p><p>如前所述，AI 智能體在遷移中只承擔輔助工作。團隊選擇由人工主導，採用基於語法的轉換方案，使用 swift-testing-revolutionary 。這款開源轉換工具基於 SwiftSyntax，按照 Apple 的遷移指南 執行轉換。團隊沒有完全依賴 AI，原因有以下幾點：</p><p>即使給出嚴格的指令，AI 也往往會在機械轉換之外對測試做一些細微改動。有時，轉換結果更像是在“重寫”測試或做小幅重構，而不只是變換語法。這樣做通常也能正常工作，甚至可能讓測試更好一點，但會大大增加審查難度。</p><p>不過，整個流程仍由智能體編排，從運行轉換腳本、執行測試到創建 PR，都由它負責。如果測試重複運行 100 次，既沒有報錯，也沒有出現偶發失敗，而且 PR 沒有改動測試之外的代碼，就會自動獲批。如果測試執行失敗，智能體會按指令修復測試，同時將 PR 標記為需要人工審查。</p><p>Petrova 介紹説，遷移過程中出現了幾個意料之外的問題，包括數據競爭、測試在本地通過卻在 CI 中失敗、轉換工具的侷限，以及 PR 審查的額外開銷。大多數數據競爭通過為每個測試提供獨立實例來解決，也有一些通過 @Suite(.serialized) 臨時強制串行執行。只在 CI 中出現的失敗，主要是因為 UI 相關測試在非主線程上執行。團隊通過讓所有 UI 相關測試都受 @MainActor 隔離解決了這一問題。最後，自動轉換並不會自動利用 Swift Testing 的參數化測試、嵌套測試套件和測試特徵等高級功能，這些仍需通過單獨的手動重構來引入。</p><p>Depop 主要讓 AI 負責編排遷移流程，其他公司則嘗試讓 AI 承擔更多工作。例如， Sixt 用 AI 遷移 7,000 個單元測試 。整個過程只花了一個下午，AI 開銷僅為 106 美元。Oktay 表示，這一做法的關鍵是開發了一個定製轉換智能體，為其配備了約 1,200 條針對應用架構的遷移規則。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/Uc6JvkayjRqPqUiCXx2p?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：從 XCTest 遷到 Swift Testing：1 萬個測試，Depop 讓 AI 跑流程，腳本做轉換</li></ul>
+<p><a href="https://www.infoq.cn/article/Uc6JvkayjRqPqUiCXx2p?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
