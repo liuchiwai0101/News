@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amazon Bedrock AgentCore Identity 正式推出：為 AI Agent 規模化應用提供身份安全保障</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Amazon Bedrock AgentCore Identity 正式推出：為 AI Agent 規模化應用提供身份安全保障</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/b9/y3/b9e3d3c52330a52a7de544bcb029eyy3.jpg" alt=""></p><h3>正文</h3><p>我們很高興地推出 Amazon Bedrock AgentCore Identity ，這是一項專為 AI Agent 構建的綜合性身份與訪問管理服務。</p><p>藉助 AgentCore Identity，Agent 開發者和管理員可以安全地訪問亞馬遜雲科技資源，以及 GitHub、Salesforce、Slack 等第三方工具。</p><p>AgentCore Identity 提供強大的規模化身份與訪問管理能力，使 Agent 能夠在獲得用户預先授權的情況下，代表用户或以自身身份訪問相關資源和工具，從而最大限度地減少自定義訪問控制機制和身份基礎設施的開發工作。</p><p>隨着企業將 AI Agent 部署至生產環境，一個關鍵挑戰隨之而來：如何安全地實現規模化身份與訪問管理？</p><p>應用程序需要對調用 AI Agent 的用户進行身份驗證，而 Agent 則需要訪問多種工具和服務、保留審計記錄，並與企業現有身份系統集成。在此過程中，還需要防止數據泄露，滿足企業的合規要求。</p><p>當 Agent 跨不同系統運行、代表不同用户執行操作，並需要同時訪問亞馬遜雲科技資源和外部第三方服務時，這些需求的複雜性將呈指數級增長。</p><p>本文將介紹 AgentCore Identity 如何應對 Agentic AI 的安全挑戰。首先，我們將探討企業級 AI Agent 的核心身份與安全需求，隨後深入解析 AgentCore Identity 管理 Agent 身份與憑證的技術架構，並通過實際應用案例演示如何實現安全的 Agent 身份驗證，最後介紹實現規模化企業級安全的最佳實踐。</p><p>面向企業生產環境構建安全的 AI Agent，需要解決一系列傳統應用安全模型在設計之初並未考慮的身份與訪問管理問題。</p><p>下圖展示了典型 Agent 工作流中，需要通過身份驗證和授權實施訪問控制的關鍵環節。</p><p>下面，我們具體分析使 Agentic AI 系統安全治理變得尤為複雜的幾類安全需求。</p><p>當用户或應用程序調用 AI Agent 時，系統需要驗證其身份，並確定其被授權執行哪些操作。</p><p>用户身份驗證： 驗證通過 Web 應用程序或 API 訪問 Agent 的人類用户身份。</p><p>服務身份驗證： 驗證需要與當前 Agent 通信的其他服務或 Agent 的身份。</p><p>AI Agent 需要與各種資源和工具交互，才能完成指定任務。出站身份驗證同樣面臨一系列挑戰：</p><p>代表用户執行操作： Agent 通常需要在具備適當權限的前提下，訪問用户專屬資源，例如用户的 Google Drive 或 Slack 工作空間。</p><p>服務間身份驗證： Agent 可能需要使用自身憑證訪問共享資源或 API。</p><p>令牌管理： 安全地存儲和管理 OAuth 訪問令牌、API 密鑰及其他憑證，避免其暴露於潛在安全威脅之中。</p><p>現代企業已經在身份基礎設施方面投入了大量資源，因此 AI Agent 必須能夠與現有系統無縫集成。</p><p>可靠的訪問控制： 實施最小權限訪問和持續身份驗證機制。</p><p>對於金融服務企業及其他受到嚴格監管的行業，Agent 的每一次操作都必須具備可追溯性。</p><p>完整的審計記錄： 記錄誰在何時訪問了哪些資源，以及代表誰執行相關操作。</p><p>如果缺乏專門構建的解決方案，開發者可能需要花費數月時間構建自定義身份驗證系統、實現令牌保險庫、管理 OAuth 流程並建立審計機制，同時還需要確保整個系統遵循安全最佳實踐。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/CaeqbkGbTJ8qbeHOBdeI?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：Amazon Bedrock AgentCore Identity 正式推出：為 AI Agent 規模化應用提供身份安全保障</li></ul>
+<p><a href="https://www.infoq.cn/article/CaeqbkGbTJ8qbeHOBdeI?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
