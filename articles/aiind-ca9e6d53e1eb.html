@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AWS Context 正式上線，為業務智能體提供免費共享圖譜</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>AWS Context 正式上線，為業務智能體提供免費共享圖譜</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/15/97/1578fd747395088c0f4e52f571dccb97.png" alt=""></p><h3>正文</h3><p>亞馬遜雲科技宣佈 AWS Context 正式可用。該服務可構建企業共享上下文圖譜，描繪組織內部的數據、術語和規則之間的關聯方式，從而讓智能體可以查詢這張“地圖”，而不再僅僅依賴手工編寫的提示詞和技能。亞馬遜雲科技表示，針對符合條件的自有數據庫和分析服務，創建和存儲這些圖譜不收取額外費用。</p><p>該服務直接連接數據和文檔所在的原有位置，把業務術語、計算邏輯和策略映射成一個圖譜，智能體可以通過 MCP 工具對其進行搜索和檢索，包括基於 Amazon Bedrock AgentCore、AWS Quick、AWS Strands、Claude Code 和 Kiro 構建的智能體。返回結果繼承調用者的 AWS 身份與訪問管理（IAM）權限，每條回答都支持溯源。</p><p>導致智能體失敗的多數是上下文問題，而不是大模型本身。一份記錄字段含義及其來源的圖譜對準確率的提升優於使用更長的上下文窗口，而來源可見才是讓回答在生產環境中可被審查的關鍵。</p><p>AWS Context 的設計目標是隨着智能體和專家的使用而不斷改進。團隊可以添加數據字典、查詢示例和檢索指令。由人工審查參與的治理策略決定哪些變更會進入共享圖譜，評估測試則用於檢查上下文質量。亞馬遜雲科技表示，一個內部版本已運行超過一年，覆蓋 900 多萬個節點，每天支撐數百萬次查詢。在一項內部測試中，智能體藉助圖譜找到正確儀表盤的頻率提高了 40%。</p><p>西班牙對外銀行（BBVA）的 AI 數據負責人 Gregorio Blanco 表示，在評估申請人違約風險的場景中，智能體的表現在早期測試中從基於原始數據的 54% 正確率提升到使用 AWS Context 後的 89%，經修正後進一步提高到 97%。3M 執行副總裁兼首席信息與數字官 Bobby George 表示，在預覽版中，針對銷售訂單核心問題的準確率翻了一倍，且回答可追溯到經認證的來源，這些來源在供應鏈、財務和全球業務服務部門之間共享。</p><p>與正式可用版本同時推出的還有預覽版中的 Ontologies（本體）功能，客户可以導入已達成共識的定義，其中包括基於開源項目 Context Ontology Accelerator 開展的工作。Snowflake 和 Databricks 的目錄也可以接入同一份圖譜。自動發現能力涵蓋 AWS 服務元數據、自定義業務元數據，以及基於 Glue Data Catalog 新增能力的數據血緣。面向軟件開發智能體、用於對代碼倉庫進行推理的 Context for code 計劃於明年初推出。</p><p>AWS Context 已在美國東部（弗吉尼亞北部）、美國西部（俄勒岡）和歐洲（愛爾蘭）正式可用。客户可從 AWS 管理控制枱打開該服務，並通過 AWS Context MCP 工具與智能體集成。符合條件的免費圖譜存儲覆蓋 Amazon Aurora、Amazon RDS、Amazon DynamoDB 和 Amazon Athena 等服務。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/zcQEV2AMxuQefvR7BEdX?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：AWS Context 正式上線，為業務智能體提供免費共享圖譜</li></ul>
+<p><a href="https://www.infoq.cn/article/zcQEV2AMxuQefvR7BEdX?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
