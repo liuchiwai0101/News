@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>“Vibe Coding 坑死人”：明星平台突然停服，留給150萬用户一堆跑不通的AI代碼</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>“Vibe Coding 坑死人”：明星平台突然停服，留給150萬用户一堆跑不通的AI代碼</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/7f/94/7f355823fc2db1bca6ca106f97d1c394.jpg" alt=""></p><h3>正文</h3><p>“Vibe Coding，這行太殘酷了。”在 Anything 宣佈停止 AI 應用構建和託管業務後，有網友發出了這樣的感嘆。</p><p>讓用户措手不及的不只是業務關停，還有緊迫的遷移時間表：12 月 11 日關閉編輯器，2027 年 1 月 4 日關閉託管服務，屆時運行在平台上的應用將下線；如果用户沒有及時導出或遷移，項目代碼、數據庫、資源文件和密鑰將在 2027 年 3 月 4 日被永久刪除。公司建議用户將應用遷移至競爭對手 Replit，也可以自行打包導出。</p><p>Anything 在其網站上宣稱擁有 150 萬名開發者。不過，Anything 並未宣佈整個公司倒閉，而是決定停止 AI 應用構建業務，稱公司將轉向新的方向。至於為什麼作出這一決定、下一步具體做什麼，公司沒有回應。</p><p>這家公司曾一度是 Vibe Coding 賽道的明星。Anything 由 Dhruv Amin 和 Marcus Lowe 創立，總部位於美國舊金山，目標是讓沒有編程經驗的人也能開發自己的軟件產品。用户只需用自然語言描述需求，平台就能生成網頁或移動應用，並提供數據庫、身份認證、文件存儲和支付等基礎設施。創始人曾把這一目標比作“軟件領域的 Shopify”。</p><p>2025 年 9 月，Anything 宣佈獲得 1100 萬美元融資，投資方包括 Footwork、Uncork Capital、Bessemer Venture Partners 和 M13。公司當時宣稱，AI 應用構建產品上線僅兩週，年化收入運行率就達到 200 萬美元。2025 年 12 月，公司還斥資 200 萬美元購買 Anything.com 域名，希望進一步降低普通人創建互聯網產品的門檻。</p><p>但發展並非一路順利。今年 3 月底至 4 月初，蘋果曾兩次將 Anything 的應用從 App Store 下架，爭議主要涉及蘋果對應用下載、執行外部代碼等行為的限制。此後，Anything 開始探索其他產品形態，包括通過 iMessage 幫助用户構建應用。今年 8 月，公司又推出 AI Agent 平台 Skydive，希望讓智能體擁有自己的雲端計算機、瀏覽器、終端和文件系統。</p><p>然而轉型並未持續太久。12 月 4 日，Skydive 也發佈公告，宣佈將於 2027 年 1 月 4 日停止現有平台形態。用户可以導出智能體代碼、記憶文件、文檔和密鑰，未使用的預付額度將退還，智能體數據則將在後續期限內清理。</p><p>這意味着，Anything 不僅停止了 AI 應用構建業務，其旗下另一款 AI Agent 產品也在結束現有服務形態。有網友玩梗：現更名為“nothing”。</p><p>Anything 關停後，有開發者提出了一個很實際的問題：導出代碼之後，應用真的還能運行嗎？</p><p>更多用户的問題集中在應用遷移、數據完整性和平台依賴上。有人建議遷移前先在本地運行導出的項目，再實際部署一次，檢查環境變量、身份認證回調地址和支付 Webhook 是否正常。還有用户提醒，Anything 導出的數據庫可能需要單獨處理，不能認為拿到一個代碼壓縮包就完成了遷移。</p><p>另一家 Vibe Coding 平台 Macaly 迅速推出針對 Anything 用户的免費遷移方案，並贈送 1000 萬積分額度，試圖吸引這批需要尋找新平台的用户。</p><p>“使用這類平台的人，本來就是因為不想自己管理技術棧，才選擇一站式 AI 建站服務。”對於熟悉代碼的人，遷移到 Claude Code 或 Codex 可能不難；但很多 Anything 和 Rocket 的用户選擇這些平台，恰恰是因為他們不想自己管理代碼、託管和數據庫。對他們而言，導出文件只是第一步，真正困難的是如何讓應用繼續運行。</p><p>有用户專門提醒其他開發者：託管式一站式 Vibe Coding 平台用起來確實方便，但一旦遭遇停服、漲價或使用額度收緊，用户可能不得不重新處理一套自己從未在本地運行過的 AI 生成代碼。</p><p>維護則是另一個困境。有名用户直接道：“沒人願意維護幾個月前 AI 寫出來的代碼。”他還引用了一句在 LinkedIn 上流傳的説法：“Vibe Coding 本身不是問題，維護才是。”</p><p>這並非沒有現實依據。一名用户分享了自己接手 Lovable 項目的經歷：他曾接手一個通過 Lovable 搭建的內部管理系統，結果發現項目很快變得難以維護，代碼臃腫、缺少可複用模塊，整個系統的技術結構也越來越複雜。後來，他使用 Claude 和 WASM 架構重新開發，即便如此，項目仍然不輕量。真正讓情況有所改善的，是提前做好技術規劃，並與公司的開發人員和 CTO 密切合作。</p><p>AI 讓人人都能做 App，卻沒有讓人人都能成為軟件創業者。開發者們也開始重新審視通過 AI 快速製作應用的商業價值。</p><p>有開發者表示，過去一年自己嘗試做了多個 SaaS 產品，最終只有一個項目獲得了付費用户，其他想法都被放棄了。AI 確實幫助他更快驗證了產品想法，但真正留下來的，仍然是經過持續開發、重構和完善的產品。</p><p>還有開發者認為，AI 完成軟件開發已經越來越普遍，但真正變得便宜的是開發過程，而不是獲客和商業化。過去只要能把產品做出來，就可能形成競爭優勢；如今，其他人也能快速複製類似想法，單純依靠開發速度已經很難賺錢。</p><p>與此同時，獨立 Vibe Coding 平台正在面對模型廠商的直接競爭。</p><p>一名有實際 Vibe Coding 經驗的開發者認為，Claude Code 發佈後，行業競爭格局發生了變化。模型廠商開始直接提供更完整的編程能力，原本依靠模型接口、提示詞和開發流程封裝建立優勢的創業公司，越來越難以形成長期壁壘。</p><p>在他看來，Vibe Coding 創業公司必須進一步尋找用户留存和差異化能力，否則很容易被模型廠商搶走市場。</p><p>如果一家 AI 應用平台沒有足夠複雜、足夠垂直的技術能力，或者沒有模型廠商短期內不會提供的獨特功能，那麼僅僅把現有模型包裝成一個應用構建工具，很難長期維持競爭優勢。</p><p>一份由開發者 Denys Zaichenko 於 2026 年 11 月發佈的社區研究，分析了過去 12 個月 445 條 Reddit 相關討論，其中 66 名用户明確表示自己已經從 Lovable 轉向其他工具。</p><p>在這 66 名用户中，有 25 人轉向 Claude Code，17 人轉向 Cursor，7 人轉向 Codex，轉向其他應用構建平台的人則相對較少。可見，當用户離開一站式 AI 應用構建平台時，他們往往是轉向能夠直接操作代碼倉庫的編程 Agent。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/21oodbFCfk9S5Hm8GRxK?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：“Vibe Coding 坑死人”：明星平台突然停服，留給150萬用户一堆跑不通的AI代碼</li></ul>
+<p><a href="https://www.infoq.cn/article/21oodbFCfk9S5Hm8GRxK?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
