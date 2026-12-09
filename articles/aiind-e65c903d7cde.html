@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apple AI｜蘋果研FastFrames AI影片模型 即時生成互動影片 延遲最低僅14毫秒 - 香港經濟日報HKET</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Apple AI｜蘋果研FastFrames AI影片模型 即時生成互動影片 延遲最低僅14毫秒 - 香港經濟日報HKET</h1>
+<div class="notice">內容機器翻譯自第三方媒體（香港經濟日報），僅供參考，以原文為準。</div><p><img src="https://img.ithome.com/images/v2/t.png" alt=""></p><h3>正文</h3><p>IT之家 12 月 9 日消息，蘋果研究人員開發了一個名為 FastFrames 的全新 AI 視頻生成模型，旨在實現與 AI 生成視頻的實時交互。</p><p>如果你一直關注生成式 AI 與遊戲領域的交叉發展，大概率對谷歌的 Project Genie 項目不陌生。該項目允許用户創建並探索虛擬世界，且這些世界能根據用户的操作實時生成。</p><p>從本質上講，它允許用户通過提示詞讓模型生成一個新世界，隨後用户擁有長達三分鐘的時間在其中進行互動體驗，之後會話結束。</p><p>這類技術的實際應用遠不止於遊戲領域，蘋果的最新研究模型 FastFrames 也是如此。</p><p>在本月發表的一篇題為《FastFrames: Video Generation at Interactive Latency》（FastFrames：交互級延遲的視頻生成）的研究論文中，蘋果研究人員詳細介紹了一個 AI 視頻生成模型家族。該家族目前包含兩個版本：擁有 140 億參數的 FastFrames-L，以及擁有 13 億參數的 FastFrames-S。</p><p>簡而言之，這些模型能夠以 480p 分辨率生成視頻，且延遲足夠低，足以支持交互體驗，例如在虛擬環境中導航以及近乎實時地與物體進行互動。</p><p>在下方演示中，研究人員展示了將 FastFrames 優化方案應用於現有視頻生成模型 LingBot 的效果：用户按鍵與鏡頭隨之移動之間的延遲從 827 毫秒大幅縮減至僅 52 毫秒：</p><p>研究人員解釋道，他們參考了此前的人機交互研究，該研究表明用户大約在延遲達到 50 到 60 毫秒時開始察覺到卡頓。基於此，他們將響應時間目標設定為 50 毫秒或更短，並在很大程度上實現了這一目標。</p><p>在單張 NVIDIA B200 GPU 上運行時，FastFrames-S 以僅 36 毫秒的響應時間超越了該目標；而較大的 FastFrames-L 單卡響應時間為 158 毫秒，未能達標。不過，當在 8 張 B200 GPU 上運行時，較大的模型實現了 45 毫秒的響應時間，而較小的模型響應時間則低至 14 毫秒。</p><p>與其他最先進的 AI 視頻生成模型相比，FastFrames 在同等硬件上將響應延遲降低了高達 10.6 倍，同時實現了與同等規模模型相當甚至略勝一籌的視覺質量。</p><p>在一項盲測中，參與者被要求分別使用 LingBot 的原始版本和經 FastFrames 優化的版本在虛擬環境中導航。結果顯示，蘋果的優化版本在響應速度、可控性以及遊戲適用性方面獲得了更高評價；而在大多數測試中，兩者在照片級真實感方面被評為不相上下。</p><p>正如研究人員在論文中所解釋的，FastFrames 家族等自迴歸視頻模型“是交互式視覺應用（如世界模擬、遊戲以及機器人預測模型）中極具前景的媒介”。</p><p>當然，該模型仍有很大的提升空間，研究人員也承認了這一點。在未來的研究方向中，他們強調了以下幾點：在不犧牲響應速度的前提下提高視頻分辨率、改善生成環境的長期一致性，以及 —— 或許最有趣的是 —— 實現交互式視頻模型在設備端（本地）運行。</p><p>IT之家注意到，蘋果已在 GitHub 和 Hugging Face 上分別公開了源代碼和模型權重。這意味着，只要具備相應的硬件條件，任何有興趣的人都可以自行運行和體驗這些模型。</p><p>如果你沒有相應的硬件條件，研究人員還專門建立了一個 項目主頁 ，上面提供了大量 FastFrames 的實際運行案例供參考。</p><p>廣告聲明：文內含有的對外跳轉鏈接（包括不限於超鏈接、二維碼、口令等形式），用於傳遞更多信息，節省甄選時間，結果僅供參考，IT之家包含外鏈的文章均包含本聲明。</p><p>軟媒旗下軟件： 軟媒手機APP應用 魔方 最會買 要知</p><h3>各方報道</h3><ul><li><a href="https://inews.hket.com/article/4237873/Apple%20AI%EF%BD%9C%E8%98%8B%E6%9E%9C%E7%A0%94FastFrames%20AI%E5%BD%B1%E7%89%87%E6%A8%A1%E5%9E%8B%E3%80%80%E5%8D%B3%E6%99%82%E7%94%9F%E6%88%90%E4%BA%92%E5%8B%95%E5%BD%B1%E7%89%87%E3%80%80%E5%BB%B6%E9%81%B2%E6%9C%80%E4%BD%8E%E5%83%8514%E6%AF%AB%E7%A7%92?mtc=20040" target="_blank" rel="noopener noreferrer">香港經濟日報</a>：Apple AI｜蘋果研FastFrames AI影片模型 即時生成互動影片 延遲最低僅14毫秒</li></ul>
+<p><a href="https://inews.hket.com/article/4237873/Apple%20AI%EF%BD%9C%E8%98%8B%E6%9E%9C%E7%A0%94FastFrames%20AI%E5%BD%B1%E7%89%87%E6%A8%A1%E5%9E%8B%E3%80%80%E5%8D%B3%E6%99%82%E7%94%9F%E6%88%90%E4%BA%92%E5%8B%95%E5%BD%B1%E7%89%87%E3%80%80%E5%BB%B6%E9%81%B2%E6%9C%80%E4%BD%8E%E5%83%8514%E6%AF%AB%E7%A7%92?mtc=20040" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
