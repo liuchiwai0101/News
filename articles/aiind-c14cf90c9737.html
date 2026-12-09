@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>谷歌 Gemini 4 Neon緩存搬上SSD：免費存儲12小時，命中直接打0.5折</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>谷歌 Gemini 4 Neon緩存搬上SSD：免費存儲12小時，命中直接打0.5折</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/9e/8f/9edb2bc056d5534e416f27f39844928f.jpg" alt=""></p><h3>正文</h3><p>近日，谷歌宣佈為 Gemini 4 系列模型引入基於 SSD 的持久化隱式緩存。此前被逐出內存的緩存前綴，現在可以轉存至加密 SSD，自創建起最長保留 12 小時，不額外收取存儲費用，命中後仍享受 95%的輸入 Token 價格折扣。</p><p>這意味着，Agent 即使中途暫停，也有機會在恢復任務時繼續複用此前處理過的上下文，而不必每次都從頭計算。</p><p>近期優化使許多場景下的緩存命中率提升超過 10%；</p><p>自 11 月 29 日以來，全球緩存未命中次數大約減少了一半；</p><p>緩存優化仍是團隊的 P0 級最高優先事項，後續還有更多更新計劃。</p><p>可見，最近 Gemini 4 Neon 的爆火，也讓谷歌的基建開始承壓。好笑的是，開發者們最近也被谷歌的“重置大法”搞怕了，甚至直接在 Patrick 評論區提出疑問。之前就有知乎網友吐槽，“我看到 Antigravity 又又又重置的時候我都有點怕了，OpenAI 之前就是瘋狂重置，吸引大批用户，然後算力不足，開始慢慢減量降智，谷歌最近這節奏，好怕它也開始降至降量了，特別最近 Gemini 的大小問題就沒停過。”</p><p>在 Gemini 3 及更早型號中，Gemini 的隱式緩存主要依賴內存（RAM）。當開發者反覆發送相同的系統提示詞、工具定義、參考文檔和歷史對話時，模型可以複用此前的計算結果，減少重複計算，並降低輸入 Token 成本。</p><p>但內存容量有限，緩存可能因為資源競爭、請求路由等原因被提前逐出。一旦未能命中緩存，開發者就需要重新支付相應 Token 的全額輸入費用。這對間歇性運行的 Agent 尤其不友好。比如，一個 Agent 讀取大量代碼、調用工具、等待外部任務完成，半小時後再次請求模型時，原來的緩存可能已經失效。</p><p>Gemini 4 引入內存與 SSD 雙層緩存機制，這個舉措與開發者反覆反饋的緩存失效問題密切相關。畢竟，連馬斯克都親自下場吐槽 Gemini 4 Neon 的命中率太低了。</p><p>早在 11 月 19 日，使用 Antigravity 運行 Gemini 4 Neon 的開發者 Zydr114，公開審計了連續 150 次模型調用記錄。他發現，一次約 50 分鐘的編程任務中出現了 48 次完整緩存未命中，其中 47 次被判斷為非預期的服務端緩存逐出，另有 1 次由正常的上下文壓縮導致。最後，約 1666 萬曆史 Token 被迫重新處理，佔整個會話未緩存輸入量的約 95%。</p><p>更糟糕的是，緩存失效率還會隨着上下文規模增長而上升：當上下文達到 10 萬至 20 萬 Token 時，未命中率為 8.6%；達到 30 萬至 40 萬 Token 時升至 40.6%；在 40 萬至 50 萬 Token 區間，更是達到 64.5%。</p><p>開發者認為，即使請求前綴完全一致，緩存仍會在執行過程中突然失效，問題並非自己修改了提示詞或工具定義，更可能是谷歌服務端主動逐出了緩存。其估算，如果沒有這些異常，整次任務原本只需要約 85 萬 Token 的未緩存輸入，而實際產生了約 1750 萬未緩存輸入 Token，其中約 1666 萬屬於重複處理的歷史內容。</p><p>12 月 1 日，另一名開發者 Shirosity 也報告了類似問題。他發現，連續執行工具調用時，Gemini 4 通常能夠複用緩存，但如果對話暫停 5 至 15 分鐘，再次發起請求，即使系統提示詞、工具定義和歷史記錄完全一致，也經常出現緩存命中 Token 歸零的情況。</p><p>他提供的調用記錄顯示，第一次請求包含 46913 個輸入 Token，其中 37451 個命中緩存；隨後兩次請求分別增加到 53228 個和 56027 個 Token，但緩存統計字段均直接消失。</p><p>對此，谷歌開發者論壇工作人員於 12 月 7 日確認， cachedContentTokenCount 字段缺失意味着此次請求沒有使用任何隱式緩存，所有輸入 Token 均按照標準價格計費。</p><p>工作人員還解釋，此前 Gemini 4 的緩存僅保存在內存中，空閒間隔可能導致緩存被逐出。從 12 月 4 日起，Gemini 4 Neon 開始支持將被逐出的緩存前綴轉存至加密 SSD，最長保留 12 小時，且不額外收費。</p><p>不過，SSD 緩存並不意味着緩存一定能保留 12 小時。根據最新技術文檔，谷歌採用的是“盡力而為（Best-effort）”機制，並不保證實際保留時間，緩存可能因為資源和調度原因提前失效，定時發送請求也不能保證持續命中。</p><p>需要特別注意的是，Gemini 4 的隱式緩存有幾個重要限制。</p><p>首先，隱式緩存的最低輸入門檻為 4096 個 Token，而且採用嚴格的前綴匹配機制。兩個請求從第一個 Token 開始進行匹配，一旦中間出現差異，後續內容就無法繼續複用原有緩存。</p><p>這意味着，開發者如果把時間戳、請求 ID 等動態信息放在提示詞開頭，或者頻繁調整系統提示詞、推理等級和工具定義，即使後面攜帶了大量完全相同的文檔，也可能導致緩存失效。</p><p>其次，Gemini 4 存在一個 2050 Token 的尾部重計算機制。如果多輪對話中新增的內容不足 2050 個 Token，模型會重新處理上一輪末尾的 2050 個 Token，並按照標準輸入價格收費。</p><p>谷歌在官方文檔中給出了一個例子：假設上一輪請求包含 10000 個 Token，下一輪只新增 400 個 Token，那麼實際能夠命中緩存的只有 7950 個 Token，其餘 2450 個 Token 需要按原價計費。</p><p>但如果是一次新增 3200 個 Token 的 Agent 工具調用，且前綴保持不變、緩存成功命中，那麼上一輪的 10000 個 Token 就可以全部享受緩存摺扣。這也意味着，Gemini 4 的這一機制更適合包含大量工具調用、推理過程和執行結果的 Agent 工作流。</p><p>此外，Gemini 4 不支持顯式緩存，開發者無法自行設定緩存保留時間。緩存 Token 也仍然按照 1:1 的比例佔用上下文窗口和標準 TPM 配額。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/II7PNvZrUrONEogUFpfM?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：谷歌 Gemini 4 Neon緩存搬上SSD：免費存儲12小時，命中直接打0.5折</li></ul>
+<p><a href="https://www.infoq.cn/article/II7PNvZrUrONEogUFpfM?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
