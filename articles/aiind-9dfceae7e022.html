@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>崑崙萬維Skywork AI推出全球首個全音頻一體化模型SkyAudio</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>崑崙萬維Skywork AI推出全球首個全音頻一體化模型SkyAudio</h1>
+<div class="notice">內容機器翻譯自第三方媒體（量子位 · 雷峯網），僅供參考，以原文為準。</div><p><img src="https://static.leiphone.com/uploads/new/images/20261209/6b18c122411da.png?imageView2/2/w/740" alt=""></p><h3>正文</h3><p>SkyAudio 將聲音理解、生成與編輯連接到具體創作流程中</p><p>12月9日，崑崙萬維正式發佈全球首個全音頻場景理解、生成、編輯一體化模型 SkyAudio 。它把語音、音樂、音效與環境聲放進同一個模型：既可以從文字生成完整聲景，也能按指令修改已有音頻，覆蓋 74 種 音頻編輯功能、 支持 400多種語言和26 種中文方言 。</p><p>過去做一段聲音，要在配音、音效、配樂幾個工具之間來回切換，改一句台詞往往要重錄整段。SkyAudio 試圖把這件事拉回到一句話：哪一句要改、哪個聲音該出現、哪些內容要留下，由創作者説清楚，模型負責實現。</p><p>按 Hugging Face Open TTS Leaderboard 的評測協議，團隊在 Seed-TTS 標準中英雙語數據集上開展純文本語音合成評測：英文詞錯誤率 0.66% ，中文字符錯誤率 0.46% ，雙語平均 0.56% ，低於報告（Table 4和Table 5）所列的商業 API 與開放權重基線。在覆蓋九種語言的 CV3-Eval （Table 6）上，平均轉寫錯誤率為 2.32% ，達到行業SOTA水平。</p><p>在 MMAE 通用指令式音頻編輯基準上，SkyAudio 完成全量 2,000 個樣例評測，覆蓋聲音、語音、音樂及混合場景，以及單指令和多指令任務。指令遵循 IFR 50.61% 、內容一致性 CR 84.56% 、嚴格全項達標 EMR 10.40% ，三項整體指標均領先同條件比較的編輯模型。相較 Step-Audio-EditX，IFR 提升 5.75 個百分點 ，CR 提升 25.68 個百分點 ，EMR 提升 7.35 個百分點 。</p><p>我們同時開源了音頻編輯評測基準 SkyAudio-EditBench，覆蓋 74 項任務、2,220 個樣例 ，圍繞五類編輯目標和八類能力家族組織任務，把語音、音樂、環境聲及混合場景納入同一評測體系。在該評測集上，SkyAudio 達到最高的通過率 90.32% （2,005 / 2,220）。</p><p>隨着 SkyAudio-EditBench 的開源，我們希望為社區提供覆蓋多種聲音、輸入條件和編輯粒度的評測資源，推動音頻編輯模型在“改得對”和“留得住”兩方面持續進步。</p><p>圖1|SkyAudio-EditBench音頻編輯任務的八類能力框架,涵蓋聲景、語音和</p><p>音樂等領域。各類任務在同一框架下組織,支持按編輯目標分析模型表現(來源:技術報告)</p><p>SkyAudio的API測試地址，開源項目地址以及技術報告如下:</p><p>一段影視對白的表現力，不只來自台詞。人物的嗓音、説話的情緒，停頓的長短，背景聲和音效進入的時機，共同決定這場戲成不成立。</p><p>SkyAudio 支持在同一段描述裏指定這些元素。提示詞可以寫説話人的音色、語言和説話方式，也可以加入哭腔、笑聲、嘆氣；多人對話可以分別指定角色與台詞；需要控制節奏時，還能為每句台詞和每個聲音事件標註時間段。生成的完整聲景可覆蓋影視劇、動畫、有聲書、廣播劇、對談等內容場景。當前語音單次生成最長支持 5 分鐘。</p><p>語言方面，SkyAudio 的語音生成覆蓋 400 多種 語言及語言變體，以及 26 種 中文方言及地域變體。創作者可以用文字設計一個聲音，也可以提供參考音頻生成新台詞，或只參考其中的語速等屬性。編輯輸入最多支持 1 段源音頻與 3 段參考音頻。</p><p>生成只是第一步。真實創作裏，更多時間花在修改上：換掉一句台詞，把背景音樂壓下去，在某個時間點補一聲響。</p><p>SkyAudio 的編輯能力覆蓋信號與空間、聲景與音效、音樂、語音、結構與時序五大類，合計 74 項功能。輸入源音頻和一句指令，就可以修改語句內容、情緒或語速，添加和替換聲音事件，調整背景氛圍，或者改變對白與事件的先後順序。部分任務還支持參考音頻，用來指定目標音色或聲音屬性。</p><p>難點不在“改”，而在“留”。改一句台詞，要保住説話人的音色、語速和前後文的銜接；換一層背景，要保住前景的對白。SkyAudio 的訓練與評測都圍繞這種選擇性修改展開：只動被點名的部分，其餘內容儘量原樣保留。</p><p>單點能力之外，SkyAudio 已經接入兩條完整的應用鏈路。</p><p>場景一，視頻翻譯配音。 系統根據輸入視頻輸出目標語種的配音字幕、配音音軌和配音成片：角色對白按人物聲音、情緒和對手戲節奏重新演繹，台詞對齊原片的説話時間，生成對白時保留背景音樂、音效和環境聲。</p><p>團隊內部的視頻配音評測中，4 部英語短劇的 5 集被配製成 6 個目標語種，共評估 1,254 句配音：平均轉寫錯誤率 1.21% ； 99.3% 的台詞開口時刻與原片相差不超過 0.2 秒 ；這條鏈路目前穩定支持中文、韓語、日語、西班牙語、德語、俄語六個目標語種，單集時長在 3 分鐘以內。</p><p>場景二，音頻分軌。 影視原聲裏常常同時存在對白、音效和配樂，一首歌也可能疊着十幾個聲部。用自然語言指定要提取的部分，SkyAudio 就能單獨輸出對應音軌，支持對白、聲音事件、背景音樂和具體樂器。分軌結果與輸入等長，格式為 48 kHz 雙聲道。</p><p>要把理解、生成與編輯放進同一個模型，先要有一套能承載多種聲音的表示。SkyAudio-V1 從連續音頻 tokenizer 入手：共享編碼器同時接受語義理解、生成和波形重建三類訓練信號，把聲音內容、生成建模和聲學細節還原一起納入訓練，為語音、音樂、音效和混合聲景提供統一的表示基礎。</p><p>圖2|面向多任務的連續音頻tokenizer。語義、生成與重建三類目標共同訓</p><p>在此基礎上，模型採用基於 Transfusion 的 Mixture-of-Transformers（MoT）骨幹，讓文字路徑與音頻路徑通過聯合注意力交互。理解任務根據錄音輸出文字，生成任務根據描述生成音頻，編輯任務在文字要求之外加入源音頻或參考音頻，三類任務共用同一套音頻表示與音頻路徑。</p><h3>各方報道</h3><ul><li><a href="https://www.qbitai.com/2026/12/516116.html" target="_blank" rel="noopener noreferrer">量子位</a>：崑崙萬維Skywork AI推出全球首個全音頻一體化模型SkyAudio</li><li><a href="https://www.leiphone.com/category/ai/ZenOBwv8HI83sy4x.html" target="_blank" rel="noopener noreferrer">雷峯網</a>：崑崙萬維Skywork AI推出全球首個全音頻一體化模型SkyAudio</li></ul>
+<p><a href="https://www.qbitai.com/2026/12/516116.html" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
