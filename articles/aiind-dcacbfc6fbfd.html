@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>遊戲延遲最高降低 74%，英偉達 Reflex 2 新技術可“提前展示”下一幀</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>遊戲延遲最高降低 74%，英偉達 Reflex 2 新技術可“提前展示”下一幀</h1>
+<div class="notice">內容機器翻譯自第三方媒體（IT之家 · cnBeta.COM），僅供參考，以原文為準。</div><p><img src="https://img.ithome.com/newsuploadfiles/2026/12/3250e8bc-eede-4486-9bab-8bd4abe0a068.jpg" alt=""></p><h3>正文</h3><p>IT之家 12 月 10 日消息，英偉達官方今日宣佈，搭載 Frame Warp 技術的 NVIDIA Reflex 2 今日正式登陸 Embark Studios 旗下的《THE FINALS》遊戲。</p><p>Frame Warp 與低延遲技術協同工作，GeForce RTX GPU 和 RTX Spark 上的 PC 延遲最高可降低 74% ，進一步提升 GeForce 玩家的多人遊戲體驗。</p><p>2020 年，英偉達發佈了 NVIDIA Reflex 低延遲技術套件，將 PC 延遲最高降低 50%，使玩家操作在遊戲中生效所需的時間縮短一半。</p><p>隨着 NVIDIA Reflex 推出，英偉達着手通過直接集成到遊戲引擎中的 SDK，優化從鼠標輸入到畫面顯示的延遲管線。藉助該 SDK，Reflex 低延遲模式能夠更精準地調控 CPU 的工作節奏，避免其進度過度領先 GPU， 使任務恰好在 GPU 準備開始處理時提交，從而有效消除渲染隊列 。此外，通過延後 CPU 開始工作的時間，系統可以在更接近幀提交至 GPU 渲染的時刻採集鼠標輸入，進一步提升響應速度。</p><p>此後， 已有超過 200 款遊戲支持 Reflex 。英偉達表示，目前，超過 90% 的 GeForce 玩家在遊戲中開啓這項技術，從而獲得更快的響應速度、更精準的瞄準體驗。</p><p>藉助 NVIDIA Reflex 2，英偉達為降低筆記本電腦和台式 PC 的延遲引入了一種新方法。此前，英偉達電競研究團隊發佈的一項研究表明，在畫面完成渲染後，根據最新的鼠標輸入調整畫面，可幫助玩家更快完成瞄準任務。實驗通過更新遊戲幀來抵消額外增加的 80 毫秒 (ms) 延遲，使玩家完成瞄準目標測試的速度提升 30%。</p><p>通常當玩家使用鼠標向右瞄準時，系統通常需要一定時間才能接收到這一操作，隨後渲染並最終顯示新的相機視角。如果能直接將現有幀向右平移或進行扭曲，是否可以更快呈現操作結果？</p><p>Reflex 2 的 Frame Warp 技術推動這一概念從研究走向實際應用。 當 GPU 正在渲染當前幀時，CPU 會根據最新的鼠標或控制器輸入，計算管線中下一幀的相機位置 。Frame Warp 從 CPU 獲取新的相機位置，並根據更新後的相機位置，對 GPU 剛剛渲染完成的幀進行扭曲處理。該處理會儘可能延後至渲染幀發送到顯示器之前執行，確保畫面能夠反映最新的鼠標輸入。</p><p>當 Frame Warp 對遊戲畫面中的像素進行位移時，相機位置的變化會顯露遊戲場景的新區域，從而在圖像中產生細小空缺。通過研究， 英偉達開發出一種針對低延遲優化的預測渲染算法，利用先前幀的相機、色彩和深度數據精準修復這些空缺 。玩家最終看到的渲染幀不僅採用更新後的相機視角，而且畫面完整無空缺，從而減少鼠標移動或其他改變遊戲內相機視角的操作所產生的延遲，幫助玩家更準確地瞄準和追蹤敵人，並提高射擊命中率。</p><p>最終生成的幀能夠呈現最新的相機位置，並無縫插入渲染管線。但需要注意的是， Reflex Frame Warp 僅可降低相機旋轉延遲，無法降低鼠標點擊延遲 。</p><p>在《THE FINALS》的對局中，英偉達測試開啓 NVIDIA Reflex 2（Reflex 低延遲模式和 Reflex Frame Warp）後，PC 延遲最高可降低 74%。</p><p>GeForce RTX 5070 顯卡在 4K 分辨率、最高遊戲畫質設置下運行《THE FINALS》，並開啓 DLSS 超分辨率質量模式時，輸入延遲為 50 毫秒。</p><p>開啓 Reflex Frame Warp 後， PC 延遲可再次減半至僅 13 毫秒 ，整體延遲降幅最高可達 74%。</p><p>在 CPU 性能瓶頸時 Reflex 2 仍能降低延遲。GeForce RTX 5090 D v2 在 1080p 分辨率下采用相同設置時，PC 延遲為 17 毫秒，平均幀率為 246 FPS。在這一 CPU 性能瓶頸場景中，開啓 Reflex 低延遲模式無法進一步降低延遲， 而開啓 Reflex 2 的 Frame Warp 技術後，延遲可進一步降低 21%，降至 13 毫秒以下 。</p><p>Reflex 2 現已支持所有 GeForce RTX GPU 和 RTX Spark 系統。 英偉達官方建議在幀率高於 70 FPS 時使用 ，以獲得最佳圖像質量，並取消幀率上限，最大限度降低延遲。如需測量 Reflex 2 在設備上帶來的延遲降幅，可使用 FrameView（v2.0 或更高版本）。</p><p>在《THE FINALS》中，用户只需簡單設置即可開啓 NVIDIA Reflex 2。用户需要先通過 NVIDIA App 或 GeForce.cn 下載並安裝最新的 GeForce Game Ready 驅動程序。隨後下載《THE FINALS》的最新遊戲更新。</p><p>IT之家獲悉， 英偉達後續將公開發布 Reflex 2 SDK ，幫助開發者將 Frame Warp 技術集成到更多多人遊戲中。</p><p>廣告聲明：文內含有的對外跳轉鏈接（包括不限於超鏈接、二維碼、口令等形式），用於傳遞更多信息，節省甄選時間，結果僅供參考，IT之家包含外鏈的文章均包含本聲明。</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com/1/040/138.htm" target="_blank" rel="noopener noreferrer">IT之家</a>：遊戲延遲最高降低 74%，英偉達 Reflex 2 新技術可“提前展示”下一幀</li><li><a href="https://www.cnbeta.com.tw/articles/tech/1590210.htm" target="_blank" rel="noopener noreferrer">cnBeta.COM</a>：NVIDIA發佈Reflex 2幀扭曲技術 遊戲延遲最高降低74%</li></ul>
+<p><a href="https://www.ithome.com/1/040/138.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
