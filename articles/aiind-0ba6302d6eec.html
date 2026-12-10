@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenAI 聯合馬自達：多 AI 智能體仿真優化，將 CX-5 風阻降低 9.3%</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>OpenAI 聯合馬自達：多 AI 智能體仿真優化，將 CX-5 風阻降低 9.3%</h1>
+<div class="notice">內容機器翻譯自第三方媒體（IT之家 · cnBeta.COM），僅供參考，以原文為準。</div><p><img src="https://img.ithome.com/newsuploadfiles/2026/12/181e3457-f7ad-4f25-8d62-5e907dc529d5.png?x-bce-process=image/format,f_auto" alt=""></p><h3>正文</h3><p>IT之家 12 月 10 日消息，當地時間 12 月 9 日（週三），OpenAI 發佈了一份報告，公佈了他們對 2026 年 7 月處理一次 ChatGPT 或 Codex 查詢所耗費的電量和水量的“最佳估算值”。這些數據基於真實請求和數據中心記錄得出。OpenAI 表示，對於一次普通（中位數）查詢，耗電量約為 0.33 瓦時，“相當於一台電視開機 15 秒的耗電量”，而在數據中心內的耗水量僅為 0.002 毫升，“大概只有一粒芝麻那麼大”。</p><p>不過，平均值就要高得多了。OpenAI 指出，每次查詢的平均耗電量為 2.9 瓦時，平均耗水量為 0.97 毫升。這是因為像 Codex 編程任務這類“耗時較長、要求較高的複雜任務”雖然佔比很小，但“耗電量遠超普通查詢”，從而拉高了整體平均值，在某些情況下甚至超過了第 90 百分位數的水平。OpenAI 認為，這是“業內首個同時報告數據中心現場耗水量，以及為生成 AI 回覆所耗電力的間接耗水量的研究”。</p><p>IT之家注意到，OpenAI 針對每項指標都給出了中位數、均值和第 90 百分位數，並強調中位數不能直接相加，因為每次查詢都是獨立的。一次查詢不僅包含用户的單次提問，還包括回答問題所需的所有環節（如多步推理、網頁搜索、圖像和音頻處理），以及提供這些服務所需的冷卻系統和備用設備。</p><p>發電廠耗水量遠超數據中心現場耗水量。以美國的數據中心為例，處理一次中位數查詢所耗電力對應的發電用水量為 0.91 毫升，平均用水量為 11 毫升。如果剔除報告指出的主要推手 —— 水力發電，中位數用水量降至 0.55 毫升，均值降至 5.7 毫升。OpenAI 表示，真實數值大概率介於兩者之間。報告指出，若將間接耗水量計算在內，總水足跡大約是現場耗水量的 5 到 9 倍。</p><p>碳排放取決於當地電網，而非清潔能源購買量。OpenAI 表示，在谷歌的數據中心，如果算上供應商購買的綠電，碳排放可降低 89%。</p><p>作者 Steven Chun、Robert Donnelly、Ali Mohammad 和 Renaud Gaubert 抽取了 0.1% 的查詢樣本（涵蓋文本、圖像和音頻），並追蹤了處理這些查詢的服務器。他們將每小時的 GPU 能耗數據與三家雲服務商（Google Cloud、Microsoft Azure 和 CoreWeave）的數據中心記錄相結合，這些服務商覆蓋了 OpenAI 超過四分之一的推理算力。需要注意的是，OpenAI 並不擁有這些數據中心，它只是租户。</p><p>核算範圍不僅包括 GPU，還涵蓋了 CPU、內存、網絡設備、冷卻系統、電力損耗和閒置算力。在按算力加權的數據中，僅有約 24% 擁有特定站點的月度用水量數據；對於其餘數據，作者使用了區域平均值，他們預計這會導致水耗估算值偏高。</p><p>OpenAI 將其結果與其他公司的估算值進行了對比：谷歌給出的 Gemini 提示詞中位數耗電量為 0.24 瓦時，耗水量為 0.26 毫升；微軟的模型中位數耗電量為 0.31 瓦時。OpenAI 表示，由於該公司的統計邊界更廣（在數據中心層面進行測量），且包含了多模態查詢，因此這些數據並不具備直接可比性。</p><p>OpenAI 表示，儘管用户單次請求使用的 token 數量有所增加，但在 2026 年 3 月至 7 月期間，單次查詢的平均耗電量下降了 27%，數據中心平均耗水量下降了 49%，這主要歸功於軟件層面的優化。不過公司也坦言：“隨着更多用户使用我們的產品並提出更多要求，總能耗自然仍有可能繼續增長。”</p><p>OpenAI 也列出了這項研究的侷限性。該研究僅覆蓋了一個月且僅涉及略高於四分之一的推理算力；電網用水量和碳排放數據僅限美國地區；並且未包含模型訓練、API 流量、數據中心建設以及芯片製造等環節。以近期的一款旗艦模型為例，截至 10 月 7 日，其預訓練分攤到每次查詢的能耗約為 2.43 瓦時，隨着模型處理更多查詢，這一數值會不斷下降。報告建議不要將這部分數據與推理能耗相加。</p><p>此外，該研究也沒有展示 OpenAI 的總碳 / 水足跡，或者單個數據中心對當地水、電資源的具體影響。“因為我們租用算力而非自建數據中心，所以沒有這些數據，” OpenAI 表示。公司承諾，未來由其擁有並運營的數據中心都將根據《全國社區契約》制定專屬用水計劃，並公開實際用水量。此外，OpenAI 與 SB Energy 的目標是，在得克薩斯州米拉姆縣（Milam County）園區投入運營的前五年內，實現水資源“正效益”（water positive）。</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com/1/039/603.htm" target="_blank" rel="noopener noreferrer">IT之家</a>：OpenAI 聯合馬自達：多 AI 智能體仿真優化，將 CX-5 風阻降低 9.3%</li><li><a href="https://www.cnbeta.com.tw/articles/tech/1590142.htm" target="_blank" rel="noopener noreferrer">cnBeta.COM</a>：OpenAI聯手馬自達用AI優化汽車設計：16個智能體協作使整車風阻降低9.3%</li></ul>
+<p><a href="https://www.ithome.com/1/039/603.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
