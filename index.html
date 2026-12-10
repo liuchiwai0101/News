@@ -1413,9 +1413,17 @@ function closeReader() {
 
 // Open: tap anywhere on the card to open the reader directly (no 展開全文 button).
 // Only one reader shows at a time, so switching cards restores the previous card automatically.
-// Exit: tap anywhere inside the reader (no hard-to-reach X on mobile) or press Esc.
+// Exit: Esc, or a click. Narrow screens still close on any tap inside the reader
+// (no hard-to-reach X). On desktop, only the blank backdrop outside the article
+// closes — clicks on the article (text, images, links, buttons) do not.
 document.addEventListener('click', function(e){
-  if (reader.contains(e.target)) { if (e.target.closest('a')) return; closeReader(); return; }   // tap inside reader → exit (let links work)
+  if (reader.contains(e.target)) {
+    if (e.target.closest('a')) return;   // let links work
+    var narrow = window.matchMedia('(max-width:640px)').matches;
+    if (!narrow && e.target.closest('.reader-panel')) return;   // desktop: article is not back
+    closeReader();
+    return;
+  }
   const card = e.target.closest('.card');
   if (card && !e.target.closest('a')) openReader(card);
 });
