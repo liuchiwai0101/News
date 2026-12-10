@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026年具身智能盤點：量產之後，機器人落地成為新考題</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>2026年具身智能盤點：量產之後，機器人落地成為新考題</h1>
+<div class="notice">內容機器翻譯自第三方媒體（鈦媒體），僅供參考，以原文為準。</div><p><img src="https://images.tmtpost.com/uploads/images/2026/12/09fc33644bd5284eba680ba8947568de_1796870353.jpg" alt=""></p><h3>正文</h3><p>在科技行業的歷法裏，往往會用一個詞語來標記科技發展的刻度。如果要用一個詞語來形容今年的具身智能行業，那或許應該是“割裂”。</p><p>一面是屬於未來的圖景，正在以前所未有的速度向現實靠攏，另一面的商業落地卻舉步維艱。</p><p>比如，當走進南昌的平板產線，會看到智元的機器人正卡着節拍上下物料；青島一汽-大眾的車間裏，優必選的Walker站上了質檢工位；杭州郵區中心，星動紀元的鐵疙瘩混進了流水線分揀包裹……</p><p>具身智能從實驗室走進了工廠，在真實的轟鳴聲中幹起了活。</p><p>但當鏡頭從產線拉到財務室，落差感撲面而來。華山資本管理合夥人楊鐳稱“上崗不等於賺錢”，提出現場演示、參與生產、客户持續付費分屬不同階段。前者只是動作能被完成，後者才是撐起商業化的起點。</p><p>這種冷熱不均的拉扯，正逼着行業從技術狂歡裏抽身，去直面商業世界裏的算盤。</p><p>機器人進了工廠後，客户開始在意起，它能不能幹穩、幹長，而這往往取決於機器人的“大腦”。</p><p>2026年以前，具身智能的“大腦”路線幾乎只認一個技術真理，VLA。</p><p>從谷歌的RT-2，到Figure的Helix，再到Physical Intelligence的π0，不管你家的機器人長什麼樣，大腦裏跑的幾乎都是這套系統。它能把互聯網上的語義知識塞進機械臂，短程抓取指哪打哪。</p><p>但它的毛病也在被反覆討論，因為 VLA本質上是一套高級條件反射，能“看到就做”，卻不會預判“做了之後外界會怎麼變”，更不會在外界變化後接着處理。短程任務還尚可，但當任務鏈條一拉長，或者有點環境的波動，它就開始露怯。</p><p>在今年1月，螞蟻靈波LingBot-World和LingBot-VA連續開源，就把邊推演邊、邊行動的世界模型放了出來。</p><p>緊接着，4月混元HY-World 2.0造出一個能“預判發生的環境”，讓機器人有地方反覆試“動手之後世界會怎麼變”；阿里HappyOyster則是把物理世界的狀態轉移當成學習目標。</p><p>至此“裝得上”的問題逐漸被解決。然後，到7月WAIC期間，預判開始向能反覆調、反覆改的方向發展。</p><p>比如，大曉的開悟Kairos 3.1在展台上開源，把世界理解、狀態推演、動作預測塞進同一個閉環，並且執行崩了還能自己定位與迭代。</p><p>與此同時，證券時報報道稱，WAIC展台上“世界模型”成了繞不開的詞。到這一步，用世界模型給VLA補“預判”，幾乎成了行業公開的路線。</p><p>以數據方面的突破為例。9月，李飛飛團隊的世界模型Atlas把Real-to-Sim拉了進來，通過用少量照片重建場景，低成本批量生成訓練數據。</p><p>畢竟，VLA之所以不會預判，一部分原因是它缺乏數據，沒能在足夠多的“世界變化”裏浸泡。Atlas則把這塊數據門檻往下壓了一截。</p><p>而在長時域任務上，世界模型也開始顯現出明顯的優勢。SVA-WAM論文顯示，在2026年長時域基準RMBench上，WAM路線的SVA-WAM比VLA基線高出11.1%。</p><p>不僅如此，世界模型的泛化能力也在溢出。Manifold AI於今年1月的評測顯示，WorldScape Policy 2.5-Preview在RoboDojo仿真基準下，面對已見過的任務裏，它的成功率88%，VLA為62%；即使在完全沒見過的任務裏，世界模型還能保住66%，而VLA則跌到28%。</p><p>可見，隨着今年世界模型的不斷發展，確實讓機器人長出了“預判”這根筋，機器人“大腦”這一端，有了很大的改善。</p><p>據Q-VLA/Q-WAM對照實驗，同一個任務下，VLA延遲約100毫秒，WAM拉長到308毫秒；按實際執行動作評分，VLA反而比WAM精確了4.0毫米。也就是説，機器人想得更久了，但精度卻沒能跟着提升。</p><p>除此之外，機器人的“感官層”也沒有跟上節奏。</p><h3>各方報道</h3><ul><li><a href="https://www.tmtpost.com/8234480.html" target="_blank" rel="noopener noreferrer">鈦媒體</a>：2026年具身智能盤點：量產之後，機器人落地成為新考題</li></ul>
+<p><a href="https://www.tmtpost.com/8234480.html" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
