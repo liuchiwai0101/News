@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NVIDIA 保留 AI 系統所有權 Vera Rubin 只供合規雲端商 - Yahoo</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>NVIDIA 保留 AI 系統所有權 Vera Rubin 只供合規雲端商 - Yahoo</h1>
+<div class="notice">內容機器翻譯自第三方媒體（Yahoo 新聞），僅供參考，以原文為準。</div><p><img src="https://s.yimg.com/lo/mysterio/api/12a99a927960d676f0dd238a4ad0afc011e4b029c6e91522a63d3a7580eff796/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fnewmobilelife_722%2Fa8dd4adbac79dcd863ff208ac5add825.jpg_up.jpg" alt=""></p><h3>正文</h3><p>為了儘可能縮短從鼠標點擊到屏幕畫面響應之間的延遲，英偉達在其Reflex 2低延遲系統中引入了一項名為“幀扭曲”（Frame Warp）的全新技術。藉助大量底層優化，這一方案最高可將延遲降低74%，讓玩家的操作得到更迅捷的反饋。</p><p>通常情況下，從玩家點擊鼠標到顯示器出現相應畫面，大約會產生50毫秒的延遲。在節奏緊張的在線競技遊戲中，這樣的延遲足以影響操作手感，甚至左右比賽結果。英偉達早在2020年就推出了Reflex技術，通過直接集成到遊戲引擎中的軟件開發工具包，讓鼠標和鍵盤操作與遊戲畫面保持同步。此後問世的Reflex 2又在原有基礎上將延遲進一步壓低了幾毫秒，而幀扭曲技術則帶來了更顯著的改進。</p><p>幀扭曲技術的核心思路，是圍繞玩家視角的移動做文章。當玩家向右移動鼠標時，遊戲引擎往往需要一段時間來接收輸入、確認指令並渲染出新的攝像機視角。英偉達的新方案則允許將當前已經渲染好的畫面整體向右“扭曲”或平移，從而更早地呈現出玩家期望看到的結果。具體來説，當GPU渲染一幀畫面時，CPU會根據鼠標輸入計算新的攝像機位置，為渲染管線中的下一幀做準備。幀扭曲技術會從CPU處獲取這一新的攝像機位置，再由GPU圍繞該位置對畫面進行扭曲處理，“幀扭曲”之名也正源於此。值得一提的是，英偉達會儘可能延後輸出扭曲後的畫面，以確保發送到顯示器的畫面呈現的是最準確的鼠標位置。</p><p>在底層，幀扭曲還會進行像素位移處理。當玩家在場景中移動鼠標時，並非所有像素都會隨之移動，只有少數像素髮生變化，並留下需要填補的小“空洞”。為此，英偉達開發了一種專有的、針對低延遲優化的預測渲染算法，利用此前幀中的攝像機、顏色和深度數據來填補這些空洞，從而降低渲染幀的延遲。對玩家而言，最終得到的是更新後的攝像機視角、沒有可見空洞的正確畫面，以及顯著改善的延遲表現。電競遊戲和快節奏射擊遊戲將尤其受益於更迅捷的鼠標操作響應，從而提升瞄準、射擊等操作的表現。</p><p>英偉達在Embark Studio開發的遊戲《THE FINALS》中進行在線匹配時測得的內部數據顯示，在4K分辨率、GeForce RTX 5070顯卡、最高畫質以及DLSS超級分辨率質量模式下，不開啓Reflex時，從鼠標操作到遊戲內動作約有50毫秒延遲；開啓Reflex 1後，延遲降至26毫秒，幾乎縮短了一半；而啓用帶幀扭曲的Reflex 2後，延遲進一步降至僅13毫秒。</p><p>更令人意外的是，即使遊戲受限於CPU性能，帶幀扭曲的Reflex 2依然能夠降低延遲。在使用GeForce RTX 5090、1080p分辨率及與RTX 5070系統相同設置運行《THE FINALS》時，相比普通Reflex 2，延遲最高可再降低21%。普通Reflex 2的延遲約為17毫秒，加入幀扭曲後則降至13毫秒。英偉達表示，這項新功能在《THE FINALS》中以“NVIDIA Reflex Frame Warp”的名稱出現，未來很可能在其他遊戲中沿用這一選項名稱。該技術將兼容所有GeForce RTX顯卡以及RTX Spark系統，並且不受CPU平台限制。</p><h3>各方報道</h3><ul><li><a href="https://hk.news.yahoo.com/nvidia-%E4%BF%9D%E7%95%99-ai-%E7%B3%BB%E7%B5%B1%E6%89%80%E6%9C%89%E6%AC%8A-vera-221333147.html" target="_blank" rel="noopener noreferrer">Yahoo 新聞</a>：NVIDIA 保留 AI 系統所有權 Vera Rubin 只供合規雲端商</li></ul>
+<p><a href="https://hk.news.yahoo.com/nvidia-%E4%BF%9D%E7%95%99-ai-%E7%B3%BB%E7%B5%B1%E6%89%80%E6%9C%89%E6%AC%8A-vera-221333147.html" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
