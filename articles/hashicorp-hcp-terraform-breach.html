@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HashiCorp 確認 HCP Terraform 遭未授權存取　服務已暫停</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>HashiCorp 確認 HCP Terraform 遭未授權存取　服務已暫停</h1>
+<div class="notice">內容機器翻譯自第三方媒體（NewMobileLife 流動日報），僅供參考，以原文為準。</div><p><img src="https://www.newmobilelife.com/wp-content/uploads/2026/12/hero-8.jpg" alt=""></p><p>HashiCorp 在中國香港時間 12 月 10 日凌晨更新的 <a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844" target="_blank" rel="noopener noreferrer">HCSEC-2026-64 安全公告</a>中確認，HCP Terraform 環境發現未經授權存取，服務已暫停。事件可追溯至 12 月 5 日發現涉及持續整合（CI）系統的惡意活動，當時公司已展開調查及遏制。</p><img src="https://www.newmobilelife.com/wp-content/uploads/2026/12/logo.jpg" alt="HashiCorp 橫向品牌字標"><h3>CI 系統事故升級　HCP Terraform 服務暫停</h3><p>HashiCorp 已按事故應變程序調查及遏制，包括暫停服務。Vault、Terraform、Packer、Boundary、Consul 及 Nomad 的自建及本地部署產品不在範圍內，Vault Self Hosted 和 Terraform Self Hosted 客户不受影響。官方未發現已發佈的社區版或企業版產品被入侵的證據。</p><h3>簽署金鑰與版本完整性已核　未見已發佈版本被入侵</h3><p>官方完成 Signore1 簽署金鑰調查，未發現金鑰被入侵或外洩的證據；檢視 12 月 4 日至 8 日的簽署紀錄，亦無未經授權的成功簽署。程式碼儲存庫及工作流程紀錄未顯示已發佈版本被入侵，Vault Enterprise 與 Community Edition 二進位檔完整性亦無問題。其他憑證、軟件版本及發佈流程仍在評估。</p><p>經 releases.hashicorp.com 及 IBM Passport Advantage 的 Vault、Terraform、Consul 和 Nomad 版本已核實為真實。HashiCorp 維護的 Terraform Providers，及 Vault Plugins 發佈完整性亦已核實；其他機構維護的 Terraform Providers 屬範圍外。</p><h3>官方四項自保建議　五個入侵指標可查</h3><p>官方限制新版本發佈，建議檢視活動紀錄、鎖定 Terraform 依賴版本、只從官方渠道取得 Terraform Providers，並暫停自動升級。五項指標為 154.192.25.245、32.197.127.15、84.75.40.249、euploading.com 及 app.lhr.life。客户數目、資料是否被取走及恢復時間表尚未公佈；如確認客户或資料受影響，會通知客户。</p>
+<p><a href="https://www.newmobilelife.com/2026/12/10/hashicorp-hcp-terraform-breach/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
