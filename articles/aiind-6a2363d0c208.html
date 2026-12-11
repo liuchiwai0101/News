@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Friendly 架構：大規模微服務的可讀性實踐｜AICon北京</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>AI Friendly 架構：大規模微服務的可讀性實踐｜AICon北京</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/6b/52/6b2b0c4070a8dccdayy292c31071bc52.png" alt=""></p><h3>正文</h3><p>AI 正在從回答問題的輔助工具，走向能夠理解目標、調用系統並完成任務的工作承擔者。當 Agent 真正進入企業流程，挑戰不再只是「如何把 AI 做出來」，而是哪些工作可以交給 AI、如何驗收結果，以及怎樣管理它的權限、成本與風險。</p><p>12 月 18 日-19 日， 2026 年 AICon 人工智能開發與應用大會 · 北京站 將在北京新雲南皇冠假日酒店舉辦。本屆大會以「探索 AI 應用邊界」為主題，設置 13 大技術專題，全日程共計近 60 場演講，覆蓋大模型後訓練、推理優化、Agent 工程、知識工程、智能體評測與安全、自進化系統、AI 軟件交付、原生架構及組織變革等核心方向。來自阿里巴巴、騰訊、螞蟻集團、快手、京東、淘天、微軟、華為、火山引擎、榮耀、攜程、貨拉拉、商湯、網易、科大訊飛、飛豬，以及清華大學、北京大學等高校與科研機構等一線技術專家，將系統分享 AI 在真實生產環境中的系統規模、任務效果、人工介入、運行成本、失敗經驗與架構取捨。</p><p>李元哲已確認出席 “ AI 原生架構的演進與治理 ” 專題，並發表題為 《 AI Friendly 架構：大規模微服務的可讀性實踐 》 的主題分享。</p><p>本次分享將闡述 AI Friendly 架構的標準與路徑，並結合大規模微服務 &amp;複雜系統下的實踐，解析 AI 不友好架構的前世今生，以“可讀性”提升做切入，介紹面向 AI Friendly 架構的一系列工作。</p><p>李元哲，阿里巴巴淘寶閃購物流架構師，碩士畢業於中國科學院大學，研究方向為人工智能應用。淘寶閃購物流架構師，熱愛業務關注創新，帶領團隊在即時物流領域申請 30 餘件專利。歷任 SRE、團隊負責人和架構師。應邀多次在行業大會做分享，曾獲 QCon 明星講師。</p><p>問題 &amp;挑戰：AI 不友好架構——大規模微服務的前世今生</p><p>瞭解到 AI 時代複雜系統面臨的共性困境，架構不可讀的前因後果</p><p>通過 Harness 與知識庫兩類常見誤區的剖析，正確認識 AI Friendly 架構的標準與演進路徑</p><p>面向 AI Friendly 架構，瞭解大規模微服務的可讀性建設與 知識工程 Agentic Search 落地實踐</p><p>視角稀缺：業界都在談怎麼讓 Agent 更聰明（Harness、知識工程、SKILL 等），本場反過來談怎麼讓架構更可讀——把康威定律的治理對象從人擴展到 Agent，是 AI 原生架構治理中被忽視的一環。</p><p>真實落地：讀得完、讀得到雙路徑來自淘寶閃購大規模微服務的一線實踐，而非概念推演。敍事縱深：與 QCon 2024《服務精簡歸攏》一脈相承——先為人治理微服務，再為 AI 治理可讀性，是同一套系統連續多年的演進樣本。</p><p>除此之外，本次大會還策劃了 Post-Training Engineering｜數據、獎勵與模型能力塑造 、 大模型推理與算力調度實踐 、 Knowledge Engineering｜讓 Agent 理解企業 、 Multi-Agent Systems 、 智能體評測與生產可靠性探索 、 Agent Security｜身份、權限與行動安全 、 AgentOps｜企業 Agent 全生命週期管理 、 Self-Evolving Agents｜從經驗學習到可控進化 、 Agentic Software Engineering｜從代碼生成到軟件交付 、 Personal Agent 、 AI 原生架構的演進與治理 、 AI 時代的組織重構 、 AI × Industries ｜產業智能化 等 13 個專題論壇，屆時將有來自不同行業、不同領域、不同企業的資深專家在現場帶來前沿技術洞察和一線實踐經驗。</p><p>2026 InfoQ 技術大會 PPT 合集，阿里、字節、騰訊、華為、百度等大廠一線實踐，228 份實戰精華，限時領取。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/DDXqFAMWS2BhDqhbMax7?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：AI Friendly 架構：大規模微服務的可讀性實踐｜AICon北京</li></ul>
+<p><a href="https://www.infoq.cn/article/DDXqFAMWS2BhDqhbMax7?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
