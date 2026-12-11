@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DoorDash 把大模型搜索費用砍了 98%，但拼信息時效性，還是原生搜索贏了</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>DoorDash 把大模型搜索費用砍了 98%，但拼信息時效性，還是原生搜索贏了</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/f4/93/f4205c05c65f75f02dyy0b9203860493.jpg" alt=""></p><h3>正文</h3><p>DoorDash 將其 大語言模型（LLM）查詢理解系統的搜索服務成本 降低了 98% 以上，同時在生產工作負載上保持了相當的準確率。為此，DoorDash 推出了一款兼容 MCP 的網關 Decoupled Search Grounding（DSG，解耦式搜索增強），將證據檢索與模型推理分開，讓應用無須更換底層模型就能切換搜索服務商。</p><p>大模型原生搜索將檢索功能綁定在模型提供商的 API 中，限制了服務商選擇、結果複用和檢索深度控制，也讓成本更難看清。DSG 將這些能力集中到一個共享接口中，省去了在各個智能體裏分別集成搜索的工作。</p><p>該網關支持多家搜索服務商，包括 Serper 、 Bright Data 、 Firecrawl 、 Exa 和 Tavily ，也支持 OpenAI 和 Anthropic 等模型提供商的原生搜索功能。網關會將各服務商返回的結果統一為包含標題、URL 和內容片段的格式，並將檢索到的證據與模型生成的回答分開。</p><p>推理模型和檢索基礎設施的演進速度不同。將兩者解耦後，利用外部證據支撐回答就成了一項可複用、可觀測的平台能力，而不再是由供應商控制的功能。</p><p>原生搜索與 DoorDash 解耦式搜索架構的對比（來源： DoorDash 博客文章 ）</p><p>每個請求先經過查詢歸一化和精確緩存、語義緩存檢查，隨後進入服務商路由環節。精確緩存複用完全相同的查詢結果，語義緩存則藉助嵌入向量識別含義相近的查詢。只有緩存未命中時，網關才會發起外部搜索。如果一家服務商調用失敗或超時，網關會嘗試另一家已配置的服務商。各服務商的緩存有效期可以單獨配置。通過基於 YAML 的適配器，團隊無須修改應用代碼，就能接入提供 HTTP 接口的搜索服務。遙測數據會記錄服務商選擇、緩存命中情況、檢索深度、延遲和成本。DSG 還通過結構化的工具響應返回證據，減少搜索讓回答變得冗長的情況，並保留 JSON、布爾值等嚴格的輸出格式。</p><p>這套兼容 MCP 的架構支持切換搜索服務商、使用語義緩存和靈活配置檢索，有助於降低成本和延遲，提高可靠性。</p><p>DoorDash 使用五種模型，在三項公開問答基準測試和自家的生產查詢意圖理解（QIU）工作負載上評估了 DSG。在 7,988 條常規零售查詢中，搭配 Gemini Flash 和 Serper 的 DSG 準確率為 93.90%，而採用 Google 原生搜索的方案為 93.40%。在 2,335 條合成長尾查詢中，DSG 的準確率為 87.79%，原生搜索方案為 87.62%。搜索服務成本方面，零售查詢從每千條 7.90 美元降至 0.11 美元，長尾查詢則從每千條 10.37 美元降至 0.146 美元。這些數字不包含模型推理成本。</p><p>在緩存預熱後的評估中，緩存命中率從 6.2% 升至 99.4%，平均延遲從 4,570 毫秒降至 1,465 毫秒，搜索成本降至每千條查詢 0.0045 美元。將檢索結果數從 2 條增加到 6 條後，SimpleQA 的準確率從 78.7% 提升至 84.9%，超過 6 條後，收益逐漸減小。</p><p>DoorDash 發現，在側重信息時效性的 FreshQA 基準測試中，原生搜索表現更好。團隊也指出，多跳推理和第三方搜索服務的可靠性仍是挑戰。後續計劃包括實現自適應服務商路由、按輸出約定進行驗證，以及為需要從多個來源收集證據的工作負載提供迭代檢索。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/kgAOT6gg1xsOzKKoGUsp?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：DoorDash 把大模型搜索費用砍了 98%，但拼信息時效性，還是原生搜索贏了</li></ul>
+<p><a href="https://www.infoq.cn/article/kgAOT6gg1xsOzKKoGUsp?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
