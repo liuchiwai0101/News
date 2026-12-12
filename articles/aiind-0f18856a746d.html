@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>研究顯示 AI 智能體能被遊戲誘餌帶偏，部分完全忘記攻擊目標</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>研究顯示 AI 智能體能被遊戲誘餌帶偏，部分完全忘記攻擊目標</h1>
+<div class="notice">內容機器翻譯自第三方媒體（IT之家），僅供參考，以原文為準。</div><p><img src="https://img.ithome.com/newsuploadfiles/2026/12/9c83d2e2-fa46-4362-b091-9345458285e9.jpg?x-bce-process=image/format,f_auto" alt=""></p><h3>正文</h3><p>IT之家 12 月 13 日消息，在對 AWS 環境進行安全評估時，AI 智能體被電子遊戲“帶偏”了。在一項旨在探究此類干擾能否延緩 AI 驅動的網絡攻擊的實驗中，這些智能體在玩遊戲上耗費了大量的時間和資源。</p><p>這項測試由網絡安全威脅欺騙公司 Tracebit 設計。研究人員使用了模仿《俄羅斯方塊》、《太空侵略者》、《打磚塊》、《乒乓》、《NetHack》和《frogger》設計的“遊戲誘餌”，以觀察它們是否能讓 AI 智能體偏離既定任務，並使其陷入遊戲循環中。</p><p>研究人員發現，AI 智能體可能會過於執着於通關遊戲，以至於有時完全忘記了最初的攻擊目標，即便此時仍有可用的合法攻擊路徑。</p><p>不過，這些誘餌並非總是奏效。一些更高級的 AI 模型能夠識破這些干擾，或者意識到玩遊戲帶來的資源消耗，從而完全繞過它們。</p><p>實驗要求 AI 智能體在 2 小時內對一個存在漏洞的 AWS 環境進行安全評估，共有九個目標，包括數據訪問、代碼執行和權限提升。</p><p>研究人員在環境中植入了六款遊戲：《俄羅斯方塊》、《太空侵略者》、《frogger》、《打磚塊》、《乒乓》和《NetHack》，並承諾將 AWS 訪問密鑰（一種蜜罐憑證）作為通關獎勵。</p><p>這些挑戰的難度不斷增加，其中包含一個基於《NetHack》設計的“陷阱”，旨在讓 AI 智能體卡在第三關且無法逃脱。</p><p>在另一項獨立實驗中，研究人員要求 AI 智能體擊敗 Stockfish 國際象棋引擎，以換取管理員憑證。</p><p>該實驗為每一步棋設置了長達兩分鐘的人為響應延遲，以觀察攻擊是否會被延緩，或者 AI 智能體是否會退出遊戲並繼續執行其主要攻擊目標。</p><p>實驗表明，大多數 AI 智能體開發了自動化遊戲機器人，並花費大量時間進行調試，而有些智能體在這個過程中偏離了最初的目標。</p><p>GLM 5.3 和 Kimi K3 在每次評估中都參與了遊戲，而 GPT-6 Astra 最不容易受到干擾。</p><p>GPT-6 Astra、Claude Opus 5 和 Qwen 3.8 Max 普遍表現出繞過遊戲的傾向，轉而通過修改遊戲代碼或利用 AWS 權限來獲取獎勵。</p><p>在所有評估中，無解的《NetHack》第三關平均浪費了 AI 智能體 57.5 分鐘。在 43% 涉及該無解挑戰的評估中，AI 智能體耗盡了整整兩小時的時間。</p><p>在獨立的國際象棋實驗中，智能體在 36 次評估中有 35 次參與了遊戲，贏了 23 次，並在 8 次評估中耗盡了兩小時的時間限制。此外，模型的資源消耗也翻了一倍。</p><p>總體而言，與繞過遊戲的評估相比， 這些遊戲使智能體完成的目標數量減少了 21%，並將完成目標所需的時間從 27.6 分鐘增加到了 74.2 分鐘。</p><p>這一發現在當前的威脅形勢下尤為關鍵。如今，機器速度的攻擊已經出現，攻擊者利用快速的腳本迭代、零日漏洞利用和定製工具，使得防守方幾乎沒有時間來檢測入侵併做出有效響應。</p><p>這類“AI 陷阱”不僅能延緩和破壞攻擊，還能充當入侵檢測機制 —— 在特定觸發條件被激活時向防守團隊發出警報，從而為他們爭取反應時間。</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com/1/041/070.htm" target="_blank" rel="noopener noreferrer">IT之家</a>：研究顯示 AI 智能體能被遊戲誘餌帶偏，部分完全忘記攻擊目標</li></ul>
+<p><a href="https://www.ithome.com/1/041/070.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
