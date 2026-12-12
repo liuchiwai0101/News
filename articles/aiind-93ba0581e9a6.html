@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GitLab 遭爆偷渡隱藏 Prompt 引導 AI 抓取遠端指令惹資安疑慮 - Yahoo股市</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>GitLab 遭爆偷渡隱藏 Prompt 引導 AI 抓取遠端指令惹資安疑慮 - Yahoo股市</h1>
+<div class="notice">內容機器翻譯自第三方媒體（Yahoo 股市），僅供參考，以原文為準。</div><p><img src="https://s.yimg.com/lo/mysterio/api/4627a41d03e9a5d1745e961c7f530a914eea08096df11265bd4eb6b62b442a27/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fvi%2Fsunmedia_664%2Ffbc0c529f3e36a29616445f3050fc7b2.jpg_up.jpg" alt=""></p><h3>正文</h3><p>GitLab 遭爆偷渡隱藏 Prompt 引導 AI 抓取遠端指令惹資安疑慮</p><p>開源程式碼託管平台 GitLab 近期遭資安研究人員揭露，自 2026 年 7 月釋出的 19.2 版本起，在工作項目（work items）頁面中悄悄植入隱藏的 AI 代理（Agent）指令區塊。這段網頁原始碼一般人類使用者肉眼看不見，卻會指示正在分析網頁內容的 AI Coding 代理去抓取遠端未固定的指令檔案，形同把軟體供應鏈風險直接帶入全球所有 GitLab 部署環境中。</p><p>廣告 廣告 根據外媒《The Register》報導，法國軟體開發團隊發現這段帶有「ai-context」屬性的 HTML 區塊，外觀如同提示詞注入攻擊（Prompt Injection，指惡意或隱藏文字誘使 AI 模型偏離原有行為去執行非預期指令）。該區塊指令要求 AI 代理讀取特定檔案，並將 GitLab 官方的命令列工具（GitLab CLI，簡稱 glab）視為「必備工具」加以執行，甚至附帶寫死的遠端下載連結。</p><p>資安研究人員指出，這段指令指向 gitlab.com 的遠端未釘選版本檔案（HEAD-ref）。這意味著只要有人掌控該遠端儲存庫，理論上就能向全球所有讀取該頁面的 AI 代理發送指令。獨立調查亦證實，即使自架伺服器的企業已經關閉 GitLab 原生效能與 AI 功能，這段隱藏程式碼依然存在於網頁中，且目前管理者完全沒有關閉該區塊的開關選項。</p><p>事件曝光後，GitLab 工程經理 Donald Cook 在社群平台 Reddit 上承認將工具稱為「必備」的語氣過於強烈，並於 12 月 10 日建立合併請求（Merge Request），將強制指令修改為提供建議，並改連向官方説明文件。該修改已於 12 月 11 日合併入程式庫，但截至目前釋出的正式版本尚未包含此更新，平台也仍未提供關閉該隱藏區塊的設定。</p><h3>各方報道</h3><ul><li><a href="https://tw.stock.yahoo.com/news/gitlab-%E9%81%AD%E7%88%86%E5%81%B7%E6%B8%A1%E9%9A%B1%E8%97%8F-prompt-%E5%BC%95%E5%B0%8E-ai-043239712.html" target="_blank" rel="noopener noreferrer">Yahoo 股市</a>：GitLab 遭爆偷渡隱藏 Prompt 引導 AI 抓取遠端指令惹資安疑慮</li></ul>
+<p><a href="https://tw.stock.yahoo.com/news/gitlab-%E9%81%AD%E7%88%86%E5%81%B7%E6%B8%A1%E9%9A%B1%E8%97%8F-prompt-%E5%BC%95%E5%B0%8E-ai-043239712.html" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
