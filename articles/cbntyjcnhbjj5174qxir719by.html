@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thinking Machines Lab 開源 Inkling 2 Mini Base 基礎模型</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Thinking Machines Lab 開源 Inkling 2 Mini Base 基礎模型</h1>
+<div class="notice">內容機器翻譯自第三方媒體（Thinking Machines Lab：News），僅供參考，以原文為準。</div><p><img src="https://aihot.news/og/items/cbntyjcnhbjj5174qxir719by.png" alt=""></p><h3>正文</h3><img src="https://thinkingmachines.ai/news/inkling-2-mini-base/images/cover-social.png" alt="Inkling 2 Mini Base"><p>今天我們發佈 Inkling 2 Mini Base，以推動關於模型性格與對齊的開放研究。該模型是 <a href="https://thinkingmachines.ai/news/inkling-2-mini/" target="_blank" rel="noopener noreferrer">Inkling 2 Mini</a> 進行後訓練時所基於的基礎檢查點。</p><p>人們日常接觸到的大多數 AI 模型（包括 Inkling 2 Mini）都是 LLM 助手。它們經過後訓練，能夠在對話中輪流發言、遵循指令並完成任務。基礎模型不會像助手那樣回應用户，它只是根據提示詞逐 token 續寫文本。這讓研究者得以在沒有助手訓練的情況下研究模型本身是什麼樣子。</p><p>我們推出 Inkling 2 Mini Base 的目標，是提供一個規模不大但能力可用的基礎模型，讓實驗和後訓練更具成本效益。基礎模型尤其適合研究性格訓練如何塑造模型所採用的人格、它們如何選擇行動，以及它們如何與世界建立關聯。關於後訓練如何塑造模型行為與泛化能力，仍有許多開放問題；我們希望這次發佈能支持研究這些方向的研究者社區。<a href="https://www.lesswrong.com/posts/vJFdjigzmcXMhNTsx/simulators" target="_blank" rel="noopener noreferrer">Simulators</a>, janus, 2022, <a href="https://alignment.anthropic.com/2026/psm/" target="_blank" rel="noopener noreferrer">The Persona Selection Model: Why AI Assistants might Behave like Humans</a>, Marks, Lindsey, and Olah, 2026</p><p>Inkling 2 Mini Base 以開放權重形式發佈，可在 <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base" target="_blank" rel="noopener noreferrer">Hugging Face</a> 和 <a href="https://thinkingmachines.ai/tinker/" target="_blank" rel="noopener noreferrer">Tinker</a> 上獲取。</p><h3>什麼是基礎模型？</h3><p>訓練階段</p><ol><li>1. 預訓練在原始網絡與多模態數據上進行下一 token 預測</li><li>2. SFT / 中期訓練在對話與智能體軌跡上進行下一 token 預測</li><li>3. 強化學習基於模型自身 rollout 的獎勵訓練</li><li>Inkling 2 Mini Base</li><li>Inkling 2 Mini</li></ol>訓練階段。Inkling 2 Mini Base 是預訓練階段產出的檢查點，位於 SFT / 中期訓練和強化學習之前。<p>現代 LLM 訓練分多個步驟進行，每一步都賦予模型不同的能力。我們把訓練階段劃分為三個主要階段：</p><ul><li><strong>預訓練：</strong>模型逐個讀取數萬億 token 的文本、代碼和圖像，學習預測下一個 token。長上下文注意力和循環機制也可以在這一階段訓練。預訓練的產物就是基礎模型。</li><li><strong>監督微調（SFT）/ 中期訓練：</strong>模型在針對特定主題和特定響應格式（如對話、推理軌跡、智能體 rollout）精心整理的數據上進行下一 token 預測。這教會模型遵循指令、逐步思考和使用工具。最終得到的是一個能響應提示詞、並在訓練過的主題上推理更好的助手。</li><li><strong>強化學習（RL）：</strong>中期訓練之後，模型通過 RL 訓練。在長 rollout 上更新，訓練模型的目標導向推理和行為對齊。</li></ul><p>基礎模型的行為更像自動補全，而不是聊天機器人。給它“法國的首都是哪裏？”這樣的提示詞，它很可能不會回答“巴黎”。它可能會接着列出一串問題、一份選擇題練習，或者一個在線問答頁面——總之是它認為接下來應該出現的內容。它也不會把回答與思維鏈草稿區分開，而這是後訓練中學到的行為。</p><p>Inkling 2 Mini 聊天模型</p><p>用户提示詞法國的首都是哪裏？</p><p>思考用户問了一個簡單的事實性問題：法國的首都。需要簡潔回答。法國的首都是巴黎。確保沒有多餘的無依據細節。最終答案。</p><p>回答巴黎。</p><p>Inkling 2 Mini Base 基礎模型</p><p>提示詞 （原始文本；無聊天模板）法國的首都是哪裏？</p><p>樣本 1法國的首都是哪裏？愛爾蘭？
+瑞士？
+西班牙？
+意大利？
+德國？
+挪威？
+瑞典？
+荷蘭？
+瑞士？…</p><p>樣本 2法國的首都是哪裏？選項：1. 馬德里 2. 里斯本 3. 巴黎 4. 羅馬
+第 4 題：單詞“observe”的意思是：選項：1. 忽略 2. 仔細觀察 3. 邀請 4. 扔
+第 5 題：選出合適的被動語態句子：…</p><p>樣本 3法國的首都是哪裏？對“法國的首都是哪裏？”感到困惑？瀏覽這份有數據支撐的指南，聯繫我們的專家網絡，獲取全面的解答和方案。
+Heather
+2025 年 9 月 2 日 – 11:45…</p>在提示詞“法國的首都是哪裏？”上對比 Inkling 2 Mini 與 Inkling 2 Mini Base。Inkling 2 Mini 是經過後訓練的聊天模型——它期望輸入按聊天模板格式化，並以助手身份回應。Inkling 2 Mini Base 接收原始文本，沒有聊天模板，只是預測合理的下一個 token。<h3>為什麼要發佈基礎模型？</h3><p>從經過後訓練的檢查點做微調時，你會繼承開發者訓練進模型的人格和響應格式。這對構建開箱即用的助手很有用，但可能妨礙你構建不同的東西，或研究後訓練是如何起作用的。</p><p>我們發佈 Inkling 2 Mini Base，是為了讓科學界能從一個乾淨的起點研究基礎模型行為和後訓練技術。</p><p>我們尤其期待研究者用 Inkling 2 Mini Base 探索的幾個方向包括：</p><ul><li><strong>自定義角色與非助手人格。</strong>從基礎模型出發，你可以直接塑造模型的性格。當你訓練模型扮演自己設計的角色，或構建非助手人格和模擬世界時，這尤其有用。<a href="https://arxiv.org/abs/2511.01689" target="_blank" rel="noopener noreferrer">Open Character Training: Shaping the Persona of AI Assistants through Constitutional AI</a>, Maiya et al., 2025, <a href="https://movingcastles.world/posts/zero" target="_blank" rel="noopener noreferrer">Zero</a>, Moving Castles, 2026</li><li><strong>中期訓練與後訓練科學。</strong>由於沒有經過後訓練，基礎模型是試驗中期訓練干預、SFT 配方、RL 算法和對齊技術的好起點，可用來考察它們如何改變模型行為。<a href="https://arxiv.org/abs/2605.02087" target="_blank" rel="noopener noreferrer">Model Spec Midtraining: Improving How Alignment Training Generalizes</a>, Li et al., 2026</li><li><strong>基礎模型探索。</strong>一些研究者直接使用基礎模型進行分支生成（“looming”）、採樣多樣化的續寫，或探測模型的原始先驗。<a href="https://generative.ink/posts/loom-interface-to-the-multiverse/" target="_blank" rel="noopener noreferrer">Loom: interface to the multiverse</a>, janus, 2021 為此，他們需要輸出分佈尚未被 RL 收窄的基礎模型。</li></ul><h3>關於 Inkling 2 Mini Base</h3><p>Inkling 2 Mini Base 與 Inkling 2 Mini 採用相同的 26.4B 參數循環混合專家（MoE）架構。每個 token 使用 3.4B 激活參數，三次傳遞合計激活 5.4B。</p><p>正如 <a href="https://thinkingmachines.ai/news/inkling-2-mini/" target="_blank" rel="noopener noreferrer">Inkling 2 Mini 發佈公告</a>中詳述的那樣，在初始預訓練階段之後，我們剪枝了模型三分之二的專家。損失的能力通過一個修復階段恢復，該階段從更大的內部基礎模型進行蒸餾。</p><p>Inkling 2 Mini Base 是修復結束時的檢查點。由於多了剪枝和蒸餾這一步，模型的 token 概率分佈部分反映了更大教師模型的分佈，而不只是預訓練數據的分佈。但由於沒有經過後訓練，它的行為仍然多樣。它能適應不同提示詞，對同一提示詞的重複採樣給出不同回答，而不是坍縮到固定的吸引子狀態。</p><p>完整的架構細節、安全考量和侷限性，請參閲<a href="https://thinkingmachines.ai/model-card/inkling-2-mini-base/" target="_blank" rel="noopener noreferrer">模型卡</a>。</p><h3>立即試用 Inkling 2 Mini Base</h3><p>Inkling 2 Mini Base 面向微調與研究實驗，而非開箱即用的聊天。</p><ul><li><strong>Hugging Face：</strong>在 <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base" target="_blank" rel="noopener noreferrer">Hugging Face</a> 上以 Apache 2.0 許可證下載權重。</li><li><strong>Tinker：</strong>在 <a href="https://thinkingmachines.ai/tinker/" target="_blank" rel="noopener noreferrer">Tinker</a> 上採樣補全或運行 LoRA 微調——入門示例和基礎模型微調配方見 <a href="https://tinker-docs.thinkingmachines.ai/" target="_blank" rel="noopener noreferrer">Tinker 文檔</a>和 <a href="https://github.com/thinking-machines-lab/tinker-cookbook" target="_blank" rel="noopener noreferrer">Tinker Cookbook</a>。</li></ul><p>如果你有興趣使用更大的基礎模型（例如 Inkling 2 Small Base），請聯繫 <a href="https://thinkingmachines.ai/cdn-cgi/l/email-protection#b6dfd8dddadfd8d1f6c2dedfd8dddfd8d1dbd7d5dedfd8d3c598d7df" target="_blank" rel="noopener noreferrer">[email protected]</a>。</p><p><a href="https://aihot.virxact.com/items/cbntyjcnhbjj5174qxir719by" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+<p><a href="https://aihot.virxact.com/items/cbntyjcnhbjj5174qxir719by" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
