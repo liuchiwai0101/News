@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meta 與英偉達把 Muse Spark Open 模型預訓練提速 4 倍，其中一半來自軟件優化</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Meta 與英偉達把 Muse Spark Open 模型預訓練提速 4 倍，其中一半來自軟件優化</h1>
+<div class="notice">內容機器翻譯自第三方媒體（IT之家），僅供參考，以原文為準。</div><p><img src="https://img.ithome.com/newsuploadfiles/2026/12/b6d32540-76d4-431b-8597-6b01cf0bb6b2.png" alt=""></p><h3>正文</h3><p>IT之家 12 月 12 日消息，據 PyTorch 官方博客昨日更新，Meta 的 PyTorch 團隊與英偉達聯合優化 TorchTitan 訓練棧後，在 NVIDIA Vera Rubin NVL72 上，將基於 Muse Spark Open 預訓練建模的工作負載相比最初的 NVIDIA GB300 NVL72 基線加速了 4 倍。</p><p>團隊的測試規模是配備 64 個 GPU 的單個機架、32000 序列長度、每步約 210 萬個 token、8160 億參數的混合專家（MoE）模型，在優化後的運行中使用強制平衡專家路由，在初始基線中使用學習路由，通過短時間基準運行測量穩態吞吐量，最終得到了如下的測試數據。</p><p>Meta 與英偉達先在 GB300 硬件上的初始 MXFP8 基線做軟件協同優化，就在原設備上獲得了翻倍的吞吐量，11 月 19 日在 MXFP8 性能測試中測得每 GPU 每秒 5166 個 token，在 BF16 測試中測得每 GPU 每秒 3869 個 token；此後又在 Vera Rubin NVL72 上做進一步優化，最終讓吞吐量再次翻倍，11 月 19 日在 MXFP8 性能測試中測得每 GPU 每秒 9754 token，在 BF16 測試中測得每 GPU 每秒 6450 個 token。這些仍然是早期數據，他們此後將繼續進行優化。</p><p>此外，團隊還展示了 Dist-MoE 的微基準測試，證明 Vera Rubin 在計算、內存和通信方面優於 GB300。團隊使用專家寬度 6,144・平衡路由・每 GPU 2,048 個 token 為測試基準，結果如下：</p><p>NVIDIA GB300 NVL72 和 Vera Rubin NVL72 均針對混合專家模型設計。它們將快速低精度計算與高帶寬 NVLink 連接相結合，而這正好是混合專家模型訓練最需要的東西：前者為每個 token 所選專家提供高效計算，後者驅動 token 在分佈於不同 GPU 上的專家之間快速移動。而 Vera Rubin NVL72 的 NVLink 6 的全對全帶寬與 NVLink-C2C 的 CPU-GPU 高帶寬鏈路則成為了 TorchTitan 優化利用的硬件特性。</p><p>TorchTitan 針對上述的硬件特性，對 Muse Spark Open 的訓練進行了協同優化：</p><p>其一，利用參數分片，讓每張卡只存一部分權重，上下文並行把長序列切開分給多卡，專家並行把 64 張卡分配給不同的專家子網絡；</p><p>其二，優化混合專家架構中的動態路由，token 得以迅速且準確地定位自己該去的專家，無丟棄無等空位，通信與計算由同一個核完成；</p><p>其三，把前向的中間結果與優化器狀態挪到 CPU 內存，而不是隻留在顯存中，靠 NVLink-C2C 這條 CPU 與 GPU 間的高帶寬通道來通信，這讓單機架塞入 8160 億參數成為了可能。</p><p>將來，團隊將持續在 Vera Rubin 上擴展 TorchTitan 技術棧，加入可端到端提升大規模訓練效率的功能：異步檢查點、內核優化，在 MXFP8 注意力訓練中保持嚴格因果性。而在文章發佈的同時，團隊已經實現了一個保持嚴格因果性的 MXFP8 核，取得了一定進展。</p><p>軟媒旗下軟件： 軟媒手機APP應用 魔方 最會買 要知</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com/1/040/991.htm" target="_blank" rel="noopener noreferrer">IT之家</a>：Meta 與英偉達把 Muse Spark Open 模型預訓練提速 4 倍，其中一半來自軟件優化</li></ul>
+<p><a href="https://www.ithome.com/1/040/991.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
