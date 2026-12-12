@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>微軟緊急修復 2 大高危漏洞，示警黑客攻擊進入 AI 自動化時代</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>微軟緊急修復 2 大高危漏洞，示警黑客攻擊進入 AI 自動化時代</h1>
+<div class="notice">內容機器翻譯自第三方媒體（IT之家），僅供參考，以原文為準。</div><p><img src="https://img.ithome.com/newsuploadfiles/2026/12/bce2dfe5-4f75-41dd-b386-863fad50033e.jpg" alt=""></p><h3>正文</h3><p>IT之家 12 月 12 日消息，微軟安全響應中心昨日（12 月 11 日週五）發佈安全公告， 宣佈正在追蹤 2 個高危安全漏洞，且現有證據表明已經有黑客利用漏洞攻擊用户。</p><p>其中追蹤編號 CVE-2026-142748（代號 NemesIIS）影響 .NET Framework 上的 ASP.NET ，屬於運行時編譯管道中的遠程代碼執行漏洞，攻擊者無需身份驗證、無需用户交互即可執行任意代碼，微軟已於 12 月 8 日發佈補丁。</p><p>另一個追蹤編號為 CVE-2026-105519，影響 IIS，可讓未授權攻擊者繞過應用訪問限制，在部分配置下同樣可實現遠程代碼執行，微軟已於 12 月 10 日通過帶外更新完成修復。</p><p>尤其值得警惕的是，微軟威脅情報團隊分析多起攻擊後，發現智能體攻擊框架 ARTEX 參與的直接證據。</p><p>IT之家援引博文介紹， ARTEX 是一套“自動化攻擊工具” ，串聯漏洞、打漏洞、入侵後竊密等步驟成一條流水線，不僅速度快，還能邊打邊換招，一旦失手就自動調整。</p><p>正因如此，這類工具讓大規模攻擊變得又快又省力。微軟判斷，黑客很可能也會用它來加速攻擊 IIS 漏洞。</p><p>從攻擊過程看，黑客通常分四步走：先大面積掃描互聯網，尋找沒打補丁的服務器；再針對漏洞發起攻擊；得手後用 whoami、ipconfig 等命令摸清這台機器的底細；最後植入 Web Shell 後門，偷走 ASP.NET 機器密鑰等關鍵信息，從而長期潛伏。</p><p>微軟強調，檢測能力不能替代打補丁。企業應立即安裝兩項更新並完整重啓服務器，僅重啓 IIS 或回收應用程序池並不足夠。若懷疑已被入侵，還須更換機器密鑰並排查 Web Shell 與可疑子進程，因為單純打補丁無法清除攻擊者已獲得的訪問權限。</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com/1/040/791.htm" target="_blank" rel="noopener noreferrer">IT之家</a>：微軟緊急修復 2 大高危漏洞，示警黑客攻擊進入 AI 自動化時代</li></ul>
+<p><a href="https://www.ithome.com/1/040/791.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
