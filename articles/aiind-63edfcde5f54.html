@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>駭客有自己的GPT？拿掉護欄的AI 已經買得到，資安還能怎麼救？| 思想實驗室Video Podcast ep136：ft. FortiGuard Labs 研發中心經理林樂Bill Lin</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>駭客有自己的GPT？拿掉護欄的AI 已經買得到，資安還能怎麼救？| 思想實驗室Video Podcast ep136：ft. FortiGuard Labs 研發中心經理林樂Bill Lin</h1>
+<div class="notice">內容機器翻譯自第三方媒體（PanSci 泛科學），僅供參考，以原文為準。</div><p><img src="https://pansci.asia/wp-content/uploads/2026/12/yt-cover-GEDerEVpnRo-20261213090313.jpg" alt=""></p><h3>正文</h3><p>過去辨認釣魚信能靠生硬的翻譯腔或錯別字；如今陌生來信不僅能用道地的台灣繁體中文問候，還對你公司近況瞭若指掌。當 AI 從「會回答」變成能幫我們讀信、寫程式甚至處理付款的「會動手助手」，一旦被誤導會帶來多大災難？</p><p>哈佛大學團隊發表於《Expert Systems with Applications》的研究顯示，在 101 名受測者中，AI 全自動產生的釣魚信點擊率高達 54%，與人類資安專家親手撰寫的點擊率（同為 54%）完全平手。Fortinet 旗下 FortiGuard Labs 研發中心經理林樂（Bill Lin）指出，資安攻防正邁向「核戰等級」的轉捩點。</p><p>林樂分析，釣魚信掌握了人性的急迫感、好奇心或冒充主管的權威感；加上手機收信難以預覽網址，一點擊輸入帳密資料就外流。AI 不僅能自動蒐集背景資料、生成貼合情境的詐騙內容，市面上甚至買得到商業化的惡意「XXGPT」——攻擊者透過「模型蒸餾」技術將開源大模型縮小，並拿掉內建的安全護欄。</p><p>這類工具最大的威脅是將「攻擊鏈自動化」。駭客騙取外部憑證後，可推敲密碼邏輯、偽造身分合法登入公司系統；若企業權限管理不當，就能串起整條供應鏈入侵。過去發動「進階持續性威脅（APT）」成本高昂，如今 AI 大幅壓低成本，駭客改採「廣撒網」專挑缺乏基本防護的目標，讓網路犯罪規模急遽放大。</p><p>近年重大資安事件頻傳，與用 AI 寫程式有關嗎？林樂認為，主流大模型生成程式碼多已考量資安；真正的挑戰是過去二、三十年人類手寫程式留下的陳年漏洞，如今極易被 AI 挖掘。此外，當攻擊者懂得偽裝成合法登入，傳統防火牆思維已失效。就像「牆內也有巨人」，現代資安必須先假設內部已遭入侵，透過兩大核心控管風險：</p><p>端點偵測與回應（EDR）：在公司筆電或手機植入代理程式收集行為日誌，串聯分析異常意圖——例如朝九晚六的員工突然在深夜 11 點登入並大量下載資料，系統就會標記為可疑行為並交由專人調查。</p><p>零信任網路存取（ZTNA）：打破「內網即安全」假設，嚴控存取權限。林樂坦言，公司最大漏洞常是為求方便而要求所有權限的「老闆」，若缺乏把關，高層帳號失守後果不堪設想。</p><p>讓 AI 助理幫忙讀信、篩選履歷也有盲點。林樂舉例，若求職者在履歷用肉眼看不見的極小反白字塞入特定指令，就可能觸發「提示注入（Prompt Injection）」，誘使 AI 優先推薦該履歷。</p><p>企業還潛藏員工私下用外部 AI 處理公務的「影子 AI」危機。若缺乏紀錄與可視化管理工具（如 FortiAIGate），機敏資料是否外流、結果是否放進公司程式碼庫將無法溯源；如歐盟《人工智慧法》便要求重大風險的 AI 決策須保留十年紀錄。因此，導入 AI 須重構工作流程，兼顧可信、可靠與可驗證，甚至「用 AI 管理 AI」，並在關鍵節點保留人類介入與最終裁決（Human in the loop）。</p><p>面對暫停開發強大 AI 的倡議，林樂直言技術「可以管，但不可能制」，因開源與頂尖模型代差僅數月，難以禁止惡意開發。防守方只能利用時間差主動掌握情資、進行虛擬修補，並靠法規促使供應鏈符合工控資安國際標準（如 IEC 62443-2-3）。至於大眾日常如何自保？林樂給出三個具體建議：</p><p>放棄肉眼辨識釣魚頁面：AI 生成的假登入介面真假難辨，甚至會先騙取密碼再導向真官網。收到通知信切勿點連結，應自行開瀏覽器找官方入口登入。</p><p>數位上的零信任：別輕信數位管道的訊息，收到熟人傳來急事，最好直接打電話或當面確認。</p><p>做好基本功：不直連公共 Wi-Fi（必要時開 VPN 加密）、不用弱密碼且不同網站用不同密碼，並隨手更新軟硬體修補程式。</p><p>想觀察一年後的資安威脅跨過哪個轉捩點，林樂笑稱，一是看「ChatGPT 版本數字」迭代多快，二是看各行業「AI 採用率」——當傳統封閉的關鍵基礎建設也連網導入 AI，資安防線就必須全面鋪開。完整對談可以看思想實驗室這一集。</p><h3>各方報道</h3><ul><li><a href="https://pansci.asia/archives/383013" target="_blank" rel="noopener noreferrer">PanSci 泛科學</a>：駭客有自己的GPT？拿掉護欄的AI 已經買得到，資安還能怎麼救？| 思想實驗室Video Podcast ep136：ft. FortiGuard Labs 研發中心經理林樂Bill Lin</li></ul>
+<p><a href="https://pansci.asia/archives/383013" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
