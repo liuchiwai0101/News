@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Azure HorizonDB 正式上線，內置向量檢索與 AI 能力的 PostgreSQL 數據庫</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Azure HorizonDB 正式上線，內置向量檢索與 AI 能力的 PostgreSQL 數據庫</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/b5/ca/b55549d8086d91444b1d1a966a8056ca.png" alt=""></p><h3>正文</h3><p>微軟近日 宣佈 Azure HorizonDB 正式可用 ，一款託管的 PostgreSQL 兼容數據庫。該服務將計算與存儲分離，並能在引擎內部直接運行向量搜索、混合檢索和模型調用。</p><p>在 2025 年 Ignite 大會上 首次發佈預覽版 時，該服務支持最高 3072 個 vCore 和 128 TB 共享存儲，使得 Azure 在可橫向伸縮 PostgreSQL 領域與 Amazon Aurora 和 谷歌 AlloyDB 展開競爭。正式可用版本已在美洲、歐洲和亞太地區的 13 個區域上線，支持最高 128 TB 數據庫，並集成 Entra ID、私有端點和客户管理密鑰（CMK）。微軟宣稱其 OLTP 性能在 HammerDB TPROC-C 基準測試中最高可達自建 PostgreSQL 的 8 倍，提交延遲低於 1 毫秒，故障轉移時間不超過 5 秒。</p><p>微軟 Learn 概覽文檔 描述了其“數據庫即日誌”的設計：計算節點只將預寫日誌（WAL）寫入存儲，由存儲節點根據日誌重建數據頁，從而將檢查點 I/O 從寫入路徑中移除。每個集群包含一個寫入節點和最多 15 個讀取節點，它們共享一份數據副本，每個 vCore 配備 8 GB 內存和 32 GB 本地 NVMe 緩存。讀寫端點會在故障轉移後自動跟隨新的寫入節點，只讀端點則在各讀取節點間做負載均衡（讀取節點數據會略滯後於最新提交）。</p><p>在 LinkedIn 的一條 評論 中，Oracle 與 PostgreSQL 數據庫專家 Dost Muhammad Khalil 強調了共享存儲對副本的意義：</p><p>計算與存儲層分離真的太棒了——不用擔心計算層的複製網絡帶寬，也不用擔心副本延遲。更重要的是，如果一個數據庫有 10TB 並且有 15 個讀取節點，存儲量仍按 10TB 計算，而不是 150TB。</p><p>它的 AI 能力通過 SQL 接口開放，而不是作為獨立服務。據微軟 PostgreSQL 首席產品組經理 Jonathon Frost 介紹，HorizonDB 將 pgvector 與 DiskANN 索引 相結合，通過 pg_textsearch 實現 BM25 關鍵詞排序，支持 Apache AGE 圖查詢，並提供 ai.embed() 、 ai.generate() 、 ai.rank() 等函數調用已配置的 Foundry 端點；AI 管道則基於 pg_durable 擴展運行帶檢查點、可重試的任務。並非所有功能都已全面可用：AI 模型管理和知識圖譜處於公開預覽階段，為 PostgreSQL 提供諮詢建議的數據庫智能體處於有限預覽階段。創建 DiskANN 索引並運行融合向量與關鍵詞結果的混合查詢如下所示：</p><p>伴隨正式版發佈，微軟還 推出了 Fabric HorizonDB 公開預覽版 ，作為無服務器變體版本。數據庫可在數秒內完成配置，計算資源在閒置 5 分鐘後自動暫停，數據表默認以 Delta 格式鏡像到 OneLake 。Transact-SQL 查詢可在 Fabric Data Warehouse 上執行 PostgreSQL 語句，而同步表則以反向 ETL 的形式將數倉數據帶回 HorizonDB。</p><p>在遷移方面， Azure Database Migration Service 支持將 PostgreSQL 數據庫從 AWS、谷歌雲、本地服務器和 Azure VM 遷移過來，另有一條預覽路徑可將現有的 Azure Database for PostgreSQL 服務器遷移到 HorizonDB。對於 Oracle，服務提供基於 Foundry 模型的模式轉換和 AI 輔助應用轉換，離線數據遷移功能處於預覽階段，在線遷移功能尚未推出。</p><p>Learn 文檔還列出了正式版尚未包含的功能：暫不支持跨區域讀取節點，因此容災依靠跨地域冗餘備份與異地恢復；集群可以使用客户管理密鑰或異地冗餘備份，但只能二選一；PostgreSQL 主版本在創建時固定，不支持原地升級；需要外部連接池工具，因為服務未內置 PgBouncer；備份保留期最長為 35 天；維護窗口僅支持系統託管；支持 Private Link，但不支持 VNet 注入。</p><p>此次發佈也引發了一個問題：HorizonDB 上線後，Azure 的其他 PostgreSQL 服務將何去何從。Johannes Vink 在 X 上質疑這只是“Azure 的又一款 PostgreSQL 產品”，並表示自己“已經迷失在各種選項中”。Azure 數據庫企業副總裁 Shireesh Thota 回應 道：</p><p>這個質疑很合理。今後，我們將為 Flex SKU 加入托管實例能力——靈活支持遷移上雲，而 HorizonDB 則面向雲原生場景——彈性、高可用、AI 擴展、高級能力（例如更快的圖查詢）等。其餘產品將全部整合。</p><p>當被問及此次發佈對 Azure SQL 有何影響時，Thota 回答説 SQL Hyperscale 仍是雲原生方案。至於“支持從 HorizonDB 進行邏輯複製（能否供給 Debezium 或回傳到 Flexible Server）“的問題，截至發稿時尚未得到回覆。</p><p>在企業級 LinkedIn 簡報 中，雲與 AI 交付負責人 Zaheer Syed 認為，當業務適合使用 PostgreSQL，同時受限於讀擴展能力、寫入吞吐，或是不想單獨部署向量庫時，HorizonDB 會是合適選擇。他還就服務的區域範圍提醒架構師：</p><p>HorizonDB 是區域級服務。如果你的架構需要跨區域雙活，它並不適合。應當設計為同一區域內的可用區冗餘，區域故障依靠異地恢復，並明確恢復點目標。</p><p>HorizonDB 的 計費 包括：按核心小時計費的預配置計算、已用數據庫存儲，以及保留期內的備份存儲；Foundry 模型用量單獨計費。與區域清單、限制等相關的服務文檔可在微軟 Learn 上查閲。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/E9ODYueYlXEEwaXj3Yuj?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：Azure HorizonDB 正式上線，內置向量檢索與 AI 能力的 PostgreSQL 數據庫</li></ul>
+<p><a href="https://www.infoq.cn/article/E9ODYueYlXEEwaXj3Yuj?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
