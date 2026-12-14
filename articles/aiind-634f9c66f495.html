@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>谷歌 AI 模型 Gemini 4 明年 1 月 12 日起對緩存寫入漲價，按基礎輸入 1.25 倍計價</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>谷歌 AI 模型 Gemini 4 明年 1 月 12 日起對緩存寫入漲價，按基礎輸入 1.25 倍計價</h1>
+<div class="notice">內容機器翻譯自第三方媒體（IT之家），僅供參考，以原文為準。</div><p><img src="https://img.ithome.com/newsuploadfiles/2026/12/ea920549-7ce2-49cc-90de-7008fc14a765.jpg" alt=""></p><h3>正文</h3><p>IT之家 12 月 14 日消息，據谷歌 Gemini API 的文檔與發佈日誌，2027 年 1 月 12 日起， Gemini 4 全系模型的緩存寫入按所在服務檔位基礎輸入價的 1.25 倍計費 ，覆蓋 Neon、Carbon、Hydrogen 與 Argon 這四檔模型。</p><p>緩存讀取價格將維持不變，仍然可以享受基礎輸入價的 0.05 倍折扣。</p><p>Gemini 此前使用的隱式上下文緩存會複用重複發送的內容，例如系統指令、工具調用、文檔和對話歷史等。一旦後續請求命中緩存，用户就無需按照普通輸入價格為這部分內容付費，只要用更低費率就能在不丟失上下文的基礎上繼續對話。目前 Gemini API 的自動隱式緩存按盡力而為方式運行，沒有保證的保留窗口，緩存寫入維持與基礎輸入費率一致的價格。</p><p>但緩存保留窗口的不確定會帶來時高時低的命中率與首字延遲抖動，前者影響賬單，後者影響響應時間。</p><p>在加價後，谷歌不再選擇“盡力而為”地保留緩存， 而是承諾上下文寫入後默認至少保留五分鐘，這五分鐘內的重複請求都走讀取緩存的價格 ，可以有效提高多輪對話、編碼助手、智能體循環這類反覆用同一段前綴的負載中的緩存命中可預測性。</p><p>在新政策實行後，以標準檔每百萬 token 計價，Carbon 的基礎輸入費率為 4 美元， 此後緩存寫入將變成 5 美元 ，在寫入緩存後的默認最短時間窗口（TTL），即 5 分鐘內，讀取緩存仍是 0.2 美元。</p><p>同理，Neon 的寫入價格將從 3 美元變 3.75 美元，Hydrogen 從 1.5 美元變 1.875 美元。</p><p>用户也可以選擇關閉緩存寫入 ，以基礎輸入費率，即 1 倍計價，在單輪請求中降低調用模型的價格。</p><p>作為對比，Anthropic 的 Claude 緩存寫入則會根據時間窗口計價：5 分鐘內寫入緩存則按基礎輸入價 1.25 倍計價，1 小時內寫入則雙倍。緩存讀取價格則依據模型來定，大部分模型是 0.1 倍計價，Opus 5.5 與 Sonnet 5.5 則是 0.05 倍。以 Claude Opus 5.5 為例，它的基礎輸入價格是 4 美元每百萬 token、寫入緩存（5 分鐘內）與讀取命中則分別是 5 美元與 0.2 美元。</p><p>這一政策主要影響 Gemini 4 模型及以後的 API 調用 ，Gemini 3 及更早模型則保持原條款，用於批處理作業的 Batch API 任務暫免寫入費，依舊使用免費的隱式緩存；且在 Google Antigravity 中調用 Gemini 模型另有一套計費規則，不受本次條款修改影響。</p><p>軟媒旗下網站： IT之家 最會買 - 返利返現優惠券 iPhone之家 Win7之家 Win10之家 Win11之家</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com/1/041/645.htm" target="_blank" rel="noopener noreferrer">IT之家</a>：谷歌 AI 模型 Gemini 4 明年 1 月 12 日起對緩存寫入漲價，按基礎輸入 1.25 倍計價</li></ul>
+<p><a href="https://www.ithome.com/1/041/645.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
