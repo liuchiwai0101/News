@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iDroid 讓 Android 原生跑 iOS，免 root 也免刷機</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>iDroid 讓 Android 原生跑 iOS，免 root 也免刷機</h1>
+<div class="notice">內容機器翻譯自第三方媒體（鏈新聞 ABMedia · 電腦王阿達 · 電腦廣場 · CMoney 等5家），僅供參考，以原文為準。</div><p><img src="https://www.kocpc.com.tw/wp-content/uploads/2026/12/20261213123033_0_bda34d-768x432.jpg" alt=""></p><h3>正文</h3><p>- 廣告 - 一直以來都有很多人嘗試在不同裝置上運行 iPhone 程式，不過很多不是效能低就是要進行大幅修改。不過，開發者 tiann 近日就在 GitHub 公開名為 iDroid 的開源專案，成功讓 Android 手機原生執行 iOS 27.2.1 的程式碼，並進入 iOS 主畫面。與傳統模擬器不同，iDroid 毋須模擬 iPhone 的處理器，亦毋須解鎖 Bootloader、Root 手機或刷機，只需安裝一個 Android App，便可在 Android 系統內啟動 iOS。在支援硬件圖像加速的手機上，畫面更新率更可達 120fps。</p><p>iDroid 強調不用刷機，就可以在 Android 手機上以原生速度運行 iOS，屏幕幀速可以達到 120 fps。</p><p>iDroid 於 12 月 9 日發布首個公開版本，撰文時剛推出版本 0.4。它採用 iPhone 14 的 iOS 27.2.1 韌體。整套系統在 Android 應用程式的沙盒環境內運作，不會取代手機原有的 Android 作業系統。</p><p>用户開啟 iDroid App 後，便可進入熟悉的 iOS 主畫面，開啟部分內置應用程式，例如「設定」App，亦可透過手機揚聲器播放聲音及使用 Android 手機的網絡連線。</p><p>- 廣告 - 啟動 iDroid 後畫面基本上與 iPhone 一致，但應用程式內的字體可能會略有不同。</p><p>當用户切換至其他 Android App 時，iOS 仍可在背景繼續運作，毋須重新啟動手機便能在兩套系統之間切換。</p><p>由於 iDroid 只是一個應用程式，不單可以與其他 Android 並存，也可以輕易關閉和移除。</p><p>iDroid 本身並不包含 Apple 的 iOS 韌體，首次設定時會直接從 Apple 伺服器下載約 11GB 的所需韌體資料，再於手機上進行解包及準備工作。</p><p>首次啟動需要數分鐘，情況類似 iPhone 恢復原廠設定後的首次開機。完成初始設定後，往後每次啟動 iOS 均可在一分鐘內進入主畫面。</p><p>iDroid 最值得關注的地方，在於它並非透過傳統處理器模擬器運行 iOS，亦沒有使用 Hypervisor（虛擬機器監控程式）建立虛擬機器。</p><p>現時絕大部分 Android 手機與 iPhone 的處理器均採用 ARM 64-bit 指令集架構（arm64）。雖然兩者的處理器設計、硬件配置及作業系統截然不同，但在指令集相容的情況下，Android 手機的處理器可以直接執行大量原本為 iPhone 編譯的程式碼。</p><p>真正的難題在於作業系統核心。Android 採用 Linux 核心，iOS 則採用 Apple 的 XNU 核心。即使處理器能夠理解相同的機器指令，iOS 應用程式及系統服務仍然無法直接透過 Linux 核心取得所需的系統功能。</p><p>iDroid 的解決方案，是透過名為 ikernel 的相容層，代替 iOS 原有的 XNU 核心，處理 iOS 程式向作業系統核心發出的請求。每個 iOS 程序實際上均以獨立的 Linux 程序形式，在 Android App 的沙盒環境內執行，並透過共享記憶體維持所需的核心狀態。</p><p>這種運作方式在概念上與讓 Windows 應用程式在 Linux 上運行的 Wine 相容層有相似之處，但 iDroid 的目標更為複雜，需要支援整套 iOS 使用者空間（User Space），包括系統服務、圖像介面及應用程式。</p><p>由於毋須逐條模擬或轉譯 CPU 指令，iDroid 可以避免傳統跨處理器架構模擬器所涉及的大量運算開銷。不過，這並不代表所有功能的執行效能均能達到真正 iPhone 的水平。</p><p>除了作業系統核心，圖像處理亦是讓 iOS 在 Android 手機上運作的另一大技術挑戰。</p><p>開發者在配備 Qualcomm Adreno GPU 及 120Hz 屏幕的手機上進行測試，滑動 iOS「設定」App 時，畫面更新率可達約 115 至 120fps。</p><p>目前硬件圖像加速主要支援部分 Qualcomm Adreno GPU。如果手機的 GPU 或驅動程式未能配合，iDroid 則會改用 CPU 進行軟件渲染，圖像效能亦會受到影響。</p><p>值得留意的是，120fps 是特定裝置及操作場景下的測試結果，並不代表所有 iOS App 或遊戲均可達到相同效能。</p><p>iDroid 首個版本對處理器的指令集功能有較嚴格的要求，不過開發者在其後的更新中已降低部分硬件要求，讓更多較舊的 Android 手機有機會運行 iOS。</p><p>根據目前的專案文件，iDroid 的基本系統要求如下：</p><p>項目 系統要求 處理器 支援 LSE 原子操作指令的 arm64 處理器 系統核心 Linux 5.13 或以上，部分裝置可使用 Linux 5.10 記憶體 8GB RAM 可用儲存空間 50GB GPU 選用，支援的 Qualcomm Adreno GPU 可使用 Vulkan 硬件加速 iOS 韌體 iPhone 14 的 iOS 27.2.1 用户可以從 GitHub 下載 iDroid 的 APK 安裝檔，安裝後按照 App 內的指引檢查硬件相容性、解除 Android 對子程序數量的限制，以及允許 App 在背景運作，再下載及準備 iOS 韌體。整個過程毋須取得 Root 權限，亦毋須修改 Android 系統韌體。</p><p>Google Play Protect 會以安全理由攔截安裝 iDroid，只要選「仍要安裝」就能繼續。</p><p>iDroid 需要解除子處理過程的限制和允許在背景執行。畫面上面提供直達這些設定的按鈕。</p><h3>各方報道</h3><ul><li><a href="https://abmedia.io/idroid-run-ios-on-android-github" target="_blank" rel="noopener noreferrer">鏈新聞 ABMedia</a>：iDroid 讓 Android 原生跑 iOS，免 root 也免刷機</li><li><a href="https://www.kocpc.com.tw/archives/706994" target="_blank" rel="noopener noreferrer">電腦王阿達</a>：Android 手機也能跑真正的 iOS！iDroid 免費開源工具，免 Root、免刷機就能體驗</li><li><a href="https://www.pcmarket.com.hk/idroid-run-ios-27-natively-on-android-no-root-emulation/" target="_blank" rel="noopener noreferrer">電腦廣場</a>：Android 手機成功運行 iOS 27 開源專案 iDroid 毋須模擬 ARM 處理器 不用 Root 或刷機</li><li><a href="https://www.cmoney.tw/forum/article/191286234" target="_blank" rel="noopener noreferrer">CMoney</a>：Android 手機也能跑真正的iOS！iDroid 免費開源工具，免 Root、免刷機就能體驗- 股市爆料同學會</li><li><a href="https://finance.biggo.com.tw/news/426bb6c0-a656-4941-b634-f8e1489c7ac2" target="_blank" rel="noopener noreferrer">BigGo 財經</a>：Android手機也能跑iOS！開源軟體「iDroid」問世，免越獄、免改機</li></ul>
+<p><a href="https://abmedia.io/idroid-run-ios-on-android-github" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
