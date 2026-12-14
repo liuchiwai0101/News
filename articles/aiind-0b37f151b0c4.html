@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 篩查發現 500 篇論文涉嫌使用隨機數冒充實驗數據，含諾獎得主相關研究</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>AI 篩查發現 500 篇論文涉嫌使用隨機數冒充實驗數據，含諾獎得主相關研究</h1>
+<div class="notice">內容機器翻譯自第三方媒體（IT之家），僅供參考，以原文為準。</div><p><img src="https://img.ithome.com/newsuploadfiles/2026/12/0b22e5ab-755c-48f9-8a41-59d013cca3c4.jpg?x-bce-process=image/format,f_auto" alt=""></p><h3>正文</h3><p>IT之家 12 月 14 日消息，人工智能（AI）或許正讓偽造科學數據變得前所未有地容易，但它同樣也可能成為學術界打擊科研不端行為的最有力武器。</p><p>IT之家注意到，科研誠信初創公司 Blacklight 當地時間 12 月 10 日公佈了一項大規模調查的結果，該調查發現有 500 篇科學論文的實驗數據看似真實，實際上可以通過計算機生成的隨機數復刻。其中部分論文還發表在了包括《自然》（Nature）在內的全球頂級科學期刊上。</p><p>Blacklight 旨在揭露已發表科學研究中傳統同行評審可能遺漏的錯誤與不一致之處，從而有望幫助學術界恢復對學術文獻的信心。</p><p>這項調查對超過一百萬篇科學論文的數據進行了篩查，尋找由常用編程工具（包括 Python 的 NumPy 庫和 MATLAB）生成的數字序列。</p><p>雖然計算機可以生成看似隨機的數字，但基於軟件的隨機數生成器通常依賴於一個被稱為“種子（seed）”的初始值。 只要使用相同的生成器和相同的種子，就會產生完全相同的數字序列，這相當於留下了一個“數字指紋”。</p><p>在一個案例中，一篇發表於 2026 年《PLOS ONE》上的論文聲稱測量了 15 名運動員在 3000 米計時賽中的耗氧量。然而，Blacklight 僅使用 NumPy 的隨機數生成器和常用的種子值“42”，就將論文中保存的測量數據精確重現到了小數點後 14 位。</p><p>據 Blacklight 稱，這種匹配純屬巧合的概率大約為 10 的 200 次方分之一。</p><p>另一個在 Reddit 上引發廣泛關注的案例，是一篇由 2024 年諾貝爾化學獎得主大衞 · 貝克（David Baker）共同撰寫的《自然》論文。該論文中一張展示電子顯微鏡測量數據的圖表，其相關數據被標記為與隨機生成的數值相匹配。</p><p>在 Blacklight 識別出的 500 篇論文中，有 168 篇發表在《自然 · 通訊》（Nature Communications），47 篇發表在《PLOS ONE》，20 篇發表在《自然》。不過，Blacklight 強調，數據共享政策越透明的期刊，自然越容易接受審查。</p><p>據報道，這篇由諾貝爾獎得主大衞 · 貝克共同撰寫的《自然》論文中，包含 150 個可以使用 NumPy 隨機數生成器精確重現的數據點，這引發了人們對底層實驗數據有效性的質疑。</p><p>在另一項獨立調查中，元科學觀測站（Metascience Observatory）的研究員丹 · 埃爾頓（Dan Elton）僅用家中台式電腦上的一張 NVIDIA GeForce RTX 5090 顯卡，在短短八到九天內就篩查了約 800 萬篇開放獲取的科學論文。</p><p>他結合了 GPU 加速軟件與 AI 輔助篩查，標記出 419 篇可能存在未披露使用隨機生成數據的論文。此後，埃爾頓已將他的檢測軟件開源，以便其他人也能開展類似的調查。</p><p>與此同時，Blacklight 聲稱，在過去一年中，他們檢測到包含此類數據的論文比例翻了一倍，這可能是因為 AI 工具讓數據偽造變得更加容易。該公司估計，超過 1% 的實證科學論文可能包含被當作真實數據呈現的隨機生成數字，儘管這一數字尚未得到證實。</p><p>值得強調的是，這些發現並不必然意味着存在蓄意造假。某些情況可能涉及意外保留的佔位符數據或未披露的模擬數據。</p><p>儘管如此，鑑於科學文獻不僅指導着醫療方案和技術突破，甚至還被用於訓練 AI 模型本身，確保已發表研究的可靠性正變得日益重要。具有諷刺意味的是，這項被懷疑加劇了問題的技術，同樣也可能成為解決問題的關鍵。</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com/1/041/280.htm" target="_blank" rel="noopener noreferrer">IT之家</a>：AI 篩查發現 500 篇論文涉嫌使用隨機數冒充實驗數據，含諾獎得主相關研究</li></ul>
+<p><a href="https://www.ithome.com/1/041/280.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
