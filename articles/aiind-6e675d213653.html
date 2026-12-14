@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>資安院揭AI漏洞挖掘成果，64次實測發現逾2千個嚴重及高風險漏洞</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>資安院揭AI漏洞挖掘成果，64次實測發現逾2千個嚴重及高風險漏洞</h1>
+<div class="notice">內容機器翻譯自第三方媒體（iThome），僅供參考，以原文為準。</div><p><img src="https://www.ithome.com.tw/sites/default/files/field/image/zhu_tu_zi_an_yuan_jie_lu_ailou_dong_wa_jue_cheng_guo_64ci_shi_ce_fa_xian_yu_2100ge_yan_chong_ji_gao_feng_xian_lou_dong_tu_pian_lai_yuan_zi_an_yuan_.jpg" alt=""></p><h3>正文</h3><p>因應先進AI模型降低網路攻擊門檻、加速資安漏洞遭惡意利用，數位發展部資通安全署於今年9月4日 公佈 「政府因應先進AI資安風險政策」，除了積極爭取使用國際先進AI模型，也將建立我國自主AI資安防禦能力列為重要工作。如今，相關工作已有階段性成果，12月11日國家資通安全研究院（資安院）院長龔化中指出，截至12月6日， 資安院已完成64 次AI 原始碼漏洞挖掘實測 ，共發現290個嚴重漏洞及1,884個高風險漏洞，合計達2,174個。12月13日數位發展部長林宜敬也透露，接下來將擴大檢測規模，規畫儘快再檢測至少600個政府或關鍵基礎設施系統。</p><p>在AI漏洞挖掘技術的發展上，龔化中指出，資安院目前著重兩大方向，一是與國際四大AI業者合作，引進前緣資安AI模型；另一是積極發展自有的AI原始碼漏洞挖掘系統（NICS SAVANT）。至於上述四大AI業者，根據林宜敬透露的資訊，分別為Anthropic、OpenAI、Google及Microsoft。</p><p>龔化中強調，AI原始碼漏洞挖掘並非僅是靜態掃描，而是涵蓋原始碼分析、漏洞驗證、修補及再次驗證等環節，藉此降低誤報率，從源頭消除資安風險。根據資安院目前的實測結果，每個嚴重或高風險漏洞從挖掘、驗證到修補，平均運算成本僅需新台幣1,000元。</p><p>資安院揭露 AI 漏洞挖掘成本，白箱檢測每個嚴重或高風險漏洞平均運算成本僅千元</p><p>關於AI漏洞挖掘的實際成效，資安院在此次公開的簡報中揭露更多細節，尤其是整體實測的成本與效益，以及白箱與黑箱漏洞挖掘的差異，均值得企業在評估導入相關技術時參考。</p><p>具體而言，資安院近期已運用各類AI工具實測不同系統，涵蓋Java、Go、C#、ASP、PHP、.NET、Python及VB等多種程式語言與開發技術，64次實測所耗費的AI模型Token及GPU運算成本合計為新台幣218萬元，平均每次約3.4萬元，可發現約4.5個嚴重漏洞及29.4個高風險漏洞。</p><p>從成本效益來看，若在未取得原始碼的情況下運用AI進行黑箱漏洞挖掘，平均也能發現10個以上的漏洞，但每個漏洞的成本約為4,000元，且僅能提供漏洞報告，無法直接產出修補程式。相較之下，取得原始碼進行白箱漏洞挖掘，不僅每個漏洞的平均運算成本較低，也能進一步產出修補程式。這也是防禦方相較於外部攻擊者所具備的優勢之一。因此，資安院也鼓勵民間企業開始運用AI挖掘自身軟體系統的漏洞。</p><p>資安院發展自有 AI 原始碼漏洞挖掘系統，依資料機敏性選用不同AI 模型</p><p>除了引進國際AI業者的前緣資安模型，資安院也積極發展自有的AI原始碼漏洞挖掘系統NICS SAVANT（Source-code Agentic Vulnerability Analysis in Trusted Environment），除了整合AI代理進行漏洞挖掘、驗證及修補，也特別重視資料不外流的安全設計。</p><p>根據資安院的説明，該系統採用Anthropic的AI代理執行框架，涵蓋前期探查、漏洞挖掘、風險評估、研判、報告產出及修補等環節，並將待測系統置於沙箱環境中執行，最終可產出漏洞檢測報告、概念驗證（PoC）程式及修補建議。</p><p>值得關注的是，為避免資料外流，資安院也在這套系統中設計AI模型存取閘道，搭配防火牆及安全護欄，沙箱環境僅能透過此一閘道存取AI模型，並依資料機敏程度選用不同的AI模型。機敏資料採用本地端部署的模型處理，一般資料可運用國家高速網路與計算中心（國網中心）部署的開放權重模型，公開資料則可運用國際業者提供的前緣AI模型。</p><p>明年 1 月起擴大推動原始碼漏洞挖掘，4 月起展開AI 輔助攻防演練</p><p>在累積上述實測經驗及技術能力後，資安院接下來也將擴大AI主動防禦技術的應用範圍。根據其公佈的推動時程，資安院將於2027年1月起，全面推動政府及關鍵基礎設施原始碼漏洞挖掘，4月起則將針對政府網站進行AI輔助攻防演練。</p><p>另一方面，為加速資安威脅情資的傳遞與利用，台灣電腦網路危機處理暨協調中心（TWCERT/CC）將於明年起正式提供STIX 2.1格式的威脅情資，資安院也規畫於明年下半年完成威脅情資驅動的自動化管理系統。</p><p>至於如何將AI漏洞挖掘技術擴及民間企業，數位發展部長林宜敬於12月13日（週日）在臉書發表〈 駭客在忙什麼，政府在忙什麼，企業在忙什麼 〉一文時，除了提及上述64次實測成果，也透露數發部的資安院已經獲得美方的同意，陸續取得Anthropic、Open AI、Google、Microsoft等四大先進資安AI模型。</p><p>林宜敬另表示，考量政府人力及預算有限，難以為所有民間企業提供免費資安檢測服務，數發部接下來也將協助國內資安業者取得或自行建立先進AI資安模型，藉由民間資安服務量能，協助國內企業強化主動防禦能力。另一方面，資安院此次也針對民間企業如何自行運用AI挖掘軟體漏洞、強化資產管理及落實資安基本功，提出多項具體建議。</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com.tw/news/181277" target="_blank" rel="noopener noreferrer">iThome</a>：資安院揭AI漏洞挖掘成果，64次實測發現逾2千個嚴重及高風險漏洞</li></ul>
+<p><a href="https://www.ithome.com.tw/news/181277" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

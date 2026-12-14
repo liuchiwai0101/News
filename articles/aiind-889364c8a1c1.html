@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DeepSeek 估值達2,500億美元的首次公開募股，料於二月初提交申請：消息人士稱</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>DeepSeek 估值達2,500億美元的首次公開募股，料於二月初提交申請：消息人士稱</h1>
+<div class="notice">內容機器翻譯自第三方媒體（pathofdemocracy.hk · IT之家 · 雷峯網），僅供參考，以原文為準。</div><p><img src="https://img.ithome.com/newsuploadfiles/2026/12/f55be541-13f1-49cd-a08a-7156fa94e331.jpg" alt=""></p><h3>正文</h3><p>10 月 18 日，顏水成團隊聯合新加坡科技研究局（A*STAR）、商湯科技發表了 遞歸自我改進框架 CoEvo-RSI ，讓模型與 Harness 完美匹配後，即使一個 9B 的小模型，也可以在特別任務中超越 DeepSeek-V4-Pro 和 GLM-5.3 這樣的超大模型。</p><p>自 2025 年 1 月，顏水成迴歸學術界、擔任新加坡國立大學計算機學院教授以來，他一直深耕e-AGI，探索如何“以小博大”，走一條高效的 AGI 之路。這篇論文，正是其在“可演化智能體（Evolving Agent）”方向最新成果。</p><p>在 CoEvo-RSI 之前，主流的 Agent 協同進化方案是這樣的： 當模型和 Harness 共同進化時，它們都是在各自上一代的基礎上進行迭代，雖然升級進化了，並不意味着升級的結果是匹配的。一旦某一代 Harness 改偏了，導致模型適配崩了，由於各代之間牢牢綁定，它無法退回到過去某個適配的舊版本，後面只會一路退化。</p><p>而且，此前並沒有量化指標能快速衡量兩者的“不匹配程度”，大家都是靠任務分數去倒推，這樣很難把某次低分定位到具體的癥結上，到底是模型能力不行，還是流程設計有問題，又或者接口不兼容，排查與優化的效率極低。</p><p>而 CoEvo-RSI 的方法是建立一個“進化檔案庫”，保存下所有歷史版本的 Harness 和模型檢查點。每輪改進時，兩者可以自由匹配歷史版本，找出最佳組合繼續優化。在這套機制下，舊版本也能繼續發揮作用。</p><p>論文剛開始，先解決的是如何衡量匹配度的問題。為此，他們拋出了一個零成本的診斷工具 “TIMR” （輪次級接口不匹配率）。</p><p>它的原理是直接看運行日誌，統計模型在交互中犯了多少次“低級錯誤”，比如調用不存在的工具、輸出格式報錯等。TIMR 數值越低，説明模型和 Harness 接口適配得越好，能直接篩掉不兼容的組合。</p><p>不過 TIMR 只管“接口通不通”，至於更深一層的“能力匹不匹配，還是要靠任務得分判斷。</p><p>所謂 “雙向歷史繼承” ，就是打破過去“只能從上一代順延”的邏輯，由一個元智能體統一安排。論文裏元智能體用的是 DeepSeek-V4.1-Flash，它手裏握着完整的進化檔案庫，每一輪進化，它都可以帶着問題翻檔案、自由組合、完成驗證閉環。這分為五步：</p><p>首先，每輪迭代開始，元智能體先拉取當前“模型 + Harness”的完整運行軌跡，摸清不匹配的病因在哪。隨後直接翻閲進化檔案庫：歷史上哪代 Harness 解決過同類問題？哪個模型版本在類似框架下表現最穩？梳理出結構化的優化線索，為後續改造指明方向。</p><p>然後，根據診斷線索，8 個獨立的“編輯器”同時開工。它們各自從檔案庫裏挑一個歷史版本當基底，結合剛梳理出的失敗案例做針對性優化，生成 8 個候選 Harness 方案。每一個產出的候選 Harness，都會記錄基於哪個版本改的、複用了哪些歷史設計。</p><p>接着，是“雙向繼承”最核心的一步，為每一個新生成的 Harness，匹配最優的模型。</p><p>這有兩種匹配方式，要麼直接選某一個歷史檢查點，要麼用 TIES-Merging 技術把幾個歷史模型的能力“融合”到一起。這取決於哪個模型在同類 Harness 下的任務得分高、TIMR 指標低，目標是找到 “天生就適配這個 Harness” 的模型，讓後續的適配訓練事半功倍。</p><p>等 8 組候選配對成功後，先把它們拉到驗證集上“海選”一輪，挑出表現最好的組合。接着鎖定這套 Harness 設計，讓模型在訓練集上自主跑數據，再通過拒絕採樣機制，只把那些執行成功、結果合格的高質量軌跡留下來。最後，用這些精選樣本對模型做一輪全參數監督微調（SFT），讓模型和Harness反覆磨合，直到把適配性打磨到最優。</p><p>最後是驗證環節，把“原版配對”、“按歷史繼承邏輯得到的配對”以及“優化後的新配對”，在完全相同的驗證集上跑分，看誰得分最高，就能成為下一代的基準配對。</p><p>而所有候選 Harness、模型檢查點、運行軌跡和最終得分，都會全部回存入進化檔案庫。這樣每一輪迭代結束，都會為檔案庫增加素材。</p><p>實驗結果是， 僅 9B 參數的 Qwen3.5-9B 在多智能體故障歸因、數據庫權限查詢、智能家居控制這三個差異極大的垂直領域，全面超越了千億級超大模型。</p><p>整個進化過程由 DeepSeek-V4.1-Flash 作為元智能體統一調度，一共迭代 10 輪，每輪生成 8 套不同的 Harness 候選方案。訓練時，只挑選模型自己跑通並驗證合格的“成功案例”來做微調，全程零人工標註，也沒用進行強化學習，所有經驗全靠 Agent 自己摸索。</p><p>在面對一段失敗的多 Agent 協作記錄，系統需要判斷兩個問題：哪個Agent應對失敗負責，以及哪一步出現了決定性錯誤。</p><p>在 TraceElephant 榜單上，CoEvo-RSI 在揪出“錯誤 Agent” 準確率達到70.78%，比DeepSeek-V4-Pro-0813 高 14.16個百分點。在找錯誤環節的測試集上，CoEvo-RSI也以 69.43% 的成績超過了 Qwen3.8-Max 4.4 個百分點。</p><h3>各方報道</h3><ul><li><a href="https://pathofdemocracy.hk/deepseek-%E4%BC%B0%E5%80%BC%E9%81%942500%E5%84%84%E7%BE%8E%E5%85%83%E7%9A%84%E9%A6%96%E6%AC%A1%E5%85%AC%E9%96%8B%E5%8B%9F%E8%82%A1%EF%BC%8C%E6%96%99%E6%96%BC%E4%BA%8C%E6%9C%88%E5%88%9D%E6%8F%90/" target="_blank" rel="noopener noreferrer">pathofdemocracy.hk</a>：DeepSeek 估值達2,500億美元的首次公開募股，料於二月初提交申請：消息人士稱</li><li><a href="https://www.ithome.com/1/041/277.htm" target="_blank" rel="noopener noreferrer">IT之家</a>：IT早報 1214：DeepSeek 等多家大模型與華為昇騰達成合作；11 月國內手機出貨量同比降三成；日本相機對華出貨量同比腰斬；曝魅族手機用 Flyme 一直需交錢...</li><li><a href="https://www.leiphone.com/category/yanxishe/G5qKd028bpLX9CMI.html" target="_blank" rel="noopener noreferrer">雷峯網</a>：顏水成新作：當模型匹配最完美的 Harness，9B 小模型或能超過 DeepSeek、GLM</li></ul>
+<p><a href="https://pathofdemocracy.hk/deepseek-%E4%BC%B0%E5%80%BC%E9%81%942500%E5%84%84%E7%BE%8E%E5%85%83%E7%9A%84%E9%A6%96%E6%AC%A1%E5%85%AC%E9%96%8B%E5%8B%9F%E8%82%A1%EF%BC%8C%E6%96%99%E6%96%BC%E4%BA%8C%E6%9C%88%E5%88%9D%E6%8F%90/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
