@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IDE 退居二線、自家 Coding Agent 難敵 Claude Code：JetBrains 覆盤敗局與出路</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>IDE 退居二線、自家 Coding Agent 難敵 Claude Code：JetBrains 覆盤敗局與出路</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/f2/39/f281d3d0e9f6ab5af403d44f3a7bec39.png" alt=""></p><h3>正文</h3><p>過去，開發者從 VS Code 轉向 IntelliJ，是因為後者擁有更好用的功能；如今，開發者從 IntelliJ 轉向 Claude Code，卻可能是因為他們已經不再需要親自操作這些功能了。</p><p>在過去的開發工具市場中，只要把代碼補全、智能重構、代碼導航等功能做得足夠好，就有機會把開發者從其他 IDE 吸引過來。但到了 Agent 時代，即便一款 IDE 的功能再強大，開發者也可能根本不打開它。</p><p>“IDE 將成為軟件開發者的輔助工具，而不再是主要工具，這已經不是什麼秘密了。”</p><p>事實上，JetBrains 很早就意識到了開發入口可能發生變化。2025 年 1 月，其自研 Coding Agent Junie 就已開啓早期訪問，比 Claude Code 更早。然而，後者憑藉 CLI 這一產品形態和大規模補貼迅速改變了市場競爭格局。按照 Kirill 的説法，用户只需支付 100 美元訂閲費，就能獲得價值約 13000 美元的用量，“我們根本無法與之競爭”。</p><p>JetBrains 不得不調整自己的打法。其中一個頗有意思的轉變是：既然開發者喜歡用 Claude Code，那就讓 Claude Code 變得更好用。</p><p>如今的 Coding Agent 已經能夠獨立完成複雜的編碼任務，卻仍然可能通過 grep 搜索代碼、反覆讀取文件，來獲取傳統 IDE 早已掌握的信息。在 JetBrains 披露的 Netflix 案例中，工程師繼續使用 Claude Code 和 Codex，只是讓這些 Agent 接入 IDE CLI，整個組織的 Token 消耗量就最多減少了 30%。</p><p>即便開發者不再打開 IntelliJ，JetBrains 過去二十多年積累的技術能力，依然可以在後台發揮作用。</p><p>而 JetBrains 的野心還不止於此。當 AI 編程從單個開發者的效率提升走向整個組織的軟件生產流程重構，軟件工廠（Software Factory）正在成為新的競爭焦點。但在 Kirill 看來，再造一個擁有固定工作流和獨立界面的軟件工廠，已經沒有太大意義。</p><p>“我基本上兩分鐘就能做出來。”真正難以通過 Vibe Coding 解決的，是軟件工廠背後的身份認證、權限管理、成本優化、知識與記憶機制，以及如何讓不同崗位的人和不同的 Agent 在同一套體系下安全、高效地協作。這些組織級基礎設施，正是 JetBrains 希望建立的新護城河。</p><p>但新的問題也隨之而來：過去半年，一些原本需要在模型外圍精心構建的能力，已經逐漸被模型吸收。今天投入大量資源打造的 Harness，會不會在下一輪模型升級後失去價值？對此，Kirill 提出了一個頗有意思的判斷標準：相關知識未來是否會成為模型的訓練數據。</p><p>在近期與 Patrick Akil 的訪談中，Kirill 不僅坦誠覆盤了 JetBrains 在 AI 編程浪潮中的得失，還分享了自己每週參與生產代碼開發時使用多種 Coding Harness 交叉審查的經驗，並對接下來一至三個月的行業熱點作出了預判：能夠利用組織記憶和人類反饋不斷改善工作流的自進化軟件工廠。</p><p>從 IDE、Coding Agent 到組織級軟件工廠，JetBrains 正在重新審視過去二十多年積累的技術資產，試圖在不斷上移的軟件開發抽象層級中，找到自己新的位置。</p><p>主持人 Patrick Akil：IDE 正在走向消亡嗎？在 Agent 時代，傳統 IDE 還有什麼價值？</p><p>嘉賓 Kirill Skrygan： IDE 將成為輔助工具，而不再是主要工具，但開發者仍然需要對交付的代碼負責。我們正在將 IDE 的智能能力賦予 Agent，讓它們直接使用查找引用、代碼分析等功能，而不必反覆調用 grep 或 Gradle。在 Netflix 的案例中，通過 IDE CLI 增強 Claude Code 和 Codex，整個組織的 Token 消耗量最多可減少 30%。</p><p>Patrick Akil：當軟件工廠和用户界面都可以通過 Vibe Coding 快速構建時，JetBrains 的競爭壁壘是什麼？</p><p>Kirill Skrygan： 軟件工廠的界面，我基本上兩分鐘就能做出來，但身份認證、權限管理、計費、成本優化和記憶機制沒那麼容易實現。未來的軟件應該是 API 優先、UI 其次。JetBrains 的護城河不在於用户界面，而在於我們能夠為 Agent 提供的智能化能力，以及組織級的知識、記憶和基礎設施。</p><p>Kirill Skrygan： Claude Code 找到了 CLI 這種很好的產品形態，同時獲得了大量補貼，我們根本無法與之正面競爭。因此，我們轉向成本優化和可擴展性。Junie Eco 使用前沿模型進行推理和規劃，將子任務交給更便宜的模型，在基本保持質量的情況下，將成本降至原來的二分之一甚至三分之一。我們也已經將 Junie 移植為 Pi 的插件，以複用其插件生態。</p><p>Patrick Akil：除了編排不同的模型，組合不同的 Coding Harness 有什麼實際價值？</p><p>Kirill Skrygan： 我基本上每週都會參與 JetBrains 的代碼開發。對於同一個任務，只用 Claude Code 的效果反而不如先讓它編寫代碼，再用 Codex Astra 和 Junie Grok 或 Junie Neon 進行交叉審查。這種方式能發現更多 P1、P2 級別的問題，代碼更加整潔，潛在問題的影響範圍也更小。對於生產代碼，我當然會選擇更安全的方式。</p><p>Kirill Skrygan： 即使五年、十年或十五年後，大語言模型變得極其強大，它仍然無法直接獲取個人和組織的私有知識。判斷一項能力是否會被模型吞併，關鍵在於相關知識是否會成為模型的訓練數據。純粹的執行組件可能被模型吸收，但私有上下文、知識體系、編排和組織管理仍然需要 Harness。至少未來兩到三年，我們仍會看到大量不同的 Harness。</p><p>Patrick Akil：未來的 Agent 開發環境和軟件工廠還會發生什麼變化？</p><p>Kirill Skrygan： Agent 向雲端遷移是不可避免的，目前的主要障礙是在雲端復現本地開發環境。ADE 將成為跨運行環境的 Agent 統一入口。接下來一至三個月，自進化軟件工廠可能成為熱門話題。它能夠利用組織記憶和人類的批准、拒絕及糾正，不斷改善工作流。我説的不是大語言模型的自我進化，而是 Harness 本身的自我進化。</p><p>IDE 是不是正在走向消亡？我們還有繼續使用 IDE 的理由嗎？</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/RJ7irfhhxdy5PpNDCpQh?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：IDE 退居二線、自家 Coding Agent 難敵 Claude Code：JetBrains 覆盤敗局與出路</li></ul>
+<p><a href="https://www.infoq.cn/article/RJ7irfhhxdy5PpNDCpQh?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
