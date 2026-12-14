@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Microsoft Azure 雲端伺服器大死機 儲存架構記憶體損毀 核心雲端服務癱瘓</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Microsoft Azure 雲端伺服器大死機 儲存架構記憶體損毀 核心雲端服務癱瘓</h1>
+<div class="notice">內容機器翻譯自第三方媒體（電腦領域HKEPC Hardware · AAstocks · unwire · 新城廣播 等5家），僅供參考，以原文為準。</div><p><img src="https://plib.aastocks.com/aafnnews/image/medialib/20200805113650028_m.jpg" alt=""></p><h3>正文</h3><p>Advertisement Microsoft Azure 今日（12 月 14 日）凌晨起多個地區的雲端儲存服務出現故障，中午 Facebook、Instagram、WhatsApp 及 AI 助理 Muse 亦接連傳出服務異常。Meta 雖然自設數據中心，卻同時是 Microsoft 的大型 AI 客户。兩間公司的故障時段有所重疊，但暫未有證據顯示 Azure 故障直接導致 Meta 旗下服務出現問題。</p><p>Microsoft 表示，香港時間今日凌晨約 1 時 30 分發現部分 Azure Storage 基建出現異常，涉及多個地區，部分客户無法存取儲存資源，依賴相關基建的其他 Azure 服務亦可能受影響。</p><p>Microsoft 初步調查發現，負責管理儲存伺服器的軟件元件 Host Agent（RDAgent）出現異常終止或無法啟動的情況，導致伺服器無法處理儲存請求。工程團隊發現軟件有記憶體損毀（Memory Corruption）跡象，暫停部署後新增故障的伺服器數目減少，懷疑事故與近期軟件或設定變更有關。Microsoft 尚未確定根本原因，初步調查未發現網絡攻擊證據。</p><p>香港時間中午 12 時 15 分，Azure 官方更新指超過 99.99% 受影響的虛擬機已恢復運作，PostgreSQL、MySQL 資料庫服務亦已恢復，但仍有部分儲存資源需要進一步修復，未能宣佈全面恢復正常。</p><p>據路透社報道，服務故障監測網站 Downdetector 收到 Facebook、Instagram、WhatsApp 及 Muse 的故障報告。截至香港時間中午 12 時 36 分，美國已有逾 32,900 名用户通報 Instagram 出現問題。這個數字來自用户等渠道的故障通報，並非 Meta 統計的實際受影響人數。</p><p>本網較早前亦報道 Meta 旗下多項服務出現異常。路透社發稿時尚未收到 Meta 回應，故障原因有待釐清。</p><p>Meta 與 Microsoft 的雲端合作早已有公開紀錄。Microsoft 於 2023 年 7 月宣佈擴大與 Meta 的 AI 合作，在 Azure 及 Windows 支援 Llama 2，當時亦提到 Meta 已選擇 Azure 為策略性雲端服務供應商。</p><p>彭博今年 8 月 20 日引述知情人士報道，Meta 已成為 Microsoft 最大的 AI 客户之一，每年花費數億美元透過 Azure 使用 AI 模型，每星期消耗數以萬億計的 Token。彭博指相關用途包括協助軟件開發及評估自家 AI 模型的輸出，兩間公司當時均拒絕評論報道。</p><p>這些資料顯示 Meta 的確使用 Azure，但沒有披露 Facebook、Instagram、WhatsApp 或 Muse 的哪些對外服務直接依賴今次受影響的 Azure Storage 基建。</p><p>Meta 今年 7 月 1 日發表技術文章，介紹自家分散式儲存系統 Tectonic。該系統是 Meta 儲存架構的基礎，支援 Facebook、Instagram、Meta AI、廣告系統及內部資料庫等用途。Meta 在其上建立物件儲存、檔案系統等服務，並按 AI 工作負載的需要改善儲存架構。</p><p>因此，即使部分 Meta 用户遇到相片上載問題，也不能單憑故障症狀判定與 Azure Storage 有關。Meta 擁有自家儲存基建，同時採用外部雲端服務，兩者的實際依賴關係仍須由事故調查釐清。</p><p>目前 Microsoft 已交代初步調查方向，而 Meta 尚未確認事故原因。兩宗故障是否存在連鎖影響，仍待兩間公司公佈進一步資料。</p><h3>各方報道</h3><ul><li><a href="https://www.hkepc.com/27472/Microsoft_Azure_%E9%9B%B2%E7%AB%AF%E4%BC%BA%E6%9C%8D%E5%99%A8%E5%A4%A7%E6%AD%BB%E6%A9%9F_%E5%84%B2%E5%AD%98%E6%9E%B6%E6%A7%8B%E8%A8%98%E6%86%B6%E9%AB%94%E6%90%8D%E6%AF%80___%E6%A0%B8%E5%BF%83%E9%9B%B2%E7%AB%AF%E6%9C%8D%E5%8B%99%E7%99%B1%E7%98%93" target="_blank" rel="noopener noreferrer">電腦領域HKEPC Hardware</a>：Microsoft Azure 雲端伺服器大死機 儲存架構記憶體損毀 核心雲端服務癱瘓</li><li><a href="https://www.aastocks.com/tc/stocks/news/aafn-con/IC5059142/latest-news/INFOCAST" target="_blank" rel="noopener noreferrer">AAstocks</a>：受微軟雲端故障波及 印度最大航企IndiGo取消近300航班</li><li><a href="https://unwire.hk/2026/12/14/azure-meta-outages-cloud-connection/life-tech/social-network/" target="_blank" rel="noopener noreferrer">unwire</a>：Azure、Meta 同日故障 Meta 是 Azure 大客户 兩宗事故有何關係？</li><li><a href="https://metroradio.com.hk/news/details.aspx?NewsId=20261214123337&amp;page=0" target="_blank" rel="noopener noreferrer">新城廣播</a>：印度最大航空公司IndiGo取消231個航班</li><li><a href="https://news.mingpao.com/ins/%E7%86%B1%E9%BB%9E/article/20261214/s00024/1797221184497/%E5%BE%AE%E8%BB%9Fazure%E9%9B%B2%E7%AB%AF%E6%9C%8D%E5%8B%99%E6%95%85%E9%9A%9C-%E7%A8%B1%E8%88%87%E7%B6%B2%E7%B5%A1%E5%AE%89%E5%85%A8%E7%84%A1%E9%97%9C%E6%AD%A3%E9%80%90%E6%AD%A5%E6%81%A2%E5%BE%A9" target="_blank" rel="noopener noreferrer">明報</a>：微軟Azure雲端服務故障 稱與網絡安全無關正逐步恢復 (12:33) - 20261214 - 熱點</li></ul>
+<p><a href="https://www.hkepc.com/27472/Microsoft_Azure_%E9%9B%B2%E7%AB%AF%E4%BC%BA%E6%9C%8D%E5%99%A8%E5%A4%A7%E6%AD%BB%E6%A9%9F_%E5%84%B2%E5%AD%98%E6%9E%B6%E6%A7%8B%E8%A8%98%E6%86%B6%E9%AB%94%E6%90%8D%E6%AF%80___%E6%A0%B8%E5%BF%83%E9%9B%B2%E7%AB%AF%E6%9C%8D%E5%8B%99%E7%99%B1%E7%98%93" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
