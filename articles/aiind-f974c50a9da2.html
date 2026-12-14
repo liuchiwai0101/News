@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>亞馬遜雲科技推出 Greenlight，用於為 AI 智能體生成策略並完成形式化驗證</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>亞馬遜雲科技推出 Greenlight，用於為 AI 智能體生成策略並完成形式化驗證</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/76/02/769fa8996c3aed2306a4651310d0f702.jpeg" alt=""></p><h3>正文</h3><p>亞馬遜雲科技推出 AWS Greenlight ，一款自動化推理服務，能夠為智能體的工具調用生成策略草案，對策略進行形式化校驗，並在智能體外部強制執行你已批准的策略。該服務目前可以作為 Kiro 的能力組件，也可以作為 Claude Code、Codex 的插件使用，可將已通過審批的策略部署到 Amazon Bedrock AgentCore Gateway 或 Strands Box 中。</p><p>對開發者來説，它的核心吸引力在於：類似“拒絕金額超過 500 美元的退款”這類規則（這也是 AWS 退款示例智能體 中的兩條規則之一），不再需要寫在系統提示詞中（提示詞可能被大模型忽略）。你只需輸入類似“管控我的智能體”這樣的指令就能啓動一輪審核流程：Greenlight 會基於流程規範、監管要求、歷史調用軌跡（包括不成文的隱性規則）自動生成策略草案，隨後排查其中的規則缺口、規則衝突以及存在風險的訪問組合。所有策略都必須經過人工審批才會生效，強制執行邏輯運行在網關或 Strands Box 本地，即便 Greenlight 服務本身不可用，智能體也能持續正常工作。其中 AgentCore 網關支持以“僅日誌模式”啓動，而 Strands Box 則不提供該模式。</p><p>Greenlight 使用 Dogwood 來編寫策略，這門語言在 Cedar 的基礎上進行了擴展 ，新增了針對同一會話內歷史調用的時序條件支持。根據 AWS 的説明，整個流程由大語言模型生成規則初稿，再借助與 IAM Access Analyzer 同源的自動化推理技術將規則集合轉換為形式化邏輯，由求解器遍歷同一會話內所有可能的調用序列排查是否存在違反規則的情況。在策略正式啓用前，Greenlight 還可以基於工具模式對策略進行校驗、重放歷史調用記錄、運行屬性檢查，最終返回“已驗證”、“未驗證”或“無法確定”三種狀態。</p><p>不過這些驗證能力的實際覆蓋範圍比部分發布宣傳中描述的要更有限。 官方文檔的限制説明 中提到，分析器只把工具輸入視為對應類型的任意值，不會讀取 IAM 配置或企業目錄信息，並且假設所有類型合法的工具返回結果都有可能出現。這意味着歷史軌跡只能證明現有策略不會攔截某條調用序列，無法證明該調用序列一定會發生，校驗過程也可能因超時而返回“無法確定”。在 AgentCore 網關中，金額數值會被四捨五入到四位小數，時序策略默認也僅能回溯同一會話內最近 24 小時的調用記錄。</p><p>在一個 初體驗評測 中， Fabio Douek 用自己的賬號運行 AWS 提供的退款示例。最終“500 美元上限”規則成功通過了驗證，但“先查詢再退款”規則卻未通過校驗：第一版策略僅校驗了查詢操作的返回結果，導致請求即便超出了 24 小時窗口依然會被放行。直到補充了第四條規則，要求請求本身必須發生在 24 小時窗口內，整套策略才通過了全部校驗。當他詢問服務是否能攔截同一訂單的第二次退款時，系統反饋顯示“總金額不超過 500 美元”並不等同於“禁止對同一訂單退款兩次”。他在評測中提到，自己大部分時間都花在了預覽環境的搭建上，而非 Greenlight 本身的策略配置工作。</p><p>卡爾斯魯厄理工學院教授 André Platzer 在《IEEE Spectrum》上表達了類似觀點：</p><p>目前並沒有一套形式化方法能把非結構化的自然語言規則完全轉換為形式化邏輯，你永遠無法完全確定用自然語言描述的非正式規則是否在邏輯中得到了準確的體現。</p><p>AWS 聲稱 Greenlight 會檢查每一次工具調用，並在 AgentCore Gateway 或 Strands Box 中、在智能體的運行環境之外強制執行策略。但這是否意味着它能識別底層的 bash 命令，還是隻能識別該命令最終轉換出的 API 調用？一個支持 Shell 操作的智能體完全可以通過十種不同的方式完成同一個動作。</p><p>Greenlight 構建在 AgentCore Policy 之上，後者已經可以藉助 Cedar（今年 8 月起新增 Dogwood 支持）在網關層完成工具調用的授權校驗。 Amazon Bedrock Guardrails 的自動化推理檢查 針對的是大模型輸出的內容，而非工具調用本身是否允許執行。習慣手動編寫策略的團隊既可以使用 Dogwood CLI ，也可以選用 Open Policy Agent 這類更通用的策略引擎。 NVIDIA NeMo Guardrails 則採用了可編程、大部分邏輯在模型循環內實現的方案，而非通過求解器遍歷所有可能的調用序列完成校驗。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/CUUoEbxcVXDQERH7Sewp?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：亞馬遜雲科技推出 Greenlight，用於為 AI 智能體生成策略並完成形式化驗證</li></ul>
+<p><a href="https://www.infoq.cn/article/CUUoEbxcVXDQERH7Sewp?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
