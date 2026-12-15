@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AWS 重新推出 Amplify：集成 Postgres、支持智能體部署的全棧平台</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>AWS 重新推出 Amplify：集成 Postgres、支持智能體部署的全棧平台</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/a5/e0/a5050a7c3d250225bbd3b818e5e16ce0.jpg" alt=""></p><h3>正文</h3><p>亞馬遜雲科技在 re:Invent 大會上 重新推出了 Amplify ，該服務如今整合了網頁託管、託管式 PostgreSQL 數據庫、身份認證，以及基於該數據庫自動生成的數據 API，所有功能統一納入月度套餐計費。目前新 Amplify 已在 9 個區域正式可用，原有的 Amplify 應用可繼續運行，無需修改代碼。</p><p>開發者指南中將這一版本叫作 Amplify Gen 3，在設計時既考慮到人類開發者，也考慮到 AI 編程智能體的使用場景。在底層架構上，亞馬遜雲科技放棄了 Gen 2 所依賴的 AppSync 和 DynamoDB 基礎棧。根據 AWS 新聞博客 的介紹，新的底層核心替換為 PostgreSQL、Better Auth 和 PostgREST。</p><p>新版 Amplify 無需開發者手動選擇實例規格：後端在無人訪問時會自動休眠，下一次請求到來時可在數秒內恢復運行。Schema 變更採用了 SQL 遷移腳本的形式，並與應用代碼一同提交到版本管理系統。當已登錄用户調用 API 時，查詢會以該用户身份執行，權限控制通過 PostgreSQL 的行級安全策略實現，而非寫在業務代碼中。開發者也不會被自動生成的 API 鎖定：psql、Drizzle 和 Prisma 都可以直接連接數據庫，pgvector、PostGIS 等擴展可一鍵開啓，還能通過 aws amplifygen3 db dump 命令導出全量數據。</p><p>絕大多數日常開發工作都可以通過 AWS CLI 中新增的 amplifygen3 命令組完成。Amplify 目前可識別 15 種以上的前端框架，內置 Next.js、Nuxt、Astro 和 SvelteKit 的服務端渲染適配器，每個應用在創建首日就帶有預覽環境和生產環境。官方博客中展示的典型工作流如下：</p><p>本地後端可通過 Docker 或 Finch 運行，遷移腳本與身份認證配置與雲端完全一致。每一條 Git 分支都能獲得獨立的後端環境，擁有專屬的數據庫、用户和密鑰，數據庫遷移會在新版本上線前自動執行。根據 Amplify 團隊在 r/aws 社區帖 中的説明，發佈失敗後無需重新構建即可直接回滾到最近 50 次部署中的任意一個版本。</p><p>針對 AI 編程智能體， Agent Toolkit for AWS 新增了 Amplify 技能，只需執行 aws agent-toolkit add-skill --skill-name aws-amplify 即可啓用。該技能會強制智能體在執行生產環境部署、刪除應用或後端、關閉訪問控制、編輯生產用户等高危操作前主動向開發者確認，除非手動傳入 --yes 參數，否則所有需要確認的命令都會在智能體會話中暫停等待人工審核。</p><p>AWS 定價頁面 已用分層套餐替代了舊的按使用量計費模式，所有套餐均不按席位收費。基礎版完全免費，支持最多 25 個應用、每個應用 2 個後端環境；Pro 版月費 20 美元；Pro Plus 版月費 45 美元；企業版顯示即將上線。付費套餐均包含計算資源、後端容量單位（BCU-小時）和數據庫存儲的免費配額，同時提供 7 天或 14 天的時間點恢復能力。超額計費功能默認關閉，且支持設置消費上限；Amazon S3、Amazon Bedrock 等其他獨立服務仍會單獨計費。</p><p>開發者 Damien Gallagher 在 DEV 社區帖子 中將這次發佈評價為“一套乾淨合理的整合方案”，他在文章中重點分析了資源配額達到邊界後的行為：默認情況下，Amplify 會直接暫停資源，而非繼續產生超額費用；如果後端耗盡了計算配額，即使後續升級了套餐，服務也會保持停止狀態，直到開發者手動執行 aws amplifygen3 backend resume 命令恢復。他同時指出，新版 Amplify 的 SDK、 amplify.jsonc 配置文件和部署流程都是專屬定製的，目前官方尚未提供從 Gen 1 或 Gen 2 遷移的完整路徑，且亞馬遜雲科技公示的合規認證目前僅與尚未發佈的企業版綁定。</p><p>r/aws 社區公告帖 下的討論反響不一。有用户對這次架構升級表示歡迎：</p><p>套餐定價？把功能鎖在不同套餐裏？這不是學 Vercel 嗎？如果我想要套餐和功能限制，直接用 Vercel、Netlify 就好了。</p><p>發帖人回覆稱，團隊收到了大量要求“可預測定價”的用户反饋，另有團隊成員補充説明，即將上線的企業版將支持按使用量計費。還有用户反饋，一旦在賬號中激活 Gen 3，就無法再回到 Gen 2 的操作界面。Amplify 團隊的回應人員表示，新版服務完全支持 CloudFormation 和 CDK L1 資源，相關文檔後續會補充上線，同時 Amplify 託管服務和 Gen 2 應用目前沒有棄用時間表。</p><p>LinkedIn 上的評價則更為尖鋭。AWS Made Simple 的 Tobias Schmidt 認為這套方案“紙面參數看起來不差”，但他 帖子 的開篇直接寫道：</p><p>AWS 在 re:Invent 重新推出 Amplify，説實話我的看法是：不如讓它停掉。</p><p>AWS DevTools Hero、Taimos 公司 CEO Thorsten Höger 肯定了新版的託管部分，但表示“後端部分應該直接停止維護”。自稱是 Amplify 核心創作者之一的 Roni Burd 則解釋了這次重點面向 AI 智能體設計的底層邏輯：</p><p>智能體可以拼接大量代碼，但當組件太多時很容易出錯，而 SaaS 應用普遍存在這個問題。</p><p>他舉了一個典型例子：在工單系統中，AI 智能體很可能寫出一條跳過所有者校驗的 API 路由，導致任何人都能讀取所有用户的工單，而從代碼表面完全看不出任何異常。Burd 補充説明，CloudFormation 本身無法處理數據庫遷移，也不支持預覽環境和一鍵回滾，而這些正是新版 Amplify 解決的核心問題，同時官方公開路線圖的下一個重點功能就是存儲能力擴展。</p><p>目前新版 Amplify 已在以下區域可用：美東（弗吉尼亞北部、俄亥俄）、美西（俄勒岡）、歐洲（愛爾蘭、倫敦、斯德哥爾摩）、亞太（孟買、悉尼、東京）。官方 文檔 提供了入門指南、後端使用和 AI 編程智能體部署等相關內容。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/SwNNoNWJYP9vhbD8xSyW?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：AWS 重新推出 Amplify：集成 Postgres、支持智能體部署的全棧平台</li></ul>
+<p><a href="https://www.infoq.cn/article/SwNNoNWJYP9vhbD8xSyW?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
