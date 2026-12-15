@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenAI傳與中國廣告公司合作 冀明年IPO前提振收入</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>OpenAI傳與中國廣告公司合作 冀明年IPO前提振收入</h1>
+<div class="notice">內容機器翻譯自第三方媒體（橙新聞 · 星島頭條），僅供參考，以原文為準。</div><p><img src="https://cdn.orangenews.hk/images/2026/04/28/401591bdd82f4a539c55e3da85fbc5d4.png" alt=""></p><h3>正文</h3><p>OpenAI 為 ChatGPT 搭建了一套對話式 廣告系統 ，採用了一個經過定製後訓練的大語言模型，用於理解用户意圖、檢索相關廣告並協調廣告選擇。該架構在保持對話上下文的同時將廣告與答案生成相互隔離，讓 ChatGPT 無需等待廣告選定即可作答。</p><p>ChatGPT 廣告業務上線不到 200 天，年化營收就達到 10 億美元，已有超過 10 萬家廣告主在該平台投放廣告。這套廣告技術棧由 LLM 編排器、語義檢索和獨立的競價服務組成，依據對話上下文來挑選廣告。系統維護有狀態的廣告會話，隨着對話意圖在多輪對話和多次會話中不斷演變，持續保留並更新相關信息。</p><p>編排器會把對話上下文總結成檢索查詢，將其轉換為語義向量，並通過多個索引的 近似最近鄰（ANN） 搜索來找出候選廣告。它負責協調各類資格過濾，包括定向、政策限制、預算、投放節奏和廣告活動可用性。評分系統評估語義相關性和預測互動率，獨立的競價服務則負責准入閾值、出價、質量加權排序、定價和最終廣告選擇。</p><p>一道獨立的服務邊界將廣告選擇與 ChatGPT 的答案生成隔離開來。兩條路徑使用不同的服務、模型和代碼，核心答案生成路徑不依賴任何廣告基礎設施。如果廣告服務不可用或響應緩慢，答案生成仍會獨立進行。錯過答案投遞窗口的廣告會被直接丟棄，不會拖慢答案的返回。OpenAI 認為，不返回廣告也是一種正常的成功結果。</p><p>廣告流程與 ChatGPT 回答流程並行運行（來源： OpenAI 官方博客 ）</p><p>OpenAI 的技術概述並未説明系統是否會單獨評估“不投放廣告”這一決策。 Beeky Das （任職於 KeyIO AI） 強調 了獨立評估這類結果的重要性：</p><p>不投放廣告的判定質量應當和廣告排序質量分開衡量，避免為了填滿廣告位而悄悄破壞這種判定機制。</p><p>將對話上下文用於廣告投放也引發了關於定向投放和用户隱私方面的爭議。在一篇 LinkedIn 帖子 中， Michelle Epstein 提出 AI 或許可以幫助公益機構觸達那些對相關事業感興趣、原本不會接觸到它們的人群：</p><p>AI 是否能在一個人還沒有產生捐款想法之前就識別出他對某項公益事業的興趣？這是否能創造新機會向人們介紹那些他們原本無從知曉的機構與使命？</p><p>Michelle Epstein 是 Individual Giving 的慈善事業副總裁，她就將敏感對話數據用於廣告提出了擔憂：</p><p>一段對話裏出現了廣告機會，並不代表就適合在這裏投放廣告。</p><p>OpenAI 通過基於模型的評估和人工反饋來改進系統。能力更強的模型會評估廣告效果，並幫助改進用於編排和檢索的小模型。反饋來源包括用户點擊、隱藏廣告、問卷調查以及廣告主輸入。Datta 和 Gopalratnam 寫道，儘管模型能夠理解用户意圖，但“人的偏好本身是動態的”。</p><p>團隊在開發過程中還使用了 OpenAI Codex，藉助代碼生成護欄和數據基礎設施插件來加速調研、實現和系統改進。</p><h3>各方報道</h3><ul><li><a href="https://www.orangenews.hk/biz/Vdr3G06/OpenAI%E5%82%B3%E8%88%87%E4%B8%AD%E5%9C%8B%E5%BB%A3%E5%91%8A%E5%85%AC%E5%8F%B8%E5%90%88%E4%BD%9C-%E5%86%80%E6%98%8E%E5%B9%B4IPO%E5%89%8D%E6%8F%90%E6%8C%AF%E6%94%B6%E5%85%A5.shtml" target="_blank" rel="noopener noreferrer">橙新聞</a>：OpenAI傳與中國廣告公司合作 冀明年IPO前提振收入</li><li><a href="https://www.stheadline.com/realtime-finance/3648257/OpenAI%E6%93%9A%E5%A0%B1%E8%88%87%E4%B8%AD%E5%9C%8B%E5%BB%A3%E5%91%8A%E5%85%AC%E5%8F%B8%E5%90%88%E4%BD%9C-%E7%9B%BC%E6%98%8E%E5%B9%B4IPO%E5%89%8D%E6%8F%90%E6%8C%AF%E6%94%B6%E5%85%A5" target="_blank" rel="noopener noreferrer">星島頭條</a>：OpenAI據報與中國廣告公司合作 盼明年IPO前提振收入</li></ul>
+<p><a href="https://www.orangenews.hk/biz/Vdr3G06/OpenAI%E5%82%B3%E8%88%87%E4%B8%AD%E5%9C%8B%E5%BB%A3%E5%91%8A%E5%85%AC%E5%8F%B8%E5%90%88%E4%BD%9C-%E5%86%80%E6%98%8E%E5%B9%B4IPO%E5%89%8D%E6%8F%90%E6%8C%AF%E6%94%B6%E5%85%A5.shtml" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
