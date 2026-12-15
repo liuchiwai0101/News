@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modal 發佈 Windows Sandboxes 公測</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Modal 發佈 Windows Sandboxes 公測</h1>
+<div class="notice">內容機器翻譯自第三方媒體（Modal 官方工程博客），僅供參考，以原文為準。</div><p><img src="https://aihot.news/og/items/smjrtakw0zn4pt8hbr0w6t9m7.png" alt=""></p><h3>正文</h3><p><a href="https://modal.com/docs/guide/sandbox-windows" target="_blank" rel="noopener noreferrer">Windows 沙箱</a>是隔離的、已獲得完整授權的 Windows Server 2025 微型虛擬機，沿用你已在 Linux 上使用的同一套沙箱 API。現在，所有人都可以在公開測試版中使用它們。</p><p>Windows 沙箱支持讓 Modal 沙箱好用的核心特性，例如高併發、快速冷啓動和彈性資源調配。藉助它們，你的 PowerShell 和 .NET 代碼可以正常運行，你可以構建和測試 Windows 應用，Computer Use 也能開箱即用。</p><p>通常，在雲端運行 Windows 意味着要預置固定規格的虛擬機、等待數分鐘啓動，並且全天候為閒置核心和許可證付費。Modal 上的 Windows 沙箱更像無服務器基礎設施：可以快速橫向擴展、閒置時成本低廉，而且易於隔離。</p><h3>為什麼是 Windows，為什麼是現在</h3><p>Modal 團隊裏只有一位工程師經常處理 Windows，另有幾位偶爾會為了玩 PC 遊戲接觸一下。在 AI 原生公司中，這並不罕見。</p><p>在痴迷 AI 的軟件工程師中，iOS 佔據主導地位；他們的智能體則主要運行在 Linux 上。但世界上大多數設備運行的是 Windows。全球約 71% 的桌面電腦運行 Windows（macOS 佔 20%）。Windows 月活躍設備達 14 億台。醫生和護士使用 Windows 版 PowerChart。你的房貸業務運行在 Windows 上。支撐數十億美元交易的 Excel 模型也都是在 Windows 上構建的。</p><p>在 Linux 沙箱中，編程智能體可以完成大量與操作系統無關的任務：處理在生產環境的 Linux 服務器上運行的代碼（這類代碼很多）、調用 API、讀取文件、生成網站等等。基本上，工程師在 SaaS / Web 2.0 時代所做的任何事情，都可以在 Linux 機器內完成。</p><p>但如果智能體要做的不只是創建網站和 SaaS 應用，它們就需要能夠構建和使用當今大多數企業所依賴的應用。它們需要 Windows 桌面、可用的 Computer Use，最好還得學會 Excel 宏和 Ctrl+Alt+Del。</p><h3>微型虛擬機隔離</h3><p>每個 Windows 沙箱都運行在基於原生 KVM 的獨立 Cloud Hypervisor 微型虛擬機中，與宿主機及其他租户不共享內核。每個 Windows 沙箱啓動時都帶有預配置的 <code>1920x1080</code> 無頭桌面，因此 GUI 應用、截圖、鼠標/鍵盤自動化和 Windows UI Automation 都能通過 <code>exec()</code> 開箱即用。</p><p>Windows 沙箱已全面融入 Modal 雲生態，因此你已配置好的 Volumes、Cloud Bucket Mounts、Secrets、Tunnels、Connect Tokens 和 Outbound Policies 都能直接使用。</p><h3>擴展到數十萬個併發沙箱</h3><p>Windows 沙箱運行在同樣支撐 Linux 沙箱的自動擴縮容微型虛擬機基礎設施上，因此能夠擴展到數十萬個併發 Windows 桌面。</p><p>無論你是在運行大規模的 computer-use 強化學習 rollout、批量執行數千條評測軌跡，還是並行展開 .NET 和 Win32 測試套件，都可以按需從零瞬間擴展到大規模併發，並在每個虛擬機完成後立即將其銷燬。</p><h3>藉助內存快照實現即時橫向擴展</h3><p>大多數 Windows 工作負載（如 computer-use 智能體、桌面自動化和評測）都需要先安裝 GUI 應用、SDK 或企業軟件，智能體才能做有用的事。運行這些安裝程序需要時間，而每次啓動沙箱都重新安裝會非常痛苦。自定義鏡像讓你只需配置一次、反覆使用，並且啓動迅速。</p><p><img src="https://modal-cdn.com/marketing/images/02-split-guide-4k.webp" alt=""></p><p>自定義環境的步驟如下：</p><ul><li>從默認 Windows 鏡像啓動一個沙箱。</li><li>使用 <code>sandbox.exec()</code> 安裝所需內容：應用、SDK，以及智能體會用到的任何東西。</li><li>對文件系統做快照，並將其保存為<a href="https://modal.com/docs/guide/named-images#starting-sandboxes-using-named-images" target="_blank" rel="noopener noreferrer">命名鏡像</a>。</li></ul><p>磁盤塊會在 512 GiB 根磁盤上按需惰性流式加載，因此即使是數 GB 的桌面應用，加載時也能保持快速啓動。</p><h3>資源與定價</h3><p>智能體和 computer-use 工作負載的峯值與平均 CPU 使用量之比極高：沙箱在啓動 Power BI 這類應用、編譯或渲染圖表時會突然飆升，隨後在等待 LLM token 或人工輸入時幾乎處於閒置狀態。</p><p>Modal Windows 沙箱採用與 Linux 沙箱相同的<a href="https://modal.com/blog/sandbox-bursting" target="_blank" rel="noopener noreferrer">CPU 突發和按實際使用量計費</a>方式。我們建議：</p><ul><li>不設置 CPU 資源請求。你的沙箱會在需要時自動“突發”以使用更多核心</li><li>按秒對 <code>max(request, actual)</code> CPU 計費。用多少付多少，閒置時幾乎不花錢。</li></ul><p>許可證費用按 CPU 計算，為覆蓋這部分成本，我們對沙箱的常規 CPU 標價乘以 1.5 倍。</p><p>Windows 沙箱目前不支持內存突發。請按預期峯值用量申請內存資源。內存定價與 Linux 相同。</p><table><thead><tr><th>資源</th><th>每秒</th><th>每小時</th></tr></thead><tbody><tr><td>CPU</td><td>$0.00005913 / CPU / s</td><td>$0.2129 / CPU / hr</td></tr><tr><td>內存</td><td>$0.00000667 / GiB / s</td><td>$0.0240 / GiB / hr</td></tr></tbody></table><h3>立即試用 Windows 沙箱</h3><p>Windows 沙箱現已向所有 Modal 用户開放。目前處於測試版，你可以在<a href="https://modal.com/docs/guide/sandbox-windows" target="_blank" rel="noopener noreferrer">文檔中查看完整的功能矩陣和已知限制列表</a>。</p><p>今天就試試吧，並告訴我們你的想法！</p><p><a href="https://aihot.virxact.com/items/smjrtakw0zn4pt8hbr0w6t9m7" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+<p><a href="https://aihot.virxact.com/items/smjrtakw0zn4pt8hbr0w6t9m7" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

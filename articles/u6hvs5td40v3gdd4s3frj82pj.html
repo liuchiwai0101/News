@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DeepSeek-V4.1-Flash-1214 發佈，強化 Computer Use 與並行工具調用</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>DeepSeek-V4.1-Flash-1214 發佈，強化 Computer Use 與並行工具調用</h1>
+<div class="notice">內容機器翻譯自第三方媒體（DeepSeek：API 更新日誌），僅供參考，以原文為準。</div><p><img src="https://api-docs.deepseek.com/zh-cn/img/deepseek-social-card.jpeg" alt=""></p><h3>正文</h3><p>DeepSeek V4.1 Flash 通過英偉達 GPU 和昇騰 950DT 聯合訓練，現已迭代至最新版本 DeepSeek-V4.1-Flash-1214，官方網頁端、APP 與 API 模型已同步變更為新模型。API 調用方式與價格保持不變，仍使用 <code>deepseek-flash</code> 即可訪問最新模型。</p><p><b>性能–耗時帕累託改進</b></p><p>相比 DeepSeek-V4.1-Flash-1017，新模型在各基準測試中取得了顯著提升：</p><ul><li>Terminal Bench 4.1: 61.1</li><li>Terminal Bench Science 0.1: 46.5</li><li>SWE-sweep: 13.1</li><li>OSWorld V2.1: 83.3*</li><li>THU-ResearchMath: 65.7</li></ul><p>説明：v4.1-flash-1214 的 coding agent 分數通過 Claude Code 框架測試得到；OSWorld V2.1 中標*的分數在官方無網子集（82 題）上評測得到，以防止模型聯網檢索答案；THU-ResearchMath 為來自清華大學的 65 道研究級數學問題的私有測試集。</p><p>在總輸出長度與前代相近的情況下，新模型藉助並行工具調用顯著減少等待工具返回的次數與時間，大幅縮短端到端任務耗時。</p><p><b>自動電腦操作（Computer Use）</b></p><p>DeepSeek-V4.1-Flash-1214 重點強化了自主使用電腦執行長程複雜任務的能力。藉助 Agent 框架，用户只需授予相應權限並給出明確指令，模型即可在後台操作電腦、讀取屏幕信息並完成一系列操作，達成任務目標。新模型的 CUA 能力可在 DeepSeek Harness、Codex、Claude Code、OpenCode 等框架中調用，並適配 DSH CUA、Trycua、Codex CUA 等 Computer Use 後端組合。配置方法見<a href="https://api-docs.deepseek.com/zh-cn/guides/computer_use/" target="_blank" rel="noopener noreferrer">自動電腦操作</a>。</p><p><b>項目構建與自我改進能力增強</b></p><p>以較少的提示和素材參考從零構建完整項目的能力持續提升，包括 3D 建模與視頻動態場景重建；模型自我訓練所需的算子編寫、基礎設施與框架設計等能力也得到增強。</p><p><a href="https://api-docs.deepseek.com/zh-cn/updates/#deepseek-v41-flash-1214-更新" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+<p><a href="https://api-docs.deepseek.com/zh-cn/updates/#deepseek-v41-flash-1214-更新" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
