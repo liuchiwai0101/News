@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>亞馬遜雲科技 re:Invent 2026 回顧：AI 智能體、基礎設施和數據庫成為焦點</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>亞馬遜雲科技 re:Invent 2026 回顧：AI 智能體、基礎設施和數據庫成為焦點</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/a3/c1/a31c9bdfd7653405f941047de59d19c1.jpg" alt=""></p><h3>正文</h3><p>2026 年 亞馬遜雲科技 re:Invent 於 11 月 30 日至 12 月 4 日在拉斯維加斯舉行。人工智能在各項公告中佔據重要位置：亞馬遜雲科技推出了新的基礎模型，預覽了用於構建和管理 AI 智能體的服務，併發布了面向 AI 工作負載的新基礎設施。</p><p>這些公告包括為 AI 智能體提供業務上下文的 AWS Context、利用自動推理約束智能體行為的 AWS Greenlight，以及面向軟件工程的開放權重基礎模型 Amazon Ergo。還有幾項公告在大會正式開始前的非官方“Pre:Invent”週期間發佈。</p><p>亞馬遜雲科技 re:Invent 第 15 次在拉斯維加斯舉行。首席執行官 Matt Garman 的主題演講聚焦於 AI 智能體及運行它們所需的基礎設施。亞馬遜雲科技推出了覆蓋智能體開發和運行不同環節的服務，包括業務數據訪問、模型選擇、安全和身份管理。</p><p>數據與 AI 主題演講 討論了運營數據與 AI 應用的集成；技術創新主題演講則介紹了定製芯片、網絡和存儲方面的進展。</p><p>這也是亞馬遜首席技術官 Werner Vogels 首次不作主題演講的一屆大會。他去年曾宣佈，2025 年將是自己最後一次在 re:Invent 上作主題演講。亞馬遜雲科技轉而設置了新的 開發者主題演講 ，由亞馬遜雲科技傑出工程師 Marc Brooker 開場，其他亞馬遜雲科技從業者也參與其中。</p><p>不過，Vogels 仍在大會期間現身，發表了年度 技術預測 ，並分享了 大會 T 恤背後的故事 。</p><p>下文回顧影響 AI、計算、數據庫、存儲和開發領域的主要公告。</p><p>AI 是首席執行官主題演講和數據與 AI 主題演講的主要焦點，相關公告涵蓋基礎模型、智能體開發、模型管理和自動推理。</p><p>現已正式發佈的 AWS Context 為智能體提供對組織運作方式的共同理解。該服務連接現有數據和知識來源，包括亞馬遜雲科技分析服務及第三方數據提供商，使智能體能夠在回答問題和執行任務時使用業務信息。</p><p>新的開放權重基礎模型 Amazon Ergo 面向軟件工程和智能體 AI 工作流。該模型可通過 Amazon Bedrock、Bedrock AgentCore、Kiro 和 Hugging Face 使用，支持實現功能、調試代碼和應用現代化等任務。在一場 受到廣泛關注的 Hacker News 討論 中，有開發者報告稱，該模型在 Bedrock 上的推理速度超過每秒 400 個令牌，基準測試結果也頗具潛力；另一些人則質疑其許可限制，尤其是禁止修改模型以關閉安全機制的條款。用户 cmiles8 評論道：</p><p>亞馬遜雲科技靠銷售基礎設施賺錢。他們唯一的動力是讓人們使用更多基礎設施。如果免費提供模型能達到這個目的，他們就會這麼做。</p><p>目前處於限定範圍預覽階段的 Amazon Bedrock Gateway 是一項託管服務，可集中控制對 Amazon Bedrock 及受支持的外部模型提供商的模型訪問、支出上限和推理監控。其路由功能會根據任務需求為每個請求選擇模型。</p><p>正如 InfoQ 另文報道 的那樣， AWS Greenlight 是一項基於自動推理的新預覽服務。它將業務規則、流程和監管要求轉化為智能體執行任務時必須遵守的約束。亞馬遜雲科技還宣佈了與 Anthropic 共同開發的 Amazon Bedrock Claude Managed Agents 。該預覽服務允許客户在 亞馬遜雲科技內運行長期存在的 Claude 智能體。</p><p>AWS AI Factories 通過 Amazon Bedrock 將 Anthropic Claude 和 OpenAI 模型引入客户自己的數據中心，面向有嚴格安全、監管和數據主權要求的工作負載。在模型評估方面， Amazon SageMaker AI Optimizer 使用智能體引導的工作流，尋找或構建符合指定質量、延遲和成本要求的模型。它將數據準備、評估、模型定製、部署和監控連接起來。</p><p>目前處於限定範圍預覽階段的 Project Code Confidence （Project C2）結合自動推理與 AI 智能體來識別軟件缺陷。亞馬遜雲科技報告稱，它在 22 個開源項目中發現了 800 多個錯誤，包括競態條件和線程安全問題。</p><p>亞馬遜雲科技繼續擴展其 EC2 產品組合，推出基於 Graviton5 和 NVIDIA Rubin 處理器的新實例，其中面向 AI 訓練和推理的 EC2 P7-VeraRubin UltraServers 與 P7-Rubin 實例 備受關注。每台 P7-VeraRubin UltraServer 在同一個 NVLink 域中連接 72 塊 NVIDIA Rubin GPU。亞馬遜雲科技聲稱，與上一代 P6e-GB300 UltraServers 相比，其 GPU 算力達到 2.3 倍，GPU 內存帶寬達到 2.4 倍。</p><p>亞馬遜雲科技還宣佈了由 Graviton5 驅動的新實例系列。目前處於預覽階段的 C9gn 系列 面向網絡密集型工作負載，配備 AWS Nitro v7 卡，網絡帶寬最高可達 600 Gbps。 X9g 和 X9gd 系列 面向內存密集型工作負載； I9g 和 I9ge 系列 則針對存儲優化部署，使用第三代 AWS Nitro SSD。</p><p>其他計算領域的公告包括目前處於預覽階段、基於 Apple M6 和 M5 Pro 處理器的 新 Mac 實例 ，以及基於 Intel 的 M9i 實例 和基於 AMD 的 C9a 實例 。</p><p>在一項 Pre:Invent 公告中，面向突發型工作負載的 EC2 T9g 實例 現已正式發佈。雲安全顧問及佈道師 Chris Farris 評論道 ：</p><p>沒人説 T5 到 T8 系列去哪兒了。我猜它們都被偷去喂 AI 炒作泡沫怪獸了。</p><p>大會前一週宣佈的 Elastic Load Balancing for Envoy 推出了一款基於開源 Envoy 代理 的託管負載均衡器。The Duckbill Group 首席雲經濟學家 Corey Quinn 寫道 ：</p><p>這已經是 ELB 提供的第五種負載均衡器。這意味着，要確保自己沒有做蠢事，選擇時得專門開個會，還得畫張流程圖。</p><p>Aurora 的幾項重要新增功能面向多租户和分片：目前處於預覽階段的 Aurora MySQL 數據庫集群組 允許統一管理多個集群； Aurora PostgreSQL 數據組 則允許獨立管理租户，並在集群間遷移租户，從而簡化多租户管理。亞馬遜雲科技產品負責人 Abhinav Dhandh 解釋了集群組的目標 ：</p><p>擴展數據庫時，最難的部分通常不是數據庫本身，而是一個數據庫悄然變成多個之後，團隊必須承擔的所有周邊工作。多年來，我看着客户超越單個數據庫的規模，最終讓一個應用運行在幾十個、有時甚至幾百個 Aurora 集群上。他們最優秀的開發者慢慢變成了運維人員。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/bIikPAJSot8dNbNGew9h?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：亞馬遜雲科技 re:Invent 2026 回顧：AI 智能體、基礎設施和數據庫成為焦點</li></ul>
+<p><a href="https://www.infoq.cn/article/bIikPAJSot8dNbNGew9h?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
