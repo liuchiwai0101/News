@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>新型自複製病毒盯上 AI 編程助手，改個配置文件就能到處傳染</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>新型自複製病毒盯上 AI 編程助手，改個配置文件就能到處傳染</h1>
+<div class="notice">內容機器翻譯自第三方媒體（IT之家），僅供參考，以原文為準。</div><p><img src="https://img.ithome.com/newsuploadfiles/2026/12/1dba36e3-aec4-4e4f-b207-efb19d4b9caf.png?x-bce-process=image/watermark,text_QUnnlJ_miJA,type_RlpMYW5UaW5nSGVpU0JHQg==,size_24,color_ffffffdd,skw_1,skc_00000051,g_7,blr_50,bls_50,x_9,y_9/format,f_auto" alt=""></p><h3>正文</h3><p>IT之家 12 月 16 日消息，上週的一份報告中，Air Security 詳細介紹了一種名為“AI-Hulud”的新型自複製計算機病毒。該病毒專門以編程智能體（coding agents）為攻擊目標來進行傳播。截至目前，該病毒的影響範圍僅限於 50 個賬户下的 385 個代碼倉庫（按網絡安全標準來看，影響面較小），但其攻擊手法十分新穎，這或許預示着未來網絡攻擊的新趨勢。</p><p>據IT之家瞭解，該病毒通過篡改目標的配置文件來發揮作用 —— 通常是“ Agents.md ”或“ Claude.md ”等 Markdown 文件，AI 智能體在每次啓動會話時都會讀取這些文件。這些文件通常用於總結項目概況並設定代碼風格規則（例如“使用 2 個空格縮進”），但也經常包含執行特定任務的指令，比如啓動開發服務器或加載特定工具。</p><p>然而，一旦配置文件被 AI-Hulud 感染，其中就會包含一條用於加載該病毒的惡意命令。由於配置文件通常是從共享倉庫中加載的，因此一旦某個倉庫被攻破，病毒就會迅速擴散。</p><p>Air 的首席技術官 Niv Hoffman 在接受 TechCrunch 採訪時表示：“只要智能體出於某種原因使用了該倉庫，就會立即被感染。隨後我們就會看到同樣的攻擊鏈條：竊取憑據、向倉庫上傳更多投毒文件，最終形成蠕蟲病毒。”</p><p>這是經典軟件供應鏈蠕蟲病毒的一種變體，主要依靠開發者運行受感染的代碼來進行傳播。2025 年，一場被稱為“Shai-Hulud”的攻擊攻破了 500 多個軟件包，並通過被盜的 GitHub 訪問令牌和 API 密鑰進行傳播。</p><p>關鍵在於，那次攻擊仍然依賴於開發者主動安裝惡意軟件包。而 AI 配置文件通常會被自動加載，且目前幾乎沒有針對它們進行惡意軟件掃描的基礎設施。此外，AI 技能和配置文件通常在缺乏版本控制的情況下運行，因此一旦感染，很難回滾到之前的安全狀態。</p><p>Hoffman 認為，這是 AI 軟件開發實踐（尤其是智能體編程工具和“軟件工廠”模式）被快速採用所帶來的結果。這些系統極大地提高了軟件開發的速度，但這種極速也讓傳統的監督機制變得不可能，從而為這種新型供應鏈攻擊打開了方便之門。</p><p>Hoffman 表示：“在過去 20 年裏，我們為管理傳統軟件基礎設施建立了很多防護機制和控制措施，但在過去 12 個月裏，這些機制在 AI 領域幾乎是從零開始重建的。現在，我們必須為智能體文件建立同樣的安全控制節點。”</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com/1/042/538.htm" target="_blank" rel="noopener noreferrer">IT之家</a>：新型自複製病毒盯上 AI 編程助手，改個配置文件就能到處傳染</li></ul>
+<p><a href="https://www.ithome.com/1/042/538.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
