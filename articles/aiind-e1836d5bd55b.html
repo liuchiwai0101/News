@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>谷歌發佈 A2UI 1.0，支持面向智能體界面的雙向函數調用</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>谷歌發佈 A2UI 1.0，支持面向智能體界面的雙向函數調用</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/e9/02/e9398299b7bf7f32977999a314567e02.png" alt=""></p><h3>正文</h3><p>A2UI，也就是谷歌的 生成式 UI 開放協議 ，現已發佈 1.0 正式版本。這是該規範的首個穩定版本，它支持 AI 智能體直接輸出表單、圖表、選擇器這類交互式界面，而非單純輸出大段文本。</p><p>A2UI 1.0 版本帶來了多項核心更新，包括雙向函數調用、單界面內混合多個組件目錄的組件、協議原生內置無障礙支持，以及重新設計的傳輸格式——為協議內置鍵保留了 @ 前綴。目前官方已提供適用於 React 、 Angular 、 Lit 、 Flutter 和 SwiftUI 的開源渲染器；安卓端的 Jetpack Compose 渲染器當前處於 v0.9.1 版本，官方表示 1.0 版本支持即將上線。同時，Python、TypeScript 和 Dart 語言的智能體 SDK 也已同步開放。</p><p>本次發佈最核心的更新是雙向遠程過程調用。在 InfoQ 今年 7 月份報道的 0.9 版本 中，調用只能從智能體單向流向渲染器。A2UI 1.0 新增了 callRendererFunction 和 callAgentFunction 兩種消息，每種消息都有獨立的響應封裝體。谷歌給出的示例場景是機票或預約選擇器：智能體可以直接在界面上實時校驗資源可用性，無需再通過聊天流完成往返請求。</p><p>這一設計延續了“函數即數據”的經典模式，和 json-render 、LangChain 的 組件即工具 這類受控生成式 UI 框架的思路一脈相承——智能體永遠不會下發可執行代碼，只會引用宿主應用預先註冊好的函數名。 A2UI 規範文檔 中明確説明：“所有函數都是目錄中定義的抽象，不會在網絡中傳輸原始可執行代碼。”</p><p>組件目錄可以為每個函數聲明 allowedCallers 字段，可選值包括默認的 rendererOnly 、 agentOnly 或 rendererOrAgent ，未授權的調用會在運行時被直接攔截，返回 INVALID_FUNCTION_CALL 錯誤。像 openUrl 這類敏感操作必須開啓 requiresUserActivation ，強制將其限制為僅渲染器可調用，避免智能體在沒有真實用户手勢觸發的情況下擅自執行這類操作。谷歌特別強調，該方案採用服務端數據綁定，意味着敏感值“永遠不會被傳給大語言模型”。</p><p>這套設計思路和微軟的 Adaptive Cards 非常相似——後者是 2017 年推出的開放卡片格式，用 JSON 承載跨平台 UI 內容，不附帶任何後端可執行代碼。A2UI 在這個模型的基礎上做了延伸：它把界面渲染和用户輸入採集都變成了智能體可以直接調用的工具。</p><p>此前 0.9 版本發佈時，就有一位 Hacker News 用户 提出警示，認為這套方案“很容易引發安全漏洞和 UI 仿冒攻擊”。目前一個公開的 GitHub Issue 也指出，Python 智能體 SDK 目前仍存在缺失：</p><p>Python 智能體 SDK 尚未提供適配 v1.0 版本的智能體與渲染器雙向函數調用輔助工具（包括構建 callRendererFunction 請求、關聯 rendererFunctionResponse 響應、處理 callAgentFunction 請求的相關封裝），所有智能體都需要手動編寫 RPC 通信的底層邏輯。</p><p>大模型本身就非常擅長輸出 MDX 內容，畢竟它本質就是 Markdown 加上 JSX。你只需要告訴模型有哪些可用組件（比如 Column、Row、Card、Form），再給它幾個示例，哪怕是規模更小、更老舊的模型也能生成質量不錯的結果。</p><p>而且 OpenAI 最新的 GPT-6 智能 UI 方案已經在使用帶自定義內聯語言的流式 MDX 來實現 React 風格的鈎子邏輯。</p><p>1. A2UI 完全基於 JSON 實現，而 MDX 中嵌入 JSX 的模式本身就會帶來一定的安全隱患。</p><p>2. A2UI 是可以在各平台原生實現的協議，而 MDX 最終還是要依賴 JS 運行時才能工作。</p><p>根據 谷歌官方説明 ，目前 Atlassian 已經將 A2UI 集成到 Jira 工作項中，Alation 在 Claude 內的數據產品應用中使用 A2UI 渲染指標卡片和圖表， 字節跳動也已經推出了適配 Lynx 的 A2UI 渲染器 。</p><p>從 0.9.1 版本升級的團隊可以查閲官方提供的 v1.0 版本演進指南 ，需要重點注意的變更包括：動態綁定新增 @ 前綴、“客户端”和“服務端”的命名統一調整為“渲染器”和“智能體”、 updateDataModel 接口新增必填的 value 字段，MIME 類型從 application/json+a2ui 調整為 application/a2ui+json 。所有組件目錄必須顯式聲明 &quot;protocolVersion&quot;: &quot;1.0&quot; ，否則會默認回退到 0.9 版本的兼容模式。</p><p>A2UI 是谷歌主導的開源項目，目標是定義一套可以在 Web、移動端和桌面端通用的生成式用户界面規範。完整的 v1.0 規範文檔 、版本演進指南和官方渲染器都已在 a2ui.org 正式發佈。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/ZJuOTw3W2pRUNUqK7XYK?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：谷歌發佈 A2UI 1.0，支持面向智能體界面的雙向函數調用</li></ul>
+<p><a href="https://www.infoq.cn/article/ZJuOTw3W2pRUNUqK7XYK?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
