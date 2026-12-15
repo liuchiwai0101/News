@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>一瓶水能聊 23 年，為啥他們都説 AI 費水？</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>一瓶水能聊 23 年，為啥他們都説 AI 費水？</h1>
+<div class="notice">內容機器翻譯自第三方媒體（愛範兒），僅供參考，以原文為準。</div><p><img src="https://s3.ifanr.com/wp-content/uploads/2026/12/VMs9UWw16CnI_pmFuIoImYe5GaTIm-RiY5y4X-Q_9aNUwIOa3VtQnS27GeS-awPIp834To5hYB_0bHeELveGyNrJheMIODR0_nUdTEHGDrOKqdb4kOW4qKwMEhH1rVOor2kGw_R2Zq4aMwoQwCoWL2Gz1-Rjmz-qBM39kRosBrXLV7vEcWHM8hna-P.jpg" alt=""></p><h3>正文</h3><p>眾所周知，AI 數據中心是耗電、耗水的大户。向 ChatGPT 提出一個問題，足足要消耗——</p><p>這個多少有些反直覺的數字，出自 OpenAI 發佈的 18 頁報告《Inference Water and Energy Use》（推理過程中的水與能源消耗）。</p><p>過去幾年，AI 的資源消耗逐漸被推向風口浪尖。在大眾印象中總是不知饜足地吞噬電力、淡水並散發着噪音的數據中心，無疑助長了很多人對 AI 的敵意。</p><p>身處這場爭論的漩渦中心，坐擁全球最大規模 AI 用户群體的 OpenAI 又怎麼坐得住呢？</p><p>於是，他們在拿出了一份基於業務數據的詳細報告，而我們也終於有機會，一窺 AI 對話框背後的真實代價。</p><p>為了撰寫這份報告，OpenAI 抽取了今年 7 月 ChatGPT 和 Codex 全部查詢請求的 0.1%，涵蓋文字、圖像和音頻等多種模態，並一路追蹤到實際處理了這些請求的服務器，結合三家雲服務商提供的運行數據完成了統計。</p><p>這些數據覆蓋了 OpenAI 超過 27% 的推理算力，核算範圍也不侷限於 GPU，還包括了 CPU、內存、網絡設備、散熱系統乃至閒置設備的能耗。</p><p>或許你對 0.33 瓦時的電量沒有很直觀的概念，簡單來説，這點電大概只夠讓空調工作 1.5 秒，或是給你手機充上 1\~2% 電量。</p><p>一瓶普通的 500 毫升農夫山泉，相當於 25 萬次典型查詢的直接耗水量；按照八分鐘淋浴用水 60 升計算，一天沖澡的水就足夠支撐 3000 萬次這樣的查詢。</p><p>換句話説， 哪怕你從秦始皇登基那一天起，每天雷打不動地和 ChatGPT 聊上 30 輪，直到今天，累計的直接耗水量也不過相當於洗一次不太盡興的澡。</p><p>當然，作為 AI 行業代表，OpenAI 自然有充分動機為自己辯護。因此在 X 上發佈的信息圖裏，他們耍了一個小小的統計學花招： 上述數據都是中位數。</p><p>平均耗電量接近中位數的 9 倍，平均直接耗水量更是達到了驚人的 485 倍。</p><p>造成這種差異的，首先是 AI 用户之間日益分化的使用方式。</p><p>一言以蔽之，是少數高消耗請求，大幅拉高了整體平均值。 按照報告提供的平均數和分位數來推算，最耗電的 10% 查詢請求，消耗了總量一半以上的推理電力；反過來説，耗電量最少的 50% 請求，攏共只用掉了不到 6% 的電力。</p><p>有人每天找 ChatGPT 聊聊天、翻譯幾句話，有人則把 Codex 當作生產力工具，卡着額度重置節點讓 AI 整日整夜連續工作，期間反覆調用工具、閲讀文件、編寫代碼。</p><p>在統計口徑上，它們都可以被歸為一次查詢，但背後的計算量顯然不能同日而語。</p><p>這大概也可以解釋，為什麼 ChatGPT 可以非常慷慨地提供幾乎不限量的日常對話，但到了涉及高強度推理和 Agent 任務的工作模式和 Codex 上，就不得不精打細算，甚至頂着罵聲也要砍掉不小心多給的額度。</p><p>至於耗水量中位數與平均值之間的懸殊差異，還要歸因於不同數據中心採用的散熱方式。</p><p>很多人對 AI 數據中心的認識，建立在一條非常符合直覺的因果鏈條上：芯片工作會產生大量熱量→散熱需要用水→AI 數據中心很耗水。順着這個思路，提到數據中心就不免聯想到密密麻麻的服務器、晝夜運轉的冷卻塔以及源源不斷被抽取的水資源。</p><p>誠然，確實有一部分數據中心使用了更省電、耗水量卻更大的蒸發散熱方式，也正是它們大幅拉昇了平均數。但對更多已經用上了閉環、非蒸發式散熱系統的設施而言，同一批冷卻液可以在系統中反覆循環，除了初次注水和偶爾補充損耗外，日常散熱幾乎不需要消耗額外的水。</p><p>圖｜Google The Dalles 換句話説，很多數據中心的「耗水量」，相對於它們的規模來説幾乎是可以忽略不計的。</p><p>OpenAI 的報告還提到了一個很有意思的點： 最耗水的環節，其實不在數據中心本身，而在於成百上千公里外的發電站（間接耗水）。</p><p>眾所周知，火力和核能發電本質都是「燒開水」，需要大量水作為熱介質，不可避免會產生損耗；而水力發電涉及的水庫蒸發，也可能被計入耗水量。即使不將頗具爭議的水庫蒸發納入耗水統計，美國樣本的單次查詢平均間接耗水量依然達到 5.7 毫升。</p><h3>各方報道</h3><ul><li><a href="https://www.ifanr.com/1701436?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer">愛範兒</a>：一瓶水能聊 23 年，為啥他們都説 AI 費水？</li></ul>
+<p><a href="https://www.ifanr.com/1701436?utm_source=rss&utm_medium=rss&utm_campaign" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
