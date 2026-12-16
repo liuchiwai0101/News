@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>亞馬遜推出 Ergo：一款 1.1 萬億參數開放權重智能體模型</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>亞馬遜推出 Ergo：一款 1.1 萬億參數開放權重智能體模型</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/96/0c/96ae5116f1e449e13f0e54d2cd28f90c.jpeg" alt=""></p><h3>正文</h3><p>亞馬遜 近期發佈了開放權重的智能體推理模型 Ergo 。Ergo 是一個 1.1T 參數的混合專家（MoE）模型，在七項編碼基準上優於其他美國開放權重模型，並在其中四項基準上超過了所有開放權重模型。</p><p>亞馬遜在 re:Invent 大會 上公佈了該模型。這款模型與亞馬遜自研推理硬件 Trainium3 協同設計，部署在該硬件平台時相較其他模型獲得性能提升。亞馬遜稱 Ergo “比 Kimi K3.1 Pro 快 50%，成本還低約 10%”。官方表示，該模型基礎設施是在 AWS 上“從零開始、歷時 11 個月”搭建完成的。亞馬遜的 縮放定律研究 通過外推更小模型的性能“幾乎精確地”預測了 Ergo 的表現。模型權重採用了 定製許可 ，允許用户免費“運行、微調、修改和二次分發”模型。</p><p>亞馬遜在多個公共基準及內部基準上 對 Ergo 進行了測試 ，還使用了一組“來自亞馬遜各業務線”且未包含在訓練數據的真實業務任務評測集。Ergo 在這些真實評估集上的表現優於所有開放權重模型，並在公共編碼基準上“具有競爭力”，在公共基準 FrontierSWE v2 上取得開放權重模型的第一名。</p><p>Bedrock 平台支持 Ergo 推理。目前該模型僅可通過 美國區域以及全球跨區域推理調用 ，不支持區域內推理。Bedrock 中的模型推理運行在 AWS Trainium3 硬件上，亞馬遜聲稱 Ergo 的速度“是同類模型的兩倍多”，成本僅為“零頭”。Bedrock 中還有一個有限預覽的 “Turbo 模式”，使用 Trainium3SR 硬件，可將模型速度提升“近 5 倍”。</p><p>Ergo 的 MoE 架構意味着其 1.1T 參數中每個 token 只使用 55B 參數。它的上下文窗口為 1M token，最大輸出為 128k token。</p><p>Hacker News 用户 發表了幾點看法 。有人批評該許可證，稱其並非真正的開放權重，因為它“不允許通過修改模型權重來繞過拒絕機制”。還有人評論該模型架構很簡單，稱其“很樸實……像一輛豐田卡羅拉！”另一位網友回應稱：</p><p>簡單的架構更容易被新芯片適配，所需內核更少、更簡單。如果你的目標之一是證明自研芯片 Trainium 的可行性和競爭力，這種設計就很合適。</p><p>亞馬遜前 CEO Jeff Bezos 在 關於此次發佈的 X 帖子 中間接提到了這一點，他説：</p><p>Trainium4 按計劃將達到 Trainium3 的 10 倍算力、5 倍內存帶寬和 2 倍內存容量。人們有點低估了我們的芯片業務。我想他們會大吃一驚。</p><p>很棒的發佈。順帶一問，官方推薦用什麼評測框架才能獲得最佳效果？</p><p>Ergo 可 在自有許可證下 使用。模型權重可從 Huggingface 下載 。它可用於 一系列編碼工具 ，包括 Claude Code、Codex CLI、Kiro 和 OpenCode。該模型也可以通過 OpenRouter 調用。AWS 的 GitHub 代碼倉庫中包含 代碼示例和一個編碼智能體技能 ，演示如何使用 Ergo。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/1tifluuQ7KWJxlm9WEqs?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：亞馬遜推出 Ergo：一款 1.1 萬億參數開放權重智能體模型</li></ul>
+<p><a href="https://www.infoq.cn/article/1tifluuQ7KWJxlm9WEqs?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

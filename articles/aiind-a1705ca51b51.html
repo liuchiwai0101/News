@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>從 AI IDE 到 Agentic 工程系統，Kiro 如何拓展軟件開發的邊界？</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>從 AI IDE 到 Agentic 工程系統，Kiro 如何拓展軟件開發的邊界？</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/yy/65/yy934e3ea8cd100e3be57da02abca765.png" alt=""></p><h3>正文</h3><p>過去一年，Coding Agent 的代碼生產能力快速提升，軟件開發中的新瓶頸也開始顯現。當多個 Agent 可以同時修改代碼、提交 PR，開發團隊需要處理更多任務依賴、代碼衝突和審查工作。</p><p>如何讓 Agent 持續運行、高效協作、複用工程經驗，並保證代碼質量，成為 AI Coding 工具競爭的新焦點。 這些問題也在推動 Kiro 的產品演進。與此同時，Kiro 團隊也在使用自己開發的工具，重新設計軟件生產流程。</p><p>今年 11 月，Kiro 的 Agent 團隊公開了自己的 Software Factory 實踐。Agent 可以從任務看板中領取工作，參與需求分析、設計、編碼、測試、發佈和運行監控。據團隊披露，當時任務看板上約 85% 的待處理事項已有對應的 Pull Request。</p><p>從一年前以 Spec-driven Development 為特色的 AI IDE，到如今支持長期任務執行、多 Agent 協作和團隊知識共享的工程系統，Kiro 正在探索如何讓 Agent 成為軟件生產體系中持續運行的工作主體。</p><p>在今年 re:Invent 現場，InfoQ 關注了 Kiro 的最新發布、技術演講與開發者工作坊，並與 Kiro Crew 的三位發起者進行了深入交流。本文將結合產品演示與實際工程經驗，介紹 Kiro 如何組織多 Agent 工作流、維護團隊開發知識、驗證代碼質量，以及管理 Agent 的權限和運行成本。</p><p>目前，大多數開發者仍習慣在 IDE 或終端中與單個 Coding Agent 協作，由人發起任務、檢查結果、決定下一步做什麼。但在一些前沿的 AI 編程實踐中，開發者已經開始搭建多 Agent 系統，讓 Agent 自主領取任務、協調工作，在人不參與的情況下持續推進開發。</p><p>Kiro Crew 就是這樣一款產品。這個基於 Kiro CLI 開發的開源項目，為開發者提供了一個能夠長期運行、管理和調度多個 Agent 的工作環境。</p><p>今年 re:Invent 的開發者主題演講上，亞馬遜雲科技開發者佈道師 Eric Johnson 將自己的日常開發實踐搬上了主舞台。</p><p>Eric 為家人開發了一款賽車遊戲。遊戲上線後，他需要不斷修復家人遊玩時發現的 Bug，並豐富遊戲內容。為此，他在 Kiro Crew 中創建了兩個 Agent，一個負責遊戲維護，每隔 5 分鐘檢查代碼倉庫中的 Issue，通過 Dashboard 彙總處理進度，並每天挑選一個 Bug 進行修復；另一個負責內容設計，每隔 2 小時設計一款新賽車，設置不同的性能參數，並將成果保存在 Gallery 中，供 Eric 挑選。這樣，即使 Eric 離開電腦，遊戲的開發工作也在繼續。</p><p>要實現這樣的開發方式，首先需要為 Agent 提供一個能夠持續運行的環境。</p><p>Kiro Crew 的核心組件是 Crew Gateway，負責管理 Session、Memory、Skills、工具連接和任務狀態，並通過 Agent Harness 驅動 Agent 執行任務。開發者可以將 Gateway 部署在遠程服務器上，使 Agent 的運行不再依賴本地電腦。</p><p>Eric 創建的兩個 Agent，就是此次大會重點展示的 Bots。每個 Bot 都有獨立的工作目標、Memory 和工作空間，可以長期承擔某項工程職責。</p><p>在 Bot 內部，Conductor（指揮者）可以拆解任務，調度多個 Worker（執行者）在獨立的 Session 中並行工作，並根據執行結果決定下一步行動。對於有明確交付目標的開發任務，Kiro Crew 也提供了 Conductor Mode，開發者可以通過工作賬本（Work Ledger）查看任務分配和執行進度。</p><p>Schedules 和 Webhooks 則支持 Agent 定時執行任務，或者響應外部工程事件。例如，在 CI 構建失敗時，自動啓動 Agent 分析失敗原因。</p><p>如今，Kiro 已形成覆蓋 IDE、CLI、Web 和 Mobile 的多端產品體系，加上開源項目 Kiro Crew，開發者有了更多組織 Agent 工作的方式：既可以直接參與代碼編寫和任務執行，也可以委派完整的開發任務，或讓多個 Agent 長期承擔特定的工程職責。</p><p>開發者可以根據工作需要和個人習慣，選擇不同程度的 Agent 自主性和人工參與度，並在不同工作方式之間切換。</p><p>軟件開發中的許多工程知識並沒有被寫進技術文檔。例如，某個 API 在特定條件下會返回異常結果，或者運行集成測試前需要啓動某個本地服務。隨着 Agent 承擔更多開發任務，它也需要積累和複用這些知識。</p><p>今年 10 月，Kiro 在 IDE 和 CLI 中引入了 Memory 功能，支持跨 Session 複用工程經驗。此次 re:Invent，Kiro 進一步支持跨端 Memory 同步。開發者可以通過 Kiro 賬號在 IDE、CLI、Web 和 Mobile 中同步個人記憶，開源項目 Kiro Crew 也開始支持接入這些記憶。</p><p>Kiro 將記憶保存在本地 SQLite 數據庫中，並區分其適用範圍。例如，“運行集成測試前需要初始化數據庫”可以與特定代碼倉庫綁定，“習慣創建 Draft PR”則可以作為全局記憶。</p><p>為了控制上下文開銷，Kiro 在 Session 開始時向 Agent 提供由記憶標題和描述組成的索引，再根據任務按需讀取具體內容。</p><p>Kiro 還設計了一套 Reflective Learning（反思式學習）機制，在後台分析 Session，從開發者的反饋和任務執行過程中提取有長期價值的知識，並自動創建、更新或刪除記憶。</p><p>記憶提取的時機也經過了專門設計。 過早提取，可能保存尚未得到驗證的技術判斷；過晚提取，又會錯過 Prompt Cache 的有效期，增加推理成本。Kiro 因此設置了消息數量和會話空閒時間等觸發條件。同時，對於已經存在於 Steering 或代碼倉庫中、容易檢索到的知識，Kiro 會避免重複保存。</p><p>David 在現場演示了這一機制。他正在開發一個 GitHub Action，由於項目此前關聯的是亞馬遜內部代碼倉庫，Kiro 在創建 PR 時嘗試使用內部代碼審查工具。David 糾正了這一操作，Kiro 隨後自動生成了一條記憶，記錄該項目應該使用 GitHub 創建 PR。當 David 打開 Kiro Web 時，這條在 CLI 中生成的記憶已經同步到了 Web 端。</p><p>個人經驗可以跨端複用，那麼團隊成員之間如何共享工程經驗？</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/vOkNcFG8lbkdHfploH26?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：從 AI IDE 到 Agentic 工程系統，Kiro 如何拓展軟件開發的邊界？</li></ul>
+<p><a href="https://www.infoq.cn/article/vOkNcFG8lbkdHfploH26?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
