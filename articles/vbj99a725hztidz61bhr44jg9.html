@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Google DeepMind 發佈 Gemini Decision 2 決策模型</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Google DeepMind 發佈 Gemini Decision 2 決策模型</h1>
+<div class="notice">內容機器翻譯自第三方媒體（Google DeepMind：Blog），僅供參考，以原文為準。</div><p><img src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-decision-2__key-artlockup__light.width-1300.png" alt=""></p><h3>正文</h3><p>2026年12月15日</p><p>|</p><p>Gemini Decision 2 在 Artificial Analysis Decision Index 上處於前沿水平，得分提升 13 分，原生支持文本、圖像、音頻、視頻和 PDF。它比 Gemini Decision 1 更快，價格同為每 100 萬輸入 token 0.10 美元。現已在 Google AI Studio 和 Gemini for business 中上線。</p><p>Felix Yu</p><p>Google DeepMind 首席科學家</p><p>Sarah McCarthy</p><p>Google DeepMind 產品經理</p><p><img src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-decision-2__key-artlockup.width-2200.format-webp.webp" alt="A blue background with text reading: &quot;Gemini Decision 2&quot;"></p><p>今天，我們發佈最新的決策模型 Gemini Decision 2。它在 Artificial Analysis Decision Index 上處於前沿水平，提升了原生多模態和長上下文準確率，運行速度也比 Gemini Decision 1 更快。即日起，你可以通過 <a href="https://aistudio.google.com/docs/decisions-api" target="_blank" rel="noopener noreferrer">Gemini Decisions API</a> 在 <a href="https://aistudio.google.com/prompts/new_chat?model=gemini-decision-2" target="_blank" rel="noopener noreferrer">Google AI Studio</a> 中使用它，並在 <a href="https://cloud.google.com/gemini/platform" target="_blank" rel="noopener noreferrer">Gemini for business</a> 中體驗公開預覽版，價格保持不變：每 100 萬輸入 token 0.10 美元，輸出 token 免費。</p><p>與逐詞生成文本的生成式模型不同，決策模型接收你的輸入（文本、圖像、音頻、視頻或 PDF）以及固定問題，一步直接返回每個選項的概率分數。你可以針對同一份共享輸入，在幾毫秒內提出數百個是/否、多選或評分標準打分問題。自我們上個月推出 Gemini Decisions API 以來，Google 內部團隊和外部開發者已通過該 API 完成了超過 300 億次決策評分。</p><h3>更快、更準確</h3><p>Gemini Decision 2 以 79 分並列 Artificial Analysis Decision Index 榜首。它還將端到端 API 延遲降至 120-170 毫秒。在我們的各項評測中，它在多步推理、256K 長上下文評測、評分標準打分、多語言理解和原生多模態任務上的提升最大。</p><p><img src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-decision-2__table__light_.width-1200.format-webp.webp" alt="a benchmark table showing Gemini Decisions 2 Decisions API"></p><h3>實際應用中的改進</h3><p>以下五個領域的實際提升最為顯著：</p><ol><li><b>長上下文文檔與轉錄文本評估：</b>更強的推理能力讓你可以在單次請求中對最長 256K token 的合同、PDF 和多輪智能體歷史記錄運行數十項合規與評分標準檢查。</li><li><b>圖像與視頻判斷：</b>更強的視覺定位和視頻理解能力讓智能體可以在點擊前核實屏幕狀態，並直接對視頻幀打分。</li><li><b>複雜、知識密集型任務：</b>在 AA-Omniscience-Decision 和 MMLU-Pro 等基準測試中得分更高，可快速為技術內容評分，並對複雜查詢進行路由。</li><li><b>智能體路由與工具選擇：</b>更好的工具使用判斷能力讓智能體能夠決定何時調用工具、將查詢路由到更快的 Gemini 模型，或升級到更深入的推理。</li><li><b>上下文內排序與檢索：</b>更強的排序準確率讓搜索和 RAG 流水線可以在單次請求中對候選文檔或商品重新排序。</li></ol><p>下面演示如何在一次 API 調用中，用是/否（noul）、多選（choice）和評分標準打分（score）問題評估一段視頻：</p><pre><code>from google import genai
+
+
+client = genai.Client(http_options={&quot;api_version&quot;: &quot;v1beta&quot;})
+
+
+result = client.decisions.create(
+    model=&quot;gemini-decision-2&quot;,
+    input=[
+        {
+            &quot;type&quot;: &quot;video&quot;,
+            &quot;uri&quot;: &quot;https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4&quot;,
+            &quot;mime_type&quot;: &quot;video/mp4&quot;,
+            &quot;resolution&quot;: &quot;low&quot;,
+        },
+    ],
+    questions={
+        &quot;has_fire&quot;: {
+            &quot;type&quot;: &quot;noul&quot;,
+            &quot;instructions&quot;: &quot;Does the video show fire or flames?&quot;,
+        },
+        &quot;format&quot;: {
+            &quot;type&quot;: &quot;choice&quot;,
+            &quot;instructions&quot;: &quot;Classify the video format.&quot;,
+            &quot;criteria&quot;: {
+                &quot;advertisement&quot;: &quot;Product ad or commercial.&quot;,
+                &quot;tutorial&quot;: &quot;How-to guide or walkthrough.&quot;,
+                &quot;news&quot;: &quot;News report or interview.&quot;,
+            },
+        },
+        &quot;action_intensity&quot;: {
+            &quot;type&quot;: &quot;score&quot;,
+            &quot;instructions&quot;: &quot;Rate the visual action intensity of the clip.&quot;,
+            &quot;criteria&quot;: [
+                &quot;Calm scene with minimal motion.&quot;,
+                &quot;Moderate movement or cuts.&quot;,
+                &quot;Fast-paced action with dramatic effects.&quot;,
+            ],
+        },
+    },
+)
+
+
+print(&quot;has_fire:&quot;, round(result.answers[&quot;has_fire&quot;].noul, 2))
+print(&quot;format:&quot;, result.answers[&quot;format&quot;].choice)
+intensity = result.answers[&quot;action_intensity&quot;]
+print(f&quot;intensity={intensity.score:.2f} confidence={intensity.confidence:.2f}&quot;)</code></pre><p>看看 Gemini Decision 2 的實際表現：</p><p>Gemini Decision 2 在不到 1 秒內掃描 100 份 PDF 協議，標記出 97 份已簽署和 3 份未簽署的合同，並深入查看每個被標記的文件，突出顯示缺失的供應商簽名。</p><p>Call Router 使用 Gemini Decision 2 在一次前向傳播中對來電客服音頻進行分類，歸入賬單、IT、物流和銷售類別，並完成轉接路由，無需單獨的語音轉文字步驟。</p><p>Gemini Decision 2 並行評估 10 項是/否檢查，尋找視頻中的紅色汽車，在 9.7 秒內完成 2,330 次決策評分，統計出 10/10 項檢查通過。</p><p>Gemini Decision 2 並行評估四個多模態場景，運行是/否、四選一和評分標準檢查，以觸發下游工具調用。</p><h3>Google 各團隊如何基於 Gemini Decision 2 構建應用</h3><p>Google 內部各團隊正在採用 Gemini Decision 2，在大型生產系統中取代自定義分類器和較慢的生成式檢查：</p><ul><li><b>YouTube 推薦的內容質量：</b>YouTube 使用 Decisions API 大規模評估推薦系統的內容質量信號。經過校準的概率為 YouTube 提供了比生成式調用更快、更準確的質量信號。</li><li><b>在 Shopping 中篩選更優商品：</b>Google Shopping 檢索團隊使用 Decisions API，優先選擇可靠且價格有競爭力的商品，而非運費高或總價更高的商品。它將包含 10 多項質量偏好的長指令轉化為一個決策：這個商品對買家來説好嗎？</li></ul><h3>早期採用者如何使用 Gemini Decision 2</h3><p>在我們的早期訪問計劃中，通過 Gemini API 使用 <a href="https://aistudio.google.com/prompts/new_chat?model=gemini-decision-2" target="_blank" rel="noopener noreferrer">Google AI Studio</a> 以及使用 <a href="https://cloud.google.com/gemini/platform" target="_blank" rel="noopener noreferrer">Gemini for business</a> 的團隊，已經在生產工作流中使用 Gemini Decision 2：</p><ul><li><b>整理冗長、混雜的文檔：</b>團隊可以同時對聊天記錄、電子郵件、手機照片和多頁 PDF 運行並行的策略檢查與分診檢查。更可靠的置信度分數會自動排除明顯不匹配的內容，減少人工複核。</li><li><b>審查通話錄音：</b>運營團隊直接基於音頻錄音為客户通話打分。他們一步即可獲得質量檢查、合規標記和通話路由結果，無需先運行單獨的語音轉文字系統。</li><li><b>視覺檢查與嚴重程度分級：</b>工程團隊檢查圖像和視頻，對問題嚴重程度進行分級，並減少誤報。</li></ul><h3>立即開始構建</h3><p>Gemini Decision 2 的價格為每 100 萬輸入 token 0.10 美元，輸出 token 免費，並在 <a href="https://aistudio.google.com/prompts/new_chat?model=gemini-decision-2" target="_blank" rel="noopener noreferrer">Google AI Studio</a> 中提供免費層級用於原型開發。無論你評估多少個問題，共享輸入每次請求只計費一次，沒有輸出 token 費用，也沒有可變的思考 token 賬單。</p><ul><li><b>初次使用 Gemini Decision</b>：在 <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer">Google AI Studio</a> 中獲取 API 密鑰，在 <a href="https://aistudio.google.com/apps/bundled/gemini-decisions-api-playground?fullscreenApplet=true" target="_blank" rel="noopener noreferrer">Decisions API Playground</a> 中測試提示詞，並閲讀 <a href="https://aistudio.google.com/docs/decisions-api" target="_blank" rel="noopener noreferrer">Decisions API 文檔</a>中的 Python、JavaScript 和 REST 指南。</li><li><b>現有 Gemini Decision 用户：</b>將模型代碼更新為 gemini-decision-2，並按照<a href="https://aistudio.google.com/docs/decisions-api#calibration-migration" target="_blank" rel="noopener noreferrer">遷移指南</a>操作。</li><li><b>企業團隊</b>：通過 Google Cloud 上的 Gemini Decisions API，在 <a href="https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions" target="_blank" rel="noopener noreferrer">Gemini for business</a> 中試用 Gemini Decision 2 公開預覽版。</li><li><b>使用第三方框架的開發者</b>：Gemini Decision 2 可與 <a href="https://openrouter.ai/google/gemini-decision-2" target="_blank" rel="noopener noreferrer">OpenRouter</a>、<a href="https://docs.langchain.com/oss/python/integrations/providers/google" target="_blank" rel="noopener noreferrer">LangChain</a>、<a href="https://ai-sdk.dev/providers/ai-sdk-providers/google" target="_blank" rel="noopener noreferrer">Vercel</a>、<a href="https://docs.litellm.ai/docs/providers/gemini" target="_blank" rel="noopener noreferrer">LiteLLM</a>、<a href="https://pydantic.dev/docs/ai/models/google/" target="_blank" rel="noopener noreferrer">Pydantic AI</a>、<a href="https://docs.pipecat.ai/api-reference/server/classifiers/google" target="_blank" rel="noopener noreferrer">Pipecat</a>、<a href="https://docs.livekit.io/agents/integrations/google/" target="_blank" rel="noopener noreferrer">LiveKit</a> 和 <a href="https://opencode.ai/" target="_blank" rel="noopener noreferrer">OpenCode</a> 配合使用，同時也支持 google-genai SDK。</li></ul><h3>
+            在收件箱中獲取 Google 的最新消息
+          </h3><p>
+            訂閲我們的新聞通訊，獲取產品更新、活動信息、特別優惠等。
+          </p><p>
+            你的信息將按照 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 隱私政策</a>使用。你可以隨時選擇退出。
+          </p><p><a href="https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+<p><a href="https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
