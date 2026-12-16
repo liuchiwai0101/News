@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《黑神話》製作人分享 AI 動畫 GPT-6.3 Astra 用 53 分鐘完成《差一點》</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>《黑神話》製作人分享 AI 動畫 GPT-6.3 Astra 用 53 分鐘完成《差一點》</h1>
+<div class="notice">內容機器翻譯自第三方媒體（unwire · 愛範兒），僅供參考，以原文為準。</div><p><img src="https://s3.ifanr.com/wp-content/uploads/2026/12/AI999.jpg" alt=""></p><h3>正文</h3><p>最近，我們越來越能理解這句話了。尤其是 GPT-6.3 Astra 以極其真實的前端視頻製作，和幾乎是要挑戰一切的多模態能力，再一次挑動着每個人的神經，「震驚癱坐」成為一種常態。</p><p>而即便我們我們每天都在發現新的模型、新的 Agent、新的 Harness，研究怎麼寫提示詞、怎麼配置 Skill、怎麼讓 AI 自己完成更多工作，驚豔之餘，我們也覺得變化來的太快了。</p><p>幾乎每隔一段時間，就有一個號稱史上最強的模型發佈，我們就要重新認識一遍 AI 的能力邊界。而且這個更新的週期還在不斷縮短，現在是每個星期，就又有一種新的 AI 使用方法，需要我們去學習。</p><p>去年還在教大家怎麼寫提示詞，到今年開始教大家怎麼用 Agent，好不容易學會了 Vibe Coding，又開始研究 Skill、Harness 和各種工作流，再到現在的 Vibe Everything，「如何用大語言模型做視頻」等保姆級指南。</p><p>AI 越來越厲害，但讓人產生「我一定要去試試」的衝動，似乎也越來越少了。</p><p>畢竟在某種程度上，AI 明明是為了提高我們的工作效率而誕生的，但學習如何使用 AI，似乎也成了一項需要投入大量時間的工作。</p><p>更有意思的是，當我們好不容易學會了一種使用 AI 的技巧，下一個版本的模型，可能就已經讓這個技巧變得沒有那麼重要了。</p><p>從這段時間以來，Claude 發佈的開發者技術博客裏提到不再過分強調 Harnesss 的作用，到今天 OpenAI 在 GPT-6.3 Astra 的開發者文檔中，建議用户嘗試刪除我們現有提示詞中的一部分內容。</p><p>這些做減法的信號，似乎都在證明着我們「不用學」是對的。追着一個工具的操作技巧硬磕不僅累還沒什麼用，似乎我們只需要等模型自己進化到夠聰明，很多東西真的不用學。</p><p>最近這段時間，我們也用 AI 幫助改善了工作中大多數的流程。從簡單的圖片和視頻下載小工具，到連接不同平台的文章排版需求，現在都能用 AI 來實現。</p><p>拿批量下載媒體文件來説，從最初實現下載功能，到增加下載記錄、增量下載，再到優化移動端的使用體驗，這個項目已經經過了很多輪的迭代。</p><p>回頭看我們和 AI 的聊天記錄，有很多條消息其實只有短短几個字。「可以，繼續優化吧。」、「可以，優化使用體驗吧。」</p><p>我們並沒有給 AI 提出一個具體的新需求，只是覺得這個東西應該還有可以做得更好的地方，希望 AI 再去檢查一下，再想想辦法。</p><p>但我還是需要坐在電腦面前，等它完成當前的工作，再告訴它可以繼續工作。這種體驗，相信很多經常使用 Agent 的人都不陌生。</p><p>有時候我們甚至不太關心 AI 具體在做什麼，只是需要在它停下來的時候，再給它一點繼續工作的動力。</p><p>而新推出的 GPT-6.3 Astra，新增了 Persistent Reasoning（持續推理），就是用來解決其中的一部分問題。</p><p>在新的持續推理模式下，GPT-6.3 Astra 可以花費最長 24 小時的時間去解決一個問題。在這個過程中，它可以質疑自己的假設，嘗試不同的方法，並利用每一次嘗試所獲得的信息，改進下一次的嘗試。</p><p>當然，24 小時本身並沒有那麼重要，大多數人在日常工作中，也沒有那麼多需要 AI 花費一整天才能解決的問題。</p><p>但更值得關注的是，這些原本需要我們一次次提醒 AI 去做的事情，現在通過模型的迭代，持續推理功能的加入，都有機會成為 AI 完成一項工作時的默認行為。</p><p>GPT-6.3 Astra 這次還新增了原生音頻理解和視頻理解的能力。現在 GPT-6.3 Astra 可以直接理解原始音頻，包括一個人説話時的語氣變化，以及背景中出現的聲音。</p><p>在視頻理解上，OpenAI 則採用了一種 Agent 式的實現方法。AI 可以自主選擇讀取視頻的哪個片段，以及用多高的幀率來觀察這個片段。</p><p>就像我們自己看視頻一樣，遇到感興趣的地方，可以暫停、倒回去，再仔細看一遍。</p><p>這幾天爆火的 GPT-6.3 Astra 案例也大多是音視頻任務，有人讓模型光是聽筆尖和紙張摩擦的聲音，推理聲紋就能分析出寫的什麼文字。</p><p>還有人分享讓模型看一段自己提筆寫字視頻，視頻裏鏡頭只對準了寫作的姿勢，看不到紙張上實際寫下來的內容，但 GPT-6.3 Astra 就是有這麼神，大多數時候都能「破譯」出來。</p><h3>各方報道</h3><ul><li><a href="https://unwire.hk/2026/12/16/feng-ji-gpt-6-3-astra-blender-animation/ai/" target="_blank" rel="noopener noreferrer">unwire</a>：《黑神話》製作人分享 AI 動畫 GPT-6.3 Astra 用 53 分鐘完成《差一點》</li><li><a href="https://www.ifanr.com/1701553?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer">愛範兒</a>：GPT-6.3 Astra 發佈後，我覺得不用急着學 AI 了</li></ul>
+<p><a href="https://unwire.hk/2026/12/16/feng-ji-gpt-6-3-astra-blender-animation/ai/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

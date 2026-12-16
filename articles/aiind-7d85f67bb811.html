@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>讓 AI 告別“看錶頭暈”：英偉達開源 Kumo 新模型，7.1 萬行表格輕鬆拿捏</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>讓 AI 告別“看錶頭暈”：英偉達開源 Kumo 新模型，7.1 萬行表格輕鬆拿捏</h1>
+<div class="notice">內容機器翻譯自第三方媒體（IT之家），僅供參考，以原文為準。</div><p><img src="https://img.ithome.com/newsuploadfiles/2026/12/74d5a7c7-e8d1-4bb8-ad72-f1c98c15c93e.png" alt=""></p><h3>正文</h3><p>IT之家 12 月 16 日消息， 英偉達昨日（12 月 15 日）發佈 Kumo-Labs 表格語言預測模型（TLP），嘗試讓 AI 大語言模型直接“讀懂”表格。 相關成果已發表於 Hugging Face ，模型權重與代碼同步開源。</p><p>IT之家援引官方介紹，英偉達指出傳統大模型處理表格時，需要先把數據轉成文本，這不僅容易破壞結構，還會迅速佔滿上下文窗口。</p><p>TLP 另闢蹊徑，借鑑視覺語言模型的思路，把表格視為一種全新的輸入模態。它由 Kumo Tabular 表格基礎模型負責讀取數據，再由 Nemotron 3 Nano 語言模型完成推理，中間通過一個小型投影器把表格信息壓縮成少量詞元。</p><p>在實際處理場景下，TLP 的提示詞長度不會隨表格行數增加而改變：表格基礎模型讀取的行數再多，最終也只會被投影器壓縮成少量詞元，固定佔用同樣大小的上下文空間。</p><p>在官方公佈的示例中，測試使用包含 7.1 萬行的表格，如果轉成文本需超過 2,100 萬個詞元，是 Nemotron 3 Nano 上下文窗口（26.2 萬詞元）的 80 倍，也是當時最前沿大模型上下文窗口的 20 倍，意味着常規語言模型根本無從下手。而 TLP 可以消化龐大的表格，語言模型只負責少量詞元和文字描述，因此仍能輕鬆完成預測。</p><p>模型還支持用文字描述列名、字段含義和預測任務，把領域知識直接寫進提示詞。評估顯示，在標註樣本很少時，TLP 的分類表現比單獨的表格模型提升最高 22%，比單獨的語言模型提升 12%；在最大上下文規模下，推理速度比語言模型快 15 倍。</p><p>該模型僅用合成數據預訓練，採用 OpenMDW-1.1 許可，可免費商用。目前它只支持最多 10 個類別的分類任務，使用時需提供表格和字段的文字説明。</p><p>廣告聲明：文內含有的對外跳轉鏈接（包括不限於超鏈接、二維碼、口令等形式），用於傳遞更多信息，節省甄選時間，結果僅供參考，IT之家包含外鏈的文章均包含本聲明。</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com/1/042/845.htm" target="_blank" rel="noopener noreferrer">IT之家</a>：讓 AI 告別“看錶頭暈”：英偉達開源 Kumo 新模型，7.1 萬行表格輕鬆拿捏</li></ul>
+<p><a href="https://www.ithome.com/1/042/845.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
