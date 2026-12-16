@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voyage AI 推出語言無損壓縮模型 ilogs，速度較最好方案提升 26 倍</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Voyage AI 推出語言無損壓縮模型 ilogs，速度較最好方案提升 26 倍</h1>
+<div class="notice">內容機器翻譯自第三方媒體（IT之家），僅供參考，以原文為準。</div><p><img src="https://img.ithome.com/newsuploadfiles/2026/12/997d9efb-74cb-48b9-b8a7-56602f1f7032.jpg?x-bce-process=image/watermark,text_QUnnlJ_miJA,type_RlpMYW5UaW5nSGVpU0JHQg==,size_11,color_ffffffdd,skw_1,skc_00000051,g_7,blr_50,bls_50,x_4,y_4" alt=""></p><h3>正文</h3><p>IT之家 12 月 16 日消息，人工智能公司 Voyage AI 於 12 月 15 日在官方博客發文， 發佈了一套名為 ilogs 的無損文本壓縮方案 。</p><p>Voyage AI 團隊以智能體日誌和維基百科內容為語料，對包含 ilogs 在內的一系列經典壓縮器與語言模型加速器一起進行了測試。</p><p>團隊最終測得，ilogs 方案的壓縮速度較當前最優命令行壓縮方案 paq8px -8 提升 26 倍 ，壓縮率則較後者提升 1.4 倍。</p><p>ilogs 支持跨設備使用（已在 Linux 和 Mac 上測試），並提供無損壓縮的校驗機制。</p><p>Voyage AI 研發新壓縮算法的動力源於人工智能行業的發展需求：隨着智能體技術的不斷發展，智能體日誌在迅速膨脹。光是在 2026 年 7 月的 OpenAI 模型攻擊 Hugging Face 事件中，OpenAI 披露的智能體日誌的體量便達到了全部維基百科文本的一萬倍；且各行各業需要長期留存用於關鍵系統構建與審計的日誌，對存儲的需求也在不斷增加。而相較於不斷增長的日誌存儲需求，當今存儲芯片卻持續短缺，價格居高不下。而能夠適應智能體日誌壓縮場景的壓縮算法則可以幫助企業節約這一部分成本。</p><p>與行業內已有的語言模型壓縮方法（如 gptzip）類似， ilogs 將語言模型加算術編碼結合起來 ：模型給每個候選 token 一個概率，算術編碼按概率決定花多少比特。</p><p>在語言模型壓縮器壓縮時，模型能看到用户輸入的所有內容，因而可以一次性並行計算所有文本位置的概率，速度往往更快；而因為解壓過程中模型需要像正常生成文本一樣猜測下一個字符，這一過程無法被並行化， 所以語言模型解壓器的解壓速度往往比較慢 。</p><p>優化模型 。在用模型壓縮／解壓縮文本的過程中，語言模型推理字符的時間佔大頭，因而 Voyage AI 團隊選擇以 Qwen3-0.6B-Base 這個足夠輕量化、任務表現最好的小模型為基礎，進一步削減層數；隨後再用來自 65 個來源的 59 億 token 公開文本 —— 智能體日誌為主 —— 進一步微調模型；最終訓練出兩個模型：ilogs-lm 與 ilogs-lm-long ，前者是默認調用的 13 層模型，後者為 20 層模型。後者窗口更長，但壓縮率更高。</p><p>引入壓縮引擎 ，將不同類型的日誌內容分類處理，來儘量減少模型的前向傳播次數；同時並行執行概率計算，將每個輸入切分為不超過 16K token 的數個片段，並讓 GPU 來同時解碼。</p><p>基於 OpenAI Triton 自研了推理引擎 。OpenAI Triton 是一款由 OpenAI 主導開發的開源 Python 領域特定語言，專門用來高效編寫 GPU 上的深度學習內核。引入推理引擎後，團隊可以在 GPU 上完成算術編碼，無需再使用 vLLM（一個基於分頁注意力的開源庫）—— 後者需要把 GPU 計算出的概率傳給 CPU 編碼器，傳輸過程中會產生延遲。</p><p>此前，語言模型壓縮器為了在壓縮率上超過當今最好的經典壓縮器，每 GB 的計算時間往往會超過一天。而在單塊 GPU 上部署 ilogs 後， 只需幾分鐘就能得到超過經典壓縮器的壓縮率 。</p><p>以 10 倍壓縮率為目標，ilogs 比達到這一壓縮率的最快基線快 138 倍。llama-zip 雖然能達到更高的壓縮率，但需要為此使用 35B 模型，每 GB 的壓縮時間因而長達數週。</p><p>不過，ilogs 仍遠慢於 gzip 等經典壓縮器， 因而 ilogs 更適合對壓縮率有高要求的使用場景 。</p><p>ilogs 在智能體日誌的壓縮任務中提升最為顯著。而在對維基百科文本的壓縮這一任務上， ilogs 雖然速度佔優，但壓縮率優勢並不明顯 。在 Loghub 數據集（數值型系統日誌）上測試時，Voyage AI 團隊發現 ilogs 的表現甚至不如一些定製方案。</p><p>Voyage AI 已將配套的兩個語言模型以 Python 和命令行軟件包的形式上傳到了 Hugging Face，推理包同步在 GitHub 發佈。IT之家附鏈接如下：</p><p>廣告聲明：文內含有的對外跳轉鏈接（包括不限於超鏈接、二維碼、口令等形式），用於傳遞更多信息，節省甄選時間，結果僅供參考，IT之家包含外鏈的文章均包含本聲明。</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com/1/043/137.htm" target="_blank" rel="noopener noreferrer">IT之家</a>：Voyage AI 推出語言無損壓縮模型 ilogs，速度較最好方案提升 26 倍</li></ul>
+<p><a href="https://www.ithome.com/1/043/137.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
