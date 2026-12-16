@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>重現經典 KeyKey 手感！香港開發者重構粵語輸入法 KeyKeyWin</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>重現經典 KeyKey 手感！香港開發者重構粵語輸入法 KeyKeyWin</h1>
+<div class="notice">內容機器翻譯自第三方媒體（PCM），僅供參考，以原文為準。</div><p><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/12/16185504/PCM_Banner_1080_20261216_keykey.jpg" alt=""></p><p>對不少早年使用電腦進行繁體中文輸入的用家而言，經典輸入法「 KeyKey 」（或者 Yahoo KeyKey) 輕巧的浮動語言列、低延遲反應，以及可直接匯入 .cin 碼表與自動調整常用字排序的體驗，至今仍令人懷念。然而隨著作業系統反覆更迭，停更多年的舊版輸入法，無論在 Windows 11 還是 macOS 環境下已難以順暢使用。中國香港開發者 Keith Li 日前宣佈推出開源專案 <strong>KeyKeyWin</strong>，採用 Clean-Room（淨室重構）方式並結合 AI 輔助開發，以純 Rust 從零改寫，讓經典輸入體驗重回 Windows 11 平台。</p><p>據開發者介紹，KeyKeyWin 並非沿用舊有程式碼或直接 Fork 既有舊專案，而是針對 Windows 11 及未來 Windows 版本的架構重新設計與編寫，並以 MIT License 開源釋出。專案主打「粵語優先」，同時保留完整繁體中文輸入方案與經典輔助工具，希望在現代系統上延續流暢打字手感與廣東話日常書寫文化。</p><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/12/16184727/%E8%9E%A2%E5%B9%95%E6%88%AA%E5%9C%96-2026-12-16-10.46.58-1024x354.png" alt=""><p>在粵語輸入方面，KeyKeyWin 內建連續整句智慧粵語，支援耶魯拼音、中國香港粵拼（Jyutping）、劉錫祥及教院拼音，並加入中國香港懶音容錯與首字母簡拼（例如輸入 mgs 可打出「唔該曬」）。用家亦可自選空白鍵翻頁或直接送字，並支援即打即查粵語讀音反查功能。</p><h3>齊備全太繁體中文輸入法</h3><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/12/16185744/939671857_941967525573608_8975368346279314216_n.png-1024x1024.jpeg" alt=""><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/12/16185723/939671818_1195902142885394_4139479409865586714_n.png-1024x1024.jpeg" alt=""><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/12/16185735/939674181_1637110411059318_2846086363490541235_n.png-1024x1024.jpeg" alt=""><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/12/16185714/929944212_1734904081621688_308999375458803326_n.png-1024x1024.jpeg" alt=""><p><em>圖片來源：<a href="https://keithli.com/?fbclid=IwZXh0bgNhZW0CMTAAcGRvZgVicmlkETFjb3FLQW1kM2JDY01wV1prc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABH1H5TC8zQ1pfVG8rCgerAOCKiljwvhFcvlsWm-V7RBvg0y_hVs87P4Vi5Eay_aem_vJ7JbJDINwpQnueZFemTTQ" target="_blank" rel="noopener noreferrer">https://keithli.com</a></em></p><p>除粵語方案外，軟件亦涵蓋中國香港速成五代、倉頡五代（中國香港標準字形）、經典 KeyKey 速成三代、倉頡三代、五筆畫及注音等輸入法。對於習慣使用自訂 .cin 碼表的用家，只需在檔案總管雙擊相關檔案即可匯入使用，並維持最近選用候選字自動置頂的機制。</p><p>介面與系統相容性方面，KeyKeyWin 保留浮動語言列、直式或橫式 10 鍵候選窗、46 鍵螢幕標點鍵盤（Ctrl + Alt + ,）及 18 分類符號表（Ctrl + Alt + .），提供 Windows 11 自動深淺色與經典 KeyKey 紫黑兩款主題，並針對 100% 至 200% HiDPI 螢幕、瀏覽器、終端機及全螢幕應用程式作出適配。</p><p>底層架構上，核心引擎以純 Rust 編寫且零外部 crate 依賴，結合零拷貝共享記憶體詞庫，官方指啟動時間少於 1 毫秒，亦毋須額外安裝 VC++ 或 .NET 執行環境。單一安裝檔約 14 MB，完成安裝後按 Win + Space 即可使用，無須重新開機；整套軟件採 100% 離線運作，不聯網、無追蹤亦無廣告，詞庫亦經過 License Firewall 與 SHA-256 校驗。</p><p>目前 KeyKeyWin 已於 GitHub 公開原始碼及 Windows 11 安裝檔（KeyKeyWin-Setup-1.0.1.exe），供一般用家免費下載試用，亦歡迎開發者查閲或延伸發展。</p><p><strong>免費下載安裝檔（Windows 11 KeyKeyWin-Setup-1.0.1.exe）：</strong></p><p><a href="https://github.com/keithligh/KeyKeyWin/releases/latest" target="_blank" rel="noopener noreferrer">https://github.com/keithligh/KeyKeyWin/releases/latest</a></p><p><strong>GitHub 開源專案及詳細介紹：</strong></p><p><a href="https://github.com/keithligh/KeyKeyWin" target="_blank" rel="noopener noreferrer">https://github.com/keithligh/KeyKeyWin</a></p>
+<p><a href="https://www.pcmarket.com.hk/keykeywin-open-source-rust-cantonese-ime-windows-11/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
