@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>從 2.74 萬億參數到 4 KiB，MiniMax 為什麼要重做 Attention？</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>從 2.74 萬億參數到 4 KiB，MiniMax 為什麼要重做 Attention？</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/a6/65/a64d089f29a7b14efbfd19342cb84e65.png" alt=""></p><h3>正文</h3><p>設計一個擁有 2.74 萬億參數的大模型，需要考慮多小的技術細節？在 MiniMax M4 的架構設計中，答案甚至精確到了 SSD 的 4 KiB 讀取粒度。</p><p>12 月以來，MiniMax 的技術動作頗為密集。繼發佈新一代旗艦模型 M4、舉辦 2026 夥伴日之後，12 月 15 日，MiniMax 進一步披露了新一代稀疏注意力機制 MiniMax Sparse Attention 2（以下簡稱 MSA2）的架構設計與工程實踐。</p><p>作為 M4 的核心架構創新之一，MSA2 被應用於模型的全部 68 個注意力層。相較於上一代 MSA，其單 Token、單層主分支 KV Cache 的容量縮減至四分之一。論文中的測試數據顯示，FP8 精度下的 Prefill 和 Decode 稀疏注意力算子吞吐分別達到上一代的 4.48 倍和 8 倍。</p><p>這些性能提升在 Agent 時代尤為重要。隨着 Agent 承擔越來越複雜的長程任務，工具返回的結果、此前的執行記錄以及反覆嘗試和糾錯產生的信息，都可能在後續步驟中被頻繁調用。當大模型的上下文窗口擴展至百萬 Token，每一次任務執行所涉及的計算和存儲開銷也變得更加值得關注。畢竟，在有限的算力、存儲容量和帶寬條件下，長上下文的使用成本越低，長程 Agent 走向規模化應用的可能性也就越大。</p><p>從 2025 年初 MiniMax-01 採用線性注意力，到 M2 迴歸全量注意力，再到 M3 引入稀疏注意力，MiniMax 對 Attention 的幾次調整，始終圍繞着模型能力與計算效率之間的權衡。</p><p>稀疏注意力（Sparse Attention）的基本思路並不複雜：模型不必每次都對全部歷史信息執行完整的注意力計算，而是從中篩選與當前查詢相關的內容，將計算資源集中在這些信息上。</p><p>在上一代 MSA 中，這一過程由兩個分支完成：索引分支（Index Branch）負責篩選相關的 KV 塊，主分支（Main Branch）負責執行 3 注意力計算。這裏的 KV 指的是模型為歷史 Token 計算並緩存的 Key 和 Value，推理時可以直接複用，避免重複計算。</p><p>不過，理論計算量降下來了，實際運行速度卻未必能隨之提高。近年來，AI 加速卡在 FP8、FP4 等低精度矩陣運算上的性能大幅提升，但顯存帶寬和指數運算等特殊函數的處理能力並沒有同步增長。如果數據供應或其他運算跟不上，再強的矩陣計算單元也可能處於空轉狀態。</p><p>稀疏注意力還有一個特殊的問題：不同 Query 選擇的歷史 KV 塊並不完全相同，稠密注意力中跨 Query 位置的數據複用方式很難直接沿用。</p><p>由於 M3 是從全量注意力模型轉換而來的，注意力頭等架構參數已經確定，留給研究團隊的調整餘地相對有限。MiniMax 當時選擇了以 KV 塊為中心組織計算的方式（KV-outer），讓多個 Query 儘可能複用已讀取的數據，同時兼容不同的 GQA（分組查詢注意力）配置。</p><p>這種方案需要較大的 KV 塊來維持足夠的計算強度，但也犧牲了信息選擇的精細程度：一段真正重要的信息可能只有幾個 Token，模型卻需要連帶處理整個塊。</p><p>到了 M4，MiniMax 有機會從頭設計注意力架構。KV 塊大小從上一代的 128 個 Token 縮小至 16 個 Token，算子的執行方式也從圍繞 KV 塊組織計算轉向圍繞 Query 組織計算（Q-outer）。與之配套的，是注意力頭數量、維度以及 KV 存儲結構的一系列調整。</p><p>這正是 MSA 到 MSA2 在設計思路上的重要變化：在 M3 上，研究團隊需要在既定的模型架構下儘可能發揮硬件性能；到了 M4，硬件特性已經可以直接參與模型架構的設計。</p><p>MSA2 的主分支採用 MQA（多查詢注意力），讓 128 個 Query Head 共享一個 KV Head。這樣，同一 Token 位置上的多個查詢頭就可以複用同一份 KV 數據，GPU 每從顯存讀取一次數據，便能完成更多的矩陣運算。</p><p>為了進一步降低緩存容量和訪存開銷，MSA2 讓 Key 和 Value 共用同一個向量。這樣，在訓練的反向傳播過程中，兩路梯度也可以先在片上合併，再統一寫回顯存，減輕頻繁原子寫操作帶來的壓力。</p><p>不過，Key 和 Value 承擔着不同的功能，前者用於匹配相關信息，後者用於傳遞內容，共享向量需要有足夠的表達能力。論文中的小規模消融實驗發現，在 128 維注意力頭上共享 KV，會出現持續的訓練損失差距；將頭維度擴大至 256 後，這一差距在實驗中消失。</p><p>256 維的選擇也有硬件層面的考慮。隨着低精度矩陣乘法越來越快，Softmax 中的指數運算反而更容易成為性能瓶頸。適當增大頭維度，可以增加每次指數運算對應的矩陣計算量，讓兩類運算更充分地重疊執行。但維度過大，又會受到 GPU 片上緩存容量的限制，拖累算子效率。</p><p>最終，MSA2 採用了 256 維共享向量，其中 64 維應用旋轉位置編碼（RoPE），其餘 192 維不進行旋轉。Key 使用完整的 256 維向量，Value 只使用未旋轉的 192 維分量，從而避免逆旋轉可能引入的低精度數值誤差。</p><p>經過這些調整，MSA2 單 Token、單層主分支 KV Cache 的容量縮減至上一代 MSA 的四分之一。</p><p>不過，KV Cache 是否越小越好？MiniMax 在確定緩存容量預算時，還參考了線上服務的前綴緩存命中率。對於多輪交互而言，更小的 KV Cache 意味着相同的存儲空間可以容納更多歷史信息，減少重複計算。但當緩存命中率趨於飽和，繼續壓縮 KV Cache 所帶來的收益已經十分有限，卻可能損害模型的表達能力。</p><p>因此，MSA2 的架構參數既取決於底層硬件的物理約束，也與模型在線上服務中的實際負載特徵有關。</p><p>稀疏注意力減少了主分支的計算量，卻也帶來了另一項開銷：索引分支仍然需要掃描歷史上下文，才能確定哪些信息值得計算。</p><p>論文中的實驗數據顯示，在尚未進行索引 Key 壓縮的情況下，使用 16K Token 的輸入塊，當歷史上下文從 64K 增至 1008K 時，Indexer 在 Prefill（預填充）總耗時中的佔比從 16.6% 上升到了 66%。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/NTxq8Uv8WvrSYGxUdrCH?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：從 2.74 萬億參數到 4 KiB，MiniMax 為什麼要重做 Attention？</li></ul>
+<p><a href="https://www.infoq.cn/article/NTxq8Uv8WvrSYGxUdrCH?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

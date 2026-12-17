@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>繼 OpenAI 之後，Google 也押注決策型 AI 模型</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>繼 OpenAI 之後，Google 也押注決策型 AI 模型</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/91/9f/91afb10a6af6cd3deb73333da6f74a9f.jpg" alt=""></p><h3>正文</h3><p>Google DeepMind 近日 推出了 Gemini Decisions API 及其底層模型 Gemini Decision 1（ gemini-decision-1 ）。該模型可以在一次請求中回答多達 1,000 個判斷題、選擇題和評分題，所有問題均基於同一份輸入進行評估，輸入內容可以包含文本、圖像、音頻、視頻和 PDF。</p><p>與逐個 Token 生成文本的方式不同，該模型通過一次前向傳播對候選答案進行評分，並返回經過校準的概率及置信度分數。Google 表示 ，在處理多模態輸入和長達 16K Token 的上下文時，其端到端延遲中位數為 150～250 毫秒，而且模型僅對輸入 Token 收費。Decisions API 主要面向工具選擇、模型路由、策略檢查和上下文評分等選擇範圍明確的任務。在這些場景中，應用程序代碼需要的是一個可以直接用於後續操作的結果，而非一段解釋。</p><p>共享輸入和所有問題必須包含在 256K Token 的 上下文窗口 內。對於這些上下文，Google 公佈的模型計算耗時中位數為 50～100 毫秒，單次請求的問題數量從 1 個增加到 100 個時，延遲幾乎沒有變化。定價為每百萬輸入 Token 0.10 美元，不收取輸出 Token 費用，無論包含多少個問題，共享輸入都只計費一次。Google 還表示，其成本約為 Gemini 3.5 Flash-Lite 的五分之一，並且在其基準測試中具有最低的校準誤差。</p><p>Gemini Decisions API 文檔 定義了三種問題類型。判斷題（API 中的 noul ）返回某個條件成立的概率；選擇題從 2～255 個選項中選出一個答案，並返回每個選項的概率；評分題則根據一套有序的評分標準對輸入進行評價，返回各評分等級按概率加權後的平均值。</p><p>各個問題獨立評估，彼此無法獲取對方的信息。因此，對於依賴另一個問題答案的決策，文檔建議發起後續請求，或者同時提出兩個問題，再忽略不需要的答案。Gemini Decisions API 不支持上下文緩存或 Batch API，也不接受對話歷史或工具調用數據塊，因此多輪對話的上下文必須序列化為文本。對於文本生成、信息提取或工具調用，Google 建議開發者使用 Interactions API 。</p><p>Google 表示，旗下多款產品已經開始使用該 API： Gemini Notebook 利用它在不同模型之間進行查詢路由，日常請求的延遲最多可降低 40%； Stitch 中的快速畫布實驗功能利用它，根據語音和點擊操作修改線框圖；Google 搜索則用它檢測 MCP 工具中的對抗性行為。</p><p>早期的實際測試發現了一個侷限：由於選擇題總是會在給定選項之間分配概率，即使輸入內容與任何選項都不匹配，模型仍然會選出一個答案，有時甚至會給出很高的置信度。Prompt Engineering YouTube 頻道的一次 實測演示 顯示，一個客服請求路由系統以 92% 的置信度將天氣問題分配給了技術支持部門，直到加入“其他”（other）選項才解決了這一問題。AI Watch 進行的一項 包含 54 次 API 調用的測試 也發現了類似現象：與業務無關的輸入被歸入“技術問題”類別，置信度在 0.64～0.84 之間。作者總結道：</p><p>即使輸入內容與任何選項都不沾邊，API 還是會選出一個答案，有時置信度甚至接近 0.8。</p><p>Google 的文檔提出了三種緩解措施：利用真實業務流量中的標註樣本設定置信度閾值，增加一個獨立的判斷題來檢查輸入是否屬於業務範圍，或者提供一個“其他”之類的兜底選項。在上述 54 次 API 調用測試中，獨立的範圍檢查對三個無關輸入給出的分數均在 0.01～0.07 之間。同一段視頻還表明，測試結果在很大程度上取決於問題的寫法。當多個後續操作看起來都合理時，一個瀏覽器 Agent 陷入了停滯。直到開發者將一個寬泛的選擇題拆分成多個具體的判斷題，通過代碼規定判斷順序，並重新調整其中一個問題的措辭，明確説明銀行卡信息輸入框中的佔位數字並不意味着該字段已經填寫，Agent 才得以正常運行。</p><p>此次發佈之前，OpenAI 已於 10 月推出基於 GPT-6 Luna 的 Decisions API ，同樣提供概率、選擇和評分三種答案類型。不過，OpenAI 的 API 支持文本、圖像和結構化輸入，而 Google 的模型還可以直接接受音頻、視頻和 PDF。Gemini Decision 1 現已通過 Gemini Developer API 和 Google AI Studio 提供，並設有免費的原型開發檔位。Google 表示，Google Cloud 即將提供支持，與 OpenRouter 、 LangChain 、 Vercel AI SDK 和 LiteLLM 等平台和工具的集成也在陸續推出。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/HgbZ8jHOKNUcQp87RYVs?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：繼 OpenAI 之後，Google 也押注決策型 AI 模型</li></ul>
+<p><a href="https://www.infoq.cn/article/HgbZ8jHOKNUcQp87RYVs?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
