@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《新股》傳OpenAI計劃於明年春季進行IPO美股 US Stocks Quote - 外圍新聞內容Golbal News Content</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>《新股》傳OpenAI計劃於明年春季進行IPO美股 US Stocks Quote - 外圍新聞內容Golbal News Content</h1>
+<div class="notice">內容機器翻譯自第三方媒體（AAstocks），僅供參考，以原文為準。</div><p><img src="https://plib.aastocks.com/aafnnews/image/medialib/20261007083344348_m.png" alt=""></p><h3>正文</h3><p>剛剛，SemiAnalysis公佈了OpenAI首款自研AI芯片Jalapeño （墨西哥辣椒） 的首份AgentX成績。</p><p>在Meta的8160億參數模型Muse Spark Open上，兩套系統的P90端到端延遲只差了0.03秒。</p><p>但在這個延遲水平下，按數據中心每兆瓦供電容量折算，OpenAI每秒能處理2210萬Token，英偉達Vera Rubin NVL72則是129萬。</p><p>現在，OpenAI的最新戰績意味着，在老黃最看重的這項指標上，OpenAI靠自己造的芯片，也能跟英偉達掰一掰手腕了。</p><p>今年6月，OpenAI和博通合作亮出了首款自研推理芯片Jalapeño。</p><p>OpenAI從頭設計芯片，博通負責芯片實現和網絡等技術，Celestica參與板卡和機架系統集成。從最初設計到流片，整個過程只用了9個月。</p><p>發佈之初，OpenAI就稱此款芯片的每瓦性能刷新SOTA。2個月後，OpenAI拿出了第一批跑分：</p><p>GPT-OSS 120B、DeepSeek R1、Kimi K2.5都跑了一遍，峯值吞吐量下的每瓦性能達到對比系統的1.5至1.9倍。</p><p>不過，當時OpenAI只提供了輸入約8000個Token、輸出約1000個Token的一問一答的結果，並未驗證Agent連續幹活的情況下，芯片的實際表現。</p><p>這次的 AgentX ，是SemiAnalysis 專門為智能體推理設計的基準測試 。</p><p>它的公開數據集來自用户自願提供的393段Claude Code會話。測試方用合成內容替換了原始代碼和提示詞，保留了每輪請求的長度、先後順序、共享上下文，以及多個子Agent同時開工的節奏。</p><p>SemiAnalysis透露，Jalapeño的整條性能曲線都是在 聚合式推理部署 （Aggregated Serving） 下跑出來的。</p><p>眼下，大規模AI推理領域流行的是PD分離。由於大模型讀取上下文和生成Token兩個階段，一個更吃算力，一個更吃內存帶寬，業界往往將二者交給不同的計算集群處理。</p><p>兩個集群之間需要交接大量KV Cache，上下文越長，數據搬運帶來的延遲就可能越明顯。而在需要反覆調用模型的Agent場景下，這些等待時間又會不斷累積。</p><p>得益於Jalapeño在計算、內存和網絡上的協同設計，兩個推理階段可以在同一組計算資源上完成，儘可能讓KV Cache留在原地，減少數據搬運帶來的首Token延遲。</p><p>就是説，OpenAI試圖通過軟硬件協同設計，降低讓同一套系統兼顧兩種計算任務的代價，同時享受減少數據搬運帶來的收益。</p><p>數據中心電力供應有限，每兆瓦的吞吐量決定了模型最終可以服務多少用户、產生多少收入。</p><p>對OpenAI來説，假如一座機房已經拿滿了供電額度，Codex用户還在排隊，那麼在不讓老用户多等的前提下，這座機房還能接下多少新任務，就直接關係到它能做多大生意。</p><p>就在上個月，OpenAI披露，早在2025年初，他們就用上了o3-mini輔助設計Jalapeño。</p><p>其中一個乘法器經過AI重新設計，單元面積減少約15%，計算延遲還從兩個時鐘週期縮短到了一個。</p><p>整個項目中，模型提出的優化方案，讓向量單元和矩陣單元的標準單元面積分別減少了約13%和10%。這些優化已經在實際芯片上得到驗證。</p><p>AI參與設計芯片，芯片再用來加速AI。OpenAI這波是真把這個循環跑通了。</p><h3>各方報道</h3><ul><li><a href="https://www.aastocks.com/tc/usq/news/comment.aspx?source=AAFN&amp;id=NOW.1560013&amp;catg=1" target="_blank" rel="noopener noreferrer">AAstocks</a>：《新股》傳OpenAI計劃於明年春季進行IPO美股 US Stocks Quote - 外圍新聞內容Golbal News Content</li><li><a href="https://www.aastocks.com/tc/usq/news/comment.aspx?source=GLH&amp;id=GLH2814820L&amp;catg=1" target="_blank" rel="noopener noreferrer">AAstocks</a>：SpaceX據悉正與博通合作開發自研AI芯片最早於2028年生產美股US Stocks Quote - 外圍新聞內容Golbal News Content</li><li><a href="https://www.aastocks.com/tc/usq/news/comment.aspx?source=GLH&amp;id=GLH2814609L&amp;catg=1" target="_blank" rel="noopener noreferrer">AAstocks</a>：谷歌推出最強網絡安全AI模型Gemini Titanium美股 US Stocks Quote - 外圍新聞內容Golbal News Content</li><li><a href="https://www.aastocks.com/tc/usq/news/comment.aspx?source=GLH&amp;id=GLH2813870L&amp;catg=5" target="_blank" rel="noopener noreferrer">AAstocks</a>：OpenAI新品讓羅技股價下跌美股US Stocks Quote - 外圍新聞內容Golbal News Content</li></ul>
+<p><a href="https://www.aastocks.com/tc/usq/news/comment.aspx?source=AAFN&id=NOW.1560013&catg=1" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
