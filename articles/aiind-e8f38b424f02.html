@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>谷歌擴展了 AI Studio，以支持基於 Firebase 的全棧 Android 應用</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>谷歌擴展了 AI Studio，以支持基於 Firebase 的全棧 Android 應用</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/7f/46/7f3727d6a7e617d1207a1a41f8922446.jpg" alt=""></p><h3>正文</h3><p>谷歌對其基於瀏覽器的 Android 開發環境 Google AI Studio 進行了增強 ，使其能夠生成具備數據持久化、用户身份驗證和 AI 功能、可直接投入生產的 Kotlin Android 應用。根據用户的提示詞，Google AI Studio 構建代理會生成簡潔、符合語言習慣的 Kotlin 代碼，並配置必要的谷歌服務。</p><p>Google AI Studio 針對 Android 開發推出的新功能包括：通過 Cloud Firestore 實現持久化數據存儲、集成 Google 登錄功能、在不將 API 密鑰在 APK 中暴露的情況下安全地訪問 Gemini API、支持音頻和高清視頻的增強版 Android 模擬器、一鍵截圖併發送至構建代理的功能，以及與自定義字體和 Android CLI 的集成。</p><p>該公告的重點在於全棧功能，尤其是持久化數據存儲和用户身份驗證。</p><p>此前，在 AI Studio 中生成的 Android 應用僅限於本地會話存儲。現在，當你的提示詞所描述的 Android 應用需要持久化存儲、用户登錄或生成式 AI 功能時，Google AI Studio Build 代理會主動檢測這些需求。</p><p>Cloud Firestore 為持久化、跨設備的數據存儲提供了基礎，因此“用户可以在 Android 平板電腦上開始一個會話，然後在手機上從上次中斷的地方繼續”。它還支持離線數據緩存，並在網絡連接中斷和恢復時自動同步。此外，構建代理會根據應用的數據模型生成量身定製的 Firebase 安全規則。</p><p>Firebase 身份驗證支持 Google 登錄，並提供針對每個用户的授權規則和訪問限制，以保護數據隱私。Firebase AI Logic 通過在服務器端存儲 API 密鑰，並使用 Firebase App Check 驗證傳入請求是否來自經過身份驗證的應用程序，從而實現對 Gemini API 的安全訪問。</p><p>瀏覽器內置的 Android 模擬器經過優化，啓動速度更快，支持 1200p 高清流媒體播放，並具備實時音頻輸出功能，可以直接在 IDE 內構建和測試語音驅動的應用程序。</p><p>對於這一公告，用户 Rosário Pereira Fernandes 在 LinkedIn 上評論道：“作為一名資深的 Android 開發者，現在只需要幾分鐘就能構建出一個完全可運行的 Android 應用，而不是像以前那樣需要數週或數月的時間，這讓我感到震驚。”</p><p>這真的改變了遊戲規則。能夠通過提示詞生成一個集 Firestore、登錄功能和 Gemini 於一體的 Android 應用，然後直接從 Play 商店安裝……有沒有人已經嘗試過比基礎 CRUD 操作更復雜的功能了？</p><p>另有一點， 用户 ByteCrafter 指出 ，AI 其實無法真正地加快這個耗時的環節：</p><p>新開的個人開發者賬户，要進行公開發布仍然需要進行為期 14 天的封閉測試，而且 至少需要 12 名測試人員參與 ，谷歌才會允許你申請正式發佈權限。</p><p>不過，Google AI Studio 已經與 Google Play 集成，開發者可以在發佈面板中設置一個 Play 賬户，並將應用發佈到自己的個人 Google Play 庫中。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/TTdu9ZJfBROHaem233aN?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：谷歌擴展了 AI Studio，以支持基於 Firebase 的全棧 Android 應用</li></ul>
+<p><a href="https://www.infoq.cn/article/TTdu9ZJfBROHaem233aN?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
