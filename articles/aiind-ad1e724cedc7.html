@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude 5.6 深夜登場：能力越來越強，禁區越來越多</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Claude 5.6 深夜登場：能力越來越強，禁區越來越多</h1>
+<div class="notice">內容機器翻譯自第三方媒體（愛範兒），僅供參考，以原文為準。</div><p><img src="https://s3.ifanr.com/wp-content/uploads/2026/12/lark2pad-1797893889749-1.jpg" alt=""></p><h3>正文</h3><p>一個程序員同時開着 Claude Code、Codex、Gemini，讓幾個 AI 各自寫代碼、修 Bug、做測試，這應該不算新鮮事了。聽起來效率很高，但很快就會發現：一個 Agent 改了文件，另一個還在讀舊版本；這邊代碼寫完了，那邊不知道任務已經變了；幾個 AI 忙得熱火朝天，最後還得自己挨個檢查。</p><p>一個叫 Orca 的開源項目，正是衝着這個問題來的。而這個上線僅 9 個月的 AI 開發工具，已經擠進了全球最受歡迎的開源項目行列。</p><p>從 2026 年 3 月 17 日 GitHub 倉庫創建至今，僅 9 個月，Orca 已經狂攬 18.6 萬顆 Star，衝進 GitHub Star 總榜前 50，最新排名來到第 47 位。它已經超過 Google 推出的跨平台開發框架 Flutter、曾經爆紅的 Awesome ChatGPT Prompts（現名 prompts.chat），以及 GitHub 官方維護的 gitignore 模板庫，甚至反超了 JavaScript 經典開源書系《You Don’t Know JS》。</p><p>根據第三方 GitHub 趨勢追蹤數據，截至 12 月 15 日，Orca 過去 7 天新增 Star 約 1.9 萬顆，近 30 天新增約 5.9 萬顆，而 12 月 10 日單日就新增超過 3000 顆，在 AI Agent 及 AI Coding 相關項目的增星榜單中位居前列。</p><p>簡單説，Orca 想讓一個程序員，同時帶着一支 AI 開發團隊幹活。它沒有自己訓練模型，也沒有推出新的編程 Agent，而是把 Claude Code、Codex、Grok、Gemini 等知名工具放進同一個工作台，讓它們各自接活、並行開發，再由人類統一管理。</p><p>Orca 最吸引開發者的地方，是終於有人開始認真解決多個 Agent 一起幹活時的混亂。</p><p>最核心的設計是 Git 工作樹。每啓動一個任務，Orca 就自動創建獨立的工作樹、Git 分支和 Agent 終端。每個 Agent 都有自己的代碼工作區，可以同時處理不同任務，而不會直接覆蓋其他 Agent 的修改。</p><p>比如，Claude Code 負責修 Bug，Codex 負責升級依賴，另一個 Agent 開發新功能，大家可以同時開工，不必擠在同一個文件夾裏搶代碼。等任務完成，開發者再統一查看 Diff，給出修改意見，讓 Agent 繼續調整，最後提交代碼或創建 PR。</p><p>Harness 可以理解為 Agent 背後的執行機制。用户給 AI 一條指令，AI 調用工具、執行操作、返回結果，再根據結果決定下一步做什麼，這個循環不斷重複，最終完成任務。Claude Code 和 Codex 本身就擁有各自的 Harness。</p><p>ADE 則建立在這些 Harness 之上，負責把不同 Agent 組織起來，讓人能夠管理它們的任務、狀態、協作和交付。</p><p>一位在 DEV Community 分享使用體驗的工程師 Angélo Lima 表示，自己之前不敢同時運行兩個 Agent，因為它們可能修改同一個文件，或者讀取對方尚未完成的代碼。使用 Orca 後，他可以同時打開多個工作區，分別處理 Bug、依賴遷移和新功能探索。經過約 6 周使用，他表示自己終於不再急着尋找其他替代工具。</p><p>另一位用户則分享了更誇張的使用方式：他同時維護 5 個代碼倉庫，每個倉庫運行 2 至 6 個 Agent 會話，最多同時運行約 15 個會話，還要在兩台電腦之間切換。Orca 的側邊欄讓他可以集中查看這些任務，遠程功能則讓不同電腦上的工作不必分開管理。</p><p>Orca 另一個受到開發者歡迎的地方，是它不要求用户綁定某一家模型廠商。</p><p>它支持 Claude Code、Codex、Grok、Gemini CLI、Cursor CLI、GitHub Copilot CLI、OpenCode、Kimi Code、Qwen Code 等大量編程 Agent。原則上，只要能夠在命令行中運行，就可以接入 Orca，但不同工具的狀態監控、用量追蹤和賬號管理等集成能力有所區別。</p><p>總之，開發者可以繼續使用自己已經購買的模型訂閲和賬號，不必因為換一個管理工具，就重新購買一套模型服務。</p><p>梁津晶認為，這種供應商中立性非常重要。今天 Claude Code 可能更好用，明天 Codex 或者其他開放模型可能更適合某項任務，開發者沒有必要把整個工作流綁定在一家供應商身上。</p><p>尤其當 Claude Code 達到額度上限時，Orca 可以通過一鍵交接啓動 Codex 等其他 Agent，並將此前任務的關鍵信息整理成交接提示，讓新 Agent 繼續處理。開發者不必從零開始描述需求，但仍需要關注上下文是否完整、關鍵決策有沒有丟失。</p><p>這不僅是工具選擇的問題，也涉及成本。梁津晶透露，如果完全按照 API 價格計算，她自己的 Agent 使用量每個月可能需要花費數萬美元。但通過購買 Claude Code、Codex 等不同廠商的官方訂閲，實際成本可以大幅降低。她通常會購買各家相對划算的高檔訂閲，利用不同服務的額度完成自動化任務。</p><p>她認為，對於企業來説也是如此。隨着 AI 使用量不斷增加，Anthropic 等模型廠商的賬單已經成為一些企業非常大的開銷，甚至可能超過工程師的人力成本。多 Harness、多供應商的組合，既可以緩解額度限制，也能幫助企業控制成本。</p><p>開發者 Angélo Lima 就表示，自己不希望整個開發環境被某一家模型廠商綁定。今天 Claude Code 可能更適合某項任務，明天也許另一個 Agent 表現更好，而 Orca 可以讓他直接在現有工作環境中增加新的 Agent，不必重新改變工作習慣。</p><p>在今年 8 月的訪談中，梁津晶就談到，模型和編程工具的能力變化非常快，今天好用的工具，過段時間可能就會被其他產品超越。Orca 沒有必要要求用户放棄自己已經習慣的 Claude Code 或 Codex，而是應該讓它們都能繼續工作。</p><p>除了多個 Agent 並行工作，Orca 還提供統一的終端、代碼編輯器、瀏覽器、Git 管理和 PR 審查界面。開發者可以在聊天模式和原始命令行之間切換，不需要每次換工具都重新整理上下文，可以直接對代碼差異添加批註，讓 Agent 根據反饋繼續修改。</p><h3>各方報道</h3><ul><li><a href="https://www.ifanr.com/1703387?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer">愛範兒</a>：Claude 5.6 深夜登場：能力越來越強，禁區越來越多</li></ul>
+<p><a href="https://www.ifanr.com/1703387?utm_source=rss&utm_medium=rss&utm_campaign" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
