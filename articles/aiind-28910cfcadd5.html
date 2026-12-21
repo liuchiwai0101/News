@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jeff Dean、吳恩達攜75大佬阻擊開源“實名制”：奧特曼和 Dario 手裏的 AI 更危險</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Jeff Dean、吳恩達攜75大佬阻擊開源“實名制”：奧特曼和 Dario 手裏的 AI 更危險</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/2a/3f/2ae8b943d9f5c1de362ba70d6fd1243f.png" alt=""></p><h3>正文</h3><p>就在這兩天，硅谷技術圈的這場開源保衞戰徹底升級。</p><p>一份由開源情報基金會（Open Intelligence Foundation）發起的公開信在 X 和 Hacker News 上徹夜刷屏。最新統計顯示，100 位極具影響力的 AI 行業領袖中，已有 75 位正式簽字表態，要求直接叫停一份試圖給開源 AI 模型上“實名制”的行業新規（TRACE 提案）。</p><p>平時各自忙碌的技術大佬們，這次罕見地排出了“全明星反擊陣容”：一向低調、極少在行業爭議中公開表態的前 Google 首席科學家 Jeff Dean 親自下場轉發簽字。</p><p>當年一起創立 Google Brain 的老搭檔吳恩達（Andrew Ng）也迅速跟進，正式在公開信上籤了名。不僅如此，就在這項下載實名制新規剛冒頭的時候，吳恩達上月底在斯坦福大學爐邊談話中的一段犀利發言也被全網重新翻出刷屏，連 Hugging Face CEO Clem Delangue 都親自轉發力挺。吳恩達當時便直言：“AI 安全已經被當成了一種武器，用來圍剿開源權重模型，這跟真正的安全毫無關係，全是大型公司為了扼殺競爭搞出的行業壁壘。”</p><p>緊隨其後的名單幾乎囊括了半個開源技術史：圖靈獎得主 Yann LeCun、Hugging Face 首席執行官 Clem Delangue 與聯合創始人 Thom Wolf、PyTorch 聯合創始人 Soumith Chintala、開源運動元老 Eric S. Raymond、Spark 創始人 Ion Stoica、傳奇遊戲程序員 John Carmack，以及大模型開發者最熟悉的科普作者 Sebastian Raschka 悉數集結。</p><p>讓這群技術大牛連夜抱團發聲的導火索，是一份剛剛擺上枱面的行業規則草案。它的核心邏輯簡單粗暴：把銀行開户那套“瞭解你的客户（KYC）”實名審核機制，原封不動搬進開源 AI 社區。</p><p>按照草案的設想，以後開發者想在 Hugging Face、GitHub、Kaggle 甚至 Ollama 上下載某些受限的高能力開源模型，不能再像過去那樣匿名克隆，必須先老老實實填報真實姓名、所在國家、所屬機構，並完成郵箱和手機號碼的實名核驗；如果涉及付費，還得綁定支付信息。至於模型的上傳者，門檻還要再加碼——個人必須上傳官方頒發的身份證件，企業或機構則要提交營業註冊文件以及實際受益人的身份核驗資料。</p><p>更離譜的是配套的“天價罰單”：開源託管平台只要漏查一次，最高罰款 5 萬美元（按次累計）；而普通開發者註冊下載時如果心存僥倖填了假名字或假信息，直接面臨最高 1 萬美元的個人罰款。</p><p>最讓程序員啼笑皆非的，是新規對“下載”的死板定義。草案白紙黑字寫明，無論是網頁點擊，還是通過命令行（CLI）或 API 傳輸模型權重，統統算作受控的下載行為。這意味着以後你在服務器終端裏敲一行 huggingface-cli download 或者跑個自動化部署腳本，程序剛準備拉取權重，屏幕可能先彈出來讓你掃臉、填單位名稱、收手機驗證碼。不僅如此，託管平台還必須把每一次上傳下載的日期、時間、IP 地址和具體模型名稱全部記在賬上，保存最長兩年。</p><p>打擊面更是寬得離譜。新規搞了一套嚴苛的“連坐機制”：只要某個基礎模型被列入清單，任何基於它做過微調（Fine-tuned）、蒸餾（Distilled）、合併（Merged）甚至量化（Quantized）的衍生模型，全部納入實名登記範圍。</p><p>而且，判斷是否需要實名的一條重要標準竟然是“模型參數量超過某個尚未公佈的閾值”。這在圈內直接成了笑柄——稍微懂點大模型工程的人都知道，參數量大根本不代表能力強，如今像 Qwen 4 這樣 57B 參數的模型做個 8-bit 量化，靠磁盤卸載在單台工作站上就能跑起來。按一個拍腦袋的參數數字一刀切，幾乎等於給半個 Hugging Face 倉庫都貼上了封條。</p><p>面對如此脱離工程現實的條款，硅谷大神們在公開信和社交平台上的反擊毫不留情，甚至有開發者連夜整理出了一份“硬核金句合集”。</p><p>首先甩出一句硬氣宣言：“知識不是違禁品，代碼即是表達（Knowledge is not contraband. Code is expression）。”</p><p>傳奇程序員 John Carmack 在評論中犀利調侃，某些人把開源模型渲染得像“能在自家後院造出黑洞的末日武器”，純屬危言聳聽。</p><p>而在草根開發者社區裏，恐慌與吐槽同樣真實。有獨立開源開發者在博客中曬出了自己的 Hugging Face 後台賬單：他賬號下公開的 29 個模型裏，有 27 個都是基於主流開源底座微調或量化的衍生版本，上個月貢獻了 2,812 次下載中的 2,693 次（超過 95%）。一旦觸發新規的“衍生模型連坐”和“上傳交身份證件”，海量依靠做量化、微調服務社區的小開發者將瞬間陷入停擺。</p><p>一線開源團隊也迅速用實際行動對沖限制——例如 MiniMax 便直接在 X 平台上放出了包括自家及主流開源模型在內的磁力下載鏈接，供開發者直接備份。</p><p>OpenRouter 數據曝光：開源搶走七八成用量，閉源大廠坐不住了</p><p>剝開“網絡安全”的外衣，不少工程師在 Hacker News 等社區的高贊評論區裏指出，這場風波背後其實是一場赤裸裸的商業利益博弈。</p><p>過去幾個月，以 Anthropic CEO Dario Amodei 為代表的閉源派掌門人反覆在公開場合渲染“AI 失控與網絡攻擊風險”，呼籲收緊門檻；緊接着，就在這份開源實名制提案拋出的前一天，微軟總裁 Brad Smith 剛剛公開發表文章，直接呼籲在雲端 AI 訪問中引入類似金融業的 KYC 實名認證機制。第二天，針對開源下載的 TRACE 新規便順勢登場。</p><p>閉源大廠為什麼在這個節骨眼上如此焦慮？OpenRouter 最新統計數據給出了最直接的答案：開源權重模型的 Token 使用量佔比，已經從最初的約兩成，一路暴漲到了如今的七八成（70%~80%）。</p><p>開源生態之所以能持續擴大市場份額，核心在於經濟賬和可控性。正如 Hugging Face CEO Clem Delangue 近日在公開對談中指出的，閉源大模型往往追求大而全，而開源社區的優勢在於高度專業化與低成本——正如他打的比方：“如果你想為一家銀行開發一個客服聊天機器人，你其實不需要它告訴你人生的意義是什麼。既然如此，你也就沒必要使用一個什麼事情都能做的大型通用模型。你完全可以選擇一個規模更小、專門處理銀行業務諮詢的模型，成本自然就會低得多。”</p><p>而對於閉源大廠反覆強調的網絡安全風險，Clem Delangue 的判斷卻恰恰相反。</p><p>“我有一個直覺，當然，未來幾年我們會知道這個判斷究竟對不對。我的直覺是，實際上有 90%，甚至 95% 的風險，都集中在那些閉門研發的前沿 AI 實驗室裏。”</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/rWxbbIqlkz0vbFX2DBj5?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：Jeff Dean、吳恩達攜75大佬阻擊開源“實名制”：奧特曼和 Dario 手裏的 AI 更危險</li></ul>
+<p><a href="https://www.infoq.cn/article/rWxbbIqlkz0vbFX2DBj5?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

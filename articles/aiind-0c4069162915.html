@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>買斷核心研發、千億狂飆 AI：納德拉剛立下“1 小時恢復”死命令，微軟雲轉頭又崩 11 小時</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>買斷核心研發、千億狂飆 AI：納德拉剛立下“1 小時恢復”死命令，微軟雲轉頭又崩 11 小時</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/b5/55/b55a7274d6cc717367b65841bd971455.png" alt=""></p><h3>正文</h3><p>北京時間 2026 年 12 月 10 日，微軟“自願離職買斷計劃（Voluntary Exit Offer）”的申請窗口正式關閉。這在硅谷科技史上是一個極具象徵意義的時刻——儘管過去一年裏，微軟已經經歷了多輪大規模裁員，但這一次，一家成立了半個世紀、靠軟件起家的科技巨頭，破天荒地向旗下大多數軟件工程師發出了拿錢走人的邀請。</p><p>頗具諷刺意味的是，就在買斷申請窗口關閉短短四天後，微軟賴以支撐其 AI 野心的 Azure 雲基礎設施，爆發了一場持續超過 11 個小時的大規模故障。</p><p>要知道，距離上一次 Microsoft 365 全球大癱瘓近 24 小時，才過去一個月。彼時，微軟 CEO 薩蒂亞·納德拉公開致歉，微軟內部更是啓動了最高優先級的“Code Red（紅色警報）”工程整頓。微軟高管剛剛在內部備忘錄裏立下軍令狀，發誓要將未來類似全球性重大故障的恢復時間壓縮到 1 小時以內。</p><p>一邊是每個季度狂砸四五百億美元（摺合人民幣數千億）搶建 AI 數據中心和購買 GPU，另一邊卻在用財務手段變相送走一線研發人員；一邊高喊着“1 小時極限恢復”的工程口號，一邊卻在不到三十天內連續交出兩份超過 10 小時的全球停擺答卷。這兩場史詩級宕機，究竟是微軟接連遭遇了“水逆”，還是這家科技巨頭在狂飆 AI 的過程中，底層基礎設施已經變得越來越脆弱？</p><p>11 小時大宕機，微軟升級時把自己的雲搞掛了？</p><p>這一次，連地理冗餘也沒能兜住底。在 Azure Storage 長達 11 個小時的宕機中，多個地理位置相隔甚遠的區域同時發生故障。儘管企業可以把數據備份到千里之外，卻躲不開一個共同的軟件依賴——這些區域的底層服務器上，運行着同一個出了問題的軟件組件。</p><p>北京時間 12 月 14 日凌晨 1 點 20 分左右，微軟 Azure Storage 在全球多個區域的部分存儲節點陸續出現故障。起初，微軟在官方服務狀態頁面上表示，多個區域的“部分存儲資源不可用”，客户在訪問這些資源時可能會遇到問題。</p><p>不過，微軟口中的這個“部分”，範圍可着實不小。</p><p>截至當天早上 6 點，微軟自己的服務狀態頁面上，已經有至少 12 項服務無法正常訪問，包括 Azure Backup、容器註冊表、Cosmos DB、數據資源管理器、SQL 數據庫、Event Hubs、密鑰保管庫、Logic Apps、Service Bus、虛擬機、虛擬機規模集以及 Web Apps。除中國區之外，Azure 在全球其他地區均出現了故障。</p><p>更讓企業客户陷入兩難的是，微軟在隨後發佈的故障通報中特別提醒那些啓用了地理冗餘存儲（GRS）的客户，備用區域同樣受到了此次故障的影響。由於跨區域的數據複製採用異步方式，貿然執行故障轉移還可能造成數據丟失。</p><p>在 Reddit 的 Azure 技術社區裏，來自世界各地的工程師們也在相互確認，自己的服務器究竟出了什麼問題。</p><p>有人發現，Azure 控制枱明明顯示數據庫實例運行正常，客户端的連接數卻在兩個小時前突然斷崖式下跌，進一步排查才發現，底層存儲已經無法訪問。</p><p>另一位工程師則遇到了一個更加詭異的情況：“我們的生產環境完全正常，其中一個非生產環境也好好的。但預發佈環境和另一個非生產環境的 AKS（Azure Kubernetes 服務）和存儲卻時不時連不上。太奇怪了，明明都部署在美國東部（East US）……”</p><p>更讓他頭疼的是，連用來容災的配對區域也掛了，美國西部 3 區（West US 3）同樣沒能倖免。“就算現在有條件做故障轉移，也願意冒這個險，那又能往哪兒切呢？唉，只能祈禱明天一覺醒來，這破系統已經恢復正常了……”</p><p>MongoDB 在其服務狀態頁面上表示，受影響的 Atlas 集群將無法訪問，甚至可能陷入反覆重啓的循環。Snowflake 的客户則遭遇了 SQL 查詢卡死、超時和執行失敗，連數據複製、流式數據攝取以及旗下的 Cortex AI 服務也受到了影響。Elastic 不得不將部分實例從故障主機遷移至健康主機。</p><p>受衝擊最為嚴重的企業之一，是印度最大的航空公司靛藍航空（IndiGo）。其機票預訂和值機系統雙雙癱瘓， 287 個航班被迫取消，約佔當天計劃航班總數的 12%，超過 5.1 萬名旅客受到影響。系統在當地時間早上 6:30 恢復，中斷時間約為 6 小時。</p><p>那麼，究竟是什麼樣的故障，能夠同時擊穿分佈在不同大洲的雲基礎設施？</p><p>根據微軟最新公佈的 事故通報 ，目前的調查指向了一個名為 RDAgent（Host Agent，主機代理）的軟件組件。它負責管理支撐 Azure Storage 運行的底層服務器。此次事故中，該組件在部分服務器上意外退出或無法啓動，導致這些服務器進入不健康狀態，無法繼續響應存儲請求。</p><p>微軟隨後在 RDAgent 內部發現了內存損壞（Memory Corruption）的跡象，懷疑近期的一次軟件或配置變更引入了 Bug。</p><p>儘管微軟尚未查明究竟是哪一次變更惹的禍，但有意思的是，當工程師暫停部署更新後，微軟確認，新增服務器故障的速度隨即趨於穩定。</p><p>換句話説，微軟很可能是在給自己的雲做升級時，親手把它給搞掛了。</p><p>3 小時找到解藥，卻又被工具和權限卡了 3 個半小時</p><p>Gartner 高級首席分析師 Ashish Banerjee 在接受《InfoWorld》採訪時指出，可用區和地理冗餘機制的設計，主要是為了應對停電、光纖中斷以及局部硬件故障。當多個區域共用的主機級軟件組件同時發生故障時，這些機制能提供的保護就非常有限了。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/fKBKi0kqctzMxCOmtSzy?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：買斷核心研發、千億狂飆 AI：納德拉剛立下“1 小時恢復”死命令，微軟雲轉頭又崩 11 小時</li></ul>
+<p><a href="https://www.infoq.cn/article/fKBKi0kqctzMxCOmtSzy?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
