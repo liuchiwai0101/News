@@ -1568,6 +1568,35 @@ def latest_board_start(today: date) -> date:
     return today - timedelta(days=1)
 
 
+# Keep news dated 2026-11-21 and later. Older items made articles.js exceed
+# GitHub's 100 MB file limit, so Daily dashboard pushes to main failed.
+NEWS_KEEP_FROM = date(2026, 11, 21)
+
+
+def item_news_date(it: dict) -> date | None:
+    raw = (it.get("isoDate") or "")[:10]
+    try:
+        return date.fromisoformat(raw)
+    except Exception:
+        return None
+
+
+def news_within_keep(it: dict) -> bool:
+    """Undated cards (熱門優惠) stay. Dated news before the cutoff is dropped."""
+    day = item_news_date(it)
+    return day is None or day >= NEWS_KEEP_FROM
+
+
+def drop_stored_articles(article_ids: set[str], keep_ids: set[str], articles: dict) -> None:
+    for aid in article_ids:
+        if not aid or aid in keep_ids:
+            continue
+        articles.pop(aid, None)
+        path = ROOT / "articles" / f"{aid}.html"
+        if path.exists():
+            path.unlink()
+
+
 def zh_date(d: date) -> str:
     return f"{d.month}月{d.day}日 周{WEEK[d.weekday()]}"
 
@@ -2507,6 +2536,9 @@ def main() -> None:
             for it in items:
                 fill_item_photo(it)
                 fill_item_copy(it, [aihot_item_url(it), it.get("sourceUrl") or ""])
+    for lab in list(aihot):
+        aihot[lab] = [it for it in aihot[lab] if news_within_keep(it)]
+    aihot_n = sum(len(v) for v in aihot.values())
 
     industry_bodies: dict[str, str] = {}
     try:
@@ -2514,6 +2546,9 @@ def main() -> None:
         aihot_n = sum(len(v) for v in aihot.values())
     except Exception as e:
         print("ai industry fail", e)
+    for lab in list(aihot):
+        aihot[lab] = [it for it in aihot[lab] if news_within_keep(it)]
+    aihot_n = sum(len(v) for v in aihot.values())
 
     nml_items: list[dict] = []
     for url in NML_LISTS:
@@ -2528,6 +2563,7 @@ def main() -> None:
             continue
         seen.add(it["sourceUrl"])
         uniq.append(it)
+    uniq = [it for it in uniq if news_within_keep(it)]
     uniq.sort(key=lambda x: x["isoDate"], reverse=True)
     app_items = [it for it in uniq if is_app_promo(it)][:APP_MAX]
     nml40 = [it for it in uniq if not is_app_promo(it)][:NML_MAX]
@@ -2550,12 +2586,14 @@ def main() -> None:
         wire_items, wire_bodies = build_wire_items(today)
     except Exception as e:
         print("wire fail", e)
+    wire_items = [it for it in wire_items if news_within_keep(it)]
 
     pcm_items: list[dict] = []
     try:
         pcm_items = build_pcm_items(today)
     except Exception as e:
         print("pcm fail", e)
+    pcm_items = [it for it in pcm_items if news_within_keep(it)]
 
     deals = next(s for s in data["sections"] if s.get("kind") == "deals")
     deals["label"] = to_hant(deals.get("label") or "熱門優惠")
@@ -2570,7 +2608,14 @@ def main() -> None:
     keep.update(it["sourceUrl"] for it in deals["items"])
     keep.update(it["sourceUrl"] for it in wire_items)
 
-    old = [hantify_item(it) for it in (data.get("old") or [])]
+    dropped_ids: set[str] = set()
+    old = []
+    for it in data.get("old") or []:
+        rec = hantify_item(it)
+        if news_within_keep(rec):
+            old.append(rec)
+        elif rec.get("articleId"):
+            dropped_ids.add(rec["articleId"])
     old_urls = {it.get("sourceUrl") for it in old}
     for sec in data["sections"]:
         if sec.get("kind") in ("deals", "wire", "local"):
@@ -2587,6 +2632,10 @@ def main() -> None:
             rec["board"] = show_label(sec.get("label") or it.get("_sec_label") or "其他")
             rec["keypoints"] = it.get("keypoints") or []
             hantify_item(rec)
+            if not news_within_keep(rec):
+                if rec.get("articleId"):
+                    dropped_ids.add(rec["articleId"])
+                continue
             old.insert(0, rec)
             old_urls.add(u)
     for it in old:
@@ -2642,6 +2691,10 @@ def main() -> None:
                 fresh.append(it)
         for it in aged:
             u = it.get("sourceUrl")
+            if not news_within_keep(it):
+                if it.get("articleId"):
+                    dropped_ids.add(it["articleId"])
+                continue
             if u and u in old_urls:
                 continue
             rec = {k: it.get(k) for k in (
@@ -2779,6 +2832,12 @@ def main() -> None:
             kept += 1
         if it in flat or filled_now:
             write_article(it, articles.get(aid, ""))
+    kept_ids = {
+        it.get("articleId")
+        for it in list(flat) + list(old)
+        if it.get("articleId")
+    }
+    drop_stored_articles(dropped_ids, kept_ids, articles)
     aj_path.write_text(
         "window.ARTICLES = " + json.dumps(articles, ensure_ascii=False, separators=(",", ":")) + ";\n",
         encoding="utf-8",
