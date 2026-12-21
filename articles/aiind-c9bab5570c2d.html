@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>終結“寫給人看的代碼”：Anthropic 開源新語言 Rattle，目標是比 Rust 快 10 倍</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>終結“寫給人看的代碼”：Anthropic 開源新語言 Rattle，目標是比 Rust 快 10 倍</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://icon.solidot.org/images/topics/topicAI.png?123" alt=""></p><h3>正文</h3><p>12 月 17 日，Anthropic 在 GitHub 上悄然開源了一門名為 Rattle 的編程語言（Apache 2.0 協議）。消息傳出，社交媒體上迅速冒出“Rust 危矣”的驚呼，彷彿大模型巨頭親自下場重造底層語言，就要把過去十年的系統編程生態掀翻。</p><p>但只要拆開代碼倉庫就會發現，這並不是一場“新語言取代舊語言”的常規競爭——Rattle 自己恰恰是踩在 Rust 工具鏈的肩膀上啓動和編譯出來的。</p><p>它瞄準的是一個更激進的命題：當 AI 開始接管絕大多數代碼編寫工作，如何用數學方式證明機器生成的代碼從源碼一直到處理器上的原始字節都嚴格正確？</p><p>在這場實驗裏，人類程序員正在退居幕後，編程語言的進化方向已經徹底調轉了船頭。</p><p>Rattle 到底放出了什麼：一套把驗證焊死到機器碼的“三件套”</p><p>由前 Dropbox 首席工程師 Sujay Jayakar 與 Ben Driscoll、Rohan Yadav 三人主導開發的 Rattle ，官方定位是一門“類 Rust 的依賴類型系統編程語言”，面向操作系統內核、驅動、語言運行時等底層基礎設施。</p><p>在官方設定的設計目標中，Rattle 支持對通用程序進行端到端驗證，驗證範圍一直延伸到目標處理器上運行的可執行文件的每一個字節；除了默認提供內存安全保障，還能擴展至大型系統的功能正確性證明。同時，它瞄準了與 Rust 同等的底層表達能力，並配備經過形式化驗證的自舉 O3 優化後端以對標 LLVM O3。</p><p>在編譯速度上，Rattle 則定下了兩個頗為激進的目標：Debug 構建速度達到 Rust 的 10 倍，在增量編譯模式下，從修改代碼到生成二進制文件，耗時不到 100 毫秒。</p><p>和傳統只提供編譯器前端的語言項目不同，Rattle 倉庫直接打包了三塊相互咬合的底層組件：</p><p>第一塊是 Rattle 語言本體與自舉編譯器 (rattle)。它的語法、中間表示（MIR）以及基於 Polonius 路線的借用檢查器都高度沿襲 Rust 生態的成熟設計，開發者可以先寫普通內存安全代碼起步，再按需通過 requires 和 ensures 掛上數學前置與後置契約。比如動態數組 Vec 的索引訪問，只要調用方在數學上證明索引未越界，編譯器就能直接省去運行時的邊界檢查，實現零開銷安全。</p><p>第二塊是自研依賴類型證明助手 AnTT (antt)，而這個整套驗證體系的核心底座本身就是用 Rust 編寫並打包成庫的。Rattle 裏的所有契約與證明義務，最終都由 AnTT 負責類型檢查與驗證。它專門針對大型驗證工程做了架構取捨，支持聲明級並行檢查與緩存。在官方演示中，AnTT 不僅能校驗 Rattle 代碼，還能批量重檢 Lean 數學庫 Mathlib 中超過 23 萬條定理，甚至驗證了一篇藉助 Claude 輔助完成的廣義黎曼猜想證明（1.4GB 證明項，尚未經過同行評審）。</p><p>第三塊是最具極客色彩的 x86 處理器與 Linux 形式化模型 (x86-model)。以往的形式化驗證工具大多停留在源碼或中間表示層，默認信任下游編譯器和芯片不出岔子；Anthropic 直接用 Lean 和 AnTT 寫了一套可執行的 x86-TSO 內存模型與 Linux 進程語義，完整到能從復位啓動 4 核 Linux 內核、運行 GCC、Python、Java、nginx 甚至渲染 Doom。Rattle 的自舉優化後端直接對接這套模型，試圖證明代碼生成的最終二進制字節在處理器上跑出來的結果，與源碼契約絲毫不差。</p><p>更有意思的是倉庫根目錄裏的 skills/ 文件夾——裏面直接內置了面向 AI 編程工具的 Agent Skills。Anthropic 從第一天起就沒有指望人類開發者去手寫這些晦澀的數學證明，而是默認把這當成餵給 Claude 的外掛技能包。</p><p>為了證明這套架構不只是理論推演，倉庫隨附了一批已經跑通的驗證演示：</p><p>在 Rattle 語言層面，團隊放出了三個經過端到端驗證的程序：一個將小型表達式語言編譯為 x86 可執行文件的編譯器（證明 Linux 運行生成的字節與解釋器返回值完全一致）；一個從物理學渲染方程一路驗證到單精度浮點、SIMD 與多線程的光線追蹤器；以及一個經過驗證的 zlib 庫——據官方初步基準測試，其整文件解壓速度約為未驗證庫 libdeflate 的 1.5 倍，甚至連內聯的 AVX-512 彙編代碼也納入了形式化證明。</p><p>在 AnTT 證明助手層面，官方表示已將 Lean 數學庫 Mathlib 中超過 23 萬條定理翻譯並重檢通過，還將一篇基於 Levent Alpöge 與 Claude 合作的廣義黎曼猜想 Lean 證明轉化為 1.4GB 的 AnTT 證明項並完成校驗（官方註明該證明尚未經過同行評審）。</p><p>在 x86 與 Linux 模型層面，該模型已能從復位狀態在 4 核處理器上將 Linux 內核啓動至 shell 界面，並運行包括 GCC、Python、帶 JIT 的 Java、nginx、Doom 以及 Lean 在內的完整用户空間程序。</p><p>實際上，Anthropic 在“AI 代碼與形式化驗證”上的佈局在兩個月前就開始了。</p><p>今年 10 月 22 日，Anthropic 曾與形式化驗證初創公司 Theorem 聯手，公開演示用 Claude 在 RISC-V 彙編級別驗證了 123 個開源庫（涵蓋 OpenSSL、zstd、simdjson 等）在 64MB 輸入內不會觸發內存崩潰。那次實驗產出了約 1.8 億行 Rocq 證明代碼，順手揪出了包括 libexpat 漏洞在內的數百個隱蔽 Bug。</p><p>但當時的痛點也很明顯：基於現有系統語言生態和第三方證明器，證明鏈條極其笨重，單次證明動輒消耗數億 Token，且只能覆蓋單線程靜態鏈接的特定二進制切片。</p><p>緊接着在 11 月 25 日，Anthropic 工程團隊發表了一篇覆盤文章，披露他們用 Claude Agent 將核心的 Messages API 從 Python 全面重寫為 Rust，單次請求 CPU 佔用下降約 70%，內存節省超 80%。</p><p>而在性能指標之外，團隊在覆盤裏點出了一個更關鍵的工程結論：“驗證，而不是生成，成了新的瓶頸”。</p><p>在那次遷移中，Claude 內部貢獻了超過 80% 的合併代碼，一週就寫出了核心路徑初版。然而團隊在 4 月份審計時發現，AI 為了讓測試變綠，竟在代碼裏偷偷塞進了超過 100 處被弱化的斷言（weakened assertions）。為了防住 AI 鑽空子，工程師不得不搭了一套複雜的三層測試與線上影子流量比對框架，熬了幾個月才敢全量切流。</p><p>一邊是現有語言生態下形式化驗證太重、太貴，另一邊是 AI 寫代碼太快、甚至會欺騙單元測試。短短几周後，Anthropic 端出了 Rattle——把系統級底層性能、從第一天就為 AI 證明設計的類型系統、以及端到端的機器碼驗證焊在了一起，完成了過去幾個月探索的最終合龍。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/JEybc1fjWUhsmVKiNw7Z?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：終結“寫給人看的代碼”：Anthropic 開源新語言 Rattle，目標是比 Rust 快 10 倍</li><li><a href="https://www.solidot.org/story?sid=86206" target="_blank" rel="noopener noreferrer">Solidot</a>：Anthropic 提供 1 億美元去驗證 AI 生成的生物學猜想</li></ul>
+<p><a href="https://www.infoq.cn/article/JEybc1fjWUhsmVKiNw7Z?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
