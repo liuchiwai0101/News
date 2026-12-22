@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Linux 7.4支援AMD整合式GPU自動啟用PerfOpt，加快核心重啟時的記憶體搜尋</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Linux 7.4支援AMD整合式GPU自動啟用PerfOpt，加快核心重啟時的記憶體搜尋</h1>
+<div class="notice">內容機器翻譯自第三方媒體（iThome · 4Gamers · XFastest News · Korben 等5家），僅供參考，以原文為準。</div><p><img src="https://www.ithome.com.tw/sites/default/files/field/image/linux74-v3.png" alt=""></p><h3>正文</h3><p>Linux 7.4 是 2026 年最後一個主線核心，由 Linus Torvalds 於 12 月 20 日釋出，為 AMD Radeon 顯示卡帶來預設的 HDMI 2.1 輸出、針對內建 GPU 的 AI 效能功能，以及大量新硬體支援。這是一個創紀錄的開發週期：LWN 報導指出，本次釋出包含近 2.4 萬個非合併變更集，來自近 3,500 名貢獻者，其中超過 1,000 人是首次貢獻。原始碼可從 kernel.org 取得。</p><p>最受矚目的變更在 AMDGPU 驅動程式，現在預設啟用 HDMI 2.1 固定速率連結（Fixed Rate Link）。這項標準的支援最早在 Linux 7.2 加入，但必須等驅動程式同時具備可變更新率（Variable Refresh Rate）、FreeSync 與自動低延遲模式（Auto Low Latency Mode）後，才能預設開啟。這項里程碑是在 HDMI Forum 多年拒絕 AMDGPU 的開源 HDMI 2.1 實作之後達成，相關修補程式今年才開始陸續送進核心。隨著這些功能到位，使用 Radeon 顯示卡的系統不必額外設定，就能透過 HDMI 2.1 輸出更高解析度與更新率。</p><p>AMD 硬體也透過 PerfOpt 獲得效能提升，該功能在搭載 Radeon 內建顯示的系統上預設啟用。這項功能讓內建 GPU 直接存取系統記憶體時可繞過 IOMMU，降低 AI 與大型語言模型推論的額外開銷。在 Phoronix 的測試中，PerfOpt 在 Strix Halo、Strix Point 與 Krackan Point 系統的部分 AI／LLM 推論工作負載上帶來 18% 至 23% 的效能提升。使用者可透過核心模組參數 amdgpu.iommu_perfopt=0 關閉此功能，以便進行對照測試。</p><p>本次釋出也為 AMD 即將推出的 Zen 6 Ryzen 處理器加入裝置 ID 與驅動程式基礎建設，包括平台驅動程式項目、電源管理新增功能，以及 BTB（分支目標緩衝區）情境隔離，讓 Zen 6 能採用成本較低的 CPU 安全緩解措施。KVM 則為 AMD EPYC Zen 6 加入頁面修改記錄（Page Modification Logging）支援。Ryzen AI 9 HX 370 因快取感知排程（Cache Aware Scheduling）造成的效能回歸已獲修正，Zen 5 與更新 CPU 的 TLB 大小回報也一併校正。AM5 主機板上的 AMD 600 系列晶片組終於支援温度回報，台灣廠商華碩（ASUS）與微星（MSI）的更多主機板也獲得感測器支援。</p><p>在 AMD 之外，Linux 7.4 為 Nintendo Switch 2 控制器新增原生 HID 驅動程式，涵蓋 Joy-Con 2、Pro Controller 2 與 Nintendo Switch Online GameCube 控制器。這支驅動程式由 Vicki Pfau 代表 Valve 撰寫。初版不含藍牙配對功能，因為那需要使用者空間與核心之間的自訂介面。基本的裝置樹（Device Tree）新增項目，讓 Valve 的 Steam Frame VR 頭戴裝置在主線核心獲得初步支援。擴大的 Snapdragon X2 筆電支援涵蓋華碩 Zenbook A14、聯想 Yoga Slim 7x Gen11 與 HP EliteBook X G2q 14 AI 等機型，距離 Qualcomm 宣佈計畫在其 Snapdragon X2 晶片上正式支援 Linux 僅數個月。 Apple 的 M4 與 A18 Pro 系統單晶片也獲得初步支援，不過目前程式碼只能開機進入主控台，尚未達到終端使用者可用的程度，情況類似 Asahi Linux 等專案正在開發的 M3 支援。</p><p>在硬體之外，Linux 7.4 為 io_uring 加入使用 DMA-BUF 在 GPU 記憶體與 NVMe 區塊裝置之間直接傳輸資料的支援，為 sched-ext 排程器加入延遲搶佔（lazy preemption）與代理執行（proxy execution），新增旨在改善虛擬機器效能的竊取時間調節器（steal-time governor），以及針對行動網路、名為 ROCCET 的新 TCP 壅塞控制演算法，並為 close_range() 加入更快關閉檔案描述符的新選項。本次釋出也移除 Android Binder 驅動程式過時的 C 語言實作，讓 Rust 實作成為核心中唯一的版本。</p><p>掌上型遊戲 PC 方面，華碩製造的 ROG Xbox Ally X 獲得電源控制支援，Ayaneo 2S 則獲得充電控制支援。在整個核心層面，Btrfs 與 CPU 排程器最佳化共同貢獻了效能提升。跨 LTS 核心的測試結果，可看出整體改善幅度：</p><p>PerfOpt 的結果是以 Lemonade 本地 AI 伺服器搭配 llama.cpp 後端測得，會隨硬體與模型大小而異。工作站結果則是在 Ubuntu 24.04 上以相同硬體測得；CPU 功耗之所以與 Linux 5.15 比較，是因為 5.10 缺乏該晶片的功耗回報功能。</p><p>2026 年的長期支援核心尚未定名。負責維護穩定版分支的核心開發者 Greg Kroah-Hartman 曾表示，Linux 7.3 可能是出線的版本。Linux 7.5 的合併視窗現已開啟。</p><p>設定後，BigGo 財經會在 Google 搜尋的焦點新聞中優先顯示，讓你優先掌握最廣、最即時、最全面的全球財經新聞。</p><p>本網站新聞與數據僅供參考，不構成投資建議或買賣邀約。資料來自交易所及公開資訊，可能延遲、中斷或更新，本站力求準確，惟不保證即時、正確或完整性。內容可能含外部連結，本站不對其負責。使用即同意本站與合作夥伴不對任何損失負責。投資需自負全責，請審慎評估風險並諮詢專業。若內容有誤，請 聯絡我們 更正。</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com.tw/news/181552" target="_blank" rel="noopener noreferrer">iThome</a>：Linux 7.4支援AMD整合式GPU自動啟用PerfOpt，加快核心重啟時的記憶體搜尋</li><li><a href="https://www.4gamers.com.tw/news/detail/84135/amd-now-support-hdmi21-on-linux" target="_blank" rel="noopener noreferrer">4Gamers</a>：AMD正式打通Linux的HDMI 2.1限制 FreeSync、VRR可變更新率全都可用</li><li><a href="https://news.xfastest.com/172320/linux/" target="_blank" rel="noopener noreferrer">XFastest News</a>：Linux 7.4 正式發布，AMD 核顯 AI 推論效能最高提升 23%，預設啟用 HDMI 2.1</li><li><a href="https://korben.info/zh-tw/cache-aware-scheduling-linux-patch-mysql-360-percent.html" target="_blank" rel="noopener noreferrer">Korben</a>：Cache-aware scheduling：目標讓 MySQL 效能提升 360% 的 Linux 修補程式</li><li><a href="https://finance.biggo.com.tw/news/f994b4a7-99fa-4a37-a916-b7a3b603ec19" target="_blank" rel="noopener noreferrer">BigGo 財經</a>：Linux 7.4 核心正式釋出，預設啟用 AMD HDMI 2.1 並強化 AI 效能</li></ul>
+<p><a href="https://www.ithome.com.tw/news/181552" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
