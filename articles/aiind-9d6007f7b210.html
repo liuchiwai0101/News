@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meta下載盜版書籍訓練AI時沒關BT共享上傳82TB數據 OpenAI下載時關了共享</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Meta下載盜版書籍訓練AI時沒關BT共享上傳82TB數據 OpenAI下載時關了共享</h1>
+<div class="notice">內容機器翻譯自第三方媒體（cnBeta.COM），僅供參考，以原文為準。</div><p><img src="https://img.mezha.ua/mezha/system/MediaPhoto/photo_gallery/5/d/339430/5db758e6424966237cdccb1a41310d301797872288.jpg?w=1920&amp;q=90&amp;f=webp" alt=""></p><h3>正文</h3><p>- 廣告 - 人工智能已經能夠自行編寫程式、開發應用程式，甚至製作完整的 3D 遊戲，那麼 AI 能否進一步自行設計用來執行這些程式的處理器？OpenAI 於 12 月 21 日正式發表全新 Voyager（航行者）計劃，以及首款透過該計劃提供的新一代 AI 模型 GPT-Ada。新模型除了具備更強大的軟件工程能力，更能夠根據文字規格要求，從零設計一款支援亂序執行（Out-of-Order Execution）的 64-bit RISC-V 處理器核心，成功在模擬環境中啟動 Linux，合格設計的平均估算運算吞吐量更達參考核心的 5 倍。</p><p>OpenAI Voyager 是一項面向企業及研究機構的合作計劃，讓參與機構率先使用仍在開發中的先進 AI 模型，並由 OpenAI 研究人員與合作夥伴共同開發針對特定產業及科研需要的 AI 能力。</p><p>- 廣告 - 首款透過 Voyager 計劃提供的模型 GPT-Ada，以 19 世紀英國數學家、被譽為世上首位電腦程式設計師的 Ada Lovelace 命名。她早在現代電腦誕生前，便已構想原本用來執行數學運算的機器，有朝一日亦可以用來創作音樂。</p><p>OpenAI 希望藉此反映新模型跨越不同專業領域的能力，將 AI 的應用範圍由軟件開發進一步擴展至半導體、機械工程、實體產品設計及科學研究。</p><p>今次 OpenAI 公佈的多項研究成果之中，最令人矚目的莫過於 GPT-Ada 自行設計處理器的能力。</p><p>GPT-Ada 成功從零設計一款具備高效能亂序執行能力的 64-bit RISC-V CPU 核心，平均估算吞吐量可達參考核心 5 倍。</p><p>OpenAI 早前已展示 AI 模型設計結構相對簡單的 32-bit RISC-V 處理器核心。今次則進一步提高難度，要求 GPT-Ada 根據一份文字規格書，從零設計一款具備高效能亂序執行能力的 64-bit RISC-V CPU 核心。</p><p>指令集及功能正確性 必須正確執行標準 RISC-V RV64GC 指令集，並遵守系統內部的資料共享規則。 晶片面積限制 處理器設計必須控制在指定的晶片面積上限之內。 運算效能要求 必須超越一款具備亂序執行能力的 RISC-V 參考處理器核心。 至於處理器內部採用甚麼微架構（Microarchitecture），則完全交由 GPT-Ada 自行決定。模型亦需要自行編寫暫存器傳輸層（Register-Transfer Level，RTL）程式碼，將設計構想轉化為可供電子設計工具分析及模擬的硬件邏輯。</p><p>一般較簡單的處理器採用順序執行（In-Order Execution）架構，按照程式指令的排列次序執行工作。當其中一項指令需要等待記憶體傳回資料時，後續指令便可能需要一同等待。</p><p>亂序執行架構則可以在符合資料依賴關係的前提下，優先執行其他已具備所需資料的指令，減少處理器內部運算單元閒置的時間。</p><p>比較項目 順序執行 亂序執行 指令執行次序 依照原定次序 可動態重新安排 等待記憶體期間 後續指令可能受阻 可先執行其他獨立指令 運算資源利用率 相對較低 一般較高 硬件設計複雜程度 較低 較高 常見應用 微控制器、低功耗處理器 高效能桌面及伺服器處理器 要實現亂序執行，處理器需要處理指令排程、暫存器重新命名、資料依賴關係及執行結果提交等複雜工作，同時確保最終結果符合程式原有的執行語義。</p><p>因此，今次 GPT-Ada 面對的挑戰，除了由 32-bit 提升至 64-bit，亦包括如何在有限的晶片面積內安排各種硬件資源，以提高整體運算效率。</p><p>OpenAI 在整個設計過程中利用電子設計自動化（Electronic Design Automation，EDA）工具檢查處理器設計及估算效能，並將模擬執行結果與 RISC-V 參考模擬器 Spike 比較，驗證處理器能否正確運作。</p><p>在將模型推理強度設定至最高的情況下，GPT-Ada 提交的設計方案當中，有 90% 同時符合上述三項要求，並在所有預留作最終評估的測試工作負載中超越參考核心。</p><p>OpenAI 更公開展示由 GPT-Ada 設計的 RISC-V 處理器核心，在模擬環境中成功啟動 Linux，並通過記憶體測試。</p><p>OpenAI 同時比較 GPT-Ada 與 GPT-6.3 Astra 及 GPT-6.2 Astra 在相同類型處理器設計工作上的表現。</p><p>研究人員將各個處理器設計在模擬環境中每個時脈週期完成的指令數量（Instructions Per Cycle，IPC），乘以估算的最高運作時脈，計算每秒可完成的指令數量。</p><p>AI 模型 合格設計平均估算吞吐量 RISC-V 參考核心 1.0 倍 GPT-6.2 Astra 1.6 倍 GPT-6.3 Astra 2.1 倍 GPT-Ada 5.0 倍 資料來源：OpenAI。只計算通過評估的設計方案。</p><p>換言之，GPT-Ada 所設計的合格處理器核心，平均估算吞吐量約為 GPT-6.3 Astra 設計方案的 2.38 倍，亦是 GPT-6.2 Astra 的 3.13 倍。</p><p>不過，這些數據來自特定測試工作負載及 EDA 工具的效能估算。OpenAI 今次並未公佈相關處理器已完成流片（Tape-out）或實體晶片測試的消息，因此不能直接將上述數字與 Intel Core、AMD Ryzen 或 Apple Silicon 等商用處理器的實際效能比較。</p><p>除了自行設計 RISC-V 處理器，OpenAI 亦利用半導體研究機構 SemiAnalysis 開發的 GDPx 基準測試，評估 GPT-Ada 在晶片工程方面的能力。</p><p>相關測試涵蓋識別晶片設計缺陷、在嚴格功耗及晶片面積限制下改善效能，以及優化晶片實體佈局等工作。</p><p>AI 模型 運作模式 GDPx 晶片設計得分 GPT-Ada Persistent 37.1 Claude Fable 5.2 Max Reasoning 15.6 GPT-Ada 的得分為 Claude Fable 5.2 的約 2.38 倍。不過，兩款模型採用不同的推理模式，因此測試結果未必能直接反映相同運算資源及成本下的能力差距。</p><p>OpenAI 亦透露，旗下 AI 模型早前已參與改善自家首款專用 AI 推理晶片 Jalapeño，以及 AMD 旗艦級 GPU 及 CPU 的設計。</p><h3>各方報道</h3><ul><li><a href="https://www.cnbeta.com.tw/articles/tech/1592042.htm" target="_blank" rel="noopener noreferrer">cnBeta.COM</a>：Meta下載盜版書籍訓練AI時沒關BT共享上傳82TB數據 OpenAI下載時關了共享</li></ul>
+<p><a href="https://www.cnbeta.com.tw/articles/tech/1592042.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
