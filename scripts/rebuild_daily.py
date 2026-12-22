@@ -6,9 +6,11 @@ Windows Task Scheduler or an unmerged Cursor PR.
 """
 from __future__ import annotations
 
+import calendar
 import hashlib
 import json
 import re
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -1568,9 +1570,43 @@ def latest_board_start(today: date) -> date:
     return today - timedelta(days=1)
 
 
-# Keep news dated 2026-11-21 and later. Older items made articles.js exceed
-# GitHub's 100 MB file limit, so Daily dashboard pushes to main failed.
-NEWS_KEEP_FROM = date(2026, 11, 21)
+# Rolling keep-from date for this rebuild. Set from the Hong Kong run date.
+NEWS_KEEP_FROM: date | None = None
+ARTICLE_DATES_NAME = "article-dates.json"
+_FULL_DATE_RES = (
+    re.compile(r"(?<!\d)(20\d{2})-(\d{2})-(\d{2})(?!\d)"),
+    re.compile(r"(?<!\d)(20\d{2})/(\d{1,2})/(\d{1,2})(?!\d)"),
+    re.compile(r"(?<!\d)(20\d{2})(\d{2})(\d{2})(?!\d)"),
+)
+_MONTH_RES = (
+    re.compile(r"(?<!\d)(20\d{2})-(\d{2})(?!\d)"),
+    re.compile(r"(?<!\d)(20\d{2})/(\d{2})(?!\d)"),
+)
+_SOURCE_URL_RE = re.compile(
+    r'<p><a href="(https?://[^"]+)"[^>]*>查看原文',
+    re.I,
+)
+_HTTP_URL_RE = re.compile(r"https?://[^\"'\s>]+")
+
+
+def news_keep_from(today: date) -> date:
+    """Same calendar day one month earlier, clamped to a shorter month's last day.
+
+    On 2026-12-21 this is 2026-11-21. On 2026-03-31 this is 2026-02-28
+    (2026-02-29 in a leap year). News dated on the keep-from day stays.
+    """
+    year, month = today.year, today.month - 1
+    if month == 0:
+        year -= 1
+        month = 12
+    last_day = calendar.monthrange(year, month)[1]
+    return date(year, month, min(today.day, last_day))
+
+
+def current_keep_from() -> date:
+    if NEWS_KEEP_FROM is not None:
+        return NEWS_KEEP_FROM
+    return news_keep_from(datetime.now(TZ).date())
 
 
 def item_news_date(it: dict) -> date | None:
@@ -1584,17 +1620,183 @@ def item_news_date(it: dict) -> date | None:
 def news_within_keep(it: dict) -> bool:
     """Undated cards (熱門優惠) stay. Dated news before the cutoff is dropped."""
     day = item_news_date(it)
-    return day is None or day >= NEWS_KEEP_FROM
+    return day is None or day >= current_keep_from()
 
 
-def drop_stored_articles(article_ids: set[str], keep_ids: set[str], articles: dict) -> None:
+def drop_stored_articles(
+    article_ids: set[str],
+    keep_ids: set[str],
+    articles: dict,
+    dates: dict[str, str] | None = None,
+) -> None:
     for aid in article_ids:
         if not aid or aid in keep_ids:
             continue
         articles.pop(aid, None)
+        if dates is not None:
+            dates.pop(aid, None)
         path = ROOT / "articles" / f"{aid}.html"
         if path.exists():
             path.unlink()
+
+
+def _valid_ymd(year: int, month: int, day: int) -> date | None:
+    try:
+        return date(year, month, day)
+    except ValueError:
+        return None
+
+
+def exact_date_from_text(text: str) -> date | None:
+    raw = urllib.parse.unquote(text or "")
+    for cre in _FULL_DATE_RES:
+        match = cre.search(raw)
+        if not match:
+            continue
+        found = _valid_ymd(int(match.group(1)), int(match.group(2)), int(match.group(3)))
+        if found:
+            return found
+    return None
+
+
+def month_end_from_text(text: str) -> date | None:
+    raw = urllib.parse.unquote(text or "")
+    for cre in _MONTH_RES:
+        match = cre.search(raw)
+        if not match:
+            continue
+        year, month = int(match.group(1)), int(match.group(2))
+        if not 1 <= month <= 12:
+            continue
+        last_day = calendar.monthrange(year, month)[1]
+        return date(year, month, last_day)
+    return None
+
+
+def recover_article_news_date(aid: str, body: str) -> date | None:
+    """Best-effort news date for a stored body that is no longer on a card.
+
+    Prefer a full date on the source URL. A year-month only (common in image
+    paths) is treated as that month's last day so last-month news is kept.
+    """
+    html = ""
+    path = ROOT / "articles" / f"{aid}.html"
+    if path.exists():
+        html = path.read_text(encoding="utf-8", errors="replace")
+    source = ""
+    match = _SOURCE_URL_RE.search(html)
+    if match:
+        source = match.group(1)
+        found = exact_date_from_text(source)
+        if found:
+            return found
+    blobs = [source, html, body or ""]
+    for blob in blobs:
+        for url in _HTTP_URL_RE.findall(blob or ""):
+            found = exact_date_from_text(url)
+            if found:
+                return found
+    month_ends: list[date] = []
+    for blob in blobs:
+        for url in _HTTP_URL_RE.findall(blob or ""):
+            found = month_end_from_text(url)
+            if found:
+                month_ends.append(found)
+        found = month_end_from_text(blob or "")
+        if found:
+            month_ends.append(found)
+    if month_ends:
+        return max(month_ends)
+    return None
+
+
+def article_dates_path() -> Path:
+    return ROOT / ARTICLE_DATES_NAME
+
+
+def load_article_dates() -> dict[str, str]:
+    path = article_dates_path()
+    if not path.exists():
+        return {}
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    if not isinstance(raw, dict):
+        return {}
+    out: dict[str, str] = {}
+    for aid, value in raw.items():
+        if not aid or not isinstance(value, str):
+            continue
+        try:
+            date.fromisoformat(value[:10])
+        except Exception:
+            continue
+        out[str(aid)] = value[:10]
+    return out
+
+
+def save_article_dates(dates: dict[str, str]) -> None:
+    article_dates_path().write_text(
+        json.dumps(dates, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+
+
+def remember_item_date(it: dict, dates: dict[str, str]) -> None:
+    aid = it.get("articleId") or ""
+    day = item_news_date(it)
+    if aid and day:
+        dates[aid] = day.isoformat()
+
+
+def remember_data_dates(data: dict, dates: dict[str, str]) -> None:
+    for sec in data.get("sections") or []:
+        for it in sec.get("items") or []:
+            remember_item_date(it, dates)
+    for it in data.get("old") or []:
+        remember_item_date(it, dates)
+
+
+def drop_unlinked_old_articles(
+    articles: dict,
+    keep_ids: set[str],
+    dates: dict[str, str],
+    keep_from: date,
+) -> int:
+    """Drop unlinked bodies that belong to news older than one month.
+
+    Bodies still linked from a kept card stay, even if a leftover copy exists
+    under another id. Undated leftovers stay so last-month news is not removed
+    just because a date could not be recovered.
+    """
+    html_dir = ROOT / "articles"
+    candidates = set(articles)
+    if html_dir.exists():
+        candidates.update(path.stem for path in html_dir.glob("*.html"))
+    dropped = 0
+    for aid in candidates:
+        if not aid or aid in keep_ids:
+            continue
+        day = None
+        raw = dates.get(aid) or ""
+        try:
+            day = date.fromisoformat(raw[:10]) if raw else None
+        except Exception:
+            day = None
+        if day is None:
+            day = recover_article_news_date(aid, articles.get(aid) or "")
+            if day:
+                dates[aid] = day.isoformat()
+        if day is None or day >= keep_from:
+            continue
+        articles.pop(aid, None)
+        dates.pop(aid, None)
+        path = html_dir / f"{aid}.html"
+        if path.exists():
+            path.unlink()
+        dropped += 1
+    return dropped
 
 
 def zh_date(d: date) -> str:
@@ -2502,8 +2704,11 @@ def write_article(item: dict, body_html: str) -> None:
 
 
 def main() -> None:
+    global NEWS_KEEP_FROM
     today = datetime.now(TZ).date()
+    NEWS_KEEP_FROM = news_keep_from(today)
     iso = today.isoformat()
+    print("news keep from", NEWS_KEEP_FROM.isoformat(), "run", iso)
     html_path = ROOT / "index.html"
     html = html_path.read_text(encoding="utf-8")
     m = re.search(r"const DATA = (\{.*?\});\n", html)
@@ -2512,6 +2717,8 @@ def main() -> None:
     nml_m = re.search(r"const NML = \{total:(\d+), shown:(\d+), newCount:(\d+)\};", html)
     data = json.loads(m.group(1))
     old_total = int(nml_m.group(1)) if nml_m else 0
+    article_dates = load_article_dates()
+    remember_data_dates(data, article_dates)
 
     prev_nml_urls = {
         it["sourceUrl"]
@@ -2612,6 +2819,7 @@ def main() -> None:
     old = []
     for it in data.get("old") or []:
         rec = hantify_item(it)
+        remember_item_date(rec, article_dates)
         if news_within_keep(rec):
             old.append(rec)
         elif rec.get("articleId"):
@@ -2632,6 +2840,7 @@ def main() -> None:
             rec["board"] = show_label(sec.get("label") or it.get("_sec_label") or "其他")
             rec["keypoints"] = it.get("keypoints") or []
             hantify_item(rec)
+            remember_item_date(rec, article_dates)
             if not news_within_keep(rec):
                 if rec.get("articleId"):
                     dropped_ids.add(rec["articleId"])
@@ -2691,6 +2900,7 @@ def main() -> None:
                 fresh.append(it)
         for it in aged:
             u = it.get("sourceUrl")
+            remember_item_date(it, article_dates)
             if not news_within_keep(it):
                 if it.get("articleId"):
                     dropped_ids.add(it["articleId"])
@@ -2837,7 +3047,18 @@ def main() -> None:
         for it in list(flat) + list(old)
         if it.get("articleId")
     }
-    drop_stored_articles(dropped_ids, kept_ids, articles)
+    for it in list(flat) + list(old):
+        remember_item_date(it, article_dates)
+    drop_stored_articles(dropped_ids, kept_ids, articles, article_dates)
+    leftover_dropped = drop_unlinked_old_articles(
+        articles, kept_ids, article_dates, NEWS_KEEP_FROM
+    )
+    kept_dates = {
+        aid: day
+        for aid, day in article_dates.items()
+        if aid in kept_ids or aid in articles
+    }
+    save_article_dates(kept_dates)
     aj_path.write_text(
         "window.ARTICLES = " + json.dumps(articles, ensure_ascii=False, separators=(",", ":")) + ";\n",
         encoding="utf-8",
@@ -2854,7 +3075,116 @@ def main() -> None:
     print("flat", len(flat), "old", len(old), "added", added, "wire", len(wire_items),
           "pcm", len(pcm_items))
     print("bodies filled", ok, "fail", fail, "already", skip, "notice", kept)
+    print("leftover bodies dropped", leftover_dropped)
+
+
+def self_test() -> None:
+    """Cutoff math and a fixture rebuild prune. No network."""
+    global NEWS_KEEP_FROM, ROOT
+    assert news_keep_from(date(2026, 12, 21)) == date(2026, 11, 21)
+    assert news_keep_from(date(2026, 12, 22)) == date(2026, 11, 22)
+    assert news_keep_from(date(2026, 3, 31)) == date(2026, 2, 28)
+    assert news_keep_from(date(2024, 3, 31)) == date(2024, 2, 29)
+    assert news_keep_from(date(2026, 1, 31)) == date(2025, 12, 31)
+    assert news_keep_from(date(2026, 5, 31)) == date(2026, 4, 30)
+
+    NEWS_KEEP_FROM = news_keep_from(date(2026, 12, 21))
+    assert news_within_keep({"isoDate": "2026-11-21"})
+    assert not news_within_keep({"isoDate": "2026-11-20"})
+    assert news_within_keep({"title": "熱門優惠"})
+    assert news_within_keep({"isoDate": ""})
+    NEWS_KEEP_FROM = news_keep_from(date(2026, 3, 31))
+    assert news_within_keep({"isoDate": "2026-02-28"})
+    assert not news_within_keep({"isoDate": "2026-02-27"})
+    assert news_within_keep({})
+
+    import tempfile
+
+    original_root = ROOT
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            ROOT = Path(tmp)
+            articles_dir = ROOT / "articles"
+            articles_dir.mkdir()
+            keep_from = news_keep_from(date(2026, 12, 21))
+            NEWS_KEEP_FROM = keep_from
+            board = [
+                {"articleId": "keep-today", "isoDate": "2026-12-21", "title": "today"},
+                {"articleId": "keep-month", "isoDate": "2026-11-21", "title": "cutoff day"},
+                {"articleId": "drop-old", "isoDate": "2026-11-20", "title": "too old"},
+                {"articleId": "deal", "title": "熱門優惠"},
+            ]
+            archive = [
+                {"articleId": "arch-keep", "isoDate": "2026-11-21", "title": "archive keep"},
+                {"articleId": "arch-drop", "isoDate": "2026-11-20", "title": "archive drop"},
+            ]
+            kept_board = [it for it in board if news_within_keep(it)]
+            kept_archive = [it for it in archive if news_within_keep(it)]
+            assert [it["articleId"] for it in kept_board] == [
+                "keep-today",
+                "keep-month",
+                "deal",
+            ]
+            assert [it["articleId"] for it in kept_archive] == ["arch-keep"]
+
+            articles = {
+                "keep-today": "today body",
+                "keep-month": "cutoff body",
+                "drop-old": "old board body",
+                "arch-keep": "archive keep body",
+                "arch-drop": "archive drop body",
+                "linked-old-date": "still linked",
+                "leftover-old": "leftover old body",
+                "leftover-keep": "leftover last-month body",
+                "leftover-undated": "leftover undated body",
+            }
+            for aid, body in articles.items():
+                (articles_dir / f"{aid}.html").write_text(body, encoding="utf-8")
+            (articles_dir / "leftover-old.html").write_text(
+                '<p><a href="https://www.newmobilelife.com/2026/11/20/old-story/">查看原文 ↗</a></p>',
+                encoding="utf-8",
+            )
+            (articles_dir / "leftover-keep.html").write_text(
+                '<p><a href="https://www.newmobilelife.com/2026/11/21/keep-story/">查看原文 ↗</a></p>',
+                encoding="utf-8",
+            )
+            dates = {
+                "keep-today": "2026-12-21",
+                "keep-month": "2026-11-21",
+                "drop-old": "2026-11-20",
+                "arch-keep": "2026-11-21",
+                "arch-drop": "2026-11-20",
+                "linked-old-date": "2026-11-01",
+            }
+            kept_ids = {it["articleId"] for it in kept_board + kept_archive}
+            kept_ids.add("linked-old-date")
+            dropped_ids = {"drop-old", "arch-drop"}
+            drop_stored_articles(dropped_ids, kept_ids, articles, dates)
+            drop_unlinked_old_articles(articles, kept_ids, dates, keep_from)
+
+            assert "drop-old" not in articles
+            assert "arch-drop" not in articles
+            assert not (articles_dir / "drop-old.html").exists()
+            assert not (articles_dir / "arch-drop.html").exists()
+            assert "keep-today" in articles and (articles_dir / "keep-today.html").exists()
+            assert "keep-month" in articles and (articles_dir / "keep-month.html").exists()
+            assert "arch-keep" in articles and (articles_dir / "arch-keep.html").exists()
+            assert "linked-old-date" in articles
+            assert (articles_dir / "linked-old-date.html").exists()
+            assert "leftover-old" not in articles
+            assert not (articles_dir / "leftover-old.html").exists()
+            assert "leftover-keep" in articles
+            assert (articles_dir / "leftover-keep.html").exists()
+            assert "leftover-undated" in articles
+            assert (articles_dir / "leftover-undated.html").exists()
+    finally:
+        ROOT = original_root
+        NEWS_KEEP_FROM = None
+    print("self-test ok")
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "self-test":
+        self_test()
+    else:
+        main()

@@ -45,6 +45,8 @@ jobs:
       - name: Rebuild index.html and archive news older than yesterday
         if: steps.gate.outputs.rebuild == 'true'
         timeout-minutes: 45
+        # rebuild_daily.py drops dated news older than one calendar month
+        # before this run's Hong Kong date, including leftover article bodies.
         run: python scripts/rebuild_daily.py
       - name: Commit and push to main
         if: steps.gate.outputs.rebuild == 'true'
