@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5美元樹莓派助力改裝玩家解鎖英偉達GPU隱藏核心 核心數翻倍但性能未翻倍</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>5美元樹莓派助力改裝玩家解鎖英偉達GPU隱藏核心 核心數翻倍但性能未翻倍</h1>
+<div class="notice">內容機器翻譯自第三方媒體（cnBeta.COM），僅供參考，以原文為準。</div><p><img src="https://static.cnbetacdn.com/article/2026/1223/09140789800ea91.jpg" alt=""></p><h3>正文</h3><p>芯片廠商常常把同一種硅片以不同價格出售，低價型號會把部分組件屏蔽。這些組件本應保持關閉，但一名GPU維修技師成功重新激活了英偉達A30X數據中心加速卡中的大量被屏蔽單元，使這張卡的核心數量幾乎翻了一倍。他用的工具是一塊售價僅5美元的樹莓派Pico 2，並直接用膠帶固定在電路板上。</p><p>這名Modder名叫格雷格·斯凱(Greg Sky)，他通過自己的店鋪GPU Lab維修和升級英偉達顯卡。上週末，他在社交平台X上發佈了改裝後顯卡的照片和一份測試結果表。表中顯示，這張卡擁有112個流式多處理器(SM)，而標準A30X只有56個，對應7168個CUDA核心。即便是同一代英偉達旗艦產品A100，也只有6912個CUDA核心。他在帖子中寫道，A30X已被破解，增加了約50個SM和一個NVDEC解碼器，並稱由於顯卡功耗上限，無法看到100%的提升，但表現仍優於原廠狀態。</p><p>這類解鎖之所以可行，是因為兩款顯卡都基於同一顆GA100芯片。完整啓用的該芯片擁有128個SM，這意味着每張A30X都有超過一半的SM處於關閉狀態。其中一部分是因為出廠時存在缺陷，另一部分其實可以正常工作，卻被刻意屏蔽，以免這款低價產品與更昂貴的型號形成競爭。</p><p>斯凱並未説明自己究竟如何繞過這些限制。不過，Tom&#x27;s Hardware將這一方法描述為電壓故障注入，即通過一次極短、時機精確的電壓跌落，干擾芯片自身的校驗機制。一名名為Kate的研究者上月曾對CMP 170HX演示過類似攻擊。這是一款較早的英偉達挖礦卡，出廠僅配備8GB顯存，而她的顯卡在改動後達到了80GB。</p><p>遺憾的是，核心數量翻倍並沒有讓這張卡的速度翻倍。A30X的功耗上限為230瓦，而且GPU還要與同一塊板卡上的網絡芯片共享這部分功耗預算。因此，在他的測試中，FP32性能達到16.2萬億次浮點運算每秒，比英偉達官方數據高出約57%。</p><p>另一方面，FP16的測試結果為147.6萬億次，反而低於英偉達為未改裝顯卡標稱的165萬億次。不過，規格表列出的是理論峯值性能，而且斯凱尚未公佈在同一台機器上改裝前後的對比數據。在他給出對比之前，很難判斷這張卡究竟快了多少。</p><p>想要復現這一結果的人還需要一些運氣，因為無法保證其他A30X上被屏蔽的SM仍然可用。此外，顯存仍停留在24GB，這也限制了該卡能夠運行的AI模型規模。</p><p>儘管如此，如果這種解鎖方式流行起來，這些顯卡可能不會再長期默默無聞。CMP 170HX過去的售價為100至200美元，但自今年夏天首個解鎖工具出現後，掛牌價已飆升至1000美元以上。</p><h3>各方報道</h3><ul><li><a href="https://www.cnbeta.com.tw/articles/tech/1592118.htm" target="_blank" rel="noopener noreferrer">cnBeta.COM</a>：5美元樹莓派助力改裝玩家解鎖英偉達GPU隱藏核心 核心數翻倍但性能未翻倍</li></ul>
+<p><a href="https://www.cnbeta.com.tw/articles/tech/1592118.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
