@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>.NET 11 ASP.NET Core：支持聯合類型、默認採用 OpenAPI 3.2、Blazor AI 組件</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>.NET 11 ASP.NET Core：支持聯合類型、默認採用 OpenAPI 3.2、Blazor AI 組件</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/d1/4e/d1965ccd52e5596fdeca015886c4ce4e.jpg" alt=""></p><h3>正文</h3><p>11 月 10 日，作為 .NET 11 發佈的一部分，微軟推出了 ASP.NET Core。這次更新涵蓋了 Minimal API、OpenAPI、SignalR、Blazor、身份驗證以及 Kestrel 服務器。正如 公告 中所言，.NET 11 是一個標準期限支持版本，支持時長為兩年。</p><p>在 API 方面，開發人員現在可以在 Minimal APIs 和 MVC 的 JSON 請求和響應正文中使用 C# 15 的聯合類型 。發佈説明指出，該功能僅限於 JSON 正文，因此，路由、查詢、請求頭和表單值無法綁定到聯合類型。</p><p>Minimal API 驗證還會運行 異步驗證器 ，這使得在驗證規則等待數據庫查詢或遠程調用時，線程能夠保持空閒。該框架現在可以自行將驗證消息和顯示名稱本地化，並且端點可以通過新增的 [ShortCircuit] 屬性跳過剩餘的中間件管道。</p><p>生成 OpenAPI 文檔的開發者現在將獲得 3.2 版本 ，除非他們為尚未升級的工具選擇了較早的版本。如發佈説明所述，該框架是因為這個才依賴於 Microsoft.OpenApi 3.3.1。而且，發佈説明將這項更新標記為了 破壞性變更 。</p><p>在 3.2 版本中，對服務器發送事件進行流式傳輸的端點會針對每個事件的有效載荷記錄相應的模式，而生成器會為聯合類型生成一個 anyOf 模式。生成的文檔還可以描述使用 HTTP QUERY 方法的端點，帶有 [Obsolete] 屬性的 API 會顯示為已棄用。</p><p>SignalR 增加了 身份驗證刷新 功能，因此當訪問令牌過期時，長期連接將不再需要關閉。據報道，服務器開發人員可以按 Hub 啓用此功能，而 .NET 客户端默認會自動刷新，TypeScript 客户端也可以這樣做。在會話保持連接期間，Blazor 會將刷新後的身份信息傳遞給交互式服務器組件。</p><p>Blazor 的更新列表最為龐大，其中許多更新都是針對靜態服務器端渲染（SSR）。藉助新的 CacheView 組件 ，開發人員可以緩存組件子樹中已經渲染好的標記，當提供緩存副本時，子組件將不再運行。Blazor 現在已經為靜態 SSR 表單提供了客户端驗證功能，該功能默認啓用。</p><p>開發人員還可以通過 TempData 或會話值在請求之間傳遞數據。根據發佈説明，Blazor Web App 模板已經移除了 app.UseAntiforgery() 調用，因為現在默認添加了用於 CSRF 防護的中間件。</p><p>對於交互式服務器應用，有一個可選包會在延遲一段時間後（默認兩分鐘） 暫停已隱藏瀏覽器標籤頁的連接 ，從而釋放服務器內存。使用 Virtualize 構建的列表現在可以混合不同高度的項，微軟還將默認的 OverscanCount 從 3 提高到了 15。QuickGrid 中的分頁和排序狀態現在保存在 URL 查詢字符串中，可排序的表頭和分頁控件以鏈接形式呈現，而非按鈕。</p><p>發佈説明將此標記為一項 CSS 破壞性變更，因為為按鈕編寫的自定義樣式也必須作用於鏈接。這次發佈還包含 Microsoft.AspNetCore.Components.AI 。這是一套用於聊天和代理界面的組件集。根據公告，微軟將這個包視為實驗性功能，並且將在整個 .NET 11 版本週期內保持其預發佈狀態。</p><p>在安全與服務端方面，一個實驗性的包引入了“ 設備綁定會話憑據 ”（Device Bound Session Credentials）。該協議將會話刷新與瀏覽器持有的私鑰綁定在一起。響應壓縮和請求解壓現在支持 Zstandard 格式，該功能默認處於啓用狀態。</p><p>在遇到格式錯誤的請求時，Kestrel 的 HTTP/1.1 解析器不再拋出異常。據稱，這一改動可以在面臨大量無效流量時將吞吐量提高 20% 至 40%。ASP.NET Core 的共享框架庫現在已經採用 runtime-async 進行編譯，發佈説明將此描述為一項內部變更，不會對公共 API 產生影響。</p><p>本次發佈的其他變更包括：原生 OpenTelemetry 追蹤屬性、客户端取消 SignalR Hub 調用、在 Virtualize 和 QuickGrid 中滾動至特定項目、從身份驗證器推斷密鑰的顯示名稱，以及 ASP.NET Core Identity 對 TimeProvider 的支持。</p><p>感興趣的讀者和開發者可以在 Microsoft Learn 上查閲 “ .NET 11 中 ASP.NET Core 的新功能 ”一文，其中包含完整的發佈説明。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/4zV0UPDTLEG5P1g5dyuQ?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：.NET 11 ASP.NET Core：支持聯合類型、默認採用 OpenAPI 3.2、Blazor AI 組件</li></ul>
+<p><a href="https://www.infoq.cn/article/4zV0UPDTLEG5P1g5dyuQ?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
