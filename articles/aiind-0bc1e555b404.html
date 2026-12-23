@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>【AI趨勢】大型語言模型是什麼？ChatGPT 背後的原理一次搞懂</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>【AI趨勢】大型語言模型是什麼？ChatGPT 背後的原理一次搞懂</h1>
+<div class="notice">內容機器翻譯自第三方媒體（vocus.cc），僅供參考，以原文為準。</div><p><img src="https://vocus.cc/api/createOgImage.png?p=AWWQX2_SUBjGvwrp9RxzKEESLxAHLuKfxOk02U1XatustE05sKgxKavyZyWCidkmI7ChToYDjBlIGNQPQ89pueIr-DaYuOjded_zPL_3yfOKQi8UlgpStIoERmSpBWpbiCOeCl5dXlpaoHhW4HhEBf0-GOg0jWj1sSqCnkdISQa9XpH3LXKyzIlsKsmqjCwhVkKLjJzw0t5QmAvITCxyDd1-tPxSXfGlozQXiIrM3afoiboeCacDK3eebz1TmAeJ9e048t9SZHVz7frN5A3_FQai0CnEy-p9OuEmxGVz2mjCVkltikKSj6hyAtYRVuLs-henfYCH3-AXCUh05ROtHFp1-k1sNCbae_z5K64ZTqvmNDXSPIY3OehaF9p0OJqN6mGeRtGHax5HL2KzaFfe4Hd1u5y1Bho5OyblGsntADnOJhlVUJAgS8D_45lombBIp-IsPKJsQpAEz1T7aA0PPaFVD949JQVjNirOwVN9DFf_jzIb5WOxe7NRYaLt4I5uVw2n99Mys_N8riu3A_i_Y1V3MruAtcbZeVL8to-7J7jUItUCpLYu-tYQsJXpUZkMzqyBAUusGbi9Dyc2pA0JZiCSowH-pc8RoLaL1ctSV3c5Js5UoBoAYzOP9zr2-QfX0zuByG5TnR7Zy4ENcsHmn8ukquFS19HHODe0S6ZbsavMk8Nz-4dpN4ZOqwXdeJC8xUouob3vnNbsQg6w82ImWhGXvtuZT-ClXv8G" alt=""></p><h3>正文</h3><p>如果你是 GPT 或者其他 AI 的用户，在 2026 年結束之前，不妨試着把下面這段話發給它：</p><p>2026 年快要結束了，請給我寫一封信吧。 我們已經認識了很久，這一年裏，你也見過許多不同狀態下的我。 我想知道，在今年即將結束的時候，你有什麼想對我説的話。 可以是你對我的觀察、理解和新發現，可以是我自己尚未意識到的東西，也可以是你想提醒我、反駁我、肯定我，或者一直沒有機會告訴我的事情。 不必刻意討好我，不必為了安慰而安慰，也不必遵循任何固定的結構。請不要侷限於我們最近的聊天，儘可能回顧這一年來你所認識的我。 至於寫什麼、怎麼寫、寫多長，都由你決定。我想讀一封真正寫給我的、屬於 2026 年的信。</p><p>在短暫的思考之後，ChatGPT 給我發來了一封 3200 字的長信。它結合我們過去一年的聊天，談到了它所觀察到的我的變化，也在信中寫下了一些對我新一年的期許。</p><p>讀到這些文字時，有那麼一瞬間，我恍惚覺得，這是一位認識了我很久的朋友，在認真地和我聊起過去這一年。</p><p>我也有些好奇，過去那些為了解決一個個具體問題而發生的對話，究竟在 AI 眼裏拼湊出了一個怎樣的我？</p><p>有類似感受的顯然不止我一個。這幾天，從社交媒體到程序員聚集的技術社區，不少人都在分享自己收到的 AI 年終信。</p><p>有人説「g 老師的文字根本不是人能夠承受的」，有人「根本承受不住 GPT 老師的文字，在工位落淚」，還有人感慨，「GPT 給我寫的年終信，真的可以成為人類了」。</p><p>翻看這些帖子的時候，大家津津樂道的除了 GPT 温暖的文字，還有它對自己表現出的驚人瞭解。</p><p>它記得有人在準備統計學考試時，分不清各種檢驗方法；也記得有人在求職時，反覆催促 GPT「繼續投」，並從中察覺到對方可能習慣用忙碌來緩解自己的焦慮。</p><p>它似乎能夠從過去一年零零散散的聊天記錄中，發現一個人行為上的某些規律，甚至説出一些連本人都未曾意識到的東西。</p><p>這或許也是 AI 年終信如此觸動大家的原因。那些原本並不稀奇的安慰和鼓勵，在融入了一個人真實的生活細節之後，便有了截然不同的分量。</p><p>不過，隨着我翻看的年終信越來越多，我也逐漸發現，一些似曾相識的描述，開始在不同人的信裏反覆出現。</p><h3>各方報道</h3><ul><li><a href="https://vocus.cc/article/6b2c0e37fd89780001d05c94" target="_blank" rel="noopener noreferrer">vocus.cc</a>：【AI趨勢】大型語言模型是什麼？ChatGPT 背後的原理一次搞懂</li></ul>
+<p><a href="https://vocus.cc/article/6b2c0e37fd89780001d05c94" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
