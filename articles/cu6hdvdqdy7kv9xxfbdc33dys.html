@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>vLLM 從第一天起支持 Meta 29.6B 多模態模型 Muse Glimmer 1.5</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>vLLM 從第一天起支持 Meta 29.6B 多模態模型 Muse Glimmer 1.5</h1>
+<div class="notice">內容機器翻譯自第三方媒體（vLLM 官方博客），僅供參考，以原文為準。</div><p><img src="https://vllm.ai/blog-assets/figures/muse-glimmer-1-5/architecture.png" alt=""></p><h3>正文</h3><img src="https://vllm.ai/blog-assets/figures/muse-glimmer-1-5/architecture.png" alt="Muse Glimmer 1.5 on vLLM: 29.6B parameters and a 1M-token context. Three sliding-window layers and one global layer, repeated 13 times for 52 layers.">Muse Glimmer 1.5 在 vLLM 上：296 億參數，100 萬 token 上下文。三層滑動窗口層加一層全局層，重複 13 次，共 52 層。<p>Meta 發佈了 <a href="https://research.meta.ai/blog/muse-glimmer-1-5" target="_blank" rel="noopener noreferrer">Muse Glimmer 1.5</a>，這是一款 300 億參數的多模態模型，專為單 GPU 上的智能體任務和編程而打造，vLLM 從發佈首日即提供支持。它沿用了 Muse Glimmer 1.0 的高效架構，能力上則有大幅躍升。在 <code>xhigh</code> 推理強度下，Meta 報告其在 <strong>DeepSWE v1.1 上得分 74.1</strong>、<strong>AutomationBench-AA 上得分 65.0</strong>、<strong>OSWorld v2.1 上得分 32.1</strong>，並稱這樣的性能此前只有數千億參數的模型才能達到。Glimmer 還能用更少的 token 達到這一水平，推理鏈更短，工具調用也更少。它能讀取圖像和視頻，推理強度可在 <code>low</code> 到 <code>xhigh</code> 之間設置，上下文最長可達 100 萬 token。Meta 以 Apache 2.0 許可發佈該模型，提供 BF16 和兩個 4 位檢查點，每個檢查點都配有一個用於推測解碼的 DFlash2 草稿模型。</p><p>vLLM 可以在任何你想運行 Muse Glimmer 1.5 的地方提供服務：本地可在 NVIDIA DGX Spark 或 GeForce RTX 5090 上運行，大規模部署則可用 NVIDIA 和 AMD 的數據中心 GPU。所有平台都提供相同的 OpenAI 兼容 API、工具調用、推理和 DFlash2 推測解碼。</p><h3>要點速覽</h3><ul><li><strong>DGX Spark 和 RTX 5090 上的本地 AI。</strong> NVFP4 檢查點（17.4 GB）及其 DFlash2 草稿模型（1.9 GB）可以放進一塊 32 GB 的 RTX 5090，還留有 KV 緩存的空間。單用户場景下，vLLM 在 <strong>RTX 5090 上解碼速度達 413.5 tokens/s</strong>，在 <strong>DGX Spark 上為 64.7 tokens/s</strong>。</li><li><strong>NVIDIA 和 AMD 上的大規模部署。</strong> 在 128 個併發請求下，單塊 GPU 在 <strong>GB300 上可輸出 9,919 tokens/s</strong>，GB200 上為 8,805 tokens/s，<strong>AMD Instinct MI355X 上為 5,072 tokens/s</strong>。</li><li><strong>隨負載自適應的 DFlash2。</strong> 在 GB300 上，單用户場景下 Glimmer 每個驗證步驟可推進 4.7 個 token（31 次運行的中位數）。隨着批大小增加，vLLM 對每個請求驗證的草稿 token 數會減少，從 15 降到 3。</li><li><strong>AMD 上的 MXFP4。</strong> 在 MI355X 上，vLLM 會在加載時把 NVFP4 檢查點的前饋層轉換為 MXFP4，這樣 AITER 就能以 MXFP4 運行這些層。</li></ul><p>我們提供支持 Muse Glimmer 1.5 的 Docker 鏡像：NVIDIA 平台（x86_64 和 arm64）用 <code>vllm/vllm-openai:muse-glimmer-15</code>，AMD 平台用 <code>vllm/vllm-openai-rocm:muse-glimmer-15</code>。在 NVIDIA Blackwell 數據中心 GPU 上：</p><pre><code>docker run --gpus all --ipc=host -p 8000:8000 \
+  -v ~/.cache/huggingface:/root/.cache/huggingface \
+  vllm/vllm-openai:muse-glimmer-15 meta-models/Muse-Glimmer-1.5-30B-NVFP4 \
+  --max-model-len auto --max-num-seqs 128 --generation-config auto \
+  --enable-auto-tool-choice --tool-call-parser muse_glimmer --reasoning-parser muse_glimmer \
+  --speculative-config &#x27;{&quot;method&quot;: &quot;dflash&quot;, &quot;model&quot;: &quot;meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant&quot;, &quot;num_speculative_tokens&quot;: 15, &quot;num_speculative_tokens_per_batch_size&quot;: [[1, 7, 15], [8, 31, 7], [32, 128, 3]]}&#x27;</code></pre><p>在 CPU 與 GPU 共享內存的 DGX Spark 上，需要限制 vLLM 可用的內存份額：</p><pre><code>docker run --gpus all --ipc=host -p 8000:8000 \
+  -v ~/.cache/huggingface:/root/.cache/huggingface \
+  vllm/vllm-openai:muse-glimmer-15 meta-models/Muse-Glimmer-1.5-30B-NVFP4 \
+  --max-model-len auto --max-num-seqs 64 --gpu-memory-utilization 0.7 --generation-config auto \
+  --kernel-config &#x27;{&quot;linear_backend_per_quant&quot;: {&quot;nvfp4_w4a16&quot;: &quot;humming&quot;}}&#x27; \
+  --enable-auto-tool-choice --tool-call-parser muse_glimmer --reasoning-parser muse_glimmer \
+  --speculative-config &#x27;{&quot;method&quot;: &quot;dflash&quot;, &quot;model&quot;: &quot;meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant&quot;, &quot;num_speculative_tokens&quot;: 15, &quot;num_speculative_tokens_per_batch_size&quot;: [[1, 3, 15], [4, 15, 7], [16, 31, 3], [32, 64, 2]]}&#x27;</code></pre><p>在 AMD Instinct MI355X 或 MI350X 上：</p><pre><code>docker run --device=/dev/kfd --device=/dev/dri --group-add video --ipc=host -p 8000:8000 \
+  -v ~/.cache/huggingface:/root/.cache/huggingface \
+  -e VLLM_ROCM_USE_AITER=1 \
+  vllm/vllm-openai-rocm:muse-glimmer-15 meta-models/Muse-Glimmer-1.5-30B-NVFP4 \
+  --max-model-len auto --max-num-seqs 128 --generation-config auto \
+  --attention-backend ROCM_AITER_FA \
+  --quantization-config &#x27;{&quot;targets&quot;: {&quot;model.layers.*.mlp.*&quot;: &quot;mxfp4&quot;}}&#x27; \
+  --kernel-config &#x27;{&quot;linear_backend_per_quant&quot;: {&quot;mxfp4&quot;: &quot;aiter&quot;}}&#x27; \
+  --enable-auto-tool-choice --tool-call-parser muse_glimmer --reasoning-parser muse_glimmer \
+  --speculative-config &#x27;{&quot;method&quot;: &quot;dflash&quot;, &quot;model&quot;: &quot;meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant&quot;, &quot;num_speculative_tokens&quot;: 15, &quot;num_speculative_tokens_per_batch_size&quot;: [[1, 3, 15], [4, 9, 7], [10, 128, 3]]}&#x27;</code></pre><p>發佈鏡像包含 <a href="https://github.com/vllm-project/vllm/pull/75696" target="_blank" rel="noopener noreferrer">Glimmer 支持</a>和<a href="https://github.com/vllm-project/vllm/pull/76086" target="_blank" rel="noopener noreferrer">解碼器優化</a>。其他配置請參閲 <a href="https://recipes.vllm.ai/meta-models/Muse-Glimmer-1.5-30B" target="_blank" rel="noopener noreferrer">vLLM recipe</a>。</p><h3>模型架構</h3><p>Muse Glimmer 1.5 沿用了 Muse Glimmer 1.0 的架構。</p><table><thead><tr><th>項目</th><th>詳情</th></tr></thead><tbody><tr><td><strong>參數</strong></td><td>296 億，其中包括一個用於圖像和視頻的 18 億參數 ViT-G/14 編碼器</td></tr><tr><td><strong>層數</strong></td><td>52 層：三層滑動窗口層（2,048 token）加一層全局層，重複 13 次</td></tr><tr><td><strong>注意力</strong></td><td>32 個查詢頭、2 個 KV 頭，注意力輸出上帶一個可學習的門控</td></tr><tr><td><strong>上下文</strong></td><td>100 萬 token</td></tr><tr><td><strong>檢查點</strong></td><td>BF16、NVFP4 和 INT4，各配一個 DFlash2 草稿模型；vLLM 支持 BF16 和 NVFP4</td></tr></tbody></table><p>只有 13 個全局層會為整個上下文保留鍵和值，而且每層只保留 2 個 KV 頭，因此長上下文的開銷很低。Meta 報告稱，NVFP4 權重加上完整 100 萬 token 上下文的 4 位 KV 緩存，總共約佔 22 GiB。</p><h3>在 vLLM 中部署 Muse Glimmer 1.5</h3><p><strong>DFlash2 推測解碼。</strong> 一個小型 DFlash2 草稿模型讀取 Glimmer 的隱藏狀態，一次提出 15 個 token。Glimmer 在一次前向傳播中驗證全部草稿，保留正確的前綴再加上自己生成的一個 token。單用户時，每個請求驗證 15 個草稿開銷不大，但在 128 個請求時，這意味着每步要處理 2,048 個位置。vLLM 的 <code>num_speculative_tokens_per_batch_size</code> 會隨批大小增加而減少驗證的草稿數，讓每個請求在各種負載下都能充分發揮 DFlash2 的作用。</p><img src="https://vllm.ai/blog-assets/figures/muse-glimmer-1-5/verification.png" alt="For GB200, GB300 and RTX 5090, the target checks 15 predictions per request at batch sizes 1 to 7, seven at 8 to 31 and three at 32 to 128.">對於 GB200、GB300 和 RTX 5090，目標模型在批大小為 1 到 7 時每個請求驗證 15 個預測，8 到 31 時驗證 7 個，32 到 128 時驗證 3 個。<p><em>圖 1. GB200、GB300 和 RTX 5090 上 Glimmer 每個請求驗證的草稿數。DGX Spark 和 MI355X 使用各自的調度方案，見上方命令。</em></p><p><strong>更精簡的解碼器。</strong> 大部分工作都花在解碼器本身：</p><ul><li><strong>更少、更融合的內核。</strong> 查詢、鍵、值和門控投影合併為一次矩陣乘法。歸一化、旋轉位置編碼、注意力門控和 NVFP4 量化都與相鄰操作融合執行。</li><li><strong>無需 <code>torch.compile</code> 的圖模式。</strong> vLLM 將每個解碼步驟回放為一張 CUDA 或 HIP 圖，無需編譯模型。在 MI355X 上，工作進程啓動時間從 96 秒降到 39 秒。</li></ul><p>與使用相同 DFlash2 調度的<a href="https://github.com/vllm-project/vllm/commit/5abeebdb5b181f4c625f00d58ae0cabb58c179d0" target="_blank" rel="noopener noreferrer">上游 vLLM</a> 相比，解碼器改動使單用户解碼在 GB200 上快了 29%，在 GB300 上快了 22%。128 個請求時的吞吐量分別提升了 14% 和 17%。</p><p><strong>推理、工具調用和視頻。</strong><code>muse_glimmer</code> 解析器將 Glimmer 的推理過程與最終答案分開，並以結構化的 <code>tool_calls</code> 返回工具調用。vLLM 按 Glimmer 自帶處理器的方式採樣視頻幀，因此無需額外參數即可處理視頻。</p><h3>性能</h3><p>我們在同一時間只用一塊 GPU，運行相同的編程與數學提示詞組合，啓用 DFlash2、中等推理強度和 1,024 token 的輸出上限。五個系統都部署 NVFP4 檢查點。</p><table><thead><tr><th>GPU</th><th>單用户，解碼</th><th>32 請求，總計</th><th>64 請求，總計</th><th>128 請求，總計</th></tr></thead><tbody><tr><td>GB200</td><td>838.9</td><td>4,995</td><td>7,291</td><td>8,805</td></tr><tr><td>GB300</td><td>804.3</td><td>5,850</td><td>7,728</td><td>9,919</td></tr><tr><td>MI355X（MXFP4 MLP）</td><td>548.1</td><td>3,091</td><td>3,956</td><td>5,072</td></tr><tr><td>DGX Spark</td><td>64.7</td><td>393</td><td>492</td><td>—</td></tr><tr><td>RTX 5090</td><td>413.5</td><td>1,454</td><td>—</td><td>—</td></tr></tbody></table><p><em>輸出 tokens/s 的中位數。第一列衡量首 token 之後的解碼速度，其餘列衡量所有請求的總輸出，包含處理提示詞的時間。RTX 5090 在 400 W 功耗限制下運行。</em></p><p><em>圖 2. 單塊 GPU 上的總輸出吞吐量與單用户解碼速度，每個併發度對應一個點。選擇 GPU 和併發度，或<a href="https://vllm.ai/blog-assets/interactive_pages/muse-glimmer-1-5-throughput.html" target="_blank" rel="noopener noreferrer">全屏打開</a>。</em></p><p><strong>桌面級。</strong> 單塊 RTX 5090 可同時服務 16 個併發請求，每個約 120 tokens/s；一塊 DGX Spark 在 64 個請求下總吞吐為 492 tokens/s。</p><p><strong>數據中心級。</strong> 單塊 GB300 為單用户提供 804 tokens/s。在 64 個併發請求下，每個用户仍能獲得 213 tokens/s，總計 7,728 tokens/s。</p><p><strong>準確率。</strong> 在 198 道 GPQA Diamond 題目上各跑五遍，Glimmer 在 GB200 上得分 87.6%，GB300 上 88.0%，MI355X 上 87.1%。</p><h3>用法</h3><p>服務器提供 OpenAI 兼容 API。對於編程和工具使用，Meta 建議將推理強度設為 <code>high</code> 或 <code>xhigh</code>：</p><pre><code>from openai import OpenAI
+ 
+client = OpenAI(base_url=&quot;http://localhost:8000/v1&quot;, api_key=&quot;EMPTY&quot;)
+response = client.chat.completions.create(
+    model=client.models.list().data[0].id,
+    messages=[{
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: (
+            &quot;My dashboard counts a $120 annual subscription as $120 per month. &quot;
+            &quot;Write a Python function that returns the monthly cost in cents, &quot;
+            &quot;with a regression test for this case.&quot;
+        ),
+    }],
+    reasoning_effort=&quot;high&quot;,
+    temperature=1.0,
+    top_p=0.95,
+    extra_body={&quot;top_k&quot;: 64},
+)
+print(response.choices[0].message.content)</code></pre><p>要給 Glimmer 提供工具，請在 <code>tools</code> 中傳入工具的模式定義；它會以 <code>message.tool_calls</code> 返回函數調用。</p><h3>致謝</h3><p>感謝 Meta 團隊發佈 Muse Glimmer 1.5 及其 DFlash2 草稿模型；感謝 FlashInfer 和 AITER 團隊提供本支持所依賴的內核；感謝 vLLM 社區，包括將 <a href="https://github.com/vllm-project/vllm/pull/75696" target="_blank" rel="noopener noreferrer">Glimmer 支持</a>引入 vLLM 的貢獻者們。</p><p><a href="https://vllm.ai/blog/2026-12-21-muse-glimmer-1-5" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+<p><a href="https://vllm.ai/blog/2026-12-21-muse-glimmer-1-5" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

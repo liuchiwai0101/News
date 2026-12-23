@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>比工程師做的更好用？懂需求的人AI 協作更吃香| 思想實驗室Video Podcast ep138：ft.高見龍五倍學院創辦人</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>比工程師做的更好用？懂需求的人AI 協作更吃香| 思想實驗室Video Podcast ep138：ft.高見龍五倍學院創辦人</h1>
+<div class="notice">內容機器翻譯自第三方媒體（PanSci 泛科學），僅供參考，以原文為準。</div><p><img src="https://pansci.asia/wp-content/uploads/2026/12/yt-cover-YEaUbTWMjp8-20261223090354.jpg" alt=""></p><h3>正文</h3><p>社群上常有人分享用 Vibe Coding（直覺式寫程式）十分鐘做出網站，但直接上線收費卻常錯漏百出、越改越崩潰。當 AI 能寫出大部分程式碼，「能動的玩具」與「敢交付的產品」究竟差在哪？</p><p>五倍學院創辦人、《為你自己學 Git》作者高見龍，自學並投入程式教學 17 年，也是 Anthropic 台灣社群大使。近期他單靠與 AI 協作，花兩個多月寫出 30 萬行程式碼，打造出包辦金流、發票到驗票的售票系統 ezBundle 並實際上線賣票。看著 AI 幾秒寫完以前教半年的內容，他也曾歷經焦慮，但最終體悟到：人類只要退居幕後提對問題、做好決策，就能讓 AI 發揮最大戰力。</p><p>為何企業想靠 AI 取代昂貴軟體卻常不如預期？高見龍指出，自用工具出錯大不了重練，但十萬人用的商業系統須考量效能、資安與個資保護，涉及營收與法律責任。「軟體開發生命週期」（SDLC）涵蓋需求、規格、開發、驗收到交付；AI 雖降低開發門檻，卻沒減輕人類的責任。許多人跳過規格就叫 AI 寫程式，又忽略後續驗收。他開發 ezBundle 時也曾因小改動偷懶沒驗收，導致結帳自動導回首頁、整個週末零訂單，足見把關流程本就是人類的職責。</p><p>為讓開發可控、避免 AI 亂猜浪費 Token，高見龍推崇「規格驅動開發」（SDD），並開發圖形化開源工具 Spectra。先擬好如建築藍圖的規格文件，不僅能對齊方向，換成 GPT 或 Gemini 等不同模型也能無縫接手；這反而讓善於把文字講清楚的文組生，比言簡意賅的理組生更具溝通優勢。</p><p>系統只有三個功能時靠聊天就能搞定，一旦擴充到上百個且彼此相依，請 AI 修改常陷入「改 A 壞 B」的鬼打牆，甚至不知道 AI 改了哪裡，衍生出「理解債」。不同於過去趕上線欠下的「技術債」，理解債是因 AI 代寫導致使用者對系統陌生，日後加新功能遇到潛在衝突時完全答不上來。高見龍提醒，AI 時代不必死背指令，卻需具備兩個自保觀念：</p><p>版本控制（Git）：現在學 Git 是管 AI 寫的程式。如同打電動的「存檔點」，完成正常段落就先存檔，萬一 AI 改壞了，隨時能退回正常進度。</p><p>限制權限與攔截危險指令：別把電腦所有權限交給 AI 自動執行，以免誤刪檔案連 Git 都救不回。高見龍為此開發終端機工具 Sherly，偵測到刪除硬碟等危險指令時會跳紅畫面攔截。</p><p>高見龍曾在約 180 人的技術研討會調查，堅持純手寫程式者不到 5 人；Anthropic 內部單日程式碼修改量更暴增至三萬次，遠超肉眼極限，連《Clean Code》作者 Uncle Bob 都表示不再看 AI 原始碼，轉而專注制定規格與測試。當 AI 完成 95% 實作，人類必備的「關鍵 5% 工程架構力」可濃縮為「SHIP」四步驟：</p><p>S（Specify，定義需求）：動手前想清楚規則，如報名上限、能否重複報名、兩人搶最後一張票時如何避免超賣。</p><p>H（Handle，交付 AI）：把明確規格交給 AI 執行，這是最輕鬆的一步。</p><p>I（Inspect，人類查驗）：最關鍵卻易偷懶的一步。不必逐行看原始碼，但要設計涵蓋正常與極端狀況的「測試個案」並請 AI 協助測試；如 ezBundle 就有逾一萬三千個測試把關。</p><p>隨著工程師與 PM、設計師界線模糊，高見龍提出「AI Builder」公式：「Vibe Coding 能力 ＋ 領域專業知識 ＋ 工程架構力」。例如人資比工程師更懂招募，補上基本架構觀念就能自製貼合需求的招募工具；非工程師的 YouTuber「壹加壹」，也憑剪片經驗與對台灣人斷句習慣的瞭解，搭配 AI 做出上千人付費訂閲的字幕軟體。</p><p>面對推陳出新的 AI，高見龍認為不必焦慮，「學習如何學習」與「領域專業」不會過時。想進階為 AI Builder，建議從自身日常痛點出發，如會議室預約或下午茶團購系統；唯有自己就是使用者，才懂哪裡不好用，並有動力持續修正與負責。完整對談可以看思想實驗室這一集。</p><h3>各方報道</h3><ul><li><a href="https://pansci.asia/archives/383068" target="_blank" rel="noopener noreferrer">PanSci 泛科學</a>：比工程師做的更好用？懂需求的人AI 協作更吃香| 思想實驗室Video Podcast ep138：ft.高見龍五倍學院創辦人</li></ul>
+<p><a href="https://pansci.asia/archives/383068" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
