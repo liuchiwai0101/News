@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Uber 如何驗證智能體技能能否提升效果</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Uber 如何驗證智能體技能能否提升效果</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/cc/94/ccfde04394834a9c10b39357ac0f0d94.png" alt=""></p><h3>正文</h3><p>Uber 工程團隊最近分享了他們 如何測試某項智能體技能是否真的提升了任務表現 ：他們在隔離環境中分別運行帶技能和不帶技能的同一組提示詞，然後讓評審比較兩個輸出並選出哪個表現更優，但評審並不知道哪個輸出使用了技能。由於模型本身會發生變化，他們還會刪除指令的不同部分再進行測試，觀察技能是否仍然有起到作用。</p><p>技能會把完成某類任務的指令 以及可選的腳本和參考文件打包在一起。在 Uber 針對“查詢數據倉庫”技能的測試中，使用技能生成的回答在對比中勝率為 87%。不使用技能時，工具調用次數多出 13%，工具報錯量是前者的 6 倍，耗時增加 31%。</p><p>Uber 對比使用與不使用技能時的回答。陰影區間表示完全相同的運行結果可能存在的差異範圍。（ 來源 ）</p><p>對比回答質量能夠告訴 Uber：對於被實際測試的那些提示詞，技能是否起到了作用。但這並不能説明智能體是否真的遵循了流程。因此 Uber 還會單獨查看智能體調用了哪些技能和工具及其調用順序。評估也不在技能開發者的筆記本上運行，這樣更容易暴露與本地路徑、緩存文檔和操作系統工具相關的問題。</p><p>在 Uber 發佈一項技能，並不代表全員默認啓用。公司有一個包含 5000 多個技能的共享目錄，其中約 100 個全公司常駐啓用。團隊只需一次同行評審加一項 CI 檢查就可以把領域技能發佈到共享代碼倉庫，無需經過中央評審。平台團隊會評審核心技能的每一次變更，並在上線技能前評估其質量和實用性。Uber 的技能分層機制讓團隊可以共享自己的工作流，而不必事事都經過平台團隊，同時又允許對核心技能進行更嚴格的評審。</p><p>Uber 使用一個名為 “aifx” 的內部 CLI，在 Claude Code、Codex、OpenCode 等不同工具中應用相同的安裝選項。該 CLI 按以下順序讀取配置：公司默認配置、團隊/項目配置、代碼倉庫配置、工作目錄配置、用户配置和本地覆蓋項。每一層都可以添加插件（即技能包），但不能移除前面層級添加的插件。例如，某個代碼倉庫可以新增一個用於操作其部署工具的技能包，同時不移除公司默認配置。隨後，CLI 會把合併後的配置寫成對應智能體啓動時所需的格式。</p><p>ifx 合併六層設置，並把結果寫入所選智能體的配置中。（ 來源 ）</p><p>技能分發出去之後，Uber 會用 OpenTelemetry 跟蹤運行的是哪個版本，以及是智能體主動選擇了該技能，還是用户直接指定使用。技能開發者可以看到成本、延遲、錯誤等指標，而使用記錄中不包含任何提示詞文本或文件內容。這為他們提供了一種識別哪些技能需要進行進一步重點核查的方式。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/iJjwo0ADasjXiAthrzyi?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：Uber 如何驗證智能體技能能否提升效果</li></ul>
+<p><a href="https://www.infoq.cn/article/iJjwo0ADasjXiAthrzyi?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
