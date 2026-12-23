@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>微軟 Copilot 接入 Claude Opus / Sonnet 5.6 模型，Office 應用內也能用</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>微軟 Copilot 接入 Claude Opus / Sonnet 5.6 模型，Office 應用內也能用</h1>
+<div class="notice">內容機器翻譯自第三方媒體（IT之家 · cnBeta.COM），僅供參考，以原文為準。</div><p><img src="https://img.ithome.com/newsuploadfiles/2026/12/09f13ce7-cc1d-45ef-bbbf-04a4169c6cf5.png" alt=""></p><h3>正文</h3><p>這一次扮演 FBI 的，是全球最頂尖的 AI 公司之一 Anthropic，扮演詐騙犯的，反而是它的一部分付費用户——</p><p>弗蘭克想方設法偽造自己的身份，是為了從銀行手裏騙錢；而今天的 Claude 用户想方設法隱藏自己的身份，竟然是為了給 Anthropic 送錢。</p><p>這一切的開端，還得從上週末 Anthropic 在谷歌應用商店陸續推送的幾版 Claude 更新説起。</p><p>12 月 12-13 日，使用安卓端 Claude 的用户在兩天內連續收到了兩次更新，版本號分別為 v1.261210.19 和 v1.261211.19（以下簡稱 1019 和 1119 版本）。</p><p>從外觀上看，這不過又是一次例行更新維護罷了，Anthropic 修修 bug，用户更新版本，皆大歡喜。</p><p>然而更新推送沒多久，一位化名「豐收」的中文開發者就發帖表示，自己對新版本的 Claude app 進行了解包，其中：</p><p>Claude 安卓版自帶一套極重的自研風控採集系統，採集深度比網傳的還要狠 1019 版本新增了 53 項 API 採集器，並且對上一版本就有的設備報告進行了混淆，目的就是防止被逆向</p><p>而在 1019 版本新增的 53 個系統 API 採集器中，Claude 新增了幾項不太尋常的採集對象。</p><p>比如，1019 版本 Claude 新增了對於 OpenGL ES 2.0 離屏渲染並提取哈希值的工作流程，從而建立每一台手機的 「GPU 指紋」，增強對於模擬器、雲手機或硬件改機的檢測。</p><p>除了 GPU 指紋，1019 版本還會對手機的錄屏狀態發出詢問請求，以及對於 app 窗口形態和虛擬顯示的檢測，可能是為了加強對於「遠程硬件農場」之類的檢測。</p><p>這還不算完。就在拆包報告發出不到 24 小時之後，Anthropic 又在 12 月 13 日向全體用户推送了 1119 版本更新，裏面的檢測機制可謂有過之而無不及。</p><p>相比 1019 版本的欲拒還迎，1119 版 Claude 完全不藏着掖着，索取的用户權限數量進一步增加到了 72 個、新增超過 45 個系統 API，收集範圍也開始向「離譜」靠攏。</p><p>比如在 1119 版本中，Claude 新增了對於 WifiManager.isWapiSupported() 的查詢，這裏的 WAPI 協議，就是區別國行與外版手機的重要依據之一。</p><p>除了 WAPI 支持，1119 版本還會索取手機的 MediaDRM API，用於識別 Widevine 硬件 ID 和 HDCP 等級，像 Netflix 一樣檢查手機的數字版權管理等級。</p><p>更離譜的是，1119 版本甚至增加了一項查詢系統輸入法及子類型的 API，「豐收」特別説明，Claude 會掃描 Gboard（谷歌輸入法）中的 zh_CN 字段：</p><p>通過 mDNS 統計局域網設備數量和類型 繞過代理直連本機端口 讀取剪貼板元數據（複製時間、媒體類型等） 檢查 eSIM 硬件固件和實際基站信號 換言之，在 12 月 13 日的 1119 版本正式推出之後，Claude 擁有了檢查你手機 GPU 指紋、是否被遠程控制、是否大陸國行、是否 root、裝沒裝中文輸入法、你家網絡裏有多少設備、是否在使用網絡代理、最近一次複製操作的時間、手機支持哪種 eSIM、手機信號強度分貝數等等事無鉅細的權限的能力。</p><p>好在上述這些權限問題在 iOS 和 macOS 端暫未出現，如果你目前正在付費使用 Claude，那麼儘快卸載手機上的 Claude app 不失為一種安全策略。</p><p>當然，需要説明的是，Android 平台的應用權限控制至今仍然是一鍋粥——</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com/1/046/302.htm" target="_blank" rel="noopener noreferrer">IT之家</a>：微軟 Copilot 接入 Claude Opus / Sonnet 5.6 模型，Office 應用內也能用</li><li><a href="https://www.cnbeta.com.tw/articles/tech/1592216.htm" target="_blank" rel="noopener noreferrer">cnBeta.COM</a>：微軟Copilot全面接入Anthropic最新Claude Opus 5.6與Sonnet 5.6模型</li></ul>
+<p><a href="https://www.ithome.com/1/046/302.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
