@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 搜索的基礎設施之爭，元寶搜索做到了什麼水平？</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>AI 搜索的基礎設施之爭，元寶搜索做到了什麼水平？</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/e0/15/e0f899f59ec647aa49217f480f684e15.png" alt=""></p><h3>正文</h3><p>過去兩年，搜索已經成為 AI 基礎設施領域增長最快的品類之一。根據 Menlo Ventures 發佈的《 2026 年企業 AI 現狀 》報告，在其調研覆蓋的企業 AI 應用開發者中，搜索基礎設施的採用率從 2025 年的 5% 上升至 2026 年的 30%。</p><p>這一增長背後，是互聯網信息消費方式的轉變。過去，人們在搜索框輸入關鍵詞，瀏覽網頁，比較不同來源的説法，再決定下一步行動。如今，隨着 Agent 開始承擔深度研究、軟件開發、數據分析等複雜任務，上述工作越來越多地由機器完成。在一次任務中，Agent 可能連續調用數十次搜索工具，根據已有結果發現新的問題，開展下一輪檢索。</p><p>搜索質量直接影響 Agent 的判斷，搜索延遲、調用費用和返回內容佔用的上下文則構成了 Agent 的運行成本。為人服務多年的搜索引擎，開始面對一套新的工程要求。</p><p>近日，AI 測評機構 Artificial Analysis 發佈了搜索 API 測評結果。騰訊元寶搜索旗艦版綜合得分 82 分，與多款海外主流搜索產品處於同一水平，位列全球第一梯隊，並且在同榜單國內產品中排名第一；在考察高難度、多跳信息檢索能力的 BrowseComp 測試中，準確率達到 92%。通用版綜合得分為 80 分，每項任務成本僅 0.022 美元。</p><p>元寶搜索是一款面向大模型構建的 AI 原生搜索引擎。圍繞大模型的信息消費方式，騰訊對數據收錄、檢索召回、排序和文檔選擇等環節進行了全鏈路優化。</p><p>一款面向 Agent 的搜索 API，如何兼顧信息質量、檢索效率與使用成本？我們將對元寶搜索展開技術分析，並將其接入 Agent，考察它在真實任務中的表現。</p><p>傳統搜索引擎主要服務於人的信息獲取需求，而搜索 API 的首要目的，是幫助模型完成任務。</p><p>為了衡量搜索 API 在 Agent 中的真實表現，Artificial Analysis 的 Search Index 採用了控制變量的測評方法，在統一的基礎模型、Agent Harness、工具調用預算和參數設置下，更換搜索 API，並比較最終答案的質量、任務耗時和成本。其綜合得分由三個 Benchmark 等權計算：DeepSearchQA 考察信息收集的完整性；BrowseComp 要求 Agent 根據多個線索找到難以直接檢索的長尾事實；AA-Omniscience 則考察事實性知識查詢的準確性。</p><p>在最新榜單中，元寶搜索旗艦版綜合得分為 82 分，與多家海外主流搜索服務商持平，其中 BrowseComp 的準確率達到 92%。通用版在取得 80 分綜合成績的同時，也展現出較高的質價比：平均每項任務成本約為 0.022 美元，  為榜單上國內產品最低。</p><p>任務耗時方面，通用版和旗艦版平均完成一項測評任務分別需要 19.0 秒和 20.6 秒，國內引擎耗時最低。綜合檢索質量、任務耗時與使用成本來看，元寶搜索在三個維度上取得了較好的平衡。</p><p>在近期發表的技術論文《From Relevance to Utility: Yuanbao Search for LLM Agents》中，元寶搜索團隊提出了一個核心理念：將搜索的優化目標從相關性（Relevance）延伸至效用（Utility），即信息對模型完成任務的實際價值。</p><p>（注：關於元寶搜索的技術架構及優化細節，可參考 官方技術解讀文章 。）</p><p>對 Agent 而言，多篇與問題高度相關的文檔，未必能夠支撐一個完整、準確的答案。搜索系統還需要考慮信源是否權威、信息是否過時、不同文檔能否相互補充。</p><p>為此，元寶搜索建立了一套針對具體查詢的 Rubric（評價準則），從信息覆蓋度、權威性、時效性和內容質量等維度評估文檔價值，並以此優化召回、排序和文檔選擇三個環節。</p><p>其中，文檔選擇是一個值得關注的環節。系統通過聯合判斷多篇候選文檔，減少重複信息和事實衝突，補足關鍵證據，並根據查詢的複雜程度動態決定返回多少文檔。在為期兩週的線上小流量實驗中，經過全鏈路優化，Agent 最終答案的人工對比評價指標 GSB 提升了 11.30%。</p><p>更精細的信息篩選也意味着更高的計算開銷。為此，元寶搜索引入了兩項技術。</p><p>FineGist 將長文檔提前壓縮為可複用的表示，避免在線排序時反覆處理原文，使單篇文檔的 KV 存儲開銷縮減至原來的約 1/135。</p><p>Gist Selector 則將候選文檔的表示進一步壓縮，使輕量模型也能對大量文檔進行聯合篩選。</p><p>從底層的計算優化，到對搜索結果實際效用的判斷，這些技術設計共同指向一個目標：在有限的時間和成本內，為 Agent 提供足以支撐其推理與決策的可靠證據。對於需要頻繁調用搜索工具的 Agent，這也有助於減少重複檢索和不必要的 Token 消耗。</p><p>榜單展示了搜索 API 在標準化任務中的表現。對於開發者而言，更直接的問題是，將搜索工具接入日常使用的 Agent 後，它能解決什麼問題？</p><p>我們選取了兩個信息密集型場景：一次真實的旅行規劃，以及一次個人知識庫更新。前者使用 WorkBuddy，後者使用 Codex 與 Obsidian。兩個任務都要求 Agent 根據已有信息持續發起檢索，並將搜索結果轉化為可以直接使用的成果。</p><p>旅行規劃是一項典型的綜合信息檢索任務。交通班次、酒店價格、景點開放時間等信息具有較強的時效性，且分散在不同的垂直平台上。Agent 需要獲取這些信息，並結合用户的偏好和預算，制定一份可執行的旅行方案。</p><p>我們將元寶搜索接入 WorkBuddy  ，並佈置了旅行策劃任務。值得一提的是，WorkBuddy Skill 廣場中上架了元寶搜索 Skill。在文末筆者列舉的 3 種接入方式外，使用 WorkBuddy 的用户還可以直接在“技能”中搜索安裝。</p><p>WorkBuddy 需要結合元寶搜索，規劃 2027 年 1 月 1 日至 3 日從北京出發、前往天津薊州的雙人旅行。行程需要涵蓋古建築探訪、自然景觀遊覽和泡湯，提供航班、高鐵、酒店及餐飲選項。同時，要求 Agent 使用攜程、飛常準、騰訊地圖、美團等垂直信源的信息。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/CrVallmuqpOvyiz984ft?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：AI 搜索的基礎設施之爭，元寶搜索做到了什麼水平？</li></ul>
+<p><a href="https://www.infoq.cn/article/CrVallmuqpOvyiz984ft?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

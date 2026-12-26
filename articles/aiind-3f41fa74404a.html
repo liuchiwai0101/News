@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>騰訊雲聯合MiniMax完成20餘項沙箱優化，為大模型強化學習提速</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>騰訊雲聯合MiniMax完成20餘項沙箱優化，為大模型強化學習提速</h1>
+<div class="notice">內容機器翻譯自第三方媒體（量子位 · InfoQ），僅供參考，以原文為準。</div><p><img src="https://www.qbitai.com/wp-content/uploads/imgs/qbitai-logo-1.png" alt=""></p><h3>正文</h3><p>12月25日，騰訊雲通過官方公眾號介紹與MiniMax在大模型研發領域的最新合作進展。</p><p>過去一年，隨着MiniMax從M2.5一路迭代至M4，其在騰訊雲上單日創建的沙箱峯值已超千萬個。圍繞多代大模型的研發需求，騰訊雲重構了沙箱底層的調度、網絡和存儲架構，將多個資源交付環節的耗時從秒級縮短至毫秒級。</p><p>在大模型的“後訓練”階段（即模型完成基礎學習後，通過實戰進一步提升複雜任務能力的階段），強化學習是核心手段。為了讓模型在真實場景中反覆試錯，研發團隊需要為其提供“沙箱”。每個沙箱都相當於一台獨立的虛擬計算機，大模型可以在裏面編寫代碼、運行程序、操作瀏覽器，並根據執行結果不斷調整自身策略。</p><p>在強化學習中，模型的推理和參數更新依賴GPU，但代碼執行、環境交互等沙箱任務大量消耗CPU資源。如果沙箱準備太慢，昂貴的GPU就只能空等，直接拖慢整體訓練效率。</p><p>隨着強化學習規模的擴大，衡量沙箱性能的標準也在發生變化。除了單個沙箱的啓動速度，數萬個沙箱能否同時快速就緒，同樣影響着訓練效率。騰訊雲舉例稱，一輪實驗如果包含2000個任務，每個任務並行嘗試32種解決方案，就需要同時準備6.4萬個沙箱。即便絕大多數沙箱已經啓動，只要有一小部分遲遲未能就緒，也會拖慢整輪實驗的進度。</p><p>為此，騰訊雲對旗下智能體運行環境產品Agent Runtime進行了底層改造，通過並行無鎖調度、輕量化網絡架構和彈性塊存儲等技術，消除了大規模併發時的資源排隊與延遲瓶頸。目前，Agent Runtime已實現60毫秒啓動；即便在不同任務需要加載不同“鏡像”的情況下，每分鐘仍可創建16萬個沙箱。</p><p>除了大規模併發創建，模型研發團隊對沙箱的使用方式也在發生變化。</p><p>今年3月，騰訊雲在介紹雙方初次合作成果時，曾用“環境秒開、用完即刪”概括沙箱的特點。到了M4研發階段，團隊還需要將任務執行到一半時的環境狀態保存下來。以一項包含上百步操作的任務為例，如果研究人員希望模型從第80步開始嘗試其他解法，藉助騰訊雲的“快照分叉”功能，可以直接將第79步結束時保存的環境複製出多份，讓模型同時探索不同路徑，無需重複執行前79步。</p><p>另一項改造則涉及實驗環境的管理成本。隨着大模型訓練從編寫代碼逐步擴展到操作瀏覽器、電腦和手機，研發團隊需要維護的任務環境越來越多；與此同時，負責驅動模型調用工具、執行任務的“智能體執行框架（Harness）”也在頻繁迭代。兩者相互組合，導致需要維護的鏡像數量成倍增加。</p><p>為此，騰訊雲將任務環境與Harness拆分，支持兩類鏡像獨立構建，並在運行時按需組合。原本需要維護的M×N份鏡像，由此減少至M+N份。</p><p>據騰訊雲介紹，過去一年，Agent Runtime圍繞MiniMax的後訓練需求累計完成了20餘項功能創新。隨着大模型加速向自主規劃、調用工具的智能體演進，傳統雲基礎設施已難以滿足高併發、短週期、狀態頻繁切換的運行需求。騰訊雲正面向Agent原生的需求與場景，從底層架構出發，重新設計和打造Agent原生的基礎設施。</p><p>目前，騰訊雲已支持Hy、MiniMax、階躍星辰、面壁智能等10多家模型廠商開展大模型後訓練。</p><p>本文由騰訊提供，量子位獲授權轉載，觀點歸原作者所有。</p><h3>各方報道</h3><ul><li><a href="https://www.qbitai.com/2026/12/519501.html" target="_blank" rel="noopener noreferrer">量子位</a>：騰訊雲聯合MiniMax完成20餘項沙箱優化，為大模型強化學習提速</li><li><a href="https://www.infoq.cn/article/SSZhkXIBkKPQUHFlk898?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：騰訊雲聯合MiniMax完成20餘項沙箱優化，為大模型強化學習提速</li></ul>
+<p><a href="https://www.qbitai.com/2026/12/519501.html" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

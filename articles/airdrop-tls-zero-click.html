@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>研究揭示利用 TLS 漏洞構成 AirDrop 零點擊攻擊鏈</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>研究揭示利用 TLS 漏洞構成 AirDrop 零點擊攻擊鏈</h1>
+<div class="notice">內容機器翻譯自第三方媒體（NewMobileLife 流動日報），僅供參考，以原文為準。</div><p><img src="https://www.newmobilelife.com/wp-content/uploads/2024/10/airdrop.webp" alt=""></p><p><a href="https://calif.io/research/airdrop" target="_blank" rel="noopener noreferrer">Calif 研究</a>於 12 月 24 日公開，揭示 TLS 證書驗證漏洞可用於 AirDrop 零點擊攻擊，繞過「僅限聯絡人」自動接收及開啟檔案。<a href="https://support.apple.com/en-us/150281" target="_blank" rel="noopener noreferrer">Apple 安全文件</a>指出 CVE-2026-114015 已在 2026 年 12 月 21 日推出的 iOS 27.3.1 修補；但涉及偷取憑證的另一條途徑與該漏洞無關，更新後仍然有效。</p><img src="https://www.newmobilelife.com/wp-content/uploads/2025/06/airdrop-1024x673.webp" alt="airdrop"><h3>證書驗證漏洞如何修補</h3><p>漏洞涉及兩張證書的處理：握手用第一張證書公鑰驗簽，事後卻從第二張真證書讀身分。研究人員做一張 BoringSSL 找得到公鑰、但 Apple Security 拒絕解析的壞證書；修補前首張解析失敗會被跳過，修補後即中止。</p><p>Calif 在運行 iOS 27.3 的 iPhone 18 Pro 示範五環攻擊鏈：利用 TLS 漏洞冒充機主，令 AirDrop 自動接收並開啟 PDF，再利用 PDF 檢視器、逃出沙盒及接管核心。後三環屬研究團隊的 iOS 27.3 漏洞，細節尚未公開；同一做法在 iOS 27.2.1 的 iPhone 15 Pro 亦成功。</p>
+
+
+
+
+
+Calif 示範影片
+
+
+
+<img src="https://www.newmobilelife.com/wp-content/uploads/2026/12/airdrop-tls-zero-click-02.jpg" alt="AirDrop 五環攻擊鏈流程圖"><h3>憑證如何落入攻擊者手中</h3><p>研究列出三種取得證書及驗證記錄的方法：聯絡人發出一次 DISCOVER 請求，接收方畫面不會顯示；冒充聯絡人帳户向各電話索取記錄；或使用自己另一台同帳户裝置的憑證。另有一個與 TLS 無關的獨立漏洞在 27.3.1 仍有效，已向 Apple 報告，修補前不會公開。</p><p>另一條途徑不依賴 TLS 漏洞：AirDrop 私鑰被偷後，攻擊者少於一分鐘可向 Apple 取得新的驗證記錄，有效期 30 日；該 2048-bit RSA 私鑰不在 Secure Enclave 內，可被獲準程序複製。研究用偷來憑證連上已更新 27.3.1 的同帳户電話，PDF 照樣自動接收並開啟。</p>
+
+
+
+
+
+Calif 示範使用偷取的憑證送檔
+
+
+
+<h3>如何核實及保障裝置</h3><p>如果日誌出現「Failed to extract certificate #0」，緊接著便接受傳輸，值得進一步調查；對已修補的電話使用該漏洞時，連線會在該訊息後中斷。</p><p>用户應將所有裝置更新至 27.3.1；未能更新就關閉 AirDrop 接收。「僅限聯絡人」擋不住漏洞，私鑰已被偷更要關閉接收。鎖定模式會先彈提示，但身分仍可偽造，不應接受意料之外的 AirDrop 請求。</p>
+<p><a href="https://www.newmobilelife.com/2026/12/25/airdrop-tls-zero-click/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
