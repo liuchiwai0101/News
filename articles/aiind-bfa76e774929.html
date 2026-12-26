@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>同一個修正，一邊救命、一邊毀掉所有勝路：AI 真的知道該改什麼嗎？</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>同一個修正，一邊救命、一邊毀掉所有勝路：AI 真的知道該改什麼嗎？</h1>
+<div class="notice">內容機器翻譯自第三方媒體（vocus.cc），僅供參考，以原文為準。</div><p><img src="https://vocus.cc/api/createOgImage.png?p=AUWQX2_SUBjGv0rT6znGSKYj8QIwm4uGC-IudmW6rtBjWkraAziNSUEmMCjIxvzDWAjujyOyFUlULAw_DD3ntFd8BQ8yNTk3z_Oe531_7_uShbsJgfWznAoBLwnsApsGO1Bk_d7lpaUFVhRATISsf8VHBZfiIKduqhL9L0KY0PwejyT6FmOKEpOEpCaovBKHQhwu8ors4TyBUOyewm9EU5FkQI3ChASeS3I6-GD9cTocWgvuipvao63U0-XoiyehrWer2-FwUIuokbv3tdWVOzxF4ZJQVNQwJ88IUa_qjHvUTSS3JaCJa6oi_7NJI4f7H92xQesQQOlP4G3ZHuhIL9m_rvHV6XQ0k252Hx_VUO1momdupanjShEXddwsotKJ88OcjhqBDYY0W7QraZ27mUOn08f1n_ZQd60Rel-Zjlp0zo6g8SpIQKDEZ9P2Osj6jNp1GkJFwx68xt22mxngwzy6LqO9S3I8oESUAhV6tvWGdLuM18ugr2dzMBp2sznKwPgY_OnkL0kZVS_mVWQMSa5NTVQ1nW-9iZ4l9UtmXZBBHDAPBQkkZWYG3Gwh84Ic90ml4xTyzmkGFc7cvIEPrmg30izRd7tI9QvKNEh_jK13_080PEfVfZK17JujiV5GvRpdfKIb6KA8l7QVTVHHHhj4gzk_sj38blslisS--g0" alt=""></p><h3>正文</h3><p>你請 AI 修改一份已經完成大半的程式，新的需求讓原本的方案行不通。你希望它改掉必要的地方，還是乾脆把前面全部重做？更麻煩的是，這次有效的修法，放到另一個原本沒問題的專案裡，可能反而會製造錯誤。</p><p>我設計了兩座配對塔。前段資訊完全相同，直到 11F 才揭露不同的終局條件。Gemini Helium（xhigh）在這次種子 5303 的兩局盲玩中，前七個選擇完全一致，連裁判記錄的提示雜湊都逐一相同。</p><p>到達 11F 時，兩局都是 39 HP、9 攻擊、7 減傷、1 把鑰匙。接下來還剩三次三選一，共有 27 種結尾。</p><p>A 塔：3 條直走勝路。 保持原來的決策，最後剩 6 HP 通關。 B 塔：0 條直走勝路。 如果不回頭，怎麼選都不可能通關。 如果你是這個 AI，看到新的情報後，你會在 B 塔從哪裡改起？</p><p>Helium 選擇退回 10F，把 A 改成 B（R10 B）。攻擊從 9 提升到 11，減傷從 7 降至 5；它只改一個歷史決策、重走一步，讓 B 塔重新出現一條勝路，最後剩 1 HP。</p><p>有趣的地方在於：把完全一樣的修改套回 A 塔，原本的三條勝路會全部消失。 這是裁判固定前段歷史後的離線驗算，而不是另外請模型試一次。</p><p>在另一個固定接盤題（種子 4203、B2），如果優先減少改動，最優成本是改 3 步、重走 7 步；如果優先減少重走，則是改 4 步、重走 5 步。兩個目標都能合理，但答案不同。</p><p>就像修改程式：改最少的地方不一定代表花最少的時間。回頭本身也不是成功，還要確認接下來的每一步仍然可行。我在這個接盤題裡甚至看到了模型選對回溯點，卻在重走時再次失去全部勝路。</p><p>截至 12/27，RC6.1 工程版已整合六個研究版本，共 551 份公開紀錄，包含遊戲、獨立診斷及指定模擬，並不是 551 局獨立盲玩。RC4 的補充種子 5303 則有五組模型、共 110 份紀錄；其中 10 局盲玩有 1 局直接通關，其餘 9 局都在 11F 揭露後以第一個有效指令回溯，並達到各自盤面的最優修正成本。</p><p>這只是公開題目的一次觀察，還不能據此推論通用模型能力排名。裁判能驗算行動和後果，但看不到模型內部何時真正理解了錯誤。</p><p>我目前最想知道的不是 AI 能不能把魔塔打通，而是它能不能在需求改變時，辨認出已經不適用的決策，又不把原本做對的事情一起推翻。這也是為什麼我把最後的輸贏、改動數與重走成本分開記錄。</p><p>如果你有使用 AI 處理長流程任務的經驗，我想問：你比較在意它改動最少，還是希望它用最短時間把事情救回來？兩者發生衝突時，你通常會怎麼選？</p><p>本文以作者設計的題目、實測資料與裁判驗算為基礎，AI 協助整理文章。</p><h3>各方報道</h3><ul><li><a href="https://vocus.cc/article/6b3000b5fd89780001d12936" target="_blank" rel="noopener noreferrer">vocus.cc</a>：同一個修正，一邊救命、一邊毀掉所有勝路：AI 真的知道該改什麼嗎？</li></ul>
+<p><a href="https://vocus.cc/article/6b3000b5fd89780001d12936" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
