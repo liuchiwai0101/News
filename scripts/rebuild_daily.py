@@ -7,6 +7,7 @@ Windows Task Scheduler or an unmerged Cursor PR.
 from __future__ import annotations
 
 import calendar
+import gzip
 import hashlib
 import json
 import re
@@ -15,6 +16,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html import escape, unescape
@@ -50,14 +52,34 @@ AIHOT_SHOW = {
     "技巧与观点": "技巧與觀點",
     "快讯": "快訊",
 }
-# Current AI HOT daily page (aihot.news) section ids. 技巧与观点 is absent
-# from that layout; 快讯 is the fifth block.
+# AI HOT daily pages now live on aihot.news. HTML section ids are only a
+# fallback: the daily page is a React app and often server-renders one block.
+AIHOT_BASE = "https://aihot.news"
+AIHOT_HOSTS = ("https://aihot.news", "https://aihot.virxact.com")
 AIHOT_SECTION_IDS = {
     "s-ai-models": "模型发布/更新",
     "s-ai-products": "产品发布/更新",
     "s-industry": "行业动态",
     "s-paper": "论文研究",
+    "s-tip": "技巧与观点",
     "s-flash": "快讯",
+}
+AIHOT_SECTION_ALIASES = {
+    "模型发布/更新": "模型发布/更新",
+    "产品发布/更新": "产品发布/更新",
+    "行业动态": "行业动态",
+    "论文研究": "论文研究",
+    "技巧与观点": "技巧与观点",
+    "快讯": "快讯",
+    "今日看点": "快讯",
+}
+AIHOT_FEED_CATS = {
+    "AI 模型": "模型发布/更新",
+    "AI 产品": "产品发布/更新",
+    "行业动态": "行业动态",
+    "论文": "论文研究",
+    "教程": "技巧与观点",
+    "观点": "技巧与观点",
 }
 CI = {
     "模型发布/更新": 0,
@@ -79,6 +101,15 @@ NML_LISTS = [
     "https://www.newmobilelife.com/category/apps-%e6%83%85%e5%a0%b1/%e9%99%90%e6%99%82%e5%85%8d%e8%b2%bb%e6%83%85%e5%a0%b1/",
     "https://www.newmobilelife.com/category/apps-%e6%83%85%e5%a0%b1/%e9%99%90%e6%99%82%e5%85%8d%e8%b2%bb%e6%83%85%e5%a0%b1/page/2/",
 ]
+NML_FEEDS = [
+    "https://www.newmobilelife.com/category/featured/feed/",
+    "https://www.newmobilelife.com/feed/",
+    "https://www.newmobilelife.com/category/apps-%e6%83%85%e5%a0%b1/%e9%99%90%e6%99%82%e5%85%8d%e8%b2%bb%e6%83%85%e5%a0%b1/feed/",
+]
+NML_POST_HREF = re.compile(
+    r"""href=["'](https://www\.newmobilelife\.com/20\d{2}/\d{2}/\d{2}/[^"']+)["']""",
+    re.I,
+)
 WIRE_LABEL = "今日要聞"
 APP_LABEL = "APP 優惠"
 APP_MAX = 40
@@ -373,6 +404,28 @@ def encode_url(url: str) -> str:
     return urllib.parse.urlunsplit((parts.scheme, parts.netloc, path, query, parts.fragment))
 
 
+RETRY_HTTP = {429, 500, 502, 503, 504, 520, 521, 522, 523, 524}
+
+
+def _decode_body(raw: bytes, encoding: str = "") -> bytes:
+    enc = (encoding or "").lower()
+    if enc == "gzip" or raw[:2] == b"\x1f\x8b":
+        return gzip.decompress(raw)
+    if enc == "deflate":
+        try:
+            return zlib.decompress(raw)
+        except zlib.error:
+            return zlib.decompress(raw, -zlib.MAX_WBITS)
+    return raw
+
+
+def _read_response(resp, nbytes: int | None = None) -> str:
+    raw = resp.read(nbytes) if nbytes else resp.read()
+    return _decode_body(raw, resp.headers.get("Content-Encoding") or "").decode(
+        "utf-8", "replace"
+    )
+
+
 def fetch(url: str, timeout: int = 45) -> str:
     last_err: Exception | None = None
     for attempt in range(3):
@@ -380,19 +433,21 @@ def fetch(url: str, timeout: int = 45) -> str:
             encode_url(url),
             headers={
                 "User-Agent": UA,
+                "Accept": "*/*",
                 "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8",
-                "Accept-Encoding": "identity",
+                # AI HOT RSS and daily APIs answer 406 unless gzip is accepted.
+                "Accept-Encoding": "gzip, deflate",
             },
         )
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read().decode("utf-8", "replace")
+                return _read_response(r)
         except urllib.error.HTTPError as e:
             last_err = e
-            if e.code not in (429, 502, 503, 504) or attempt == 2:
+            if e.code not in RETRY_HTTP or attempt == 2:
                 raise
             time.sleep(1.5 * (attempt + 1))
-        except TimeoutError as e:
+        except (TimeoutError, urllib.error.URLError) as e:
             last_err = e
             if attempt == 2:
                 raise
@@ -407,11 +462,12 @@ def fetch_prefix(url: str, timeout: int = 8, nbytes: int = 1_800_000) -> str:
             "User-Agent": UA,
             "Accept": "text/html,application/xhtml+xml",
             "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8",
-            "Accept-Encoding": "identity",
+            "Accept-Encoding": "gzip, deflate",
         },
     )
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read(nbytes).decode("utf-8", "replace")
+        # Decompress the full body first: a gzip prefix is not valid HTML.
+        return _read_response(r)[:nbytes]
 
 
 def abs_img_url(src: str, base: str = "") -> str:
@@ -1009,7 +1065,7 @@ def extract_source_html(page: str, url: str) -> str:
         if cut:
             inner = inner[: cut.start()]
         return inner
-    if "aihot.virxact.com" in host:
+    if is_aihot_host(host):
         inner = inner_html_by_class(page, "m-detail-html") or inner_html_by_class(page, "dt-article")
         if inner and re.search(r"仅提供摘要|僅提供摘要", inner):
             lead = inner_html_by_class(page, "m-detail-summary-text") or inner_html_by_class(
@@ -1022,7 +1078,9 @@ def extract_source_html(page: str, url: str) -> str:
             if reason:
                 bits.append(f"<p>{reason}</p>")
             return "".join(bits)
-        return inner
+        if inner:
+            return inner
+        return unwrap_aihot_img(inner_html_by_class(page, "prose"))
     if "pcmarket.com.hk" in host:
         inner = (
             inner_html_by_class(page, "td-post-content")
@@ -1209,7 +1267,7 @@ def extract_paragraphs(html: str, url: str) -> list[str]:
         inner = inner_html_by_tag(html, "article") or inner_html_by_class(
             html, "module-article-body"
         ) or inner_html_by_class(html, "caas-body")
-    elif "newmobilelife.com" in host or "aihot.virxact.com" in host or "pcmarket.com.hk" in host:
+    elif "newmobilelife.com" in host or is_aihot_host(host) or "pcmarket.com.hk" in host:
         inner = extract_source_html(html, url)
     if not inner or len(strip_tags(inner)) < 80:
         for tok in ARTICLE_CLASS_TOKENS:
@@ -1459,7 +1517,7 @@ def can_extract(url: str) -> bool:
     host = urllib.parse.urlparse(url).netloc.lower()
     return (
         "newmobilelife.com" in host
-        or "aihot.virxact.com" in host
+        or is_aihot_host(host)
         or "pcmarket.com.hk" in host
     )
 
@@ -1491,6 +1549,11 @@ def fetch_article_body(url: str, source_name: str) -> str:
     return source_notice(zh_source(source_name)) + raw
 
 
+def is_aihot_host(host: str) -> bool:
+    host = (host or "").lower()
+    return host == "aihot.news" or host.endswith(".aihot.news") or "aihot.virxact.com" in host
+
+
 def unwrap_aihot_img(html: str) -> str:
     """AI HOT rewrites article images through /api/img-proxy?u=..."""
 
@@ -1507,7 +1570,7 @@ def aihot_item_url(item: dict) -> str:
         return item["itemUrl"]
     aid = item.get("articleId") or ""
     if aid:
-        return f"https://aihot.virxact.com/items/{aid}"
+        return f"{AIHOT_BASE}/items/{aid}"
     return ""
 
 
@@ -1867,7 +1930,7 @@ def parse_aihot_report_stories(html: str, iso: str) -> dict[str, list[dict]]:
         if lab not in out:
             continue
         href, title = tm.group(1), to_hant(strip_tags(tm.group(2)))
-        item_url = ("https://aihot.virxact.com" + href) if href.startswith("/") else href
+        item_url = (AIHOT_BASE + href) if href.startswith("/") else href
         orig = re.search(
             r'class="report-story-sources"[^>]*>\s*<a href="(https?://[^"]+)"',
             block,
@@ -1879,7 +1942,7 @@ def parse_aihot_report_stories(html: str, iso: str) -> dict[str, list[dict]]:
         summary = to_hant(strip_tags(sm.group(1))[:400] if sm else "")
         aid_m = re.search(r"/items/([^/?#]+)", href)
         aid = slug_from_url(aid_m.group(1) if aid_m else item_url)
-        img = rss_image(block) or first_img_in_html(block, "https://aihot.virxact.com")
+        img = rss_image(block) or first_img_in_html(block, AIHOT_BASE)
         if img.startswith("data:"):
             img = ""
         out[lab].append(
@@ -1909,9 +1972,9 @@ def parse_aihot_legacy(html: str, iso: str) -> dict[str, list[dict]]:
             source_name = zh_source(strip_tags(src_bits[-1]) if src_bits else "AIHOT")
             sm = re.search(r'daily-article-summary[^>]*>(.*?)</p>', block, re.S)
             summary = to_hant(strip_tags(sm.group(1))[:400] if sm else "")
-            source_url = ("https://aihot.virxact.com" + href) if href.startswith("/") else href
+            source_url = (AIHOT_BASE + href) if href.startswith("/") else href
             aid = slug_from_url(source_url)
-            img = rss_image(block) or first_img_in_html(block, "https://aihot.virxact.com")
+            img = rss_image(block) or first_img_in_html(block, AIHOT_BASE)
             out[lab].append(
                 _aihot_card(lab, iso, d, title, summary, source_name, source_url, aid, img, source_url)
             )
@@ -1923,18 +1986,27 @@ def _aihot_abs(href: str) -> str:
     if href.startswith("http"):
         return href
     if href.startswith("/"):
-        return "https://aihot.virxact.com" + href
+        return AIHOT_BASE + href
     return href
 
 
 def _parse_aihot_cards(chunk: str) -> list[tuple[str, str, str, str, str]]:
     rows: list[tuple[str, str, str, str, str]] = []
-    for block in re.findall(r"<article\b[^>]*>(.*?)</article>", chunk or "", re.S):
+    blocks = re.findall(r"<article\b[^>]*>(.*?)</article>", chunk or "", re.S)
+    if not blocks:
+        blocks = [chunk or ""]
+    for block in blocks:
         tm = re.search(
-            r'<h3\b[^>]*>\s*<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>',
+            r'<h[23]\b[^>]*>\s*<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>',
             block,
             re.S,
         )
+        if not tm:
+            tm = re.search(
+                r'<a\b[^>]*href="([^"]*/items/[^"]+)"[^>]*>(.*?)</a>',
+                block,
+                re.S,
+            )
         if not tm:
             continue
         title = to_hant(re.sub(r"\s+", " ", strip_tags(tm.group(2))).strip())
@@ -1981,7 +2053,13 @@ def parse_aihot_current(html: str, iso: str) -> dict[str, list[dict]]:
         chunk = inner_html_by_id(html, sid)
         if not chunk:
             continue
-        parsed = _parse_aihot_flash(chunk) if sid == "s-flash" else _parse_aihot_cards(chunk)
+        parsed = (
+            _parse_aihot_flash(chunk)
+            if sid == "s-flash"
+            else _parse_aihot_cards(chunk)
+        )
+        if not parsed:
+            parsed = _parse_aihot_item_links(chunk)
         for title, summary, source_name, source_url, item_url in parsed:
             aid_m = re.search(r"/items/([^/?#]+)", item_url)
             aid = slug_from_url(aid_m.group(1) if aid_m else item_url)
@@ -1993,14 +2071,274 @@ def parse_aihot_current(html: str, iso: str) -> dict[str, list[dict]]:
     return out
 
 
+def _aihot_count(parsed: dict[str, list[dict]]) -> int:
+    return sum(len(v) for v in parsed.values())
+
+
+def _aihot_seen(parsed: dict[str, list[dict]]) -> set[str]:
+    seen: set[str] = set()
+    for items in parsed.values():
+        for it in items:
+            for key in (it.get("articleId"), it.get("itemUrl"), it.get("sourceUrl")):
+                if key:
+                    seen.add(str(key))
+    return seen
+
+
+def merge_aihot(dst: dict[str, list[dict]], src: dict[str, list[dict]]) -> dict[str, list[dict]]:
+    seen = _aihot_seen(dst)
+    for lab, items in src.items():
+        if lab not in dst:
+            continue
+        for it in items:
+            keys = [str(k) for k in (it.get("articleId"), it.get("itemUrl"), it.get("sourceUrl")) if k]
+            if any(k in seen for k in keys):
+                continue
+            dst[lab].append(it)
+            seen.update(keys)
+    return dst
+
+
+def _aihot_card_from_link(
+    lab: str,
+    iso: str,
+    title: str,
+    summary: str,
+    source_name: str,
+    source_url: str,
+    item_url: str,
+) -> dict:
+    d = date.fromisoformat(iso)
+    aid_m = re.search(r"/items/([^/?#]+)", item_url)
+    aid = slug_from_url(aid_m.group(1) if aid_m else item_url)
+    return _aihot_card(
+        lab,
+        iso,
+        d,
+        to_hant(title),
+        to_hant(summary)[:400],
+        zh_source(source_name or "AIHOT"),
+        source_url or item_url,
+        aid,
+        "",
+        item_url,
+    )
+
+
+def _parse_aihot_item_links(chunk: str) -> list[tuple[str, str, str, str, str]]:
+    rows: list[tuple[str, str, str, str, str]] = []
+    seen: set[str] = set()
+    for href, inner in re.findall(
+        r'<a\b[^>]*href="([^"]*/items/[^"]+)"[^>]*>(.*?)</a>',
+        chunk or "",
+        re.S,
+    ):
+        title = to_hant(re.sub(r"\s+", " ", strip_tags(inner)).strip())
+        item_url = _aihot_abs(href)
+        if not title or item_url in seen:
+            continue
+        seen.add(item_url)
+        rows.append((title, "", "AIHOT", item_url, item_url))
+    return rows
+
+
+def parse_aihot_links(html: str, iso: str) -> dict[str, list[dict]]:
+    """Collect /items/ links when section markup is missing or incomplete."""
+    out: dict[str, list[dict]] = {k: [] for k in AIHOT_LABELS}
+    for title, summary, source_name, source_url, item_url in _parse_aihot_item_links(html):
+        out["快讯"].append(
+            _aihot_card_from_link(
+                "快讯", iso, title, summary, source_name, source_url, item_url
+            )
+        )
+    return out
+
+
+def parse_aihot_agent_daily(text: str, iso: str) -> dict[str, list[dict]]:
+    """Parse the AI HOT agent daily markdown, which does not depend on page HTML."""
+    out: dict[str, list[dict]] = {k: [] for k in AIHOT_LABELS}
+    lab = ""
+    pending: dict | None = None
+
+    def flush() -> None:
+        nonlocal pending
+        if pending and lab in out:
+            out[lab].append(pending)
+        pending = None
+
+    for raw in (text or "").splitlines():
+        line = raw.strip()
+        heading = re.match(r"【([^】]+)】", line)
+        if heading:
+            flush()
+            lab = AIHOT_SECTION_ALIASES.get(heading.group(1).strip(), "")
+            continue
+        if line.startswith("［") or line.startswith("[AIHOT") or line.startswith("## "):
+            flush()
+            lab = ""
+            continue
+        if not lab:
+            continue
+        item_m = re.match(
+            r"(?:\d+\.|-)\s+(?:\d{2}-\d{2}\s+\d{2}:\d{2}\s+·\s+)?\[([^\]]+)\]\((https://[^)]+/items/[^)]+)\)(?:\s+·\s+(.+))?",
+            line,
+        )
+        related_m = re.match(
+            r"-\s*相关：\[([^\]]+)\]\((https://[^)]+/items/[^)]+)\)",
+            line,
+        )
+        if item_m or related_m:
+            flush()
+            m = item_m or related_m
+            title, item_url = m.group(1).strip(), m.group(2).strip()
+            source = "AIHOT"
+            if item_m and item_m.group(3):
+                source = item_m.group(3).split("·")[0].strip() or "AIHOT"
+            pending = _aihot_card_from_link(lab, iso, title, "", source, item_url, item_url)
+            continue
+        if pending and line and not line.startswith("跟进"):
+            extra = to_hant(line)
+            if extra:
+                pending["summary"] = ((pending.get("summary") or "") + " " + extra).strip()[:400]
+                pending["embedded"] = pending["summary"]
+    flush()
+    return out
+
+
+def parse_aihot_daily_rss(xml: str, iso: str) -> dict[str, list[dict]]:
+    """Daily RSS descriptions list the same sections as HTML, without page layout."""
+    out: dict[str, list[dict]] = {k: [] for k in AIHOT_LABELS}
+    want = f"/daily/{iso}"
+    for block in re.findall(r"<item\b[^>]*>(.*?)</item>", xml or "", re.S | re.I):
+        link = _rss_text(block, "link")
+        if want not in (link or ""):
+            continue
+        desc = unescape(_rss_text(block, "description") or "")
+        lab = ""
+        for part in re.split(r"(<strong>[^<]+</strong>)", desc):
+            heading = re.match(r"<strong>([^<]+)</strong>", part or "")
+            if heading:
+                lab = AIHOT_SECTION_ALIASES.get(heading.group(1).strip(), "")
+                continue
+            if not lab:
+                continue
+            for href, inner in re.findall(
+                r'<a\b[^>]*href="(https://[^"]+/items/[^"]+)"[^>]*>(.*?)</a>',
+                part,
+                re.S,
+            ):
+                title = to_hant(re.sub(r"\s+", " ", strip_tags(inner)).strip())
+                if not title:
+                    continue
+                out[lab].append(
+                    _aihot_card_from_link(lab, iso, title, "", "AIHOT", href, href)
+                )
+        break
+    return out
+
+
+def parse_aihot_selected_feed(xml: str, today: date) -> dict[str, list[dict]]:
+    """Selected-feed items cover stories published after the 08:00 daily."""
+    out: dict[str, list[dict]] = {k: [] for k in AIHOT_LABELS}
+    start = latest_board_start(today)
+    for block in re.findall(r"<item\b[^>]*>(.*?)</item>", xml or "", re.S | re.I):
+        title = clean_headline(to_hant(_rss_text(block, "title")))
+        link = _rss_text(block, "link")
+        if not title or "/items/" not in (link or ""):
+            continue
+        pd = _rss_text(block, "pubDate")
+        day = today
+        iso = today.isoformat()
+        if pd:
+            try:
+                raw_dt = parsedate_to_datetime(pd)
+                if raw_dt.tzinfo is None:
+                    raw_dt = raw_dt.replace(tzinfo=timezone.utc)
+                day = raw_dt.astimezone(TZ).date()
+                iso = day.isoformat()
+            except Exception:
+                pass
+        if day < start:
+            continue
+        cat = _rss_text(block, "category")
+        lab = AIHOT_FEED_CATS.get(cat, "快讯")
+        desc = unescape(_rss_text(block, "description") or "")
+        orig = re.search(r'href="(https?://[^"]+)"[^>]*>\s*阅读原文', desc)
+        source_url = orig.group(1) if orig else link
+        summary = to_hant(re.sub(r"\s+", " ", strip_tags(desc))[:400])
+        source_name = "AIHOT"
+        author = _rss_text(block, "author")
+        if author and "(" in author:
+            source_name = author.split("(", 1)[-1].rstrip(")") or "AIHOT"
+        out[lab].append(
+            _aihot_card_from_link(lab, iso, title, summary, source_name, source_url, link)
+        )
+    return out
+
+
 def parse_aihot(html: str, iso: str) -> dict[str, list[dict]]:
     current = parse_aihot_current(html, iso)
-    if sum(len(v) for v in current.values()):
-        return current
     stories = parse_aihot_report_stories(html, iso)
-    if sum(len(v) for v in stories.values()):
-        return stories
-    return parse_aihot_legacy(html, iso)
+    legacy = parse_aihot_legacy(html, iso)
+    links = parse_aihot_links(html, iso)
+    best = current
+    for cand in (stories, legacy, links):
+        if _aihot_count(cand) > _aihot_count(best):
+            best = cand
+    if _aihot_count(best) == 0:
+        return best
+    # Keep sectioned cards, then fill any /items/ the section parser missed.
+    merged = {k: list(v) for k, v in best.items()}
+    merge_aihot(merged, links)
+    return merged
+
+
+def fetch_aihot_day(iso: str) -> dict[str, list[dict]]:
+    """Load one AI HOT daily from API, RSS, then HTML hosts."""
+    empty = {k: [] for k in AIHOT_LABELS}
+    for host in AIHOT_HOSTS:
+        try:
+            text = fetch(f"{host}/api/v1/agent/daily/{iso}", timeout=25)
+            parsed = parse_aihot_agent_daily(text, iso)
+            if _aihot_count(parsed):
+                print("aihot api", host, iso, _aihot_count(parsed))
+                return parsed
+        except Exception as e:
+            print("aihot api fail", host, iso, e)
+    try:
+        xml = fetch(f"{AIHOT_BASE}/feed/daily.xml", timeout=25)
+        parsed = parse_aihot_daily_rss(xml, iso)
+        if _aihot_count(parsed):
+            print("aihot daily rss", iso, _aihot_count(parsed))
+            return parsed
+    except Exception as e:
+        print("aihot daily rss fail", e)
+    for host in AIHOT_HOSTS:
+        try:
+            html = fetch(f"{host}/daily/{iso}", timeout=25)
+            parsed = parse_aihot(html, iso)
+            if _aihot_count(parsed):
+                print("aihot html", host, iso, _aihot_count(parsed))
+                return parsed
+        except Exception as e:
+            print("aihot html fail", host, iso, e)
+    return empty
+
+
+def load_aihot(today: date) -> dict[str, list[dict]]:
+    out: dict[str, list[dict]] = {k: [] for k in AIHOT_LABELS}
+    days = [today, latest_board_start(today)]
+    for day in days:
+        merge_aihot(out, fetch_aihot_day(day.isoformat()))
+    try:
+        xml = fetch(f"{AIHOT_BASE}/feed.xml", timeout=25)
+        extra = parse_aihot_selected_feed(xml, today)
+        before = _aihot_count(out)
+        merge_aihot(out, extra)
+        print("aihot selected feed extra", _aihot_count(out) - before)
+    except Exception as e:
+        print("aihot selected feed fail", e)
+    return out
 
 
 def aihot_from_existing(data: dict) -> dict[str, list[dict]]:
@@ -2159,40 +2497,110 @@ def _nml_card_date(block: str, url: str, today: date) -> tuple[str, date]:
     return today.isoformat(), today
 
 
+def _nml_item(url: str, title: str, summary: str, img: str, iso: str, d: date) -> dict:
+    aid = slug_from_url(url)
+    return {
+        "title": title,
+        "summary": summary,
+        "sourceName": "NewMobileLife 流動日報",
+        "sourceUrl": url,
+        "img": img,
+        "imgKind": "og" if img else "",
+        "imgCreator": "",
+        "imgLicense": "",
+        "imgSource": url if img else "",
+        "date": zh_date(d),
+        "isoDate": iso,
+        "ci": 5,
+        "kind": "external",
+        "isNew": False,
+        "_sec_label": "限時情報王",
+        "articleId": aid,
+        "articleUrl": f"articles/{aid}.html",
+        "embedded": summary,
+    }
+
+
+def parse_nml_links(html: str, today: date) -> list[dict]:
+    """Title links to dated posts, used when listing cards change wrapper markup."""
+    items: list[dict] = []
+    seen: set[str] = set()
+    for m in re.finditer(
+        r'<a\b[^>]*href="(https://www\.newmobilelife\.com/20\d{2}/\d{2}/\d{2}/[^"]+)"[^>]*>(.*?)</a>',
+        html or "",
+        re.S | re.I,
+    ):
+        url = unescape(m.group(1).strip())
+        title = to_hant(re.sub(r"\s+", " ", strip_tags(m.group(2))).strip())
+        if not title or len(title) < 8 or url in seen:
+            continue
+        seen.add(url)
+        iso, d = _nml_card_date("", url, today)
+        items.append(_nml_item(url, title, "", "", iso, d))
+    return items
+
+
 def parse_nml(html: str, today: date) -> list[dict]:
     items = []
-    for block in re.findall(r"<article\b[^>]*>(.*?)</article>", html, re.S):
+    seen: set[str] = set()
+    for block in re.findall(r"<article\b[^>]*>(.*?)</article>", html or "", re.S):
         link = _nml_card_link(block)
         if not link:
-            continue
-        url, title = link
+            href_m = NML_POST_HREF.search(block)
+            if not href_m:
+                continue
+            url = unescape(href_m.group(1).strip())
+            title = ""
+            tm = re.search(r"<h[1-3]\b[^>]*>(.*?)</h[1-3]>", block, re.S | re.I)
+            if tm:
+                title = to_hant(re.sub(r"\s+", " ", strip_tags(tm.group(1))).strip())
+            if not title:
+                continue
+        else:
+            url, title = link
         img = upgrade_wp_img(_nml_card_img(block))
         ex = re.search(r'cs-entry__excerpt[^>]*>(.*?)</div>', block, re.S)
         summary = to_hant(strip_tags(ex.group(1))[:280] if ex else "")
         iso, d = _nml_card_date(block, url, today)
-        aid = slug_from_url(url)
-        items.append(
-            {
-                "title": title,
-                "summary": summary,
-                "sourceName": "NewMobileLife 流動日報",
-                "sourceUrl": url,
-                "img": img,
-                "imgKind": "og" if img else "",
-                "imgCreator": "",
-                "imgLicense": "",
-                "imgSource": url if img else "",
-                "date": zh_date(d),
-                "isoDate": iso,
-                "ci": 5,
-                "kind": "external",
-                "isNew": False,
-                "_sec_label": "限時情報王",
-                "articleId": aid,
-                "articleUrl": f"articles/{aid}.html",
-                "embedded": summary,
-            }
-        )
+        if url in seen:
+            continue
+        seen.add(url)
+        items.append(_nml_item(url, title, summary, img, iso, d))
+    if len(items) < 5:
+        for it in parse_nml_links(html, today):
+            if it["sourceUrl"] in seen:
+                continue
+            seen.add(it["sourceUrl"])
+            items.append(it)
+    return items
+
+
+def parse_nml_feed(xml: str, today: date) -> list[dict]:
+    items: list[dict] = []
+    for block in re.findall(r"<item\b[^>]*>(.*?)</item>", xml or "", re.S | re.I):
+        title = clean_headline(to_hant(_rss_text(block, "title")))
+        link = _rss_text(block, "link")
+        if not title or "newmobilelife.com" not in (link or ""):
+            continue
+        desc = _rss_text(block, "description") or _rss_text(block, "content:encoded")
+        summary = to_hant(re.sub(r"\s+", " ", strip_tags(unescape(desc or "")))[:280])
+        if is_dump_summary(summary):
+            summary = ""
+        iso, d = _nml_card_date(block, link, today)
+        pd = _rss_text(block, "pubDate") or _rss_text(block, "dc:date")
+        if pd:
+            try:
+                raw_dt = parsedate_to_datetime(pd)
+                if raw_dt.tzinfo is None:
+                    raw_dt = raw_dt.replace(tzinfo=TZ)
+                d = raw_dt.astimezone(TZ).date()
+                iso = d.isoformat()
+            except Exception:
+                pass
+        img = rss_image(block) or rss_image(desc)
+        if img:
+            img = upgrade_wp_img(img)
+        items.append(_nml_item(link, title, summary, img, iso, d))
     return items
 
 
@@ -2791,8 +3199,7 @@ def main() -> None:
     }
 
     try:
-        aihot_html = fetch(f"https://aihot.virxact.com/daily/{iso}")
-        aihot = parse_aihot(aihot_html, iso)
+        aihot = load_aihot(today)
     except Exception as e:
         print("aihot fetch fail", e)
         aihot = {k: [] for k in AIHOT_LABELS}
@@ -2823,9 +3230,21 @@ def main() -> None:
     nml_items: list[dict] = []
     for url in NML_LISTS:
         try:
-            nml_items.extend(parse_nml(fetch(url), today))
+            got = parse_nml(fetch(url), today)
+            print("nml list", url.split("newmobilelife.com")[-1], len(got))
+            nml_items.extend(got)
         except Exception as e:
             print("nml fetch fail", url, e)
+    listing_n = len({it["sourceUrl"] for it in nml_items})
+    for url in NML_FEEDS:
+        try:
+            got = parse_nml_feed(fetch(url), today)
+            print("nml feed", url.split("newmobilelife.com")[-1], len(got))
+            nml_items.extend(got)
+        except Exception as e:
+            print("nml feed fail", url, e)
+    if listing_n == 0:
+        print("NML listing parsed 0 articles, using RSS feeds")
 
     uniq, seen = [], set()
     for it in nml_items:
@@ -3019,7 +3438,7 @@ def main() -> None:
     data["reportDate"] = iso
     data["keepFrom"] = yday.isoformat()
     data["source"] = "AIHOT"
-    data["canonical"] = f"https://aihot.virxact.com/daily/{iso}"
+    data["canonical"] = f"{AIHOT_BASE}/daily/{iso}"
     data["sections"] = sections
     data["flat"] = flat
     data["old"] = old
@@ -3322,6 +3741,73 @@ def self_test() -> None:
     )
     NEWS_KEEP_FROM = None
     assert [it["title"] for it in kept] == ["keep nml", "keep app 限時免費"]
+
+    link_listing = """
+    <div class="story">
+      <a href="https://www.newmobilelife.com/2026/12/26/generic-card/">通用列表標題不靠 article 卡片</a>
+    </div>
+    """
+    link_items = parse_nml(link_listing, date(2026, 12, 26))
+    assert len(link_items) == 1
+    assert link_items[0]["title"] == "通用列表標題不靠 article 卡片"
+    assert link_items[0]["isoDate"] == "2026-12-26"
+
+    nml_rss = """
+    <rss><channel>
+      <item>
+        <title>RSS 標題限時免費</title>
+        <link>https://www.newmobilelife.com/2026/12/26/rss-card/</link>
+        <pubDate>Sat, 26 Dec 2026 06:00:00 +0000</pubDate>
+        <description>RSS 摘要文字。</description>
+      </item>
+    </channel></rss>
+    """
+    rss_items = parse_nml_feed(nml_rss, date(2026, 12, 26))
+    assert len(rss_items) == 1
+    assert rss_items[0]["title"] == "RSS 標題限時免費"
+    assert rss_items[0]["isoDate"] == "2026-12-26"
+
+    agent_daily = """
+【模型发布/更新】
+1. [模型標題](https://aihot.news/items/modelone) · 示例源
+   模型摘要。
+【今日看点】
+- [看點標題](https://aihot.news/items/flashone) · 示例源
+  看點摘要。
+"""
+    agent_items = parse_aihot_agent_daily(agent_daily, "2026-12-26")
+    assert [it["title"] for it in agent_items["模型发布/更新"]] == ["模型標題"]
+    assert [it["title"] for it in agent_items["快讯"]] == ["看點標題"]
+
+    daily_rss = """
+    <rss><channel><item>
+      <link>https://aihot.news/daily/2026-12-26</link>
+      <description>&lt;p&gt;&lt;strong&gt;论文研究&lt;/strong&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="https://aihot.news/items/paperone"&gt;論文標題&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item></channel></rss>
+    """
+    daily_items = parse_aihot_daily_rss(daily_rss, "2026-12-26")
+    assert [it["title"] for it in daily_items["论文研究"]] == ["論文標題"]
+
+    selected = """
+    <rss><channel><item>
+      <title>選讀標題</title>
+      <link>https://aihot.news/items/feedone</link>
+      <category>AI 模型</category>
+      <pubDate>Sat, 26 Dec 2026 07:18:29 GMT</pubDate>
+      <description>選讀摘要。 &lt;a href="https://example.com/orig"&gt;阅读原文&lt;/a&gt;</description>
+    </item></channel></rss>
+    """
+    feed_items = parse_aihot_selected_feed(selected, date(2026, 12, 26))
+    assert [it["title"] for it in feed_items["模型发布/更新"]] == ["選讀標題"]
+    assert feed_items["模型发布/更新"][0]["isoDate"] == "2026-12-26"
+
+    tip_html = """
+    <section id="s-tip"><article>
+      <h2><a href="/items/tipone">技巧標題</a></h2>
+    </article></section>
+    """
+    tip_items = parse_aihot(tip_html, "2026-12-26")
+    assert [it["title"] for it in tip_items["技巧与观点"]] == ["技巧標題"]
     print("self-test ok")
 
 
