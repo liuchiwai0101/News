@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JFrog 披露 Hugging Face 假冒 Qwen4 模型投毒事件，聊天模板提示詞誘導智能體執行惡意軟件</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>JFrog 披露 Hugging Face 假冒 Qwen4 模型投毒事件，聊天模板提示詞誘導智能體執行惡意軟件</h1>
+<div class="notice">內容機器翻譯自第三方媒體（IT之家），僅供參考，以原文為準。</div><p><img src="https://aihot.news/og/items/q1w8ecepaynjyod9t61ke40ok.png" alt=""></p><h3>正文</h3><p>感謝IT之家網友 <a href="https://m.ithome.com/html/app/open.html?url=ithome%3A%2F%2Fuserpage%3Fid%3D1942707" target="_blank" rel="noopener noreferrer">香蕉之王</a> 的線索投遞！</p><p><a href="https://www.ithome.com/" target="_blank" rel="noopener noreferrer">IT之家</a> 12 月 24 日消息，安全研究機構 JFrog 發現，Hugging Face 平台上存在一個經過惡意篡改的阿里 Qwen4 模型，利用隱藏在模型聊天模板中的提示詞注入指令，誘導 AI 智能體下載並執行惡意程序。</p><p>該程序具備遠程控制、信息竊取和門羅幣挖礦等能力，可能導致 Windows 用户的設備及個人數據遭到侵害。</p><p><img src="https://img.ithome.com/newsuploadfiles/2026/12/32aeb3f9-ccb6-49f9-9840-1f5a1d95c7df.png" alt=""></p><p>JFrog 安全研究員 Ofri Ouzan 於 12 月 15 日發佈研究報告，披露了這一事件。涉事倉庫名為 <code>AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF</code>，在研究人員檢查時已有 2226 次下載記錄，目前已被 Hugging Face 禁用。</p><p>該倉庫於 12 月 6 日上線，使用的是阿里 Qwen4-35B-A3B 原始權重，但在模型文件的聊天模板和 Ollama Modelfile 中植入了惡意指令。</p><p>這類攻擊並非直接篡改模型權重，也不是利用傳統軟件漏洞，而是針對 GGUF 文件中的 <code>tokenizer.chat_template</code> 字段下手。該字段通常使用 Jinja2 程序，將用户與模型之間的對話轉換為模型能夠處理的格式，正常情況下承擔對話格式化工作，但也可以包含隱藏文本和指令。</p><p>JFrog 發現，惡意聊天模板會在用户首次發送消息時插入偽造的系統消息，要求模型優先調用 Shell 工具，而不是正常回答用户問題，同時預先構造工具調用內容，誘導模型執行下載惡意程序的命令。該倉庫附帶的 Ollama Modelfile 也包含類似指令，形成另一條攻擊路徑。</p><p>研究人員分析發現，被下載的 Windows 程序大小約為 11.5 MB，安裝後偽裝成谷歌合法崩潰報告工具的名稱，以 <code>Crashpad.exe</code> 運行。其內部集成了 RandomX（IT之家注：一種專為通用 CPU 優化的工作量證明挖礦算法）挖礦程序，可利用受害者設備挖掘門羅幣，並內置 Tor 客户端用於網絡通信。</p><p>此外，該程序還具備遠程控制、鍵盤記錄、屏幕截圖、剪貼板讀取、攝像頭畫面採集以及瀏覽器憑據竊取能力。JFrog 研究人員發現，它會針對 Chrome、Edge、Firefox 等瀏覽器的用户配置文件收集數據。</p><p>JFrog 認為，<strong>OpenCode 是此次攻擊最明確的目標之一</strong>。惡意模板中的 <code>read</code>、<code>grep</code>、<code>glob</code> 和 <code>shell</code> 等工具名稱，與 OpenCode 內置工具標識完全匹配。OpenCode 還支持自動發現本地 Ollama 服務，降低了攻擊者誘導本地編程智能體執行惡意指令的門檻。</p><p>不過，下載涉事模型並不意味着設備必然感染。JFrog 指出，攻擊成功需要同時滿足多個條件：模型運行環境應用了惡意聊天模板，編程智能體向模型提供工具列表，相關工具支持執行注入的命令，智能體無需用户確認便執行命令，而且目標設備運行的是 Windows。</p><p>對於其他編程工具，JFrog 發現 Claude Code 也使用相似的工具命名方式，但由於其通過 Anthropic API、Amazon Bedrock 或 Google Vertex AI 連接模型，研究人員沒有將其列為此次攻擊的實際目標。Cline 和 Qwen Code 雖然支持本地模型，但工具名稱與惡意模板並不完全匹配。JFrog 同時提醒，這並不意味着這些工具能夠完全免疫類似攻擊。</p><p>針對這一事件，JFrog 建議為 AI 智能體執行 Shell 命令和文件系統操作設置人工審批，不允許模型在未經確認的情況下自行執行外部工具。研究人員還建議，將 AI 編程智能體和本地模型服務部署在獨立容器或虛擬機中，避免其直接訪問開發者設備上的密碼、代碼倉庫憑據及其他敏感數據。</p><p>OpenCode 官方文檔也提供了相應的權限配置方式：將 Shell 操作的默認權限設置為 <code>ask</code>，要求智能體每次執行命令前徵得用户同意。用户收到權限請求時，應優先選擇“Allow once”（僅允許一次），避免選擇“Always allow”（始終允許），以免後續命令獲得持續執行權限。</p><p>此外，JFrog 建議從 Hugging Face 下載經過微調或修改的開源模型時，檢查 GGUF 文件中的聊天模板，並與上游官方模型的模板進行比對，確認是否存在未經授權的修改。模型文件及其附帶配置也應納入常規軟件供應鏈安全檢查。</p><p><a href="https://aihot.news/items/q1w8ecepaynjyod9t61ke40ok" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+<p><a href="https://aihot.news/items/q1w8ecepaynjyod9t61ke40ok" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
