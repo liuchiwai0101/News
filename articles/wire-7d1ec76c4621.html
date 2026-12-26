@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PS5 成功運行 Windows 11 效能測試媲美 RTX 4060</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>PS5 成功運行 Windows 11 效能測試媲美 RTX 4060</h1>
+<div class="notice">內容機器翻譯自第三方媒體（GameApps.hk · 電腦領域HKEPC Hardware · 電腦廣場 · Korben 等5家），僅供參考，以原文為準。</div><p><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/12/22184412/modded-ps5-runs-windows-11-natively-amd-gpu-dualsense-FB.jpg" alt=""></p><h3>正文</h3><p>29 avril 2026 於 09:20 / 作者 KORBEN ✨ / 3 分鐘閲讀 / 駭客與滲透測試 電玩遊戲 LINUX 與開源 稍後閲讀 已儲存 相關分類 資安新聞 / 漏洞與資安弱點 / 知名駭客 / 惡意軟體與資安威脅 / 資安工具 / 遊戲新聞 / 遊戲主機 / PC 遊戲 / 虛擬實境 / 復古遊戲與模擬器 / 伺服器管理 / Linux 發行版 / 自由軟體 / 備份與還原 / 終端機與 Shell 聆聽這篇文章 ~ 9 min 分享 PS5-Linux 來啦！！</p><p>2026 年 7 月 25 日更新：這個專案從首次發布以來進展不少。Loader 已經升到 v2.4，韌體支援範圍現在一路拉到 7.61，PS5 Slim 也加入行列，內建藍牙終於能用了。我已經更新了下面的步驟和相關資訊。</p><p>資安工程師 Andy Nguyen（代號 theflow0）剛發布了一套破解工具，能把 PS5 Phat 或 Slim（Pro 還不行）變成一台 100% 的 Linux PC。更讚的是，現在它支援一整段韌體版本，從 3.xx 一直到 7.xx，不再只限於那些一直躺在盒子裡被遺忘的首批主機！</p><p>複習一下，今年 3 月， Andy Nguyen 就曾在他的 PS5 上用光線追蹤跑起 GTA 5 Enhanced [FR] ，不過當時的漏洞利用只限 1.xx 和 2.xx 韌體，換句話説，就是那些從沒連過網路的主機。但從昨天起，這個專案正式發布到 GitHub 上，附上完整的安裝指南，支援範圍也擴大了。</p><p>具體來説，這套破解利用 PS5 hypervisor 的漏洞來解鎖硬體，而每個漏洞隻影響特定版本（所以才會有那份精確的韌體清單）。一旦裝好，PS5 就會開放它的 8 核心（16 執行緒）CPU，最高 3.5 GHz，以及最高 2.23 GHz 的 GPU（這是主機的 boost 時脈，實際上為了避免過熱，通常會跑得稍微低一點），要順順地跑 Steam 和各種模擬器綽綽有餘。</p><p>最重要的是，HDMI 4K 60 Hz 輸出正常，音訊也沒問題，主機上所有 USB 連接埠都能用！</p><p>至於支援的韌體，版本可是很講究的，注意囉！3.00、3.10、3.20 和 3.21 可以用，但不支援 M.2。從 4.xx 開始，Linux 專用的 M.2 SSD 就能派上用場了，而且清單從 4 月以來長了不少：4.00、4.02、4.03、4.50、4.51，接著是 5.00、5.02、5.10、5.50、6.00、6.02、6.50，一直到 7.20、7.40 和 7.61。1.xx 和 2.xx 哪天或許也會跟上，但這不是團隊目前的優先事項。</p><p>所以在這個範圍內，主機韌體越新，彈性就越大。而且跟我們一開始想的不一樣，5.xx、6.xx 和 7.xx 並沒有被打入跟 GameOS 並存、功能受限的虛擬化模式，而是直接獲得支援，M.2 也能用。</p><p>好了，動手之前想確認你的韌體版本，可以到「設定 &gt; 系統 &gt; 主機資訊」查看。</p><p>安裝時，你需要至少 64 GB 的 USB 隨身碟（建議用外接 SSD）、USB 鍵盤和滑鼠，以及一個 USB 網路卡（Wi-Fi 或乙太網路）。手把方面，比起第一版有個好消息：靠著自製的 xhci 驅動程式，PS5 的內建藍牙現在可以用了，所以不必外接接收器就能配對 DualSense。你可以在瀏覽器裡 檢查搖桿和扳機有沒有反應 。</p><p>要變出這套戲法，漏洞利用靠的是 umtx2 ，它會用假的 DNS 攔截這個網址： manuals.playstation.net 再透過 socat 送出 payload。這完全是駭客級的手工活，不過 README 寫得相當不錯，整個安裝過程都會手把手帶著你走。</p><p>當然，這還是實驗性質……沒有雙重開機，所以每次要開進 Linux 模式都得重新執行一次漏洞利用；待機模式不能用，螢幕保護程式有 bug，有些螢幕跟 HDMI 輸出也處不太來。所以這不是給一般大眾玩的，想入坑最好先熟悉命令列。</p><p>話説回來，看到 Andy Nguyen 持續在 PlayStation 資安領域交出好成績，總是讓人開心。這位老兄是好幾個 PS4 和 PS5 早期越獄的幕後功臣，再加上 2025 年底 PS5 BootROM 金鑰外洩 [FR] ，整個生態系總算開始呼吸到比較「自由」的空氣了。</p><p>所以，如果你手邊有一台 2020 年到 2022 年初推出、還停在當年韌體的 PS5 Phat，現在或許就是把它從櫃子裡挖出來的時候了。</p><p>將 Korben 加入我的 偏好來源 參考資料 https://www.notebookcheck.net/Modder-releases-PS5-Linux-that-turns-the-console-into-a-fully-functional-Linux-gaming-PC.1284961.0.html 這篇文章原文為法文，由機器自動翻譯而成。 閲讀原文 . 作者 Korben ✨ Korben.info 靠讀者支持維持免費 沒有付費牆，也沒有程式化廣告。如果這個網站對你有幫助，並希望它繼續自由、獨立地運作，可以在 Patreon 上支持。</p><h3>各方報道</h3><ul><li><a href="https://www.gameapps.hk/news/72200/ps5-windows-11-geekbench-7-vulkan-rtx-4060/" target="_blank" rel="noopener noreferrer">GameApps.hk</a>：PS5 成功運行 Windows 11 效能測試媲美 RTX 4060</li><li><a href="https://www.hkepc.com/27541/PS4-EDK2_UEFI_%E9%96%8B%E6%BA%90%E5%B0%88%E6%A1%88%E7%99%BB%E5%A0%B4_%E8%AE%93_PS4_%E4%B8%BB%E6%A9%9F%E7%9B%B4%E6%8E%A5%E5%AE%89%E8%A3%9D_Windows_%E4%BD%BF%E7%94%A8" target="_blank" rel="noopener noreferrer">電腦領域HKEPC Hardware</a>：PS4-EDK2 UEFI 開源專案登場 讓 PS4 主機直接安裝 Windows 使用</li><li><a href="https://www.pcmarket.com.hk/modded-ps5-runs-windows-11-natively-amd-gpu-dualsense/" target="_blank" rel="noopener noreferrer">電腦廣場</a>：魔改 PS5 成功執行 Windows 11 AMD 顯示驅動、DualSense 支援到位</li><li><a href="https://korben.info/zh-tw/ps5-linux-andy-nguyen-shifang-pojie.html" target="_blank" rel="noopener noreferrer">Korben</a>：PS5-Linux：Andy Nguyen 公開他的破解成果</li><li><a href="https://gank.fanpiece.com/yygamingverse/PS5%E5%8E%9F%E7%94%9F%E8%B7%91Windows-11-%E5%AF%A6%E6%B8%AC1440p%E9%81%8A%E6%88%B2-c1523986.html" target="_blank" rel="noopener noreferrer">GANK 電玩誌</a>：PS5原生跑Windows 11 實測1440p遊戲</li></ul>
+<p><a href="https://www.gameapps.hk/news/72200/ps5-windows-11-geekbench-7-vulkan-rtx-4060/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
