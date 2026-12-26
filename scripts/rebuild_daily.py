@@ -2109,26 +2109,67 @@ def build_pcm_items(today: date) -> list[dict]:
     return out
 
 
+def _nml_card_link(block: str) -> tuple[str, str] | None:
+    """Title link from a NewMobileLife listing card.
+
+    Older cards used ``h2.cs-entry__title`` with a text-only anchor. Current
+    cards use a plain ``h2`` whose anchor may wrap ``span.ph`` fragments or
+    hold the headline as text.
+    """
+    m = re.search(r'<h2\b[^>]*>\s*<a\b([^>]*)>(.*?)</a>', block, re.S | re.I)
+    if not m:
+        return None
+    href_m = re.search(r'\bhref="([^"]+)"', m.group(1), re.I)
+    if not href_m:
+        return None
+    url = unescape(href_m.group(1).strip())
+    title = to_hant(strip_tags(m.group(2)))
+    if not url.startswith("http") or not title:
+        return None
+    return url, title
+
+
+def _nml_card_img(block: str) -> str:
+    for pat in (
+        r'\bdata-lazy-src="(https://[^"]+)"',
+        r'<noscript>\s*<img\b[^>]*\bsrc="(https://[^"]+)"',
+        r'<img\b[^>]*\bsrc="(https://[^"]+)"',
+    ):
+        m = re.search(pat, block, re.I | re.S)
+        if m:
+            return m.group(1)
+    return ""
+
+
+def _nml_card_date(block: str, url: str, today: date) -> tuple[str, date]:
+    dm = re.search(r"/(\d{4})/(\d{2})/(\d{2})/", url)
+    if dm:
+        iso = f"{dm.group(1)}-{dm.group(2)}-{dm.group(3)}"
+        try:
+            return iso, date.fromisoformat(iso)
+        except ValueError:
+            pass
+    tm = re.search(r'<time\b[^>]*\bdatetime="(\d{4}-\d{2}-\d{2})"', block, re.I)
+    if tm:
+        iso = tm.group(1)
+        try:
+            return iso, date.fromisoformat(iso)
+        except ValueError:
+            pass
+    return today.isoformat(), today
+
+
 def parse_nml(html: str, today: date) -> list[dict]:
     items = []
     for block in re.findall(r"<article\b[^>]*>(.*?)</article>", html, re.S):
-        tm = re.search(r'<h2 class="cs-entry__title">\s*<a href="([^"]+)">([^<]+)</a>', block)
-        if not tm:
+        link = _nml_card_link(block)
+        if not link:
             continue
-        url, title = tm.group(1), to_hant(unescape(tm.group(2)).strip())
-        img_m = re.search(r'data-lazy-src="(https://[^"]+)"', block) or re.search(
-            r'<noscript>\s*<img[^>]+src="(https://[^"]+)"', block
-        )
-        img = img_m.group(1) if img_m else ""
-        img = upgrade_wp_img(img)
+        url, title = link
+        img = upgrade_wp_img(_nml_card_img(block))
         ex = re.search(r'cs-entry__excerpt[^>]*>(.*?)</div>', block, re.S)
         summary = to_hant(strip_tags(ex.group(1))[:280] if ex else "")
-        dm = re.search(r"/(\d{4})/(\d{2})/(\d{2})/", url)
-        if dm:
-            iso = f"{dm.group(1)}-{dm.group(2)}-{dm.group(3)}"
-            d = date.fromisoformat(iso)
-        else:
-            iso, d = today.isoformat(), today
+        iso, d = _nml_card_date(block, url, today)
         aid = slug_from_url(url)
         items.append(
             {
@@ -2152,6 +2193,28 @@ def parse_nml(html: str, today: date) -> list[dict]:
                 "embedded": summary,
             }
         )
+    return items
+
+
+def nml_from_existing(data: dict) -> list[dict]:
+    """Keep the last published 限時情報王 / APP 優惠 cards when a listing parse is empty."""
+    items: list[dict] = []
+    seen: set[str] = set()
+    for sec in data.get("sections") or []:
+        kind = sec.get("kind")
+        label = sec.get("label") or ""
+        if kind not in ("external", "app") and label not in ("限時情報王", APP_LABEL):
+            continue
+        for it in sec.get("items") or []:
+            rec = dict(it)
+            hantify_item(rec)
+            url = rec.get("sourceUrl") or ""
+            if url and url in seen:
+                continue
+            if url:
+                seen.add(url)
+            if news_within_keep(rec):
+                items.append(rec)
     return items
 
 
@@ -2775,13 +2838,22 @@ def main() -> None:
     app_items = [it for it in uniq if is_app_promo(it)][:APP_MAX]
     nml40 = [it for it in uniq if not is_app_promo(it)][:NML_MAX]
     if not nml40 and not app_items:
-        raise SystemExit("NML parsed 0 articles")
+        print("NML parsed 0 articles, keeping previous 限時情報王 / APP 優惠 cards")
+        uniq = nml_from_existing(data)
+        uniq.sort(key=lambda x: x.get("isoDate") or "", reverse=True)
+        app_items = [it for it in uniq if is_app_promo(it)][:APP_MAX]
+        nml40 = [it for it in uniq if not is_app_promo(it)][:NML_MAX]
     for it in app_items:
         it["ci"] = CI[APP_LABEL]
         it["kind"] = "app"
         it["_sec_label"] = APP_LABEL
     for it in nml40 + app_items:
-        it["isNew"] = it["isoDate"] == iso
+        it["isNew"] = it.get("isoDate") == iso
+        fill_item_photo(it)
+        if not (it.get("summary") or "").strip():
+            fill_item_copy(it)
+            if it.get("summary"):
+                it["embedded"] = it["summary"]
         if not it.get("keypoints"):
             it["keypoints"] = make_keypoints(it.get("summary") or "")
     new_count = sum(1 for it in nml40 if it["isNew"])
@@ -3180,6 +3252,76 @@ def self_test() -> None:
     finally:
         ROOT = original_root
         NEWS_KEEP_FROM = None
+
+    old_listing = """
+    <article>
+      <h2 class="cs-entry__title"><a href="https://www.newmobilelife.com/2026/12/24/old-card/">舊版標題</a></h2>
+      <img data-lazy-src="https://www.newmobilelife.com/wp-content/uploads/2026/12/old-768x403.jpg">
+      <div class="cs-entry__excerpt">舊版摘要文字。</div>
+    </article>
+    """
+    new_listing = """
+    <article class="card">
+      <div class="thumb"><img src="https://www.newmobilelife.com/wp-content/uploads/2026/12/hero-768x403.jpg" alt=""></div>
+      <p class="chip">新聞</p>
+      <h2><a href="https://www.newmobilelife.com/2026/12/26/nested-card/"><span class="ph">前半標題</span>　<span class="ph">後半標題</span></a></h2>
+      <time datetime="2026-12-26">2026-12-26</time>
+    </article>
+    <article class="card">
+      <div class="thumb"><img src="data:image/svg+xml,placeholder" data-lazy-src="https://www.newmobilelife.com/wp-content/uploads/2026/12/lazy-768x403.jpg"></div>
+      <h2><a href="https://www.newmobilelife.com/2026/12/26/plain-card/">純文字標題限時免費</a></h2>
+      <time datetime="2026-12-26">2026-12-26</time>
+    </article>
+    """
+    old_items = parse_nml(old_listing, date(2026, 12, 26))
+    assert len(old_items) == 1
+    assert old_items[0]["title"] == "舊版標題"
+    assert old_items[0]["isoDate"] == "2026-12-24"
+    assert old_items[0]["summary"] == "舊版摘要文字。"
+    assert old_items[0]["img"].endswith("/old.jpg")
+    new_items = parse_nml(new_listing, date(2026, 12, 26))
+    assert [it["title"] for it in new_items] == ["前半標題 後半標題", "純文字標題限時免費"]
+    assert [it["isoDate"] for it in new_items] == ["2026-12-26", "2026-12-26"]
+    assert new_items[0]["img"].endswith("/hero.jpg")
+    assert new_items[1]["img"].endswith("/lazy.jpg")
+    assert parse_nml("<article><p>no title</p></article>", date(2026, 12, 26)) == []
+
+    NEWS_KEEP_FROM = news_keep_from(date(2026, 12, 26))
+    kept = nml_from_existing(
+        {
+            "sections": [
+                {
+                    "label": "限時情報王",
+                    "kind": "external",
+                    "items": [
+                        {
+                            "title": "keep nml",
+                            "sourceUrl": "https://www.newmobilelife.com/2026/12/24/keep/",
+                            "isoDate": "2026-12-24",
+                        },
+                        {
+                            "title": "drop nml",
+                            "sourceUrl": "https://www.newmobilelife.com/2026/11/20/drop/",
+                            "isoDate": "2026-11-20",
+                        },
+                    ],
+                },
+                {
+                    "label": APP_LABEL,
+                    "kind": "app",
+                    "items": [
+                        {
+                            "title": "keep app 限時免費",
+                            "sourceUrl": "https://www.newmobilelife.com/2026/12/25/app/",
+                            "isoDate": "2026-12-25",
+                        }
+                    ],
+                },
+            ]
+        }
+    )
+    NEWS_KEEP_FROM = None
+    assert [it["title"] for it in kept] == ["keep nml", "keep app 限時免費"]
     print("self-test ok")
 
 
