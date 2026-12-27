@@ -2418,17 +2418,90 @@ def parse_pcm_feed(xml: str, today: date) -> list[dict]:
     return items
 
 
+def pcm_feed_path(url: str) -> str:
+    return url.split("pcmarket.com.hk")[-1] or "/"
+
+
+def fetch_pcm_feed(url: str, today: date, timeout: int) -> list[dict]:
+    xml = fetch(url, timeout=timeout)
+    return parse_pcm_feed(xml, today)
+
+
+def pcm_item_in_latest_window(it: dict, today: date) -> bool:
+    day = item_news_date(it)
+    return day is not None and day >= latest_board_start(today) and news_within_keep(it)
+
+
+def is_pcm_item(it: dict) -> bool:
+    return (
+        it.get("kind") == "pcm"
+        or (it.get("board") or "") == PCM_LABEL
+        or (it.get("_sec_label") or "") == PCM_LABEL
+        or "pcmarket.com.hk" in (it.get("sourceUrl") or "")
+    )
+
+
+def pcm_from_existing(data: dict, today: date) -> list[dict]:
+    """Keep previously published PCM cards that are still yesterday or today.
+
+    A live parse can succeed with only older reviews after the main PCM feeds
+    time out. Those reviews sit outside the latest window, so treating that
+    parse as success would drop yesterday's PCM board. Restore cards from the
+    last 最新 PCM section and from 舊聞 items still dated yesterday or today.
+    """
+    items: list[dict] = []
+    seen: set[str] = set()
+
+    def take(it: dict) -> None:
+        rec = dict(it)
+        hantify_item(rec)
+        url = rec.get("sourceUrl") or ""
+        if url and url in seen:
+            return
+        if not pcm_item_in_latest_window(rec, today):
+            return
+        if url:
+            seen.add(url)
+        rec["board"] = PCM_LABEL
+        rec["ci"] = CI[PCM_LABEL]
+        rec["kind"] = "pcm"
+        rec["_sec_label"] = PCM_LABEL
+        items.append(rec)
+
+    for sec in data.get("sections") or []:
+        if sec.get("kind") != "pcm" and (sec.get("label") or "") != PCM_LABEL:
+            continue
+        for it in sec.get("items") or []:
+            take(it)
+    for it in data.get("old") or []:
+        if is_pcm_item(it):
+            take(it)
+    items.sort(key=lambda x: x.get("isoDate") or "", reverse=True)
+    return items[:PCM_MAX]
+
+
 def build_pcm_items(today: date) -> list[dict]:
     raw: list[dict] = []
+    failed: list[str] = []
     for url in PCM_FEEDS:
         try:
-            xml = fetch(url, timeout=20)
-            got = parse_pcm_feed(xml, today)
-            print("pcm", url.split("pcmarket.com.hk")[-1] or "/", len(got))
+            got = fetch_pcm_feed(url, today, timeout=20)
+            print("pcm", pcm_feed_path(url), len(got))
             raw.extend(got)
             time.sleep(0.08)
         except Exception as e:
             print("pcm fetch fail", url, e)
+            failed.append(url)
+    if failed:
+        print("pcm retry", len(failed), "feeds")
+        for url in failed:
+            try:
+                time.sleep(1.2)
+                got = fetch_pcm_feed(url, today, timeout=40)
+                print("pcm retry", pcm_feed_path(url), len(got))
+                raw.extend(got)
+            except Exception as e:
+                print("pcm retry fail", url, e)
     uniq: list[dict] = []
     seen: set[str] = set()
     for it in raw:
@@ -3292,6 +3365,10 @@ def main() -> None:
     except Exception as e:
         print("pcm fail", e)
     pcm_items = [it for it in pcm_items if news_within_keep(it)]
+    pcm_fresh = [it for it in pcm_items if pcm_item_in_latest_window(it, today)]
+    if not pcm_fresh:
+        print("PCM parse has no yesterday/today items, keeping previous PCM cards")
+        pcm_items = pcm_from_existing(data, today)
 
     deals = next(s for s in data["sections"] if s.get("kind") == "deals")
     deals["label"] = to_hant(deals.get("label") or "熱門優惠")
@@ -3312,6 +3389,10 @@ def main() -> None:
         rec = hantify_item(it)
         remember_item_date(rec, article_dates)
         if news_within_keep(rec):
+            url = rec.get("sourceUrl") or ""
+            # Restored PCM cards belong on 最新, not duplicated in 舊聞.
+            if url and url in keep and is_pcm_item(rec):
+                continue
             old.append(rec)
         elif rec.get("articleId"):
             dropped_ids.add(rec["articleId"])
@@ -3766,6 +3847,67 @@ def self_test() -> None:
     assert len(rss_items) == 1
     assert rss_items[0]["title"] == "RSS 標題限時免費"
     assert rss_items[0]["isoDate"] == "2026-12-26"
+
+    pcm_rss = """
+    <rss><channel>
+      <item>
+        <title>昨日 PCM 標題</title>
+        <link>https://www.pcmarket.com.hk/yesterday-story/</link>
+        <pubDate>Sat, 26 Dec 2026 06:00:00 +0000</pubDate>
+        <description>昨日摘要。</description>
+      </item>
+      <item>
+        <title>舊評測標題</title>
+        <link>https://www.pcmarket.com.hk/old-review/</link>
+        <pubDate>Wed, 24 Dec 2026 06:00:00 +0000</pubDate>
+        <description>舊評測摘要。</description>
+      </item>
+    </channel></rss>
+    """
+    pcm_parsed = parse_pcm_feed(pcm_rss, date(2026, 12, 27))
+    assert [it["isoDate"] for it in pcm_parsed] == ["2026-12-26", "2026-12-24"]
+    today = date(2026, 12, 27)
+    NEWS_KEEP_FROM = news_keep_from(today)
+    assert pcm_item_in_latest_window(pcm_parsed[0], today)
+    assert not pcm_item_in_latest_window(pcm_parsed[1], today)
+    kept_pcm = pcm_from_existing(
+        {
+            "sections": [
+                {
+                    "label": "今日要聞",
+                    "kind": "wire",
+                    "items": [
+                        {
+                            "title": "not pcm",
+                            "sourceUrl": "https://example.com/wire",
+                            "isoDate": "2026-12-26",
+                        }
+                    ],
+                }
+            ],
+            "old": [
+                {
+                    "title": "昨日 PCM 標題",
+                    "sourceUrl": "https://www.pcmarket.com.hk/yesterday-story/",
+                    "isoDate": "2026-12-26",
+                    "kind": "pcm",
+                    "board": PCM_LABEL,
+                },
+                {
+                    "title": "舊評測標題",
+                    "sourceUrl": "https://www.pcmarket.com.hk/old-review/",
+                    "isoDate": "2026-12-24",
+                    "kind": "pcm",
+                    "board": PCM_LABEL,
+                },
+            ],
+        },
+        today,
+    )
+    NEWS_KEEP_FROM = None
+    assert [it["title"] for it in kept_pcm] == ["昨日 PCM 標題"]
+    live_only_reviews = [pcm_parsed[1]]
+    assert not [it for it in live_only_reviews if pcm_item_in_latest_window(it, today)]
 
     agent_daily = """
 【模型发布/更新】
