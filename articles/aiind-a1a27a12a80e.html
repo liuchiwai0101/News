@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GitHub 推出用於跨設備 AI 代理會話的代理主機協議</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>GitHub 推出用於跨設備 AI 代理會話的代理主機協議</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/c3/97/c3de0a5838b3bbacb137f80f7a495097.jpg" alt=""></p><h3>正文</h3><p>GitHub 推出了 代理主機協議（AHP） ，這是一種開放協議，可以讓 AI 代理會話在編輯器、應用程序、移動設備和雲環境之間無縫地延續。AHP 最初是在 Visual Studio Code（VS Code）中開發的。它將代理會話與單個客户端分離，使開發人員能夠通過不同的設備訪問同一個會話。該協議解決了此前存在的侷限性，即在編輯器擴展中運行的代理會在編輯器窗口關閉或重啓後停止運行。</p><p>GitHub 早期的 Copilot 實現將代理框架捆綁在 VS Code 擴展中，從而將代理的生命週期與編輯器綁定在一起。與此同時，Copilot 應用和 GitHub 移動應用需要單獨與雲端代理進行集成。共享協議為這些客户端提供了統一的接口，使它們不需要針對每種組合單獨進行集成。</p><p>AHP 使用通過 URI 標識的通道來表示功能。必需的通道包括 root、session 和 chat，而可選通道則支持終端、模型上下文協議（MCP）擴展以及 OpenTelemetry 報告。每個通道都維護基於 reducer 的狀態。客户端向主機發送有序操作，主機作為狀態變更的權威節點，負責廣播更新。網絡中斷後，客户端會重放隊列中的操作，並等待主機進行狀態同步及確認這些操作。</p><p>客户端與代理主機如何共享狀態（圖片來源： GitHub 博客 ）</p><p>在 VS Code 中採用 AHP 需要一個新的代理框架和棧。現有的 Copilot Chat 擴展已經膨脹到超過 40 萬行 TypeScript 代碼（不包括測試代碼），並且依賴於 VS Code 擴展 API 和窗口生命週期。GitHub 將 Copilot SDK 作為新代理棧的基礎。</p><p>GitHub 開發了兩個獨立的主機實現：基於 TypeScript 的 VS Code 主機，以及基於 Rust 的 GitHub 雲端主機。在將這兩者進行對比時，我們發現了一些協議上的差異，包括如何表示沒有偽終端 (PTY) 支持的 shell 輸出，以及對會話 URI 結構的假設。GitHub 利用這些差異來改善客户端與主機之間的互操作性。</p><p>GitHub 描述的工作流展示了一個會話在不同客户端之間的流轉過程：一名開發者在 Copilot 應用中啓動了“修復不穩定登錄測試”的任務，在手機上批准一次工具調用，在 VS Code 中審查代碼差異，並讓雲代理創建一個拉取請求。</p><p>代理會話在不同用户界面上繼續（圖片來源： GitHub 博客 ）</p><p>在 LinkedIn 上，人們圍繞 GitHub 的這一公告展開了討論，也引發了關於責任歸屬和保持任務初衷的問題。</p><p>跨設備延續的會話必須隨身攜帶其憑據；否則，工作的連續性將演變為責任歸屬的斷裂。</p><p>Nicolas Payette 強調 了在長時間運行的會話中保持任務初衷所面臨的挑戰：</p><p>會話開始時的初衷在 36 小時內逐步偏離：有人在週一輸入的驗收標準，到了週三就已經無人再讀了。</p><p>AHP 庫已經提供 Rust、TypeScript、Kotlin、Swift、.NET 和 Go 版本。GitHub 已將該協議作為開放標準發佈，其 文檔 和 GitHub 代碼庫 可以供開發人員用於構建兼容的客户端和主機。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/GeEhzOEaxCUVyulsa04K?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：GitHub 推出用於跨設備 AI 代理會話的代理主機協議</li></ul>
+<p><a href="https://www.infoq.cn/article/GeEhzOEaxCUVyulsa04K?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
