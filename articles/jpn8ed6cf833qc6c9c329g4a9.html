@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Addy Osmani 分享讓智能體 shift left 修正出錯流程的方法與提示詞</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Addy Osmani 分享讓智能體 shift left 修正出錯流程的方法與提示詞</h1>
+<div class="notice">內容機器翻譯自第三方媒體（Addy Osmani），僅供參考，以原文為準。</div><p><img src="https://live.staticflickr.com/3893/14748862006_ecfb4beb13_b.jpg" alt=""></p><h3>正文</h3><p>當你發現自己抓到了智能體的一個錯誤時，讓它“左移”。</p><p>“左移”是指把一項檢查儘可能提前到流程中更早的位置，提前到本可以最早發現這個 bug 的時候。先修復錯誤，再修復讓錯誤溜過去的流程。</p><p>示例：你讓智能體添加一個端點，它忘了加權限檢查。你在審查時發現了，智能體補上了缺失的檢查。但它下週可能在另一個端點上犯同樣的錯誤。</p><p>所以，讓它左移。現在你可以讓它寫一個測試，對任何沒有權限檢查的端點都會失敗。在 CI 中運行它，下次智能體就會看到這個測試失敗，並在你審查代碼之前就把它修好。</p><p>如果可能的話，類型或 lint 規則比測試更好，因為智能體一運行類型檢查器或 linter 就會意識到錯誤。CLAUDE.md 裏的一行只是一個請求。構建失敗才是一項檢查。</p><p>對於棘手的併發問題，你甚至可以更早地左移，讓智能體在寫任何代碼之前先用 TLA+ 檢查設計。只把檢查做不到的事情寫進 CLAUDE.md，比如項目背景或主觀決策，並且一旦某行內容被檢查覆蓋，就從 CLAUDE.md 中刪掉它。</p><p>提示詞模板：</p><p>“修復這個問題並左移。在我之前，什麼本可以抓住這個問題？把它加上，並向我展示沒有你的修復時它會失敗。”</p><p>別忘了提示詞的最後一部分。只有當你親眼看到它失敗時，一項檢查才算是檢查。</p><p><a href="https://x.com/addyosmani/status/2137071457217786299" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+<p><a href="https://x.com/addyosmani/status/2137071457217786299" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
