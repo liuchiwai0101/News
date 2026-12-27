@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenAI 強版 BSD 猜想證明：千禧年難題還差什麼</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>OpenAI 強版 BSD 猜想證明：千禧年難題還差什麼</h1>
+<div class="notice">內容機器翻譯自第三方媒體（鏈新聞 ABMedia），僅供參考，以原文為準。</div><p><img src="https://cdn.hk01.com/di/media/images/dw/20261226/1213587104559271936725641.jpeg/aOqVlUqijeO84WoJ_THpQvveA0ZEp0ZZnmMTlJ5jE5Q" alt=""></p><h3>正文</h3><p>前幾天大家還在聊 AI 吞噬軟件，結果 OpenAI 反手讓 GPT-Ada 去造芯片了。丟給它一份規格書，它從零手搓出一顆 64 位 RISC-V 處理器核心，估算吞吐量居然飆到參考核心的 5 倍，這是要連英偉達的蛋糕都要動了。</p><p>模型似乎真的在吞噬一切，並開始把手伸向實體工業的研發一線了。</p><p>不過，造硬件終究要通過物理世界這一關。AI 一口氣甩出幾百上千套方案不難， 當 AI 生成一切都變得越來越快，物理仿真的速度、精度以及跨領域複用能力，正在成為新的瓶頸。</p><p>12月23日 ，TensorWorld 物原科技正式發佈通用物理基礎模型 TensorAxiom，他們試圖從物理學的第一性原理出發，補上工業 AI 最關鍵的這塊拼圖。</p><p>從芯片散熱到賽車氣動，從光刻到深海工程，不同領域的物理仿真任務，如今可以共享同一個預訓練模型。據物原科技透露，TensorAxiom 已覆蓋 12 個重點領域的 30 項高難度仿真任務，均達到工業級精度。</p><p>在相關測試中，單個樣本的預測僅需數秒， 速度約為傳統數值求解器的 1000 倍。</p><p>從芯片散熱到賽車破風，物理 AI 找到了第三個 Scaling 維度</p><p>過去幾十年，工業仿真一直都按照學科分類，工具之間幾乎互不通用。</p><p>造飛機得用專門的流體軟件，做芯片散熱得換熱力學工具，搞地下勘探又要另起爐灶解波動方程。就算到了 AI 時代，不少所謂的「物理基礎模型」依然困在單一學科裏，換個賽道就得重跑數值求解、重攢數據、重訓模型。</p><p>而 TensorAxiom 走的是另一條路，它的出發點，來自物理學家很熟悉的一個直覺： 我們觀察到的現象千變萬化，產生它們的原理卻可能很簡單。</p><p>物理學家斯蒂芬·沃爾夫勒姆在《一種新科學》裏，用「規則 30」解釋過這件事：從單個黑格出發，每步套用同一條極簡規則，逐行推演竟能生出極其複雜、毫無重複感的紋樣。</p><p>芯片散熱、海面波浪、F1 賽車繞流、結構受力變形也一樣，表面八竿子打不着，攤開偏微分方程都在反覆調用一小撮共享機制。</p><p>説到底，決定物理系統怎麼運轉的無非三樣東西： 初始條件、邊界條件和控制方程。 就像打枱球，開球前球擺在哪是初始條件，球桌圍欄和袋口是邊界條件，球相撞後怎麼彈怎麼滾，都是看物理定律了。</p><p>匯聚清華、MIT、Stanford 學術背景的物原科技團隊，從 2024 年起就沿着這條線走了三步。</p><p>最早的 Transolver 系列啃下了精細建模難題，傳統仿真動輒把車切出幾億網格，如果就這樣塞給 Transformer 算力早爆了。</p><p>團隊用物理注意力機制（Physics-Attention），將高分辨率網格中的信息壓縮為少量 物理詞元（physics tokens），好比把千萬像素合併成關鍵色塊來算，既保住擴展性，又把求解規模推到單樣本 上億 個網格點，使 TensorAxiom 能夠達到工業級仿真精度。</p><p>為此創始團隊聯合何愷明、Wojciech Matusik 等學者推出 GeoPT。 仿真樣本是稀缺，可靜態 3D 幾何卻遍地都是，於是他們往靜態零件注入合成速度場，模擬風或水流吹過表面，讓模型先練出「幾何直覺」。</p><p>這樣做也不能一勞永逸，GeoPT 在某些領域漲點明顯，換到另一些領域卻打了折扣。</p><p>問題出在控制方程，GeoPT 預訓練只用單一「輸運方程」，好比只教模型東西跟着氣流怎麼漂、怎麼拐彎。 可對着同一個芯片零件，算熱量怎麼散（擴散）和算受熱怎麼變形（彈性），數學規律根本是兩碼事。</p><p>團隊翻遍幾十種方程和工程場景，抽出反覆出現的基本規律，歸納出 8 條「物理公理」 ，就像把千變萬化的樂曲拆成底層音符。圍繞它們變換外形、材料、能量源和邊界條件，合成 超 1 億個預訓練樣本、覆蓋 100 萬個以上 3D 幾何體 。</p><p>擴大幾何覆蓋面的同時，把方程族也一起納入預訓練，讓模型真正吃透物理世界的通用規律，這就是 TensorAxiom 劃出的新 Scaling 方向。</p><p>預訓練塞進這麼多方程，真幹活怎麼按需調用而且不串台？TensorAxiom 的做法很像給大模型寫 Prompt，叫 物理提示（physics prompt） 。</p><p>拿汽車氣動仿真來説，給模型佈置任務不用改代碼，先輸入車身和周圍空間的 3D 網格，再把空氣靜止、迎面風速、緊貼車身不打滑編成逐點速度場，最後選定對應的物理公理。</p><h3>各方報道</h3><ul><li><a href="https://abmedia.io/openai-strong-bsd-conjecture-proof-claim" target="_blank" rel="noopener noreferrer">鏈新聞 ABMedia</a>：OpenAI 強版 BSD 猜想證明：千禧年難題還差什麼</li></ul>
+<p><a href="https://abmedia.io/openai-strong-bsd-conjecture-proof-claim" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
