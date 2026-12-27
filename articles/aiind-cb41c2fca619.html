@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>馬斯克再劇透 Grok 4.8：稱多項基準超越 Gemini Neon，匹配 Neon 2 或需 3.6T 模型</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>馬斯克再劇透 Grok 4.8：稱多項基準超越 Gemini Neon，匹配 Neon 2 或需 3.6T 模型</h1>
+<div class="notice">內容機器翻譯自第三方媒體（IT之家），僅供參考，以原文為準。</div><p><img src="https://img.ithome.com/newsuploadfiles/2026/12/8257d0cd-a3c2-4d5b-966a-e13bcb9ccb63.jpg" alt=""></p><h3>正文</h3><p>IT之家 12 月 27 日消息，埃隆 · 馬斯克（Elon Musk）於當地時間 12 月 26 日晚（北京時間 12 月 27 日）在 X 平台連續回覆互動時，進一步披露了下一代 AI 模型 Grok 4.8 的最新基準對比與研發進展。</p><p>Epic Games 首席執行官蒂姆 · 斯威尼（Tim Sweeney）在 X 平台轉發了一則有關谷歌“Gemini 4 Neon 2 泄露基準測試”的帖子，並表示很高興看到 Gemini Neon 排名上升，期待下一代 Grok 模型很快也能在榜單上躍升。馬斯克隨後回覆稱：“ Grok 4.8 在多項基準測試中已經超越了 Neon，但如果 Neon 2 的數據屬實，我們可能需要 3.6T（3.6 萬億參數）模型才能與 Neon 2 匹敵。 ”（結合上下文，原帖英文將“beating”誤拼為“bearing”）</p><p>約半小時後，馬斯克在自己上述回覆下追加了一則貼文，附上了一張 Artificial Analysis Intelligence Index v5.1.1 基準測試柱狀圖，並配文稱：“ 這些是上一次的 AA 基準測試結果，但自那以後我們已經取得了許多改進。 ”</p><p>大約 1 小時後，網友 Federico Cassano（@ellev3n11）引用了上述跑分圖貼文並留言提醒稱“順帶一提，3.6T 還在繼續打磨（The 3.6T is still cooking BTW）”。馬斯克隨即回覆確認： “目前才進行沒幾天，但 3.6T 顯然會比 1.8T 強得多。”</p><p>結合馬斯克近期在 X 平台發佈的多條貼文，IT之家梳理了 Grok 4.8 及後續路線的完整變動與核心數據：</p><p>Grok 4.8 改用 1.8T 循環模型 ：馬斯克宣佈放棄原定用於 Grok 4.8 的 1.7 萬億參數（1.7T）非循環方案，改用此前計劃作為 Grok 4.9 發佈的 1.8 萬億參數（1.8T）循環模型（Looped Model）。他稱該模型在內部對比中表現“遠超 1.7T 非循環版本”，目前已進入強化學習（RL）階段且指標持續上升，計劃在 聖誕節後不久至少先推出一個測試版（Beta） 。同時，團隊已啓動 3.6T 循環模型訓練，數據更具獨特性，預計約 20 天完成。</p><p>披露 3.6T 訓練算力與軟件棧細節 ：針對外界對訓練週期的討論，馬斯克進一步澄清稱，得益於自研的“第一性原理 C/C++ 軟件棧”，SpaceX 現在僅需約 20 天即可在 22 萬張英偉達 GB300 GPU 上完成一個約 130T Token 規模的 3.6T 循環（k=2）模型訓練；而在過去難以擴展至 4.5 萬張 GPU 以上且問題頗多的舊版 JAX 棧上，同等任務原本需要超過 6 個月。</p><p>回應 AA 指數目標區間 ：面對社區博主 @junyuan_shang 猜測“49 分左右，如果強化學習順利可能衝到 55 分”的預測，馬斯克回應稱，目前處於強化學習階段的 1.8T 模型“希望能夠達到這些數字”；而參數量翻倍、數據分佈大幅優化的 3.6T 模型要衝擊 60+ 分雖然“頗具難度，但並非不可能”。馬斯克同時坦言，團隊近期將主要精力放在了訓練階段（包括基礎訓練、補充訓練和 SFT 監督微調），在強化學習（RL）技術棧方面仍有大量工作需要追趕。</p><p>IT之家注：所謂循環模型（Looped Model / Loop Transformer），是指讓同一組共享權重的 Transformer 網絡層在一次前向計算中重複執行多輪，從而在不顯著增加靜態參數量的前提下提高有效計算深度，以更緊湊的模型規模逼近更大系統的推理表現。</p><p>截至目前，SpaceXSI（原 xAI）尚未正式公佈 Grok 4.8 的完整基準測試報告、API 型號 ID、定價或確切上線日期，開發者文檔當前仍以今年 9 月發佈的 Grok 4.7 作為最新可用版本。馬斯克在當地時間 12 月 17 日 17 時 57 分（北京時間 12 月 18 日 09 時 57 分）曾預告“Grok 三連發”，如今僅一週時間便將 1.8T 循環模型提檔為 Grok 4.8，其測試版的實際表現還有待上線後由獨立評測驗證。</p><p>軟媒旗下網站： IT之家 最會買 - 返利返現優惠券 iPhone之家 Win7之家 Win10之家 Win11之家</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com/1/048/139.htm" target="_blank" rel="noopener noreferrer">IT之家</a>：馬斯克再劇透 Grok 4.8：稱多項基準超越 Gemini Neon，匹配 Neon 2 或需 3.6T 模型</li></ul>
+<p><a href="https://www.ithome.com/1/048/139.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
