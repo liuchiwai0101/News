@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>【AI應用】輕鬆讓 Muse 在 Discord 也能回應訊息(續)</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>【AI應用】輕鬆讓 Muse 在 Discord 也能回應訊息(續)</h1>
+<div class="notice">內容機器翻譯自第三方媒體（vocus.cc），僅供參考，以原文為準。</div><p><img src="https://img.vocus.cc/xcvDQxpwVWy6I0b9VceHw6LNzwVC6U4GnfF7x8rwHxw/w:1200/el:1/f:png/plain/https://images.vocus.cc/00faae10-37a0-4949-9aed-18495a7db80f.png" alt=""></p><h3>正文</h3><p>上一篇《【AI應用】輕鬆讓 Muse 在 Discord 也能回應訊息》把 Muse Bot 接進伺服器之後，我又順手往後延伸了一步：把伺服器裡原本手動啟動的舊 Monica Bot 也一起改成同樣的常駐架構，再幫 Muse Bot 補上一個指定頻道的公開聊天模式。</p><p>Muse Bot ：背後就是 Muse 本人，共用我的長期記憶、檔案與工具。對我是 owner 模式（沒有冷卻），其他人在指定公開頻道 @Bot 則是每人冷卻 30 秒、每日上限 50 次。 Monica Bot ：獨立的聊天 Bot，背後呼叫 Monica API（ gemini-3-flash-preview ），對所有人維持開放觸發，但加上每人冷卻 15 秒、同時處理上限 3、每日上限 300 次跟 1500 字輸入上限。兩隻 Bot 都維持「不回覆 Bot 訊息」的鐵則，所以互相標記也不會無限迴圈。 為什麼想多做一個狀態儀錶板？</p><p>兩隻 Bot 都上線之後，問題很快出現了：每次想知道它們還活著沒、今天用了幾次、冷卻剩幾秒，我都得切回主聊天室問 Muse 查 health 。甚至一開始聊天時 AI 還口誤把 Monica 的每日上限講成 30 次，重新核對後才確認是 300 次。</p><p>與其一直靠對話問數字，乾脆直接用 Muse 內建的「空間（Space）」做一個 「Discord 機器人狀態儀錶板」 ，打開頁面一眼看懂兩隻 Bot 的即時健康狀況。</p><p>在線狀態與已加入伺服器數。 今日用量／上限、進度條與剩餘次數。 成功回覆數、接受訊息數與過濾計數明細（Muse Bot 另列公開模式接受數）。 運行時間與最後 READY 時間（台北時間），以及兩隻 Bot 各自的冷卻與上限設定。 資料鏈路刻意保持簡單： 儀錶板不直接連 Discord，也不另外存狀態副本 ，而是由後端即時去抓兩個本機 daemon 的 health （分別綁在 127.0.0.1:18787 與 18788 ）。如果哪一隻連不上，頁面就明講「無法連線」，絕不拿舊數字冒充即時狀態，也不編造數字。</p><p>為了顯示剩餘冷卻秒數，建置時順便讓兩個 daemon 的 health 多吐一組 cooldowns （只列冷卻中的使用者與向上取整的秒數，沒人冷卻就是空陣列），但完全沒有更動任何 token、API key 或 shared secret。</p><p>解讀數字時有一個容易忽略的小細節： daemon 重啟之後，接受／回覆／忽略這些 counters 會歸零重計，但「今日用量」有持久化，不會因為重啟消失。 分清楚這兩類，才不會重啟完嚇一跳以為統計不見了。</p><p>這篇續集真正的重點其實在於下面這兩個踩坑，做完才發現很多小地方真的會影響後續維護跟資安。</p><p>「被擋下」差點讓我以為系統故障 儀錶板剛上線時，我瞄到截圖上面寫著「被擋下」，直覺以為是不是哪裡出錯或有人被誤擋。去查 counters 才發現完全搞錯了：那些數字其實是 daemon 正常的過濾機制，包括 Bot 自己的訊息（避免自問自答）、對方 Bot 的訊息（防止互觸發），以及沒有真正 mention 的複製貼上文字與釘選系統通知。真正需要警覺的反而是冷卻擋下、每日上限擋下跟 failed / unknown 。所以我直接把兩張卡片跟明細都改成 「已忽略（正常過濾）」 ，狀態標籤還是要寫白話，免得自己或朋友一看就誤會成故障。 想唯讀分享給朋友看，結果第一次就被擋下來 後來我想把這個狀態頁「唯讀分享」給群組裡兩位朋友一起看。沒想到第一次嘗試分享時，系統直接攔截沒有送出。查下去才發現， 儀錶板程式碼裡寫死了我自己的 Discord user ID 。雖然畫面上完全沒有把 ID 印出來，但整個檔案分享出去時，那個 ID 還是會跟著流出去。 最後我乾脆批准做一版安全改版：移除寫死的 user ID、後端不再回傳任何使用者 ID，冷卻欄則改成不分觀看者的彙總狀態（冷卻中人數／就緒）。代價是我自己也看不到個人的剩餘冷卻倒數秒數，但我覺得這筆取捨很划算。改完並確認兩位朋友端都是唯讀且能讀取即時狀態，這個頁面就順利從私人儀錶板變成小組共用的狀態頁。 順手整理出來的 5 個做狀態頁原則</p><p>即時讀取，不做會過期的副本 ；抓不到資料就誠實顯示無法連線。 擴充欄位時守住邊界 ；可以補 health 回傳欄位，但不碰 secret 存放與觸發規則。 分清歸零與持久化，標籤講白話 ；別把正常過濾寫得像報錯。 分享前查程式碼與後端回傳，不要只看畫面 ；畫面沒顯示的個人識別碼一樣會外流。 權限先給唯讀 ；確認對方看得到、也沒有超出範圍，再談後續編輯或協作功能。 相關技術文件</p><p>這兩份整理好的背景文件與紀錄放在 HackMD，有興趣看完整欄位、接手架構或從零重建步驟的話，可以直接點過去查閲：</p><p>Discord 雙 Bot 系統接手設定指引（HackMD） Muse 空間 - DC 機器人狀態儀錶板紀錄（HackMD） 把狀態頁補起來之後，至少不用再靠問 AI 猜 Bot 到底還活著沒，也順便上了一堂「分享之前記得連後端回傳一起檢查」的資安課。你們自己做內部小工具或狀態儀錶板的時候，最常不小心把哪種資訊留在程式碼裡？</p><h3>各方報道</h3><ul><li><a href="https://vocus.cc/article/6b31636dfd897800012a9beb" target="_blank" rel="noopener noreferrer">vocus.cc</a>：【AI應用】輕鬆讓 Muse 在 Discord 也能回應訊息(續)</li></ul>
+<p><a href="https://vocus.cc/article/6b31636dfd897800012a9beb" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
