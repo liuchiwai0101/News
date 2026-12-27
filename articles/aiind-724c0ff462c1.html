@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cloudsmith 發佈面向智能體技能治理的 AI 技能註冊表</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Cloudsmith 發佈面向智能體技能治理的 AI 技能註冊表</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/85/3a/85564d253abfc76e927ce7bccf7be83a.jpg" alt=""></p><h3>正文</h3><p>在 11 月份的 KubeCon 大會上，Cloudsmith 宣佈 推出 AI Skills 註冊表，以版本化軟件包類型的形式託管、緩存和治理智能體技能及 Claude 插件。平台團隊可以通過該功能代理可信的 GitHub 代碼倉庫，可按名稱和版本屏蔽單個技能或特定發佈版本，還能將技能拉取記錄與其他工件納入同一條審計鏈路。</p><p>Cloudsmith 認為這個問題和早期雲原生落地時遇到的困境如出一轍。一個技能包含 SKILL.md 文件以及智能體運行所需的腳本、引用資源和模板。這些技能通過 Slack、郵件、谷歌網盤、Git 倉庫和社區目錄等渠道共享。分析師、運維人員等非開發人員也在編寫技能。不同渠道有着各自的發佈、版本管理與訪問權限體系，導致很多企業無法説清智能體拉取了哪些技能、使用的是哪個版本。智能體會執行技能裏的指令與腳本，並且通常複用智能體自己已有的權限。Cloudsmith 認為，未經審查的技能與未經審核的開源依賴面臨同樣的風險，可能引發數據泄露、執行非預期命令等問題。</p><p>Cloudsmith 將每個技能 視為 一組文件包，像管理其他軟件包一樣管理它們。每次發佈都會獲得語義化版本號或 Git 提交哈希，外加 SHA-256 校驗和。團隊可以通過 Web 應用、API 或 Cloudsmith CLI 發佈，由代碼倉庫權限控制誰可以發佈。對於公開資源，管理員將 GitHub 代碼倉庫作為上游源並提供令牌，Cloudsmith 就會緩存其中的技能和插件；如果令牌有權限，私有倉庫也可以接入。此後開發者只從配置好的上游源拉取內容。</p><p>技能通過白名單、黑名單進行訪問控制。黑名單規則可以單獨攔截某一項技能或特定版本，而不影響倉庫其餘內容。根據 Cloudsmith 博客説明，被攔截的技能在開發者拉取或列表查詢時不會展示，返回“未找到”報錯，和其他包格式的行為保持一致。Cloudsmith 現有的活動日誌還能讓安全團隊看到哪些用户訪問了哪些技能和版本。該註冊表支持 Claude 插件和 Agent Skills 規範。Cloudsmith 倉庫還可以充當 Claude Code 插件市場，開發者只需添加一次，即可在會話中通過 /plugin install 安裝經過批准的插件。</p><p>關於可用性的説法並不一致。新聞稿稱該註冊表現已向 Cloudsmith 客户開放，而博客文章稱處於早期訪問階段。GitHub 是目前唯一有文檔記錄的上游來源，Cloudsmith 表示這是基於客户實際使用情況做出選擇的。Cloudsmith 未公佈採用數據或性能指標。Futurum Group 引用了一項調查數據：44.7% 的決策者將“缺少治理和控制基礎設施”列為擴大 AI 應用的三大障礙之一。</p><p>對於已經在使用智能體技能的團隊，可以從 Cloudsmith 的 AI 技能註冊表文檔入手：工程師先梳理智能體獲取技能的渠道，再為可信來源配置 GitHub 上游，並屏蔽已知的惡意發佈版本。遷移前企業應確認系統是否支持他們的其他技能來源——可能包括獨立註冊表或社區目錄——因為本次公告僅涵蓋 GitHub。</p><p>Cloudsmith 進入的是一個廠商和大型採用者早已在耕耘的領域，各家設計的差異主要在於把控制點放在哪裏。JFrog 宣佈 推出 Agent Skills Registry ，並與英偉達 合作 。它位於 JFrog AI Catalog 中、構建在 Artifactory 之上，Xray 會在技能可安裝前對其進行掃描。管理員可以添加策略，決定此後允許哪些技能運行。JFrog 的文檔指出，只有企業簽署了 AI 附加條款後，基於 AI 的掃描才會運行；在此之前，可以註冊技能，但不會被掃描。</p><p>亞馬遜雲科技 Agent Registry 和谷歌雲的 Agent Registry 則採用不同的思路。它們把智能體、MCP 服務器、工具和技能編目為各自雲內部 IAM 和生命週期模型下的受治理資源。谷歌的獨立技能支持目前處於預覽階段，會依據 Agent Skills 規範校驗上傳的歸檔。這類註冊表更適合智能體已經跑在對應公有云之上的企業；而 Cloudsmith、JFrog 更適合希望在現有製品平台中像管理普通軟件包一樣統一管理技能的團隊。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/aBUev7R3SXzZWBYyreK4?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：Cloudsmith 發佈面向智能體技能治理的 AI 技能註冊表</li></ul>
+<p><a href="https://www.infoq.cn/article/aBUev7R3SXzZWBYyreK4?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
