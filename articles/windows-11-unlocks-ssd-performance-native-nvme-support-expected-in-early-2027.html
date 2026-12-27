@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Windows 11 終於「解封」SSD 效能！原生 NVMe 驅動料 2027 年初登場　隨機讀取暴升 80%、CPU 慳力近半</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Windows 11 終於「解封」SSD 效能！原生 NVMe 驅動料 2027 年初登場　隨機讀取暴升 80%、CPU 慳力近半</h1>
+<div class="notice">內容機器翻譯自第三方媒體（PCM），僅供參考，以原文為準。</div><p><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/12/27195333/PCM_Banner_1080_20261227_windows_11_nvme.jpg" alt=""></p><p>近年不少電腦用家砌機都會換上高速 PCIe 4.0 甚至 5.0 的 NVMe SSD，但原來 Windows 系統一直暗中「拉後腿」，令手上的高速 SSD 未能發揮真正實力。微軟早前證實，正準備將原本只限伺服器版本的「原生 NVMe 支援」（Native NVMe Support）下放至 Windows 11，同時優化 SSD 的 SLC 快取機制。雖然原定 2026 年底推出的測試計畫已經「走數」，但外媒估計最快 2027 年初就會正式登場。</p><h3>點解一直發揮唔到全速？告別舊式「翻譯官」</h3><p>現時我們用的 NVMe SSD 速度極快，天生支援多條通道同時處理大量讀寫指令。不過，Windows 系統底層一直沿用數十年前為舊式機械硬碟設計的 <strong>SCSI 架構</strong>，每次系統要存取 SSD，都要先經過一層軟件「翻譯官」，將 NVMe 指令轉換成舊式 SCSI 指令。這就好比買了一部法拉利，卻被迫在單線行車的鄉村小路上慢慢排隊，不僅拖慢速度，連 CPU 都要額外花費大量運算資源去幫手「翻譯」。微軟今次導入的 <strong>原生 NVMe 支援</strong>，就是直接拆走這個舊式翻譯層，讓 Windows 11 直接跟 SSD 溝通，徹底釋放多佇列（Multi-queue）的高速優勢。<br></p><h3>實測數據有幾誇張？日常開 App、載入最有感</h3><p>微軟系統工程師 Greg Garbern 在 FMS 2026 大會演講中明言，Windows 11 將會獲得與 <strong>Windows Server 2025 完全相同的原生 NVMe 程式碼</strong>。參考目前 Windows Server 2025 的實測表現，升級後的效能升幅相當驚人：</p><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/12/27194557/WIndowsNVMe-1024x563.jpeg" alt="">參考目前 Windows Server 2025 的實測表現，升級後的效能升幅相當驚人。<table><tbody><tr><td><strong>測試來源</strong></td><td><strong>測試項目</strong></td><td><strong>效能變化</strong></td></tr><tr><td><strong>微軟官方實測</strong></td><td>4K 隨機讀取（IOPS）</td><td><strong>最高提升約 80%</strong></td></tr><tr><td><strong>微軟官方實測</strong></td><td>每次讀寫所需 CPU 負擔</td><td><strong>大幅減少約 45%</strong></td></tr><tr><td><strong>StorageReview 獨立實測 </strong></td><td>4K 隨機讀取速度</td><td><strong>提升 64.89%</strong></td></tr><tr><td><strong>StorageReview 獨立實測</strong></td><td>64K 隨機讀取速度</td><td><strong>提升 22.71%</strong></td></tr></tbody></table><p>對一般用家來説，「4K 隨機讀取」正正對應<strong>開機、開啟軟件、載入遊戲素材</strong> 等日常最常遇到的零碎檔案存取。換句話説，雖然抄寫單一大檔案的速度未必有大分別，但整體系統反應會更爽快，CPU 亦可以騰出更多效能應付其他工作。</p><h3>連「平價 SSD」都受惠：優化 SLC 快取延長壽命</h3><p>除了原生 NVMe 支援，微軟亦同步改進系統對 <strong>動態 SLC 快取（pSLC）</strong> 的支援。市面上大量中低階或平價消費級 SSD 為了節省成本，都沒有配備獨立 DRAM 快取，高度依賴 SLC 快取來維持寫入速度。</p><p>未來 Windows 11 將透過 NVMe 標準的 <strong>DSM（Dataset Management）提示功能</strong>，主動告知 SSD 控制器哪些資料只是「睇一次就完」、哪些需要頻繁存取，並改善 TRIM 清理效率。這樣既能減少 SSD 寫爆快取後「跌速」的情況，亦能減少不必要的重複寫入，變相延長 SSD 壽命。</p><h3>幾時有得用？年底「走數」料延至 2027 年初</h3><p>微軟原本計畫於 <strong>2026 年底</strong> 率先在 Windows Insider 的 Canary 測試通道（Build 29500 或以上組建）開放測試，但截至 12 月底仍未見蹤影，外媒 Windows Latest 預估會順延至 <strong>2027 年初</strong>。</p><p>微軟之所以如此審慎，主要是因為相容性問題：</p><p><strong>限用內建驅動：</strong> 新功能只適用於採用 Windows 內建驅動（StorNVMe.sys）的 SSD；如果用家安裝了 SSD 廠商自家的專屬驅動程式，暫時無法直接受惠。</p><p><strong>第三方軟件衝突：</strong> 由於底層驅動架構大改，早期在伺服器版測試時，曾出現 <strong>Acronis True Image、Veeam</strong> 等備份軟件無法辨識硬碟，甚至連 <strong>Samsung Magician</strong> 工具程式都暫時未能支援的情況，微軟需要時間與各大廠商協調修正。</p><p>整體而言，如果「原生 NVMe 支援」與「SLC 快取優化」能順利在 2027 年落地，再配合微軟同期推動的 Windows 11 記憶體「瘦身」計畫，對於一直嫌 Windows 11 偏重、遲遲未肯升級的舊系統用家來説，無疑是一個相當吸引的免費效能升級。</p>
+<p><a href="https://www.pcmarket.com.hk/windows-11-unlocks-ssd-performance-native-nvme-support-expected-in-early-2027/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
