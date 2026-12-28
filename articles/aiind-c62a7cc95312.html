@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>亞馬遜雲科技推出 Assurance 服務，可跨賬户與 AI 智能體自動生成審計證據</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>亞馬遜雲科技推出 Assurance 服務，可跨賬户與 AI 智能體自動生成審計證據</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/d9/7f/d981ab0289beyye22dc5ce06yyb5c77f.jpg" alt=""></p><h3>正文</h3><p>亞馬遜雲科技在 re:Invent 大會上宣佈 AWS Assurance 正式可用，這是一項合規服務，用 AI 來讓審計證據保持持續更新，而不是在每次審計前數週才集中收集證據。</p><p>該服務可跨賬户和區域監控資源，並將掃描結果映射到 15 個以上的合規框架控制項，包括 SOC 2、PCI DSS、NIST 800-53 和 FedRAMP。團隊可以通過 IAM Identity Center 以 Web 應用方式打開 Assurance；由於它接入了 AWS Organizations，既可以覆蓋整個組織，也可以只覆蓋選定的組織單元。 AWS 安全博客 將 CloudTrail、AWS Config、IAM 和 Organizations 列為技術控制項的證據來源，覆蓋 600 多種資源類型。</p><p>同一條證據可用於所有適配的框架。策略、流程和其他非技術性控制項依賴團隊一次性上傳的文檔，Assurance 會將其附加到匹配的控制項上。當某項檢查失敗時，檢測結果會附帶優先級、涉及的資源、賬户和區域，以及用於修復的 CLI 命令。服務支持自定義框架，不適用的控制項也可以被標記為“不適用”。</p><p>AI 智能體也被視為審計範圍內的資源。Assurance 會針對相同的框架掃描基於 Amazon Bedrock AgentCore 構建的智能體，AWS 還通過 MCP 服務器開放該服務，助手和智能體可用其查詢合規狀態、運行評估並處理修復任務。 官方文檔 中展示瞭如何通過 AWS 的 MCP 智能體配置該服務器：</p><p>AWS 還發布了面向該服務的 智能體技能 。它要求智能體把用於上傳證據的完整命令 aws assurance put-evidence 交給用户，並等待確認，同時還明確説明，智能體“絕不能僅憑用户一句話就關閉任務”。</p><p>AWS Assurance 的推出距 AWS 將 Audit Manager 轉入維護模式已過去數月——後者於 2026 年 4 月 30 日停止接受新賬户，AWS 當時表示不會再增加新功能、新框架或新框架版本，並引導客户使用 AWS Config 中的合規包。AWS 並未將 Assurance 定位為替代品，但 Masaya Arai 在 X 上指出了二者的關聯，他寫道（日文譯文）：</p><p>AWS Assurance 聲稱是 AI 驅動的合規服務，實際上看起來就是 AWS Audit Manager 的繼任者。不過 Audit Manager 主要用於生成報告的靜態審計，而 Assurance 更進一步，支持持續審計並給出整改建議。</p><p>Forseti Intelligent Compliance 首席顧問兼董事總經理 Matthew Donkin 在一篇 LinkedIn 帖子 中對“證據”與“評估”做了區分：</p><p>他指出，該服務的 AI 評估器會按控制項對就緒度打分，包括對上傳的策略文檔進行評判；自定義框架可以用自然語言編寫，或以 PDF、DOCX、XLSX、CSV 或 JSON 文件上傳。Donkin 引用 AWS 的文檔指出，Assurance “不會自行評估你的合規性”，也“不能保證你滿足任意框架的合規要求”。他還補充説，儘管該服務提供了 FedRAMP Moderate 和 High 的管理框架，但目前尚未在 AWS GovCloud 上線。</p><p>計費採用了自有計量單位——Assurance Processing Unit（APU）。 定價頁面 寫明，1 個 APU 覆蓋“一項控制項針對 100 個資源的一次評估”，價格為 0.10 美元；這意味着月度總費用會隨着控制項數量、運行頻率和範圍內資源數量而增長。證據存儲另收每 GB 0.05 美元。在 AWS 的示例中，5 個框架、1000 個控制項每天針對 200 個資源進行檢查，合計 61000 個 APU，約每月 6100 美元——不過實際賬單可能更低，因為並非每個控制項都適用每項資源。60 天免費試用涵蓋了全部功能。</p><p>AWS Assurance 現已在美國東部（弗吉尼亞北部）、美國西部（俄勒岡）、亞太（悉尼、東京）、歐洲（愛爾蘭）上線。 用户指南 包含了初始設置、首次評估和 MCP 集成相關內容。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/AcjeeGFf7UrwpTMXjd8p?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：亞馬遜雲科技推出 Assurance 服務，可跨賬户與 AI 智能體自動生成審計證據</li></ul>
+<p><a href="https://www.infoq.cn/article/AcjeeGFf7UrwpTMXjd8p?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
