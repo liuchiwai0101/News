@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>螞蟻數科發佈 0.8B 文檔 OCR 模型 DT-OCR-1.0</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>螞蟻數科發佈 0.8B 文檔 OCR 模型 DT-OCR-1.0</h1>
+<div class="notice">內容機器翻譯自第三方媒體（螞蟻 inclusionAI：HuggingFace 新模型），僅供參考，以原文為準。</div><p><img src="https://cdn-thumbnails.huggingface.co/social-thumbnails/models/inclusionAI/DT-OCR-1.0.png" alt=""></p><h3>正文</h3><p><a href="https://github.com/ant-research/DT-OCR" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://huggingface.co/inclusionAI/DT-OCR-1.0" target="_blank" rel="noopener noreferrer">Hugging Face</a></p><p><strong>一款輕量級 0.8B 文檔 OCR 模型，支持文本、表格和公式識別。</strong> DT-OCR-1.0 由 <strong>Ant Digital Technologies</strong> 開發，基於 <strong>Qwen3.5</strong> 微調，可識別印刷文本、將數學公式轉寫為 LaTeX，並重建複雜表格結構。</p><ul><li><strong>元素級直接識別：</strong>使用 <strong>Hugging Face <code>transformers</code></strong> 或 <strong>vLLM</strong>，可直接在裁剪後的 <code>text</code>、<code>table</code> 或 <code>formula</code> 圖像上運行該 0.8B 檢查點。</li><li><strong>整頁文檔解析：</strong>將該檢查點與配套 <a href="https://github.com/ant-research/DT-OCR" target="_blank" rel="noopener noreferrer">GitHub 倉庫</a>中的 <strong>PP-DocLayoutV4</strong> 配合使用，可檢測頁面區域和閲讀順序、識別每個區塊，並導出 <strong>Markdown</strong>（HTML 表格和 LaTeX 公式）及結構化 <strong>JSON</strong>。</li></ul><h3>
+	
+	
+		基準測試結果
+	
+</h3><h3>
+	
+	
+		OmniDocBench v1.6
+	
+</h3><p>DT-OCR-1.0 在 OmniDocBench v1.6（1,651 頁）上取得 <strong>97.83</strong> 的綜合得分，在對比模型中排名<strong>第一</strong>。</p><table><thead><tr><th>模型</th><th>綜合 ↑</th><th>文本編輯 ↓</th><th>公式 CDM ↑</th><th>表格 TEDS ↑</th><th>表格 TEDS-S ↑</th></tr></thead><tbody><tr><td>DT-OCR-1.0</td><td>97.83</td><td>0.0251</td><td>98.90</td><td>97.11</td><td>98.75</td></tr></tbody></table><p><a href="https://huggingface.co/inclusionAI/DT-OCR-1.0/blob/main/docs/assets/omnidocbench-v1.6-comparison.png" target="_blank" rel="noopener noreferrer"><img src="https://huggingface.co/inclusionAI/DT-OCR-1.0/resolve/main/docs/assets/omnidocbench-v1.6-comparison.png" alt="OmniDocBench v1.6 comparison"></a></p><blockquote><p>文本編輯為歸一化編輯距離（越低越好；相當於圖表中 97.49 的文本得分）；其餘指標均為越高越好。</p></blockquote><h3>
+	
+	
+		Real5-OmniDocBench
+	
+</h3><p>DT-OCR-1.0 在 Real5-OmniDocBench 上取得 <strong>94.07</strong> 的綜合得分，在 18 個對比模型中排名<strong>第二</strong>。</p><table><thead><tr><th>模型</th><th>綜合 ↑</th><th>文本 ↑</th><th>公式 CDM ↑</th><th>表格 TEDS ↑</th><th>表格 TEDS-S ↑</th></tr></thead><tbody><tr><td>DT-OCR-1.0</td><td>94.07</td><td>96.18</td><td>91.20</td><td>94.81</td><td>97.14</td></tr></tbody></table><p><a href="https://huggingface.co/inclusionAI/DT-OCR-1.0/blob/main/docs/assets/real5-omnidocbench-comparison.png" target="_blank" rel="noopener noreferrer"><img src="https://huggingface.co/inclusionAI/DT-OCR-1.0/resolve/main/docs/assets/real5-omnidocbench-comparison.png" alt="Real5-OmniDocBench comparison"></a></p><blockquote><p>DT-OCR-1.0 和 PaddleOCR-VL-1.8 採用我們的評測設置進行評估；其餘 16 個模型的得分來自 <a href="https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8" target="_blank" rel="noopener noreferrer">PaddleOCR-VL-1.8 模型卡</a>中的 Real5-OmniDocBench 結果。</p></blockquote><h3>
+	
+	
+		吞吐量與準確率
+	
+</h3><p>DT-OCR-1.0 在 <strong>4.09 頁/秒</strong>（併發 160）下取得 <strong>95.95</strong> 的雙基準平均分（OmniDocBench v1.6 與 Real5-OmniDocBench），在準確率和吞吐量上均領先所有對比模型。藉助 <strong>HPS</strong>（PaddleX 的高穩定性服務框架），DT-OCR-1.0 在平均分 <strong>95.94</strong> 時吞吐量進一步提升至 <strong>6.77 頁/秒</strong>。吞吐量在單張 A800 GPU 上使用同步推理（而非異步推理）測得。</p><p><a href="https://huggingface.co/inclusionAI/DT-OCR-1.0/blob/main/docs/assets/throughput-comparison.png" target="_blank" rel="noopener noreferrer"><img src="https://huggingface.co/inclusionAI/DT-OCR-1.0/resolve/main/docs/assets/throughput-comparison.png" alt="Throughput and accuracy comparison"></a></p><h3>
+	
+	
+		使用方法
+	
+</h3><h3>
+	
+	
+		支持的元素任務與提示詞
+	
+</h3><p>通過 <code>transformers</code> 或 <code>vLLM</code> 直接調用識別模型時，請使用以下任務提示詞之一：</p><table><thead><tr><th>任務</th><th>提示詞</th><th>原始輸出格式</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>Extract the text in the image.</code></td><td>純文本 / Markdown 文本</td></tr><tr><td><code>table</code></td><td><code>Parse the table in the image into OTSL.</code></td><td>OTSL 表格標記（可通過 <code>dtocr</code> 工具包轉換為 HTML）</td></tr><tr><td><code>formula</code></td><td><code>Identify the formula in the image and represent it using LATEX format.</code></td><td>LaTeX 公式</td></tr></tbody></table><h3>
+	
+	
+		1. 使用 <code>transformers</code> 進行元素級推理
+	
+</h3><p>對於單個裁剪區域（<code>text</code>、<code>table</code> 或 <code>formula</code>），無需版面檢測，可直接用 Hugging Face <code>transformers</code> 加載檢查點（已使用 <code>transformers==5.9.0</code>、<code>torch==2.10.0</code>、<code>torchvision==0.25.0</code> 和 <code>pillow&gt;=10.4</code> 測試）：</p><pre><code>python -m pip install &quot;transformers==5.9.0&quot; &quot;torch==2.10.0&quot; &quot;torchvision==0.25.0&quot; &quot;pillow&gt;=10.4&quot;
+</code></pre><blockquote><p>如果你的 CUDA 驅動或純 CPU 環境需要不同的 PyTorch 構建版本，請相應調整 <code>torch</code> / <code>torchvision</code> 版本。</p></blockquote><pre><code>import os
+
+from PIL import Image
+import torch
+from transformers import AutoModelForImageTextToText, AutoProcessor
+
+model_path = os.environ.get(&quot;DTOCR_MODEL_PATH&quot;, &quot;inclusionAI/DT-OCR-1.0&quot;)
+image_path = &quot;test.png&quot;
+task = &quot;text&quot;  # Options: text, table, formula
+
+image = Image.open(image_path).convert(&quot;RGB&quot;)
+if image.width &gt; 2048 or image.height &gt; 2048:
+    image.thumbnail((2048, 2048), Image.Resampling.LANCZOS)
+
+device = &quot;cuda&quot; if torch.cuda.is_available() else &quot;cpu&quot;
+dtype = (
+    torch.bfloat16
+    if device == &quot;cuda&quot; and torch.cuda.is_bf16_supported()
+    else torch.float32
+)
+
+prompts = {
+    &quot;text&quot;: &quot;Extract the text in the image.&quot;,
+    &quot;table&quot;: &quot;Parse the table in the image into OTSL.&quot;,
+    &quot;formula&quot;: &quot;Identify the formula in the image and represent it using LATEX format.&quot;,
+}
+
+model = AutoModelForImageTextToText.from_pretrained(
+    model_path,
+    dtype=dtype,
+).to(device).eval()
+processor = AutoProcessor.from_pretrained(model_path)
+
+messages = [
+    {
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: [
+            {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: prompts[task]},
+            {&quot;type&quot;: &quot;image&quot;, &quot;image&quot;: image},
+        ],
+    }
+]
+
+prompt = processor.apply_chat_template(
+    messages,
+    tokenize=False,
+    add_generation_prompt=True,
+    enable_thinking=False,
+)
+inputs = processor(text=[prompt], images=[image], return_tensors=&quot;pt&quot;).to(device)
+
+with torch.no_grad():
+    outputs = model.generate(**inputs, max_new_tokens=16384, do_sample=False)
+
+generated_ids = outputs[:, inputs[&quot;input_ids&quot;].shape[1]:]
+result = processor.batch_decode(generated_ids, skip_special_tokens=True)[0].strip()
+print(result)
+</code></pre><blockquote><p>對於 <code>task = &quot;table&quot;</code>，模型輸出 OTSL 表格標記（<code>&lt;fcel&gt;</code>、<code>&lt;ecel&gt;</code>、<code>&lt;lcel&gt;</code>、<code>&lt;ucel&gt;</code>、<code>&lt;xcel&gt;</code>、<code>&lt;nl&gt;</code>）。如需 HTML 表格或整頁多區域文檔解析，請使用第 3 節的 <code>dtocr</code> 流水線（其中包含 <code>dtocr.postprocess.otsl.convert_otsl_to_html</code>）。</p></blockquote><h3>
+	
+	
+		2. 使用 vLLM 進行高併發服務
+	
+</h3><p>要使用 <strong>vLLM</strong> 部署模型（已使用 <code>vllm==0.17.0</code>、<code>transformers==5.9.0</code> 和 <code>mistral_common==1.10.0</code> 測試），請先安裝 vLLM，然後在第二步中升級 <code>transformers</code> 和 <code>mistral_common</code>（這是必需的，因為 <code>vllm==0.17.0</code> 在其元數據中固定了 <code>transformers&lt;5</code>，而 Qwen3.5 需要 <code>transformers&gt;=5</code>）：</p><pre><code>python -m pip install &quot;vllm==0.17.0&quot;
+python -m pip install &quot;transformers==5.9.0&quot; &quot;mistral_common==1.10.0&quot;
+</code></pre><p>然後直接從 Hugging Face 倉庫 ID 或本地檢查點目錄（從 Hugging Face 或 ModelScope 下載）啓動 OpenAI 兼容服務器：</p><pre><code>vllm serve inclusionAI/DT-OCR-1.0 \
+  --served-model-name dtocr-1.0 \
+  --host 127.0.0.1 \
+  --port 8000 \
+  --tensor-parallel-size 1 \
+  --kv-cache-memory-bytes 6442450944 \
+  --trust-remote-code
+</code></pre><blockquote><p><code>--kv-cache-memory-bytes 6442450944</code> 會預留固定的 6 GiB KV 緩存（適合 16 GB 及以上 GPU，模型權重約 1.7 GiB）。在顯存較小的 GPU 上，請調低該值或將其替換為 <code>--gpu-memory-utilization</code>（例如 <code>0.8</code>）。</p></blockquote><p>然後使用標準 <code>openai</code> Python SDK 對裁剪後的元素圖像查詢服務器：</p><pre><code>import base64
+from io import BytesIO
+
+from openai import OpenAI
+from PIL import Image
+
+image_path = &quot;test.png&quot;
+task = &quot;text&quot;  # Options: text, table, formula
+prompts = {
+    &quot;text&quot;: &quot;Extract the text in the image.&quot;,
+    &quot;table&quot;: &quot;Parse the table in the image into OTSL.&quot;,
+    &quot;formula&quot;: &quot;Identify the formula in the image and represent it using LATEX format.&quot;,
+}
+
+image = Image.open(image_path).convert(&quot;RGB&quot;)
+if image.width &gt; 2048 or image.height &gt; 2048:
+    image.thumbnail((2048, 2048), Image.Resampling.LANCZOS)
+
+buf = BytesIO()
+image.save(buf, format=&quot;PNG&quot;)
+image_b64 = base64.b64encode(buf.getvalue()).decode(&quot;utf-8&quot;)
+
+client = OpenAI(base_url=&quot;http://127.0.0.1:8000/v1&quot;, api_key=&quot;EMPTY&quot;)
+response = client.chat.completions.create(
+    model=&quot;dtocr-1.0&quot;,
+    messages=[
+        {
+            &quot;role&quot;: &quot;user&quot;,
+            &quot;content&quot;: [
+                {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: prompts[task]},
+                {&quot;type&quot;: &quot;image_url&quot;, &quot;image_url&quot;: {&quot;url&quot;: f&quot;data:image/png;base64,{image_b64}&quot;}},
+            ],
+        }
+    ],
+    temperature=0.0,
+    top_p=0.8,
+    max_tokens=16384,
+    extra_body={
+        &quot;repetition_penalty&quot;: 1.0,
+        &quot;chat_template_kwargs&quot;: {&quot;enable_thinking&quot;: False},
+    },
+)
+
+print((response.choices[0].message.content or &quot;&quot;).strip())
+</code></pre><blockquote><p>在高併發突發請求衝擊 <code>vllm==0.17.0</code> 時，vLLM 的異步分詞器偶爾會因共享 Rust 分詞器的競態而返回 HTTP <code>400</code>（<code>RuntimeError: Already borrowed</code>）。第 3 節中的 <code>dtocr</code> 客户端會自動重試這一瞬時錯誤；直接調用 vLLM 的自定義高併發客户端應使用短退避重試包含 <code>Already borrowed</code> 的 <code>400</code> 響應（或降低每個副本的併發數）。</p></blockquote><h3>
+	
+	
+		3. 整頁文檔解析（GitHub 流水線：CLI、Python SDK 與 HTTP API）
+	
+</h3><p>對於包含中英文混排文本、多欄佈局、HTML 表格和 LaTeX 公式的多頁 PDF 及整頁圖像（PNG、JPEG、WebP、BMP、TIFF），請使用配套 <a href="https://github.com/ant-research/DT-OCR" target="_blank" rel="noopener noreferrer">GitHub 倉庫</a>中的兩階段 <code>dtocr</code> 流水線。它結合了 <a href="https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-DocLayoutV4_infer.tar" target="_blank" rel="noopener noreferrer">PP-DocLayoutV4</a> 版面分析（推薦 GPU，支持 CPU）與第 2 節的 vLLM 服務器。</p><h4>
+	
+	
+		第 1 步：克隆 GitHub 倉庫並安裝 <code>dtocr</code></h4><pre><code>git clone https://github.com/ant-research/DT-OCR.git
+cd DT-OCR
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e &#x27;.[all]&#x27;
+
+# Recommended: install GPU PaddlePaddle (CUDA 12.6+) for ~10x faster layout detection
+python -m pip uninstall -y paddlepaddle
+python -m pip install &quot;paddlepaddle-gpu==3.3.0&quot; \
+  -i https://www.paddlepaddle.org.cn/packages/stable/cu126/ \
+  --extra-index-url https://pypi.org/simple
+</code></pre><p>在克隆後的倉庫根目錄下載並校驗 PP-DocLayoutV4 版面模型：</p><pre><code>mkdir -p assets
+bash scripts/download_layout.sh assets/layout
+</code></pre><h4>
+	
+	
+		第 2 步：通過 CLI 解析
+	
+</h4><p>在第 2 節的 vLLM 服務器運行於 <code>http://127.0.0.1:8000/v1</code> 的情況下：</p><pre><code>export DTOCR_VLLM_URL=http://127.0.0.1:8000/v1
+export DTOCR_MODEL=dtocr-1.0
+export DTOCR_LAYOUT_MODEL=&quot;$PWD/assets/layout&quot;
+
+# Full-page PDF or image parsing
+dtocr parse document.pdf -o output --visualize
+
+# Cropped single-region recognition (skips layout detection; task: text | table | formula)
+dtocr parse test.png --task table -o output/table
+</code></pre><p>輸出寫入 <code>&lt;output&gt;/&lt;stem&gt;/</code> 下（例如 <code>output/document/document.md</code>、<code>output/document/document.json</code> 包含結構化區塊、像素座標和閲讀順序，以及 <code>output/document/visualization/</code>；對於上面的裁剪示例，為 <code>output/table/test/test.md</code>）。</p><h4>
+	
+	
+		第 3 步：通過 Python SDK 解析
+	
+</h4><pre><code>from dtocr import DTOCR, DTOCRConfig
+
+config = DTOCRConfig(
+    vllm_url=&quot;http://127.0.0.1:8000/v1&quot;,
+    model=&quot;dtocr-1.0&quot;,
+    layout_model=&quot;assets/layout&quot;,
+    concurrency=64,
+    dpi=200,
+)
+
+with DTOCR(config) as ocr:
+    ocr.check_ready()
+
+    # Full-page document parsing
+    doc = ocr.parse(&quot;document.pdf&quot;, visualize=True)
+    print(doc.pages[0].markdown)
+    doc.save(&quot;output/document&quot;)
+
+    # Cropped single-element recognition (task: &quot;text&quot;, &quot;table&quot;, or &quot;formula&quot;)
+    table = ocr.parse(&quot;test.png&quot;, task=&quot;table&quot;)
+    print(table.markdown)
+</code></pre><h4>
+	
+	
+		第 4 步：通過 HTTP API 提供服務
+	
+</h4><pre><code>dtocr serve \
+  --host 127.0.0.1 \
+  --port 8080 \
+  --vllm-url http://127.0.0.1:8000/v1 \
+  --model dtocr-1.0 \
+  --layout-model assets/layout
+</code></pre><blockquote><p><code>/parse</code> 需要 <code>--layout-model</code>（或 <code>DTOCR_LAYOUT_MODEL</code>）；僅當你需要對預先裁剪的元素使用 <code>/recognize</code> 時才可省略。</p></blockquote><pre><code># Full-page parsing
+curl -fsS http://127.0.0.1:8080/parse -F file=@document.pdf
+
+# Cropped element recognition (task: text | table | formula)
+curl -fsS http://127.0.0.1:8080/recognize -F file=@test.png -F task=table
+</code></pre><h3>
+	
+	
+		模型詳情
+	
+</h3><table><thead><tr><th>屬性</th><th>詳情</th></tr></thead><tbody><tr><td><strong>基礎模型</strong></td><td>Qwen3.5</td></tr><tr><td><strong>識別參數量</strong></td><td>0.8B（BF16）</td></tr><tr><td><strong>架構</strong></td><td>視覺語言模型，包含 24 個語言層和 12 個視覺層</td></tr><tr><td><strong>版面模型</strong></td><td>PP-DocLayoutV4（推薦 GPU / 可回退 CPU，整頁解析時需單獨下載）</td></tr><tr><td><strong>支持的輸入</strong></td><td>多頁 PDF、PNG、JPEG、WebP、BMP、TIFF</td></tr><tr><td><strong>支持的輸出</strong></td><td>Markdown（HTML 表格、LaTeX 公式）以及帶座標和閲讀順序的結構化 JSON</td></tr><tr><td><strong>許可證</strong></td><td><a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0</a>（第三方依賴和材料仍受其各自許可證約束）</td></tr></tbody></table><p>現有項目文檔未説明訓練數據構成和完整訓練參數。</p><h3>
+	
+	
+		侷限性
+	
+</h3><p>OCR 可能遺漏字符、拆分數字、誤讀公式，或將區域置於錯誤的閲讀順序。多頁文件逐頁處理，不包含跨頁表格拼接和圖表問答。請對照原始文件核查重要數值、公式和掃描文檔。</p><p><a href="https://huggingface.co/inclusionAI/DT-OCR-1.0" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+<p><a href="https://huggingface.co/inclusionAI/DT-OCR-1.0" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
