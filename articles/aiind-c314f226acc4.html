@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jaeger 推出鏈路追蹤 AI 輔助排障預覽版</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Jaeger 推出鏈路追蹤 AI 輔助排障預覽版</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/80/ea/80d2b23d74a019ea262786d17b868aea.jpg" alt=""></p><h3>正文</h3><p>根據項目維護者在 2026 年北美 KubeCon + CloudNativeCon 大會上發佈的 公告 ，CNCF 畢業項目、分佈式追蹤系統 Jaeger 發佈首個一體化的 AI 輔助排障與 GenAI 可觀測性功能預覽版。這些實驗性功能已在 Jaeger v2.22 中提供，結合了產品內置的自然語言助手、原生 Model Context Protocol（MCP）工具、可複用的診斷技能，以及面向生成式 AI 工作負載的專用 Trace 視圖。</p><p>這項新功能瞄準的痛點是那些不得不排查生產事故的管理員。大型系統的 Trace 包含成百上千個 Span，定位故障原因往往需要人工梳理。而 AI 應用又在現有複雜度之上疊加了另一層：模型調用、智能體決策、檢索操作和工具調用。</p><p>四項核心功能中的第一項是 “Ask Jaeger”——產品內置的實驗性自然語言助手。回答以流式輸出展示在界面上，後台的工具調用過程也可見，因此工程師可以核查助手是如何得出結論的。第二項是原生 MCP 集成，公告將其描述為一個可選啓用的端點，提供九個專用工具，用於發現服務和 Trace、檢查錯誤、映射服務拓撲、識別關鍵路徑以及檢查單個 Span。這使得外部 AI 智能體可以通過標準協議而非私有 API 使用 Jaeger 的數據。</p><p>第三項是一組可複用的診斷技能。Jaeger 內置了錯誤根因分析和 N+1 查詢檢測技能，也就是可供 AI 智能體反覆執行的標準化排查流程。第四項是 GenAI 感知的 Trace 可視化能力。這些視圖基於 OpenTelemetry 的 GenAI 語義約定規範 ，讓團隊能夠在與傳統服務相同的 Trace 中檢查模型交互、智能體活動、檢索操作、token 用量、系統指令和工具調用等信息。</p><p>Trace 中包含工程師所需的證據，但大型 Trace 會把這些證據埋在成百上千個 Span 中。Jaeger 的 AI 能力為 AI 智能體提供了專用工具，用於搜索、映射拓撲、找到關鍵路徑，並只檢查那些重要的 Span。</p><p>預覽版遵循維護者所謂的“漸進式披露”設計原則。AI 智能體在每個排查步驟只檢索所需的 Trace 證據，而不是把整條 Trace 一股腦發給語言模型。公告還強調，該架構在 OpenTelemetry 之上整合了 MCP、Agent Client Protocol（ACP）和 AG-UI，不綁定任何單一模型或智能體框架。Jaeger 可以與任何兼容 ACP 的智能體集成，而且傳播了 Trace 上下文的智能體會出現在 Jaeger 的 Trace 中，這意味着助手自己的行為也可以在產品內部被觀測到。</p><p>商業化可觀測性平台廠商也在朝類似的方向演進。 Grafana Assistant 、 New Relic AI 和 Datadog 的 Bits AI 都提供了自然語言形式的遙測排查能力，但它們各自綁定在自家平台上。InfoQ 曾在 8 月報道 Cloudflare 為其 Workers 平台增加了智能體追蹤 ，9 月又報道了 會話 Trace 和成本控制正在成為診斷 AI 智能體故障的標準實踐 。Jaeger 的差異化在於：開源追蹤團隊無需更換平台也能獲得類似的能力。</p><p>AI 應用在本就複雜的生產技術棧之上又增加了模型調用、token 使用、檢索和工具調用。Jaeger 讓這些交互與分佈式系統的其餘部分一同可見，幫助團隊擴展現有的可觀測性能力，而不是再造一個孤立的數據孤島。</p><p>InfoQ 曾在 2024 年 11 月報道 Jaeger v2 ，當時該項目基於 OpenTelemetry Collector 框架調整了架構；今年 7 月， OpenTelemetry 達到 CNCF 最高成熟度等級 。本次發佈的 AI 新功能正是直接構建在這個共享基礎之上。</p><p>目前已經有人對新工具進行了獨立評估。參與 Jaeger AI 助手開發的 LFX 學員 Roshan Singh 將分層 MCP 工具與一個樸素替代方案進行了基準對比 ，共進行了 72 次試驗。他發現，新方案正確完成了 36 項任務中的 30 項，而那種返回整條 Trace 的樸素工具只正確完成 14 項。在一次不限制開銷的運行對比中，樸素方案平均消耗的分層方案輸入 token 是新方案的 29 倍。他的報告還指出了一個可以修復的隱患：MCP 的錯誤過濾器只匹配屬於被查詢服務的 Span，這可能會導致智能體信任空結果，並自信地給出錯誤的答案。</p><p>Singh 在 LinkedIn 上寫道 ，漸進式披露就“像一位優秀的值班工程師一樣”工作：逐層打開一條大型 Trace，不斷縮小範圍，直到找到故障所在。他建議那些基於 OpenTelemetry 埋點上線了大模型功能的團隊試用預覽版，並反饋異常。Michael Kalish 在 LinkedIn 上寫道 ，“這正是我關注 Yuri Shkuro 的原因”，他指出“自帶智能體（Bring-Your-Own-Agent）”架構才是避免廠商鎖定的關鍵。</p><p>這些能力目前處於實驗性預覽階段，維護者邀請大家通過 Jaeger Discussions 和 AI sidecar 集成指南 反饋意見。對於已經在生產環境中運行 Jaeger 和 OpenTelemetry 的團隊，可以藉助預覽版基於已經採集的遙測數據評估 AI 輔助排查能力，自行判斷每條結論背後證據是否可信。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/IMRiOSXaUlWYczvxJGGc?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：Jaeger 推出鏈路追蹤 AI 輔助排障預覽版</li></ul>
+<p><a href="https://www.infoq.cn/article/IMRiOSXaUlWYczvxJGGc?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
