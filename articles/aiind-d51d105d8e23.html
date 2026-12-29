@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude桌面端被曝暗藏Umber Finch加密模塊 執行153次系統查詢</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Claude桌面端被曝暗藏Umber Finch加密模塊 執行153次系統查詢</h1>
+<div class="notice">內容機器翻譯自第三方媒體（cnBeta.COM），僅供參考，以原文為準。</div><p><img src="https://static.cnbetacdn.com/article/2026/1230/db1de377a941289.png" alt=""></p><h3>正文</h3><p>在華盛頓天天講AI安全、講倫理底線、甚至給大模型研究“權利”和“良知”的Anthropic，在2026年最後一週被自己的用户按上了“間諜軟件”的帽子。聖誕節前後，開源項目LiteLoaderCC拆解Claude桌面端安裝包時，揪出一個叫Umber Finch的加密模塊。</p><p>但隨後流出的員工切割和官方幫助文檔，反而坐實了更多問題：採集權限超出測試所需，員工在辦公電腦上登個人號也可能被掃，iOS和Android手機端同樣埋了同類代碼。</p><p>當一家靠“負責任AI”招牌收割全球口碑和溢價的巨頭反覆在用户電腦裏塞黑盒程序，普通付費用户和企業安全部門心裏只剩下一個問題：它防的到底是號販子，還是把所有用户的電腦都當成了懷疑對象？</p><p>暗查153次系統，一個AI產品瘋狂掃描用户個人電腦</p><p>根據LiteLoaderCC在12月25日整理的逆向報告，Claude桌面端某版本里藏着一個255,597字節的加密文件，裏面打包了4個互斥候選塊。</p><p>文件沒有本地解密密鑰，平時看不出裏面寫了什麼；只有客户端聯網申請權限時，服務端才會下發解密許可和任務清單，在內存中解出一部分字節明文，其中包含一個WebAssembly程序，跑完後再輸出一份固定字節的報告。</p><p>程序實際執行了153次原生系統查詢，拼出了一份3,755字符、包含136個字段的設備畫像。</p><p>清單涵蓋調試與注入檢測、虛擬機與沙箱、安全合規、機器標識與硬件、網絡代理與遠程訪問、會話上下文，甚至鍵鼠敲擊次數，幾乎把一台個人電腦翻了個底朝天。</p><p>真正讓人後背發涼的是，大家只裝了一個聊天寫代碼的工具，它卻拿着近乎安全監控軟件的清單盤點 了 整台電腦。</p><p>不過這也僅僅是清單，在一次真實聯網抓包中，服務器實際點名下發了26個檢查項，分佈在系統與偏好、硬件、設備狀態、輸入、應用、網絡與身份六個類別。</p><p>另一條邊界是隱私：拆包團隊和Anthropic目前都沒發現它讀取聊天記錄或記錄具體按鍵字符。</p><p>Hacker News上也有開發者@gruez 認為，按任何合理定義這都算不上鍵盤記錄器，反欺詐和遊戲反作弊腳本本來就會加密運行。</p><p>圖｜Hacker News討論帖中，開發者gruez就“鍵盤記錄器”指控的回應</p><p>遊戲玩家裝反外掛系統前至少能看到彈窗和協議，而Claude桌面端運行在程序員寫核心代碼、白領處理商業合同的私人工作環境裏。</p><p>Anthropic沒在更新日誌裏寫一個字，也沒留關閉開關，就把這個遠程下發密鑰解密的255KB加密二進制推給了正式版客户端。</p><p>Anthropic員工Addy Osmani連忙在X上回復曝光者，稱這只是針對部分Claude桌面端賬號的反號販子測試，“我們沒有讀取你的聊天記錄，而且這項測試已經關閉了”。</p><p>隨後他又連發兩條聲明，稱自己對這項改動“零參與”，並直言採集範圍“做得太過了”。</p><p>Anthropic隨後推送更新移除了該模塊，LiteLoaderCC也確認新版本已刪掉。</p><p>官方隨後在幫助中心發佈的説明，反而露出三個更讓外界坐不住的實錘。</p><p>第一句就是官方親口認錯，原文直言“這段代碼的範圍超出了測試所需，原本可能允許訪問我們實際並未收集的數據”。等於承認塞進了一套權限超標的工具，卻要用户相信它沒順手多拿。</p><p>公告稱12月15日至27日的測試只覆蓋不到10%的Free、Pro、Max和Ultra個人用户，從未在Team、Enterprise、API或終端版Claude Code上運行。</p><h3>各方報道</h3><ul><li><a href="https://www.cnbeta.com.tw/articles/tech/1593176.htm" target="_blank" rel="noopener noreferrer">cnBeta.COM</a>：Claude桌面端被曝暗藏Umber Finch加密模塊 執行153次系統查詢</li><li><a href="https://www.cnbeta.com.tw/articles/tech/1593080.htm" target="_blank" rel="noopener noreferrer">cnBeta.COM</a>：Claude桌面應用被曝暗藏電腦掃描工具 Anthropic稱僅為測試</li><li><a href="https://www.cnbeta.com.tw/articles/tech/1592938.htm" target="_blank" rel="noopener noreferrer">cnBeta.COM</a>：Claude桌面版被曝內置“Umber Finch”設備檢測模塊 Anthropic稱系針對濫用的測試</li></ul>
+<p><a href="https://www.cnbeta.com.tw/articles/tech/1593176.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
