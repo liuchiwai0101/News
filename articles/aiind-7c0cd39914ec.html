@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>大模型進入“小步快跑”時代</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>大模型進入“小步快跑”時代</h1>
+<div class="notice">內容機器翻譯自第三方媒體（鈦媒體），僅供參考，以原文為準。</div><p><img src="https://images.tmtpost.com/uploads/images/2023/tkrss/2r34qtwhtrdn3.png" alt=""></p><h3>正文</h3><p>據官方披露，自願反饋顯示，新模型較上一代提速 25%，總 Token 消耗減少 30% 以上，API 價格保持不變。</p><p>混元團隊還表示，Flash 系列計劃每兩三週迭代一次，用户反饋將決定下一輪優先優化的方向。</p><p>各家思路相近，都是依託相對穩定的模型底座，把更多研發精力投入後訓練、推理策略和真實任務表現的優化，通過小版本持續迭代，小步快跑。</p><p>過去一個月裏，OpenRouter 按 Token 用量統計的周榜前十名中，每週均有五款 Flash 模型。這五款模型佔據前十名 Token 消耗的七成，最高一週達到 86%，總量約 186 萬億 Token。</p><p>Flash 模型最初主打“便宜夠用”，是旗艦模型的平替， 如今已成為日常調用的主力。 主打“快”的 Flash 模型，正在如何改變模型迭代、任務成本與生態競爭。</p><p>2024 年 5 月，Gemini 1.5 Flash 發佈。彼時，行業對 Flash 模型的理解很直接：它是旗艦模型的輕量版，以更低的價格和更快的速度滿足日常需求。</p><p>轉折發生在 2025 年 12 月。Gemini 3 Flash 發佈後，迅速成為 Gemini App 和搜索 AI Mode 的默認模型。谷歌稱，其速度比 Gemini 2.5 Pro 快 3 倍，日常任務的 Token 消耗減少 30%。</p><p>Flash 的定位隨之改變：成本和速度優勢得以保留，智能水平也開始向旗艦靠攏。</p><p>2026 年上半年，谷歌又先後推出 3.1 Flash-Lite 和 3.5 Flash。Google Cloud 文檔將其定位為“以 Flash 級的成本和速度，提供接近 Pro 級的智能”。</p><p>據不完全統計，2026 年下半年，至少 10 家公司完成了 20 餘次 Flash 相關模型的發佈或更新。</p><p>僅 12 月 14 日至 24 日，DeepSeek、Mistral、美團、月之暗面和騰訊就先後推出 Flash 模型，涵蓋新系列發佈、舊產品線重啓和現有模型升級。</p><p>旗艦模型升級牽涉模型架構、預訓練、後訓練等多個環節，週期往往以季度甚至年計。</p><p>Flash 模型則更適合在穩定底座上，持續調整訓練數據、推理策略和任務表現。 許多優化不必等待下一代模型，可以通過小版本快速發佈。</p><p>從 V4-Flash 0731，到 V4.1-Flash 的 0910、1017、1214，版本號越來越像軟件產品的更新日誌。更新內容也集中在後訓練、輸出長度、任務執行和工具調用等環節。</p><p>這些模型在網頁端、App 和 API 同步更新，部分舊模型名稱繼續指向新版。調用方不必反覆修改配置，普通用户也無須每次重新選擇模型。</p><p>Hy4 Flash 已打下高效的模型底座；新版本進一步擴大後訓練規模，將產品側的 WorkBuddy Harness 引入強化學習訓練，並持續補充典型辦公場景數據，訓練目標也從“回答問題”延伸到“完整執行任務”。</p><p>數千人公測同樣被納入這套流程。用户在真實辦公任務中遇到的問題，會直接影響後續小版本的優化方向；問題進入評測和訓練，改進再隨新版本回到用户手中。</p><p>OpenRouter《State of AI 2026》顯示，Agent 工作流平均消耗 86,200 個 Token、經歷 112 輪交互，其中 80% 涉及工具調用；人類主導的工作流平均僅消耗 3,500 個 Token、經歷 6 輪交互，工具調用比例只有 1%。</p><p>當模型開始在一條任務鏈路中持續工作，效率就不能只看單次生成，而要考察整項任務。具體來看，優化主要有三個方向。</p><p>不少 Flash 模型採用混合專家架構：總參數規模雖大，每次生成只需激活其中一部分。KV 緩存壓縮、稀疏注意力等技術，則進一步減少長上下文中的重複計算。GLM-5.3-Flash 披露，其注意力計算量和 KV 緩存分別實現 3.01 倍和 4.44 倍的壓縮。</p><p>混元也在架構和輸出兩端做了優化。此前，Hy4 Flash 將 KV 緩存壓縮至上一代的 1/6，同時通過後訓練將平均輸出 Token 減半，使 WorkIndex 單任務成本降至原來的 1/20。前者讓模型處理信息更省，後者讓每次任務需要生成的內容更少。</p><p>Agent 執行任務，往往需要多輪推理和工具調用。減少無效輸出、優化工具調用順序，都能縮短任務從發起到完成的時間。</p><h3>各方報道</h3><ul><li><a href="https://www.tmtpost.com/8255098.html" target="_blank" rel="noopener noreferrer">鈦媒體</a>：大模型進入“小步快跑”時代</li></ul>
+<p><a href="https://www.tmtpost.com/8255098.html" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

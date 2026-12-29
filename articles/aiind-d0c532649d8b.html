@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 攻擊速度超過補丁部署速度，Cisco 和 OpenAI 決定讓防禦也交給 AI</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>AI 攻擊速度超過補丁部署速度，Cisco 和 OpenAI 決定讓防禦也交給 AI</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/1b/c7/1bae4c2313b1f23720d2a8167a9ca3c7.jpg" alt=""></p><h3>正文</h3><p>Cisco 和 OpenAI 聯合推出了開源安全平台 Shirudo ，為 Linux 系統提供運行時防護。該項目旨在彌補 AI 驅動的攻擊與生產環境補丁部署之間的時間差。Shirudo 提供一種名為 Shields 的輕量級簽名防護模塊，可以在系統運行期間阻止或檢測漏洞利用所需的行為，並持續生效，直到正式補丁發佈並完成安裝。</p><p>在發佈公告中，Thomas Graf 和 Liz Rice 解釋説，如今 AI 模型已經具備了出色的漏洞發現和利用能力，而即使是廣泛使用的軟件，其關鍵安全補丁也可能需要數天、數週甚至數月才能部署到大多數系統。他們指出，漏洞被利用的平均時間（Mean Time to Exploitation）已經變成了負數，越來越多的漏洞在公開披露之前就已遭到攻擊者利用。</p><p>由 AI 驅動的攻擊可以在幾秒鐘內展開，因此防禦措施也必須同樣迅速地響應，而不能等到有人發現問題並採取行動。</p><p>Shirudo 源自 Tetragon ，這是 Isovalent 於 2022 年開發並開源的一款基於 eBPF 的安全平台。新項目是一次面向 Agent 的重新設計。Shirudo 不再讓 Agent 使用專為人類設計的策略語言，而是允許 Agent 使用自己更擅長的自然語言——代碼。Agent 可以生成 eBPF 程序或 Java 字節碼修改，在無需重啓的情況下將其加載到正在運行的系統中。</p><p>該平台通過 CLI 構建並分發經過簽名的 .bee 軟件包，使用 OCI Registry 作為分發渠道。目標主機拉取這些軟件包後，會藉助 TPM 2.0 硬件驗證簽名。其控制平面是一個在系統啓動時加載的 eBPF 程序。Shields 可以使用 eBPF 實現內核級防護，也可以使用經過簽名的 Java Agent 來防禦應用層漏洞。</p><p>早期實踐成果來自安全研究公司 Second Security。該公司於 2026 年 11 月 24 日發佈了一篇 博客文章 ，介紹瞭如何將其 AI 實驗室與 Shirudo 集成，從而自主為新發現的 CVE 漏洞構建 Shields。文章發佈後的幾個小時內，該團隊就為 Elasticsearch 中的 CVE-2026-82303 和 FFmpeg 中的 CVE-2026-135736 構建了可用的 Shields。</p><p>Elasticsearch Shield 針對的是節點間傳輸過程中一個無需身份驗證即可觸發的緩衝區越界讀取漏洞，其 CVSS v3.1 評分為 7.5，屬於高危漏洞。攻擊者可以構造一個惡意的 LZ4 壓縮數據幀，使解壓縮程序越過已分配的緩衝區邊界，讀取共享 Netty 緩衝區中相鄰內存區域的數據，從而可能泄露會話密鑰等敏感信息。Second Security 的 Shield 是一個經過簽名的 Java Agent，它會重新轉換 decodeBlock 方法，在解壓縮之前將源數據長度限制在聲明的壓縮長度範圍內。合法的數據幀則會原樣通過，不受影響。</p><p>FFmpeg Shield 針對的是 deband 視頻濾鏡中的堆內存越界讀寫漏洞，其 CVSS v4 評分為 9.2，屬於嚴重級別。該濾鏡可以通過網絡命令在運行時修改選項，而在 yuv420p 等色度子採樣視頻格式中啓用 coupling，會導致程序越過較小顏色緩衝區的邊界進行讀寫。Second Security 的 Shield 是一個 uprobe 探針，部署在 avfilter_process_command 函數上，在危險的視頻幀被處理之前觸發告警。</p><p>我們針對 CVE-2026-82303 和 CVE-2026-135736 構建了可用的 Shields。這兩個漏洞在不到 24 小時前才剛剛公開，而我們在它們發佈後的幾個小時內就完成了防護模塊。</p><p>不過，並非所有人都對這一方案持積極態度。安全研究員 Netanel Rubin 在 LinkedIn 上發表文章 ，認為該系統並沒有像宣傳中所説的那樣發揮作用。他指出，Shirudo 本質上是一種虛擬補丁方案，需要運維人員分析每一個新出現的 CVE，並編寫定製的內核級 BPF 程序。儘管 OpenAI 已經為 Agent 提供了相應的 Skill，Rubin 表示，Codex 卻因為自身的網絡安全防護限制而拒絕使用它。</p><p>他還強調了這套方案在運維層面的複雜性。Rubin 指出，部署 Shirudo 需要定製內核並打入樹外補丁（Out-of-tree Patches）、集成 initrd 的度量型統一內核映像（Measured UKI）、dm-verity 鏡像、後量子簽名密鑰，以及 OCI Registry。相比之下，他認為 kpatch、livepatch、Ksplice 和 KernelCare 等工具在無需重啓的情況下修復內核漏洞要簡單得多。</p><p>運行時安全正在整個行業得到越來越廣泛的應用。Shirudo 的前身項目 Tetragon 曾於 2023 年 11 月達到 1.0 版本， InfoQ 當時對此進行了報道 。該項目利用 eBPF 為 Kubernetes 提供安全可觀測性和運行時強制執行能力。AWS 也為 GuardDuty for EKS 增加了基於 eBPF 的運行時監控功能， InfoQ 於 2025 年 6 月對此進行了報道 。此外，CNCF 已畢業的 Falco 項目也使用內核級插樁技術來保障容器安全， InfoQ 於 2024 年 3 月對此進行了報道 。</p><p>Second Security 對 Shirudo 的潛力也持相對謹慎的態度。該公司指出，Shirudo 目前仍處於預發佈階段，生產環境中的主機需要運行一個經過專門構建的內核，其中包含 Shirudo 的簽名加載器補丁，並支持 TPM 2.0。因此，採用 Shirudo 意味着需要更換整個服務器集群正在運行的內核。不過，一旦主機運行了這一內核，後續每個新的 Shield 都可以在無需重啓的情況下加載。</p><p>該項目採用 Apache 2.0 許可證開源，代碼已發佈在 GitHub 上。Cisco 和 OpenAI 邀請其他團隊共同參與項目，目標是為 AI 時代構建能夠自我防禦的基礎設施。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/IdxClF3xiKjj5Qm6YfvV?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：AI 攻擊速度超過補丁部署速度，Cisco 和 OpenAI 決定讓防禦也交給 AI</li></ul>
+<p><a href="https://www.infoq.cn/article/IdxClF3xiKjj5Qm6YfvV?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
