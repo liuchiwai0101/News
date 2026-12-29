@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tailscale：讓你的 AI 代理只能連到一台機器</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Tailscale：讓你的 AI 代理只能連到一台機器</h1>
+<div class="notice">內容機器翻譯自第三方媒體（Korben），僅供參考，以原文為準。</div><p><img src="https://korben.info/tailscale-agents-ia-acces-reseau/tailscale-agents-ia-acces-reseau-1-5408d9c4_hu_d4cf1643dd7e65d3.jpg" alt=""></p><h3>正文</h3><p>29 décembre 2026 於 14:25 / 作者 KORBEN / 6 分鐘閲讀 / 資安工具 AI 自動化 稍後閲讀 已儲存 相關分類 資安新聞 / 漏洞與資安弱點 / 知名駭客 / 駭客與滲透測試 / 惡意軟體與資安威脅 / AI 新聞 / 聊天機器人與大型語言模型 / 圖像生成 / 開發者 AI 聆聽這篇文章 ~ 17 min 分享 分享</p><p>Reza Ramezanpour 任職於 Tailscale ，他把 Meta 的 AI 代理 Muse 接上了自己的 Tailscale 測試網路。接著，他讓自己寫的一支小探測程式回報是誰在敲他網路的門。結果答案是他自己。也就是説，來的不是「Muse」，而是他本人的電子郵件位址，還帶著他的所有權限。</p><p>這實在太危險了，所以他想出了一套防堵辦法，我就在這裡解釋給你聽。</p><p>不過在那之前要先知道，這一切其實完全合理，因為 AI 代理透過瀏覽器用你的帳號登入後，就成了你名下的又一台裝置。而 Tailscale 的預設政策是讓 同一個 Tailscale 網路裡的 [FR] 所有機器彼此互通，所以它連得到你的 NAS、你的智慧家庭設備和其他一切。簡單講，這個 AI 代理可以大搖大擺地到處亂逛。</p><p>代理會以擁有者的電子郵件位址顯示，就跟任何個人裝置一樣</p><p>你可能已經想到的直覺做法，當然就是專門替它寫一條規則。所以我在自己的網路上實測了一下，用的是真正的 Tailscale 用户端，再搭配 開源伺服器 Headscale [FR] 來取代 Tailscale 官方的伺服器。結果呢，完全沒有任何改變，代理照樣打得開我 NAS 的頁面！因為在 Tailscale 裡，規則是累加的，沒有哪一條能限縮另一條。事實上，只要那條寫著「 所有人都能到任何地方 」的規則還在，你寫的那條就一點用也沒有。</p><p>所以，以下就教你怎麼把代理限制在單一機器、單一 TCP 連接埠。放心，免費方案就綽綽有餘（提醒一下：它僅限非商業用途，並包含 50 台貼標籤的機器）。當然，你得是這個網路的管理員，而且代理要有自己的 Tailscale 用户端，例如裝在 VM 裡。因為如果它直接在你的筆電上執行，就會用你電腦的身分連上網路，完全分不出它和你。</p><p>在 Tailscale 的管理主控台打開「Access controls」，把目前的政策複製到一個檔案裡留底。萬一你喝太茫、沒辦法一次就成功，這就是你的退路 ^^。</p><p>接著到 Machines 頁面找出哪些東西已經貼了標籤，還有你的子網路，以及和你共用機器的外部人士。預設規則也涵蓋了這些對象，所以到了步驟 2，它們會失去對其他機器的存取權。在我這裡，原本會連到 NAS 的那台貼標籤伺服器就再也連不上了。如果你有備份或監控系統屬於這種情況，記得把誰需要連到哪裡記清楚。</p><p>到「Settings」再進「Device management」，啟用「Manually approve new devices」。從這時起，新冒出來的裝置會顯示在主控台，但在你核准之前，無法和其他裝置交換任何資料。注意，這個選項不能和 Tailnet Lock 並用，所以如果你已經在用後者，就得二選一。</p><p>接下來回到「Access controls」。在我的範例中，「connecteur」是代理獲準連線的那台伺服器。套用下面這三個區段後，只要沒有其他規則涉及代理，它就只能存取一個地方的 TCP 80 連接埠，也就是帶有以下標籤的機器： tag:connecteur （外加 ping，這個 Tailscale 一律會一起放行）。</p><p>記得把下面範例裡的名稱和電子郵件位址改成你自己的，檔案的其他部分一律別動。另外要注意，在 Headscale 上，我得把 autogroup:admin 換成我的使用者名稱，否則它會拒收這份政策。</p><p>政策儲存完畢後，把你的 tag:connecteur 只貼在代理可以連線的那台機器上。操作位置在 Machines 頁面，點該列最右邊的選單，再選「Edit tags」。少了這個標籤，你的規則就哪裡都通不到，所以千萬別漏掉。不過，貼了標籤的機器就不再歸屬於你的帳號，所以如果它需要連到其他機器，也得替它加上專屬的一行。</p><p>你保留下來的規則也要重新看過一遍，因為凡是涉及代理、或涉及它身上其他標籤的規則，都會和你的規則累加起來。另一個經典陷阱是舊式的 acls 區段，裡面放行了一切。在我這裡，如果沒有 tests 區塊，光靠它就足以讓代理重新打開 NAS。</p><p>這正是這個區塊的用途……它是名副其實的護欄：每次儲存時，只要下列欄位中的某個位址 deny 又變得可以連線，政策就會被拒收。我故意先把那條寬鬆規則放回去，再放回舊區段，我的伺服器兩次都説不：「expected DENIED, got ALLOWED」。原本的政策因此維持不變，我一點損失也沒有。如果你的 NAS 貼了標籤，也要把它加進 deny ，因為電子郵件位址只涵蓋你自己的裝置。</p><p>接著，如果你的代理接受驗證金鑰，就到「Keys」頁面產生一把，然後啟用「Tags」並選擇 tag:agent ，再啟用「Pre-approved」，讓它不用進等候室……</p><p>sudo tailscale up --auth-key = tskey-VOTRE_CLE 如果它像 Muse 一樣只提供瀏覽器登入，那就讓它登入後先停在等待狀態。到 Machines 頁面一樣透過「Edit tags」，替它貼上 tag:agent ，其他什麼都不要加，貼好之後才核准它。順序反過來的話，在這兩次點擊之間，它就會帶著你的權限到處跑。</p><p>如果你的代理早就用你的帳號連上了，一樣照這個方式貼標籤就好，不必重新安裝。</p><p>先執行這 2 個 curl 從你的筆電連看看。如果 NAS 一樣沒有回應，請仔細確認位址和連接埠，否則這個測試什麼都證明不了。接著，在代理的機器上照下面這樣做，記得換成你自己的機器名稱：</p><p>同一個代理、同一道指令：NAS 原本有回應，把寬鬆規則換掉之後就再也沒反應了</p><p>如果 NAS 還是有回應，代表某個地方還留著一條太寬鬆的規則。如果沒回應的是連接器，請仔細看看它有沒有掛上自己的標籤。要是有其他東西壞掉了，就把這篇教學一開始我們先留起來的政策貼回去，一次全部復原。</p><p>話説回來，如果代理斷線後又用你的帳號連回來，它就會失去標籤，重新拿回你所有的存取權限。裝置核准機制可以擋下新裝置，但 Tailscale 對每台裝置只會要求核准一次……所以每次重新連線之後，你都得自己到 Tailscale 的 Machines 頁面看一下。如果代理名稱下方顯示的是你的電子郵件，就得幫它把標籤掛回去。</p><p>代理也還是能上網，所以要是它碰上暗藏陷阱的網頁，被要求把肚子裡的東西全送出去，很遺憾，你的 Tailscale 政策完全幫不上忙。所以那個連接埠 80 後面要放什麼，請好好挑選……</p><p>如果想找出設定裡的其他漏洞，也推薦你順便看看 Tailsnitch 稽核工具 [FR] ，我之前就跟你介紹過了。</p><h3>各方報道</h3><ul><li><a href="https://korben.info/zh-tw/tailscale-rang-ai-daili-zhineng-lian-yitai-jiqi.html" target="_blank" rel="noopener noreferrer">Korben</a>：Tailscale：讓你的 AI 代理只能連到一台機器</li></ul>
+<p><a href="https://korben.info/zh-tw/tailscale-rang-ai-daili-zhineng-lian-yitai-jiqi.html" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

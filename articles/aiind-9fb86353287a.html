@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 開核：英偉達 RTX 40 系列顯卡現可解鎖隱藏 SM，4090 核心數從 16384 個增至 16896 個</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>AI 開核：英偉達 RTX 40 系列顯卡現可解鎖隱藏 SM，4090 核心數從 16384 個增至 16896 個</h1>
+<div class="notice">內容機器翻譯自第三方媒體（IT之家），僅供參考，以原文為準。</div><p><img src="https://img.ithome.com/newsuploadfiles/2026/12/2159d8cb-1458-4a40-9450-87e615dcb273.jpg?x-bce-process=image/format,f_auto" alt=""></p><h3>正文</h3><p>IT之家 12 月 29 日消息，據 VideoCardz，開源工具 nv-uefi-unlocker 最初用於解除英偉達 GeForce RTX 20、30 和 40 系列顯卡部分 AI 算力限制，現在可以啓用 Ada Lovelace 架構 GPU 上原本被屏蔽的流式多處理器（SM），使部分用户獲得更多 CUDA 核心。</p><p>經測試，RTX 4080 的 CUDA 核心數可從默認的 9728 個增加至 10240 個（增加 512 個），相當於 RTX 4080 SUPER 的核心數；RTX 4090 則從 16384 個增加至 16896 個（增加 512 個）。</p><p>據項目開發者介紹，RTX 40 系列顯卡的 SM 屏蔽方式並不完全相同。一部分通過硬件熔斷機制永久屏蔽，另一部分採用了可重新配置的寄存器限制，該工具無法恢復前一種情況下被屏蔽的 SM。</p><p>該項目還提供名為 ssdiag 的診斷工具，可檢測顯卡中被禁用的 SM，幫助用户區分受到軟件屏蔽與硬件屏蔽的 SM 單元。</p><p>VideoCardz 對一塊 RTX 4090 進行了診斷，發現其 AD102 核心包含 144 個 SM，其中 128 個處於啓用狀態。剩餘部分中，有兩個紋理處理集群（TPC）受到可重新配置，合計對應 4 個 SM，即 512 個 CUDA 核心。另一部分則屬於整個圖形處理集群（GPC）被禁用的情況，現有方法無法恢復。</p><p>隨後，硬件改裝者 Madness 於 12 月 28 日公佈了實際測試結果，確認 RTX 4090 成功啓用了額外 4 個 SM，CUDA 核心數量由 16384 個增至 16896 個，增幅約為 3.1%。另外，RTX 4080 從 9728 個核心增加至 10240 個，增幅約為 5.3%。</p><p>此前，VideoCardz 對 RTX 4080 的測試僅實現了從 9728 個增加至 9984 個核心，固定頻率下的計算性能提升約 2.63%。後續 Madness 的測試進一步啓用了剩餘可用計算單元。不過，核心數量增加並不意味着所有遊戲和應用都能獲得相同比例的性能提升。</p><p>該工具不需要刷寫 VBIOS，而是在 UEFI 啓動及顯卡驅動初始化過程中調整 GPU 的臨時寄存器配置。顯卡完全斷電後即恢復原廠狀態，重新啓動時需要再次執行解鎖操作。</p><p>IT之家提醒：目前這項技術仍處於實驗階段，不同顯卡的芯片體質、禁用方式和可恢復計算單元數量存在差異，並非所有 RTX 40 系列顯卡都能獲得相同幅度的核心升級。</p><p>《 藉助 Claude AI，超頻玩家發現 RTX 3050 顯卡 VBIOS 隱藏功耗牆併成功解鎖 》</p><p>《 顯卡超頻工具 HYDRA 支持英偉達 RTX 50 系列高級調校：解鎖 125% 功耗上限，實驗性支持 RTX PRO 6000 》</p><p>《 刪了但沒完全刪：英偉達 RTX 50 系列 GPU“隱藏熱點”被解鎖，平均温度 70-80℃ 但局部已超 107℃ 》</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com/1/049/406.htm" target="_blank" rel="noopener noreferrer">IT之家</a>：AI 開核：英偉達 RTX 40 系列顯卡現可解鎖隱藏 SM，4090 核心數從 16384 個增至 16896 個</li></ul>
+<p><a href="https://www.ithome.com/1/049/406.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

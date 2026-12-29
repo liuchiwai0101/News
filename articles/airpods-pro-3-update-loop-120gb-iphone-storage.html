@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AirPods Pro 3 驚現韌體更新 Bug！ 4 週 iPhone 塞爆 120GB 儲存空間</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>AirPods Pro 3 驚現韌體更新 Bug！ 4 週 iPhone 塞爆 120GB 儲存空間</h1>
+<div class="notice">內容機器翻譯自第三方媒體（PCM），僅供參考，以原文為準。</div><p><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/12/29214656/2025_PCM_Banner_1080.jpeg" alt=""></p><p>一個疑似 Apple 韌體目錄錯誤，可能令部分 AirPods Pro 3 用户的 iPhone 不斷重複下載及解壓縮已經安裝的韌體更新，導致手機儲存空間被大量佔用。有開發者在 Apple Developer Forums 發文，表示自己的 iPhone 在短短四星期內，系統資料（System Data）竟然增加至約 <strong>120GB 至 137GB</strong>，情況相當嚴重。</p><h3>韌體版本資料出錯　iPhone 誤以為有新更新</h3><p>根據開發者 StevenChang 於 <a href="https://developer.apple.com/forums/thread/865782" target="_blank" rel="noopener noreferrer">Apple Developer Forums</a> 的報告，問題可能源自 Apple 公開的 AirPods 韌體目錄（MobileAsset Catalog）。</p><p>事件涉及 AirPods Pro 3 耳機型號 A3064，以及韌體版本 9B47。正常情況下，耳機本身回報的韌體版本為 9.1.47.0，但 Apple 伺服器上的目錄卻將 Major Version 錯誤標示為 91，Minor Version 更出現一組異常龐大的數字。</p><p>由於版本資料不一致，iPhone 可能誤以為 AirPods Pro 3 仍有更新版本可供安裝，因此每次耳機重新連接手機時，都會再次準備下載及解壓縮韌體檔案。然而，耳機本身已經安裝相同的 9B47 版本，因此會拒絕這次更新。問題是 iPhone 並沒有有效清除相關檔案，令整個更新流程不斷重複，形成 Update Loop。</p><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2026/12/29203646/%E8%9E%A2%E5%B9%95%E6%88%AA%E5%9C%96-2026-12-29-12.35.52-1024x803.png" alt="">有開發者在 Apple Developer Forum 中提出，iPhone 可能誤以為 AirPods Pro 3 仍有更新版本可供安裝，因此每次耳機重新連接手機時，都會再次準備下載及解壓縮韌體檔案。<h3>每次連接產生 7 至 8 份副本　四星期佔用逾 120GB</h3><p>開發者指出，每次 AirPods Pro 3 連接 iPhone，系統可能產生 7 至 8 份韌體副本，每份解壓縮後約佔 18MB。</p><p>以單次連接產生多份副本的情況計算，長時間使用便可能令大量重複檔案不斷累積。</p><p>更值得注意的是，開發者曾經將 iPhone 14 Pro Max 完全清除，並以全新裝置方式重新設定，甚至沒有登入 Apple Account 或還原備份，但重新連接 AirPods Pro 3 後，問題依然再次出現。他亦記錄到，手機重設後約 23 分鐘便重新下載相關目錄，而在三小時後，系統已經產生 42 份韌體副本。</p><p>另一名用户則在 128GB 的 iPhone 16 Plus 上發現，System Data 已佔用 45.58GB，手機剩餘儲存空間只有約 359.7MB，甚至出現 App 重置及主畫面重新啟動等異常情況。</p><h3>暫時解決方法：解除配對 AirPods Pro 3</h3><p>目前問題似乎與 Apple 韌體目錄中的版本資料有關，並非單純 iPhone 儲存空間管理問題。</p><p>根據現時用户分享的暫時處理方法，如果懷疑自己的 iPhone 受到影響，可以先進入以下位置檢查：</p><p><strong>設定 → 一般 → iPhone 儲存空間 → 系統資料（System Data）</strong></p><p>留意連接 AirPods Pro 3 前後，System Data 的容量有沒有異常增加。</p><p>如果確認出現類似情況，暫時可以透過以下步驟停止問題繼續惡化：</p><ol><li><strong>開啟 iPhone「設定」。</strong></li><li><strong>進入「藍牙」。</strong></li><li><strong>找到 AirPods Pro 3，按下右側的資訊按鈕。</strong></li><li><strong>選擇「忘記此裝置」（Forget This Device）。</strong></li></ol><p>這個方法可以暫時阻止耳機再次觸發相關韌體更新流程，但同時亦代表暫時無法正常使用這副耳機。若重新配對，問題可能再次出現。</p><p>另外，單純將 iPhone 恢復原廠設定並不能根治問題，因為重新連接耳機後，手機仍會重新讀取有問題的韌體目錄。</p><h3>Apple 尚未正式公佈修正方案</h3><p>截至 2026 年 12 月 29 日，開發者仍表示 Apple 伺服器上的 A3064 韌體目錄存在異常。事件目前主要由開發者及用户透過日誌和檔案系統分析發現，Apple 尚未正式公佈問題確認或修正方案。</p><p>值得留意的是，並非所有 AirPods Pro 3 用户都會遇到相同問題，實際受影響範圍及不同 iPhone 型號的儲存空間消耗速度仍有待進一步確認。</p><p>對於經常使用 AirPods Pro 3 的用户而言，在 Apple 推出正式修正之前，建議定期檢查 iPhone 的 System Data 容量，避免手機儲存空間在不知不覺間被大量重複韌體檔案佔用。</p>
+<p><a href="https://www.pcmarket.com.hk/airpods-pro-3-update-loop-120gb-iphone-storage/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
