@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anthropic 工程師回應 Claude Desktop 隱藏設備檢測模塊爭議：系反濫用測試，現已關閉</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Anthropic 工程師回應 Claude Desktop 隱藏設備檢測模塊爭議：系反濫用測試，現已關閉</h1>
+<div class="notice">內容機器翻譯自第三方媒體（IT之家），僅供參考，以原文為準。</div><p><img src="https://aihot.news/og/items/kwz3hh43554ffd6dieom9wro6.png" alt=""></p><h3>正文</h3><p>感謝IT之家網友 <a href="https://m.ithome.com/html/app/open.html?url=ithome%3A%2F%2Fuserpage%3Fid%3D1520790" target="_blank" rel="noopener noreferrer">咩咩洋</a> 的線索投遞！</p><p><a href="https://www.ithome.com/" target="_blank" rel="noopener noreferrer">IT之家</a> 12 月 28 日消息，針對社區曝光的 Claude Desktop 桌面客户端內置隱藏設備檢測模塊“Umber Finch”一事，Anthropic 旗下 Claude Code 團隊工程師 Addy Osmani 於協調世界時（UTC）12 月 27 日 19 時 55 分（北京時間 12 月 28 日 03 時 55 分）在 X 平台回帖證實，<strong>該模塊是針對部分賬號進行的反濫用測試，旨在打擊批量註冊的賬號農場及違規轉售 Claude 訪問權限的行為，並未讀取用户聊天內容，目前測試已經關閉。</strong></p><p>Addy Osmani 在回應中寫道：“這是對部分 Claude Desktop 賬號進行的一項測試，目的是幫助我們識別賬號農場以及違反我們政策轉售 Claude 訪問權限的人員。它沒有讀取你的聊天記錄，而且我們已經關閉了這項測試。”他還補充稱，如果 Anthropic 未來決定將其正式納入濫用防範機制，會進一步公佈其具體工作原理。</p><p><img src="https://img.ithome.com/newsuploadfiles/2026/12/472e27fe-8ff7-4647-8a6b-4616891e7886.png?x-bce-process=image/format,f_auto" alt=""></p><p>此次爭議源於開源項目 LiteLoaderCC 在 GitHub 發佈的技術拆解報告，以及 X 用户 @WildVariable01 於 12 月 27 日的披露。研究人員在 Windows 版 Claude Desktop 客户端中發現了一個加密二進制文件 resources / umber-finch.bin，其體積從 19.39161.4 版本的 191,337 字節增至 20.3155.1 版本的 255,597 字節。在 12 月 25 日抓包的登錄流量中，客户端在登錄後約 30 秒向 /api/organizations/{org}/device_check_token 接口發送 POST 請求，服務端返回的 JSON 數據中包含 64 位挑戰值、26 項待檢查字段清單，以及一段 Base64URL 編碼的 670 字節授權數據（grant），其前 32 字節被用作 AES-256-GCM 密鑰，用於在本地解密出一段 61,712 字節的 WebAssembly 模塊。</p><p>IT之家注意到，研究人員在未發送個人賬號數據的離線測試環境中運行該解密模塊後，Windows 20.3155.1 版本共執行了 153 次本地系統查詢，生成一份包含 136 個字段、大小 8,291 字節的報告，<strong>檢測範圍涵蓋硬件唯一標識、TPM 與安全啓動狀態、系統代理設置、hosts 文件修改、活動監聽端口、登錄會話，以及 Frida、MinHook、Sandboxie 等調試或虛擬化工具</strong>；報告同時指出，<strong>模塊還會統計主窗口 5 秒內的按鍵與鼠標事件次數，但不會記錄具體按鍵內容或鼠標座標</strong>。此外，技術報告作者強調，153 次查詢與 136 個字段僅來自離線測試程序，並非實際發送給服務器的網絡請求數量（在他們記錄的真實交互中，服務端僅請求了 26 項檢查），且並未發現該模塊讀取用户聊天記錄或本地文件，同時未在 Claude Code 命令行版本中發現同類模塊。</p><p>@WildVariable01 隨後還指出，macOS 版客户端中也存在相同的“Umber Finch”模塊（SHA-256 哈希值一致），且相關文件仍保留在客户端內，理論上存在後續被重新啓用的可能。事件在 Hacker News 等開發者社區引發激烈討論，部分工程師質疑在未明確告知用户的情況下，由服務端下發密鑰解密並掃描本地安全工具與監聽端口的做法越界；也有觀點認為，此類設備指紋檢測在銀行應用與遊戲反作弊中並不少見，核心爭議在於透明度與缺乏用户手動開關。</p><p>目前，Anthropic 尚未公開具體上報了哪些數據、數據保留期限，以及該測試是否直接觸發過封號處理。</p><p><a href="https://aihot.news/items/kwz3hh43554ffd6dieom9wro6" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+<p><a href="https://aihot.news/items/kwz3hh43554ffd6dieom9wro6" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
