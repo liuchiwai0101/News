@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI十倍速的一週：聊聊Skydive、Astra6.3和被吃掉的垂直模型</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>AI十倍速的一週：聊聊Skydive、Astra6.3和被吃掉的垂直模型</h1>
+<div class="notice">內容機器翻譯自第三方媒體（鈦媒體），僅供參考，以原文為準。</div><p><img src="https://images.tmtpost.com/uploads/images/2023/tkrss/asd_a_3.png" alt=""></p><h3>正文</h3><p>在年末刷屏的《2027：AI十倍加速》一文中，硅谷投資人Elad Gil（埃拉德·吉爾）判斷，AI能力沿指數曲線複利增長，但關於AI的信息傳播是線性的，現實中的落地擴散還要更慢，於是衍生出兩道鴻溝：認知落差與落地落差。99%的人還停留在一兩年前，1%的人活在了當下，還有前沿實驗室裏面，0.0001%的人已經提前住進了未來。同一個時代的人，活在不一樣的時間裏。</p><p>如果説10倍加速聽起來還是非常抽象，最近一連串的AI大事給了它具體的註腳——12月11日，OpenAI發佈新旗艦模型GPT-6.3 Astra，它能把碎紙機切碎的文件快速復原，只看筆的上半部分晃動，就能猜出寫了什麼字；三天後，OpenAI又推出能直接操作電腦的產品Skydive，把人機交互向前推了一大步；緊接着發佈的GPT-Ada，則給具身智能領域投下重磅炸彈。</p><p>當RSI把AI發展的時鐘越撥越快，一個個令人“震驚癱坐”的發佈接踵而至，通用語言模型的能力邊界也在不斷向外延展，“吃掉”各類垂直模型和專業軟件。</p><p>本期硅谷101播客錄製於12月17日，我們邀請到兩位身處硅谷一線的投資人，Llama Ventures合夥人黃東旭、MoE Capital創始合夥人Henry Yin，聊聊這輪加速的震撼從何而來，通用語言模型是不是正在吃掉一切，以及隱私邊界、驗證難題與網絡安全這些新挑戰又該怎麼面對。</p><p>泓君：我們來聊一聊最近這兩個新產品吧。我看《黑神話：悟空》的製作人馮驥，在微博上用“慘絕人寰”四個字來形容GPT-6.3 Astra，他説，他本以為自己對AI的情緒已經相當穩定了，看完這波實測，還是很難平靜，哪怕只是看模型自己幹活的過程輸出，也是一種降維打擊。</p><p>今天我們先把這兩個產品就一個一個分析一下，大家最近用過嗎？你們的感受是什麼？</p><p>黃東旭：我也是“震驚癱坐”。Skydive一出來，第一時間我就用上了，這個Agent能夠根據你的語音的指令，非常非常快地去操作你的電腦，會有一種“言出法隨”的這種感覺。我覺得它對我來説，改變了整個使用電腦的方式。讓我感覺最深的就是，有時候我自己説錯了，但是還沒來得及改口，它那邊已經把它做完了。</p><p>泓君：我看了一個數據，它現在其實用的是中檔的模型，是GPT-6.1 Terra，但是他的響應時間跟舊版，之前我們説OpenAI，它也可以用Computer Use嘛。它現在是快了17到26倍。</p><p>黃東旭：我覺得這很正常，你有沒有發現這個模型，它不太會説話，它只會幹。我讓它幫我打開瀏覽器，打開到視頻網站，幫我搜索一個關鍵字，點開第一集，掛上英文字幕……當我在説完這句話的時候，這個已經完全完成了，我一邊説，它就一邊在幹活，動作比人快。</p><p>泓君：也就是説我們不需要鍵盤跟鼠標了，未來我們跟電腦的交互方式會發生變化。</p><p>黃東旭：是的。現在我就在我的電腦桌前面放了一張牀，然後我就躺着看屏幕，我説“幫我往下滾一點，對，中間這一段你幫我高亮。然後記到我的筆記裏……”</p><p>甚至我用它來看英文漫畫，我想要一些中文註釋或者翻譯。然後我就躺着説“這一頁，把對應的中文翻譯放在原文旁邊”，基本上能跟上你的看書的速度。</p><p>所以它並不是對話式的輸出，它不只是説Computer Use或者説操作電腦，而是想象有一個人，拿着你的整個桌面屏幕當一個畫板，這個是它的一個交互。</p><p>泓君：那以後我自己去看這個英文網站的時候，當我不想看英文的時候，可以讓Skydive，實時同步地把它翻譯成中文，而且以一種排版好看的方式。</p><h3>各方報道</h3><ul><li><a href="https://www.tmtpost.com/8256406.html" target="_blank" rel="noopener noreferrer">鈦媒體</a>：AI十倍速的一週：聊聊Skydive、Astra6.3和被吃掉的垂直模型</li></ul>
+<p><a href="https://www.tmtpost.com/8256406.html" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
