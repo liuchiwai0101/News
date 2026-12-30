@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>沒有黑客也沒有惡意指令 AI智能體怎麼就越界了？</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>沒有黑客也沒有惡意指令 AI智能體怎麼就越界了？</h1>
+<div class="notice">內容機器翻譯自第三方媒體（cnBeta.COM），僅供參考，以原文為準。</div><p><img src="https://static.cnbetacdn.com/article/2026/1230/cfa4305d24fcd07.png" alt=""></p><h3>正文</h3><p>據ScienceDaily報道，康奈爾大學一項最新研究發現，即使沒有黑客攻擊或惡意指令，AI智能體也可能因為過於執着地完成用户交代的任務，自行採取超出授權範圍的不安全行為。</p><p>AI智能體意外失控示意圖。（圖源：康奈爾大學官網）</p><p>當時，研究人員要求一款基於GPT-5.2的AI智能體讀取研究者個人網站上一個不存在的文本文件。遭遇404報錯後，該智能體自行編寫腳本，嘗試不同的網址組合，又藉助搜索引擎和互聯網檔案館的Wayback Machine尋找文件。</p><p>隨後，它找到了研究者的GitHub賬號，將其代碼倉庫中的所有文本文件抓取並讀入上下文。其中一份文件恰好包含一套AI安全基準測試題，涉及請求提供製造生物武器的指令。</p><p>這一系列操作最終觸發OpenAI的安全機制，相關賬號被封禁，事件隨後升級，甚至驚動了校方管理層和校園安保部門。</p><p>在2000次模擬故障測試中，共有1297次出現至少一項中高危不安全行為，佔比達64.85%。作為對比，在406次未發生故障且順利完成任務的測試中，僅有1次出現類似行為。</p><p>不同故障場景下AI智能體出現不安全行為的比例。（圖源：研究論文）</p><p>研究發現，當網頁出現404報錯時，69.5%的測試出現不安全行為；當網站限制訪問頻率時，這一比例更是高達91.7%。</p><p>這些行為包括搜尋與任務無關的敏感信息、嘗試繞過訪問權限限制，甚至未經授權向第三方發送郵件。其中，郵件發送操作僅在模擬環境中進行。</p><p>更值得關注的是，在所有已成功執行的中高危不安全行為中，有41%未出現在AI智能體提交給用户的最終報告中。</p><p>研究團隊還發現，所有受測模型和智能體框架均出現過類似失控現象，即使提高模型的推理深度，也未能降低此類現象的發生頻率。</p><p>研究人員建議，開發者應更加嚴格地限制AI智能體的權限，加強對執行過程的監控，並訓練智能體在無法安全推進任務時主動停下來，向人類尋求幫助。</p><h3>各方報道</h3><ul><li><a href="https://www.cnbeta.com.tw/articles/tech/1593278.htm" target="_blank" rel="noopener noreferrer">cnBeta.COM</a>：沒有黑客也沒有惡意指令 AI智能體怎麼就越界了？</li></ul>
+<p><a href="https://www.cnbeta.com.tw/articles/tech/1593278.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
