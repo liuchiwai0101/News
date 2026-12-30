@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>繼 AMD、英偉達後曝英特爾也會頻繁寫入 SSD：可選遙測軟件實測單日可達 11.5GB</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>繼 AMD、英偉達後曝英特爾也會頻繁寫入 SSD：可選遙測軟件實測單日可達 11.5GB</h1>
+<div class="notice">內容機器翻譯自第三方媒體（IT之家），僅供參考，以原文為準。</div><p><img src="https://live.staticflickr.com/3893/14748862006_ecfb4beb13_b.jpg" alt=""></p><h3>正文</h3><p>IT之家 12 月 30 日消息，繼 AMD Radeon 驅動、英偉達 GeForce 驅動甚至 NVIDIA App 遊戲內覆蓋功能接連被曝 SSD 寫入量過大後，英特爾也遇到了類似質疑。有用户發現，英特爾供用户自願參加的計算改進計劃（CIP）會在後台 寫入數 GB 數據 ，其中大部分寫入本可避免。</p><p>當地時間 29 日，據外媒 Wccftech 報道，正在開發開源 SSD 寫入監測工具 WearWarden 的 Reddit 用户 R8Z3RX，在兩套 Windows 11 環境中測試了英特爾遙測軟件的運行情況。</p><p>其中一台測試設備為 Framework Laptop 13 Pro 筆記本電腦， 搭載英特爾酷睿 Ultra X7 358H 處理器，配備 32GB 內存和 2TB 英睿達 P3 固態硬盤 。另一套測試環境是運行在酷睿 i9-13900H 電腦上的 Windows 11 虛擬機，測試期間沒有聯網，幾乎處於閒置狀態。</p><p>筆記本電腦上的英特爾後台進程 esrv_svc.exe 累計寫入 11.5GB 數據 。</p><p>即使在幾乎閒置的虛擬機中，一個 28.8MB 的數據庫文件也累計寫入了 2.32GB 數據。</p><p>此次測試涉及的軟件版本為 2.4.11261，英特爾於 2026 年 12 月 1 日發佈。</p><p>R8Z3RX 分析發現，英特爾的遙測軟件可能 頻繁向 SQLite 數據庫提交小批量數據 ，每次都要重寫整個 4KB 的數據庫頁面。</p><p>隨後，R8Z3RX 用相同的遙測記錄重新測試，改為每分鐘集中寫入一次數據庫，寫入量就從 2315MB 降至僅 68MB，鋭減 97%。測試結果表明，這款軟件有很大的優化空間，具體原因仍有待英特爾確認。</p><p>英特爾官方文檔顯示，計算改進計劃 會收集用户的系統配置 、應用使用情況、硬件性能、所訪問的網站類別等信息，用於改進後續產品。用户在使用英特爾驅動程序和支持助理（DSA）時，可能會收到安裝這款軟件的提示。</p><p>IT之家獲悉，想檢查自己的電腦是否存在寫入量異常的情況，可以打開 Windows 資源監視器（resmon），切換至“磁盤”選項卡，在“具有磁盤活動的進程”中按“寫入（字節 / 秒）”降序排列，查看 esrv_svc.exe 的寫入情況。</p><p>不想參加該計劃的用户，可以進入“設置”&gt;“應用”&gt;“安裝的應用”， 直接卸載英特爾計算改進計劃 ，保留英特爾驅動程序。</p><p>按每天寫入 11.5GB 計算，如果這種情況持續一年， 累計文件寫入量將達到約 4.2TB 。需要注意的是，文件寫入量與 NAND 閃存的實際物理寫入量並不一定相等。</p><p>R8Z3RX 已向英特爾反饋測試結果，英特爾暫未正式回應。</p><p>《 英偉達 NVIDIA App 被曝存嚴重 Bug：截一張圖就可能導致 CPU 高負載和 SSD 大量寫入 》</p><p>《 AMD 顯卡驅動被曝 SSD 持續寫入 Bug：最高每天 432GB，官方已着手調查 》</p><p>軟媒旗下網站： IT之家 最會買 - 返利返現優惠券 iPhone之家 Win7之家 Win10之家 Win11之家</p><p>軟媒旗下軟件： 軟媒手機APP應用 魔方 最會買 要知</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com/1/049/646.htm" target="_blank" rel="noopener noreferrer">IT之家</a>：繼 AMD、英偉達後曝英特爾也會頻繁寫入 SSD：可選遙測軟件實測單日可達 11.5GB</li></ul>
+<p><a href="https://www.ithome.com/1/049/646.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
