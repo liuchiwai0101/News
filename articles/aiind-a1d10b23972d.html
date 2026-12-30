@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Copilot Fusion 優化智能體編碼任務的每一輪交互以降低成本</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Copilot Fusion 優化智能體編碼任務的每一輪交互以降低成本</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/1e/a4/1e0dc1fab0a721048bffc95c7c8279a4.jpg" alt=""></p><h3>正文</h3><p>GitHub 表示， Copilot Fusion 將多模型編排、基於輪次的自適應推理強度、智能路由和提示詞緩存優化結合在一起，能夠在大幅降低成本的同時提升代碼智能體的表現。</p><p>在智能體編程中，解決你問題的最佳答案可能需要不止一個模型。Copilot Fusion 不是為每個提示詞單獨選定一個模型，而是挑選一個方案：一種工作流模式，再加上模式中每個角色對應的模型和推理強度。</p><p>AI 模型基準測試公司 Artificial Analysis 的數據顯示，Copilot Fusion Max 每項任務的開銷比使用 Claude Opus 5.5 Max 的 Claude Code 低 67%。此外，它消耗的 token 數量大約只有後者的一半，完成任務的時間也不到一半。</p><p>Copilot Fusion 支持三種工作流模式：single（單一模式），即一個模型獨立處理任務；cascade（級聯模式），先使用一個較便宜的模型處理任務，再由一個只讀的評審模型對其輸出進行打分，若評分低於 3 分，則觸發更強的模型進行修復；critique（評審模式），即一個模型生成初稿，最多由三個批評者模型提供反饋，再由原始模型據此修改初稿。</p><p>GitHub 表示，工作流模式與模型的組合會產生“數萬種可能的方案”。為方便使用，這些方案被劃分為三個推理等級：Fusion Standard、Fusion High、Fusion Max。Standard 適合用於通用任務，High 提供是“不錯的中間檔”，Max 則啓用了最強的模型和最高的推理強度。</p><p>一個需要考慮的重要問題是如何優化切換模型的成本。</p><p>多模型系統中隱藏的成本來自提示詞緩存。我們早期的遙測數據顯示，在同一個模型系列中，同一模型的連續交互只有大約十分之一能完全命中緩存；而當該模型單獨運行時，這一比例接近十分之九。</p><p>Copilot Fusion 通過三種機制來解決這個問題：指定一個“根模型”來持有對話上下文，評判和評審模型只提供反饋而不接管上下文；在有後續輪次時優先保留現有模型；只在確有必要時才切換模型。</p><p>試用過 Copilot Fusion 的用户反饋褒貶不一。例如，Reddit 用户 mike_1_1 表示，“一次 Copilot Fusion High 使用了 Sonnet 5.5，在同一個任務上燒掉了更多的 AI 額度”，比直接使用 Sonnet 5.5 還要高（ 來源 ）。</p><p>它的模型搭配效果並不理想，看起來要麼選擇極弱的模型，要麼選擇非常強的模型。我從沒見過它為我選擇 GPT-6.1 Sol，很多任務用這個模型遠比 Opus 划算，也比 Luna 穩定好用得多。</p><p>它通常能做出不錯的選擇。我已經用了幾個星期，一開始它經常用 Sol，後來用 Luna 變多了，最近用 Terra 比較多。</p><p>其他開發者呼籲對 Fusion 可用的模型擁有更多控制權。例如，用户 garenp 認為，考慮到個人偏好，“ 只要能把 Astra 從候選池中禁用掉 ，就能讓 Max 檔位變得可接受”，他還補充道，“無法自主選擇或排除某些模型，這點常常讓人沒法接受”。對此，與 Copilot 團隊合作的用户 jukasper 澄清説 ，Copilot Fusion “會尊重企業組織已啓用啓用的模型”，且團隊正在開發支持更細粒度開發者控制的功能。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/8xlyYhoZUpMfGU5ZyjFh?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：Copilot Fusion 優化智能體編碼任務的每一輪交互以降低成本</li></ul>
+<p><a href="https://www.infoq.cn/article/8xlyYhoZUpMfGU5ZyjFh?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
