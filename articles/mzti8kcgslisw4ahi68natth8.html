@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>螞蟻 inclusionAI 發佈 LLaDA3.0-Air-Preview 千億參數視覺語言模型</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>螞蟻 inclusionAI 發佈 LLaDA3.0-Air-Preview 千億參數視覺語言模型</h1>
+<div class="notice">內容機器翻譯自第三方媒體（螞蟻 inclusionAI：HuggingFace 新模型），僅供參考，以原文為準。</div><p><img src="https://cdn-thumbnails.huggingface.co/social-thumbnails/models/inclusionAI/LLaDA3.0-Air-Preview.png" alt=""></p><h3>正文</h3><p><a href="https://www.inclusion-ai.org/LLaDA3.0/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Tech%20Blog-00857C.svg?logo=readme&amp;logoColor=white" alt="Tech Blog"></a><a href="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview#quick-start" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Quick%20Start-SGLang-1677ff" alt="Quick Start with SGLang"></a><a href="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview#citation" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Cite-BibTeX-b5212f" alt="Cite with BibTeX"></a><br><a href="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview#architecture" target="_blank" rel="noopener noreferrer">架構</a> ·
+  <a href="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview#evaluation" target="_blank" rel="noopener noreferrer">評測</a> ·
+  <a href="https://huggingface.co/collections/inclusionAI/llada30" target="_blank" rel="noopener noreferrer">LLaDA3.0 系列</a> ·
+  <a href="https://huggingface.co/inclusionAI/LLaDA3.0-Live" target="_blank" rel="noopener noreferrer">LLaDA3.0-Live</a></p><p><strong>LLaDA3.0-Air-Preview</strong> 是一款參數量超過 1000 億的視覺語言模型。它的<strong>自投機解碼（Self-Spec）</strong>用塊擴散（BD）並行起草 token，再用一次自迴歸（AR）前向驗證這些 token，無需單獨的草稿模型。</p><ul><li><strong>速度</strong>——與同一模型上的 AR 相比，Self-Spec 在通用任務上實現 <strong>3.27×</strong> 的<a href="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview#self-spec-speedups" target="_blank" rel="noopener noreferrer">端到端加速</a>，在智能體任務上每個模型步加速 <strong>2.44×</strong>，在視覺語言任務上加速 <strong>2.58×</strong>。</li><li><strong>推理</strong>——AIME 2026 得分 93.33，GPQA Diamond 得分 86.11。</li><li><strong>視覺與工具使用</strong>——OmniDocBench 1.5 得分 90.82，Terminal-Bench 2.1 得分 73.03。</li></ul><h3>
+	
+	
+		架構
+	
+</h3><p>LLaDA3.0-Air-Preview 基於 <a href="https://huggingface.co/inclusionAI/Ling-3.2-air" target="_blank" rel="noopener noreferrer">Ling-3.2-Air</a> 構建，後者是一個<strong>124B-A5.5B 的 MoE 模型，採用混合注意力（KDA + Gated MLA）</strong>。我們通過聯合優化下一 token 預測和掩碼塊重建，對該模型進行了繼續訓練。</p><p><a href="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview/blob/main/assets/architecture.png" target="_blank" rel="noopener noreferrer"><img src="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview/resolve/main/assets/architecture.png" alt="Air Preview architecture with BiKDA, joint AR and BD training, and a decoding round from parallel drafting through optional correction to causal AR verification."></a></p><p>圖中展示的是 top-1 驗證。採樣預設採用拒絕採樣。</p><ul><li><strong>BiKDA</strong> 讓 token 在塊內可以雙向利用上下文，同時保持塊與塊之間的因果順序。</li><li><strong>SOLDIFF</strong> 在訓練中學習優先揭示哪些掩碼 token。</li><li><strong>TVCE 校正頭</strong>利用先前的草稿 token 對後續候選重新打分，無需再跑一次主幹網絡。</li></ul><h3>
+	
+	
+		評測
+	
+</h3><h3>
+	
+	
+		基準測試結果
+	
+</h3><p>我們在推理、編程、工具使用和視覺四大類的 19 個基準上評測了 Air Preview。</p><p><a href="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview/blob/main/assets/benchmarks.png" target="_blank" rel="noopener noreferrer"><img src="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview/resolve/main/assets/benchmarks.png" alt="Scores for Air Preview and four comparison models on eight general, six agentic, and five vision-language benchmarks."></a></p><p>SciCode 採用步級評分，SWE-bench Pro 使用 Claude Code 評測框架，AutomationBench v1.0.6 採用 AA-partial 評分。GDPval-AA v2.1 使用其自有量表。各模型的設置有所不同。</p><p><strong>Air Preview 得分（文本形式）</strong></p><table><thead><tr><th>類別</th><th>基準</th><th>得分</th></tr></thead><tbody><tr><td>通用</td><td>LiveCodeBench v6</td><td>79.52</td></tr><tr><td>通用</td><td>GPQA Diamond</td><td>86.11</td></tr><tr><td>通用</td><td>AIME 2026</td><td>93.33</td></tr><tr><td>通用</td><td>OlympiadBench</td><td>87.41</td></tr><tr><td>通用</td><td>Multi-IF</td><td>81.32</td></tr><tr><td>通用</td><td>HLE（僅文本）</td><td>27.34</td></tr><tr><td>通用</td><td>AA-LCR 1.1</td><td>78.40</td></tr><tr><td>通用</td><td>SciCode</td><td>50.35</td></tr><tr><td>智能體</td><td>Terminal-Bench 2.1</td><td>73.03</td></tr><tr><td>智能體</td><td>SWE-bench Pro</td><td>51.98</td></tr><tr><td>智能體</td><td>TAU3-Banking</td><td>47.84</td></tr><tr><td>智能體</td><td>AutomationBench v1.0.6</td><td>68.76</td></tr><tr><td>智能體</td><td>BrowseComp</td><td>82.57</td></tr><tr><td>智能體</td><td>BFCL v4</td><td>71.81</td></tr><tr><td>視覺語言</td><td>MMMU-Pro Vision</td><td>75.66</td></tr><tr><td>視覺語言</td><td>MMSearch</td><td>79.33</td></tr><tr><td>視覺語言</td><td>CharXiv-RQ</td><td>83.60</td></tr><tr><td>視覺語言</td><td>OmniDocBench 1.5</td><td>90.82</td></tr><tr><td>視覺語言</td><td>GDPval-AA v2.1</td><td>1496.90</td></tr></tbody></table><h3>
+	
+	
+		Self-Spec 加速比
+	
+</h3><p>我們在同一 BF16 模型（1×）上，用來自 16 個基準的樣本對比了 Self-Spec 與 AR 解碼。智能體類結果取各模型步加速比的平均值。工具延遲也會影響總任務耗時。</p><table><thead><tr><th>類別</th><th>基準</th><th>解碼</th><th>端到端</th></tr></thead><tbody><tr><td>通用</td><td>6</td><td>3.38×</td><td><strong>3.27×</strong></td></tr><tr><td>智能體</td><td>6</td><td>3.35×</td><td><strong>2.44×</strong></td></tr><tr><td>視覺語言</td><td>4</td><td>2.65×</td><td><strong>2.58×</strong></td></tr></tbody></table><p><strong>各基準加速比</strong></p><table><thead><tr><th>類別</th><th>基準</th><th>解碼</th><th>端到端</th></tr></thead><tbody><tr><td>通用</td><td>KOR-Bench</td><td>3.42×</td><td>3.25×</td></tr><tr><td>通用</td><td>AIME 2026</td><td>3.84×</td><td>3.78×</td></tr><tr><td>通用</td><td>OlympiadBench</td><td>3.90×</td><td>3.86×</td></tr><tr><td>通用</td><td>HLE（僅文本）</td><td>2.63×</td><td>2.61×</td></tr><tr><td>通用</td><td>IFBench</td><td>3.60×</td><td>3.27×</td></tr><tr><td>通用</td><td>SciCode</td><td>3.06×</td><td>3.03×</td></tr><tr><td>智能體</td><td>Terminal-Bench 2.1</td><td>2.61×</td><td>2.41×</td></tr><tr><td>智能體</td><td>SWE-bench Pro</td><td>3.67×</td><td>2.32×</td></tr><tr><td>智能體</td><td>TAU3-Banking</td><td>3.54×</td><td>2.24×</td></tr><tr><td>智能體</td><td>AutomationBench v1.5</td><td>3.94×</td><td>3.13×</td></tr><tr><td>智能體</td><td>BrowseComp</td><td>3.02×</td><td>2.35×</td></tr><tr><td>智能體</td><td>BFCL v4</td><td>3.34×</td><td>2.18×</td></tr><tr><td>視覺語言</td><td>MMMU-Pro Vision</td><td>2.50×</td><td>2.45×</td></tr><tr><td>視覺語言</td><td>BabyVision</td><td>2.48×</td><td>2.45×</td></tr><tr><td>視覺語言</td><td>CharXiv-RQ</td><td>2.53×</td><td>2.38×</td></tr><tr><td>視覺語言</td><td>OmniDocBench 1.5</td><td>3.17×</td><td>3.09×</td></tr></tbody></table><p>計時使用 AutomationBench v1.5，質量評測使用 v1.0.6。在另外一項針對六個數學與編程基準的單請求測試中，端到端加速比從 2.29×（LiveCodeBench v6）到 4.05×（MATH-500）不等。</p><h3>
+	
+	
+		快速開始
+	
+</h3><h3>
+	
+	
+		用 SGLang 部署 Air VL
+	
+</h3><p>在 Linux 上使用 <a href="https://github.com/AsaHIXx/sglang/tree/asahi/llada3_moe" target="_blank" rel="noopener noreferrer">SGLang 的 <code>asahi/llada3_moe</code> 分支</a>，需要四塊支持 BF16 和 FlashAttention-3 的 GPU。</p><p>將 <code>REPO_ID</code> 設為該模型的 Hugging Face ID，並<a href="https://huggingface.co/docs/huggingface_hub/guides/download#download-from-the-cli" target="_blank" rel="noopener noreferrer">下載完整快照</a>（約 233 GiB）。如果已經下載，將 <code>MODEL</code> 設為本地目錄並跳過下載。</p><pre><code>MODEL=&quot;$PWD/air-vl&quot;
+hf download &quot;$REPO_ID&quot; --local-dir &quot;$MODEL&quot;
+</code></pre><p>在同一個 shell 中啓動服務器。<a href="https://github.com/AsaHIXx/sglang/blob/d3506c46fcf6362205f06a840058de0072a613b7/examples/llada3/README.md" target="_blank" rel="noopener noreferrer">Air VL 預設</a>會加載隨附的視覺編碼器和 TVCE 校正頭。它以四路張量並行、單個活躍請求的方式運行 Self-Spec。</p><pre><code>python -m sglang.launch_server \
+  --model-path &quot;$MODEL&quot; \
+  --served-model-name llada3 \
+  --tp-size 4 \
+  --attention-backend fa3 \
+  --max-running-requests 1 \
+  --llada3-fast self-spec \
+  --host 127.0.0.1 \
+  --port 30000
+</code></pre><p><strong>試一個視覺請求</strong></p><p><strong>月球軌道器多出一瓦時電量，能多發多少數據？</strong> 選出三個連續時隙，總能量預算為 12 Wh，然後再試 13 Wh。最快的時隙恰好落在斷電時段。</p><p><a href="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview/blob/main/assets/downlink.png" target="_blank" rel="noopener noreferrer"><img src="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview/resolve/main/assets/downlink.png" alt="Simulated lunar downlink chart with eight ten-minute slots, data rates, energy costs, and a blackout in slot D."></a></p><p><strong>用 Python 3 發送圖表和問題</strong></p><p>服務器就緒後，在<strong>已下載的快照目錄</strong>中打開第二個終端。示例只用到 Python 標準庫。</p><pre><code>import base64
+import json
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+image = base64.b64encode(Path(&quot;assets/downlink.png&quot;).read_bytes()).decode(&quot;ascii&quot;)
+prompt = (
+    &quot;Our lunar orbiter has one chance to downlink science data. &quot;
+    &quot;Pick exactly three consecutive 10-minute slots. A blackout invalidates &quot;
+    &quot;the entire window, and the transmitter can spend at most 12 Wh. &quot;
+    &quot;Rates stay constant within each slot. Which window returns the most data? &quot;
+    &quot;Would one extra Wh change your choice? Use 1 GB = 1,000 MB. &quot;
+    &quot;For each budget, give the slot letters, energy used and GB returned. &quot;
+    &quot;State the gain in GB. Keep the answer under 65 words.&quot;
+)
+content = [
+    {&quot;type&quot;: &quot;image_url&quot;, &quot;image_url&quot;: {&quot;url&quot;: f&quot;data:image/png;base64,{image}&quot;}},
+    {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: prompt},
+]
+payload = {
+    &quot;model&quot;: &quot;llada3&quot;,
+    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: content}],
+    &quot;temperature&quot;: 0.6,
+    &quot;top_k&quot;: 20,
+    &quot;top_p&quot;: 0.95,
+    &quot;max_completion_tokens&quot;: 4096,
+    &quot;stream&quot;: False,
+}
+request = Request(
+    &quot;http://127.0.0.1:30000/v1/chat/completions&quot;,
+    data=json.dumps(payload).encode(),
+    headers={&quot;Content-Type&quot;: &quot;application/json&quot;},
+)
+with urlopen(request) as response:
+    result = json.load(response)
+print(result[&quot;choices&quot;][0][&quot;message&quot;][&quot;content&quot;])
+</code></pre><p><strong>檢查答案</strong></p><table><thead><tr><th>預算</th><th>最佳時隙</th><th>消耗能量</th><th>回傳數據</th></tr></thead><tbody><tr><td>12 Wh</td><td>F–H</td><td>11 Wh</td><td>15 GB</td></tr><tr><td>13 Wh</td><td>E–G</td><td>13 Wh</td><td>18 GB</td></tr></tbody></table><p>多出的一瓦時讓 E–G 變得可行。用 E 替換 H，可在 600 秒內多出 5 MB/s，增益為 <strong>3 GB</strong>。任何包含 D 的窗口都無效。</p><p><strong>推理選項</strong></p><p>聊天模板默認開啓思考。圖表示例使用 <code>temperature=0.6</code>。</p><table><thead><tr><th>選項</th><th>設置位置</th><th>參數或標誌</th></tr></thead><tbody><tr><td>思考（推薦）</td><td>請求</td><td><code>temperature=1.0</code>、<code>top_p=0.95</code>、<code>top_k=20</code></td></tr><tr><td>貪心解碼</td><td>請求</td><td><code>temperature=0</code> 或 <code>top_k=1</code></td></tr><tr><td>僅文本</td><td>服務器</td><td><code>--disable-llada3-vision</code></td></tr><tr><td>AR 或獨立 BD</td><td>服務器</td><td><code>--llada3-fast ar</code> 或 <code>--llada3-fast bd</code></td></tr></tbody></table><p>在單個活躍請求下，當 <code>temperature &gt; 0</code> 和 <code>top_k=20</code> 時 Self-Spec 會使用 TVCE。貪心解碼、AR 和獨立 BD 會繞過 TVCE。</p><p>在可用時，<code>usage.tpf</code> 會報告每次前向生成的 token 數，起草和驗證都計入其中。</p><p><strong>可選的 1M 上下文（YaRN）</strong></p><p>Air 原生支持 262,144 個 token。默認命令在關閉 YaRN 時最多服務 73,728 個 token。要啓用 4× YaRN 並保留圖像輸入，請用以下命令重啓服務器。</p><pre><code>python -m sglang.launch_server \
+  --model-path &quot;$MODEL&quot; \
+  --served-model-name llada3 \
+  --tp-size 4 \
+  --attention-backend fa3 \
+  --max-running-requests 1 \
+  --llada3-fast self-spec \
+  --host 127.0.0.1 \
+  --port 30000 \
+  --context-length 1048576 \
+  --json-model-override-args &#x27;{
+    &quot;max_position_embeddings&quot;: 1048576,
+    &quot;rope_scaling&quot;: {
+      &quot;rope_type&quot;: &quot;yarn&quot;,
+      &quot;factor&quot;: 4.0,
+      &quot;original_max_position_embeddings&quot;: 262144,
+      &quot;rope_theta&quot;: 6000000
+    }
+  }&#x27;
+</code></pre><p>1,048,576 個 token 的上限包含輸入和輸出。服務長提示詞前請檢查 KV 緩存容量。</p><p>我們已用該設置驗證了簡短的<a href="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview#try-a-vision-request" target="_blank" rel="noopener noreferrer">圖表示例</a>。此版本的 SGLang 對包含圖像的預填充分塊使用<a href="https://github.com/AsaHIXx/sglang/blob/d3506c46fcf6362205f06a840058de0072a613b7/python/sglang/srt/models/llada3_image.py#L89-L99" target="_blank" rel="noopener noreferrer">原生旋轉頻率</a>。接近 1M token 時的多模態準確率尚未驗證。</p><h3>
+	
+	
+		侷限性
+	
+</h3><ul><li>視覺任務中的小號標籤、單位和計算請仔細核對。</li><li>應用程序負責執行工具調用。請校驗參數、限制權限，並對影響重大的操作要求審批。</li><li>加速比會隨工作負載、硬件和部署設置而變化。我們分別測量了速度和質量。質量得分並未單獨體現 TVCE 的作用。</li></ul><h3>
+	
+	
+		引用
+	
+</h3><pre><code>@misc{llada30airpreview2026,
+  title  = {{LLaDA3.0-Air-Preview}},
+  url    = {https://www.inclusion-ai.org/LLaDA3.0/},
+  author = {{Ant Group InclusionAI Team}},
+  month  = {Dec},
+  year   = {2026}
+}
+</code></pre><h3>
+	
+	
+		許可證
+	
+</h3><p>模型權重以 <a href="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview/tree/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT 許可證</a>發佈。基礎模型及隨附代碼的許可證請參見<a href="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer">第三方聲明</a>。</p><p><a href="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+<p><a href="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
