@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>黑客已經用上Agent，企業還跑着20年前的代碼？騰訊雲專家談AI時代的攻防失衡</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>黑客已經用上Agent，企業還跑着20年前的代碼？騰訊雲專家談AI時代的攻防失衡</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/aa/d4/aa21f5a0425cff6958004a6b421606d4.png" alt=""></p><h3>正文</h3><p>近期，全球範圍內藉助 AI 發起的網絡攻擊事件頻發，國內也有多家企業遭遇銀行賬户資金被盜轉的風險。</p><p>12 月 28 日，騰訊雲正式面向中國內地企業推出“AI 免費安全體檢計劃”，限時免費開放旗下 AI 自主滲透測試產品“無境”，幫助企業在遭受真實攻擊之前，提前發現並修補自身的安全漏洞。該計劃還將於元旦後在中國香港上線。</p><p>簡單來説，這項計劃就是讓企業先用 AI“攻擊”自己。</p><p>企業的哪些系統能從互聯網上直接訪問？發現的漏洞中，哪些真的能被利用？攻擊者一旦進入系統，又可能造成多大影響？</p><p>企業授權後，“無境”可以通過多個智能體協同工作，從攻擊者的視角模擬攻擊，檢查網站和 API 接口，在隔離環境中驗證風險，最終向企業交付包含復現步驟、驗證證據和修復建議的測試報告。</p><p>根據騰訊雲公佈的活動規則，此次免費開放 300 個名額，申請截至 2027 年 1 月 31 日，額滿即止。每家企業可免費測試一次，限一個域名，測試結束後還可預約安全專家解讀報告。</p><p>促使騰訊雲在這個時間點擴大免費測試範圍的一個直接原因，是應急排查團隊已經忙不過來了。</p><p>“我們最近接到的應急響應請求數量確實出現了爆發式增長，相比去年同期大概增長了數十倍。我們的應急排查人員近期一直在連軸轉，幫助不同行業的企業做緊急的溯源和排查。”騰訊雲 AI 滲透測試產品負責人梁國鋒表示。</p><p>這組數字統計的是騰訊雲收到的跨行業應急求助，騰訊雲尚未披露其中由 AI 攻擊引發的比例。</p><p>從全球範圍來看，攻擊者已經可以藉助智能體同時盯上數百家機構。</p><p>12 月 10 日，網絡安全公司 CrowdStrike 披露，其追蹤的一個黑客組織利用智能體框架 ARTEX，將近 60 個國家和地區的約 290 家機構列為攻擊目標。</p><p>在國內，風險已經波及企業的日常付款。12 月 28 日，上海警方披露，一家公司的財務系統遭遇 AI 攻擊，銀行賬户被盜轉 400 多筆，損失超過 1800 萬元。</p><p>梁國鋒認為，許多企業自己的安全團隊尚不具備對抗 AI 黑產攻擊的能力，而等到銀行賬户出現異常再去緊急排查，企業可能已經蒙受了鉅額損失。</p><p>在防守端的 AI 安全 Agent 還沒有完全實現大規模生產落地之前，企業可以先採取“以攻促防”的策略。</p><p>用梁國鋒的話來説， “黑客怎麼用 AI Agent 來攻打我們，我們就怎麼用。”</p><p>隨着近期 AI 攻擊事件集中出現，一個值得關注的問題是，究竟是哪項技術突破、哪款工具的發佈，讓黑客的攻擊能力突然發生了質變？</p><p>“AI 攻擊工具一直在普及。它最大的變化是降低了技術門檻，使得一些中低水平的攻擊者也能夠發起高質量的攻擊。”</p><p>騰訊安全專家董文輝將這種變化形容為，AI 正在系統性地抹平網絡攻擊的知識壁壘。</p><p>過去，一名優秀的黑客需要具備專業的代碼能力，經過長期的技術積累，頂尖黑客在市場上非常稀缺。如今，有了大模型和 AI 滲透工具，一個技術小白也有可能借助開源工具，以“比一杯咖啡還便宜”的 Token 成本，發起大範圍的自動化攻擊嘗試。</p><p>他打了個比方，過去可能只有 1000 個專業黑客能夠做的事情，現在可能有 10 萬個普通攻擊者都能嘗試。</p><p>年末又恰逢電商、支付等行業的業務高峯期。梁國鋒認為，攻擊者選擇在這個時候出手，潛在收益最高。與此同時，許多機構還面臨着共同的安全短板，包括第三方供應商的漏洞沒有及時修補、缺乏必要的身份認證和訪問控制等。</p><p>但同樣擁有大模型和 Agent，防守方為什麼沒有跟上攻擊者的步伐？</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/Mp45OWoI4KeVqE0EyLcg?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：黑客已經用上Agent，企業還跑着20年前的代碼？騰訊雲專家談AI時代的攻防失衡</li></ul>
+<p><a href="https://www.infoq.cn/article/Mp45OWoI4KeVqE0EyLcg?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
