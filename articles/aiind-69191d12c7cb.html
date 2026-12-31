@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>【AI應用】Antigravity 技能轉譯器</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>【AI應用】Antigravity 技能轉譯器</h1>
+<div class="notice">內容機器翻譯自第三方媒體（vocus），僅供參考，以原文為準。</div><p><img src="https://img.vocus.cc/jOboIBHy_siY0o2pn1n-7KMnUATfx2CONYNTvvVARfE/w:1200/el:1/f:jpg/plain/https://images.vocus.cc/6d383e92-511f-441b-9005-03281acf3e66.jpg" alt=""></p><h3>正文</h3><p>平常用 Google Antigravity（AGY）在網路上找開源的 Agent Skill 時，滑一圈 GitHub 下來，真的常有種三等公民的既視感。市面上十之八九的好用技能，幾乎都是專為 Claude Code 跟 OpenAI Codex 寫的，專門顧到 AGY 的專案少之又少。</p><p>不過平心而論，這也不能全怪創作者。畢竟在 Gemini 4 推出之前，「可愛龍」的名聲實在太深入人心，社群流傳的那套四家 AI 定位梗圖，用過的人應該都很有感：</p><p>我把這陣子手動搬運踩過的雷全部整理起來，請 Antigravity 一起反覆測試修改，開源了一套專做跨平台技能改編的工具： Antigravity-Skill-Translator （內部代號 K05-Skill2Gemini ）。</p><p>壓縮檔直接丟進去，先掃雷再合體 ：不用自己先解壓縮，直接餵 .zip 或資料夾就能掃出會卡死的平台殘留，還能同時比對同一個技能的 Claude 版跟 Codex 版差在哪，挑完整的功能合併。 自動修補 Windows 11 常見水土不服 ：安全幫裡面的 Python 腳本補上 UTF-8 防亂碼設定，並自動清掉用不到的 openai.yaml 與空資料夾。 上游更新不蓋掉本機客製 ：把「上游舊版、本機客製版、上游新版」三份丟進去一起比對，直接幫你標出哪些可以無腦升級、哪些要保留你的改動、哪些真的有衝突要自己看。 免裝第三方套件，分享前還多一道隱私閘門 ：只要電腦有 Python 3.10 以上就能直接跑，不需要額外 pip install 。如果之後想把改編好的技能放上 GitHub 分享，順手跑一次公開檢查，會幫你抓出漏刪的本機路徑或疑似金鑰。 想試用的話，不用手動搬檔案，直接把下面這段話貼給 Antigravity 讓它自己裝就好：</p><p>醜話説在前頭，這套腳本目前只在 Windows 11 PowerShell 環境實測過，缺乏 macOS 與 Linux 的實機驗證（不過 Mac 跟 Linux 原生環境本來就比較少踩到這類編碼與指令雷）。野人獻曝，有同樣在 Windows 上搬運 Claude 或 Codex 技能踩過雷的人，可以抓下來試試看。</p><h3>各方報道</h3><ul><li><a href="https://vocus.cc/article/6b36688dfd89780001b9040d" target="_blank" rel="noopener noreferrer">vocus</a>：【AI應用】Antigravity 技能轉譯器</li></ul>
+<p><a href="https://vocus.cc/article/6b36688dfd89780001b9040d" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

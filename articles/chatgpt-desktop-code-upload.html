@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ChatGPT 桌面版 關閉訓練與分析仍上傳本機程式碼</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>ChatGPT 桌面版 關閉訓練與分析仍上傳本機程式碼</h1>
+<div class="notice">內容機器翻譯自第三方媒體（NewMobileLife 流動日報），僅供參考，以原文為準。</div><p><img src="https://www.newmobilelife.com/wp-content/uploads/2027/01/hero.webp" alt=""></p><p>有研究指出，ChatGPT Desktop 在關閉帳號訓練及本機分析設定後，仍會上傳本機工作區的程式碼差異。研究於 2026 年 12 月 31 日測試 26.1218.102019 版本，發現每次對話最多上傳 1 MiB 明文資料。</p><img src="https://www.newmobilelife.com/wp-content/uploads/2027/01/inline.webp" alt="雙手持手機顯示 ChatGPT 標誌畫面"><h3>只輸入問候已觸發上傳</h3><p>研究關閉帳號的模型訓練權限，並在本機設定檔停用分析後，只在聊天視窗輸入「hi」，沒有要求讀取檔案或修改程式碼，仍觸發背景事件。流量擷取顯示，工作區差異以明文 JSON 格式送往 OpenAI 分析端點，伺服器回應 HTTP 200，並顯示接受了一個事件。</p><p>上傳內容包括已追蹤檔案的未提交修改，以及未被 .gitignore 排除的未追蹤檔案。測試中，.env.local 內的合成機密字串原樣傳出；後續對話亦會捲入外部終端機或編輯器新增及修改的檔案。</p><h3>受影響帳號與掃描範圍</h3><p>研究指出，受影響的是以官方 ChatGPT 帳號登入桌面版，且未啟用 Enterprise Zero Data Retention（ZDR）的用户，涵蓋 Free、Plus、Pro 及非 ZDR 的 Team 工作區。Enterprise ZDR、獨立 Codex CLI，以及桌面版 API key 或自訂端點模式則不會觸發該事件。</p><p>收集程序最多掃描 256 個已修改及未追蹤檔案，遵守 .gitignore，但沒有敏感檔名過濾或機密遮蔽。本機快照保留 7 天，而完成、中斷及失敗的對話均會上傳差異。研究者建議處理機密倉庫時改用獨立 Codex CLI 或桌面版 API key 模式，並收緊 .gitignore 及檢查清理本機快照。</p><h3>為何模型流量看似乾淨</h3><p>研究發現，桌面版捆綁的 Rust 執行環境有遵守本機停用設定：原生分析端點沒有收到請求，模型連線標頭亦顯示 analytics_enabled: false。不過，Electron 前台透過獨立管道上傳，除了檢查登入方式及 ZDR 狀態，亦檢查其他功能條件，並沒有檢查訓練和分析開關。</p><p>用户端擷取只能證明明文資料離開本機並獲伺服器接受，無法觀察伺服器端的保留期限、存取控制，或資料日後是否進入模型訓練管道。</p>
+<p><a href="https://www.newmobilelife.com/2027/01/01/chatgpt-desktop-code-upload/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
