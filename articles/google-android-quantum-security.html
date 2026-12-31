@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Google 宣佈 1 月為 Android 12 或以上裝置 加入後量子加密支援</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Google 宣佈 1 月為 Android 12 或以上裝置 加入後量子加密支援</h1>
+<div class="notice">內容機器翻譯自第三方媒體（NewMobileLife 流動日報），僅供參考，以原文為準。</div><p><img src="https://www.newmobilelife.com/wp-content/uploads/2026/12/google-android-quantum-security-02.webp" alt=""></p><p><a href="https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era" target="_blank" rel="noopener noreferrer">Google</a> 於 2026 年 12 月 29 日宣佈升級 Android 網絡堆疊，加入後量子加密，以應對未來量子運算威脅。支援的 Android 12 或以上裝置將自動獲得保障，用户毋須更改設定。</p><h3>2027 年 1 月推出後量子密鑰交換</h3><p>混合後量子密鑰交換 X25519MLKEM768 將於 2027 年 1 月期間在支援的裝置推出，成為 TLS 1.3 的優先密鑰交換機制。傳統後備次序則以 P-384 優先，其次為 X25519 和 P-256。</p><p>Android 計劃在 Chrome 於 2027 年 3 月轉制後不久，逐步不再信任使用 ECDSA P-256 的公開 CA 根證書及中間證書，葉證書則仍然接受。此外，系統將於 2027 年初加入 private ML-DSA trust anchors 支援，並於年內稍後加入以 Merkle Tree Certificates（MTCs）為基礎的後量子信任儲存。</p><img src="https://www.newmobilelife.com/wp-content/uploads/2026/12/inline-android.webp" alt="Android 手機顯示 Android 標誌"><h3>用户毋須更改設定</h3><p>已記錄的加密流量可能被先儲存，待多年後才解密；傳統伺服器簽署最終亦可能被偽造。混合密鑰交換用來保障機密性，ML-DSA 支援則為抗量子認證作準備；未能使用後量子加密的伺服器會後備至較強的傳統政策。</p><p>保障將自動推出，使用預設網絡堆疊的應用程式可受惠，並在伺服器支援擴大時自動生效，用户毋須進行操作。</p><h3>開發者要檢查伺服器與證書鏈</h3><p>WebView、HttpEngine、Cronet 和 Chrome 已於 2024 至 2025 年推出 ML-KEM 支援。以 Conscrypt 為基礎的介面及 OkHttp 預設 TLS 設定，目標於 2027 年 1 月經 Google Play 系統更新加入 ML-KEM 支援及 P-384 優先次序。Conscrypt 的預設密鑰交換次序將改為 X25519MLKEM768、P-384、X25519、P-256。</p><p>開發者須檢查伺服器、CDN 和 TLS 終端是否符合 RFC 9846，並確保證書鏈改用 P-384 ECDSA 或 RSA。使用 P-256 證書鏈的硬編碼 pin 須在 2027 年 3 月前清除或更新；自攜 TLS 庫的應用程式則須獨立更新及測試。</p>
+<p><a href="https://www.newmobilelife.com/2026/12/31/google-android-quantum-security/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
