@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>轉轉 AI 業務大表遷入 OceanBase 的三步調優實戰：從 1200GB 到 200GB</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>轉轉 AI 業務大表遷入 OceanBase 的三步調優實戰：從 1200GB 到 200GB</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/50/3d/50898be35214b7bcedc45aaf12d44a3d.png" alt=""></p><h3>正文</h3><p>17 個集群單點超過 2 TB，79 張表的數據量超過 500 GB，AI 業務幾天內就能讓單表漲出 500 到 600 GB——這是轉轉遷移前的家底，也是分庫分表的老路越走越重的原因。</p><p>轉轉沒有再拆表，而是把 MySQL 大表整體遷入 OceanBase 分區表： 標籤庫存儲從 1.2 TB 降至 197 GB ，業務代碼零改動完成切換，三步調優後 核心接口平均耗時從 70 多 ms 降至 5 ms 以內 ，日均慢查詢數從 20.87 萬條降至約 4000 條。</p><p>本文為大家拆解轉轉這次數據庫換代的選型依據、遷移路徑與調優過程。</p><p>轉轉是一家循環經濟企業，核心業務是二手交易、回收與驗機服務。這些服務背後既有在線交易，也有質檢、標籤、紅包等歸檔數據與數據分析需求。推動數據庫換代的是兩個可預見的問題。</p><p>其一，大表容量 。業務大表持續增長，單機存儲有上限，而滿足業務需求的改表操作至少需要預留雙倍空間；AI 時代業務迭代加快，Agent 長文本會話融入業務後，壓力被進一步放大——一次交互就是一段長文本會話，單條記錄更大、寫入更頻繁、保留時間更長。團隊曾遇到過幾天內業務單表增長 500 到 600 GB 的情況，留給調度管理的時間明顯變短；批量操作產生的 IO 波動，還會拖慢同盤的其他實例。</p><p>其二，混布影響 。物理機上多個 MySQL 實例混布，雖然通過 cgroup v1 做了 CPU、IO 資源限制，但 MySQL 批量操作產生的異步 IO 在單盤維度管不住，一個業務的批量增刪改或大表改表就可能拖慢同機其他業務。</p><p>分庫分表當然可行，但成本不低。轉轉統計過：已有 17 個集群單點超過 2 TB，79 張表的數據量超過 500 GB，這是大部分業務共同面臨的問題。以一張表拆到 16 個庫，每庫 16 張表，共 256 張表計算，一次涉及兩張表結構的需求就要執行 512 次 DDL，涉及三張表就是 768 次；拆庫時業務改路由、改 SQL，DBA 拆庫、遷數據、做校驗；拆完之後，監控、備份、DDL 全部變成 N 份，而表還在增長，拆完仍會再觸頂——成本沒有消失，只是從數據庫轉移到了業務和運維。</p><p>團隊的訴求與 OceanBase 的能力一一對應：用分區表承載大表增長，減少分區與路由改造；用租户級資源隔離替代 cgroup 管理，解決混布問題；MySQL 兼容模式與 OMS 提供在線遷移基礎；多副本與故障切換支撐高可用。</p><p>此外，團隊格外關注存儲收益——MySQL 業務的問題主要來自磁盤限制，CPU 與內存相對充足，OceanBase 官方參考值是同類業務遷移後數據量約為原來的三分之一到四分之一。</p><p>壓測的性能測試環境為 OceanBase 1-1-1 三副本集群對 MySQL 單機，兩側均為 8 核 CPU、32 GB 內存，5 張表各 100 萬行。</p><p>每個測試用例運行 60 秒，IO 未限速，取兩輪結果的中位數。壓測覆蓋普通表與 1K、4K、16K 三種行寬，線程數從 1 到 256。</p><p>按線上真實讀寫比 13:1 做的混合讀寫壓測同樣如此：低併發時 MySQL 表現很好，並發上來後 OceanBase 的整體吞吐優勢逐漸顯現。</p><p>壓測驗證後，團隊陸續接入歸檔庫與部分核心大表，本文以標籤庫為例。</p><p>標籤庫是中台核心 TP 庫。按 2024 年分析口徑，核心表單表約 25 億行，日均新增約 700 萬行（有效數據約 300 萬），慢查詢頻繁、底層接口經常超時，新舊兩套標籤服務並存造成數據冗餘。業務曾評估按商品 ID 分表，但涉及全量清洗、應用與路由改造以及遷移校驗，加上歷史原因多種訪問組件並存，改造成本高、週期長，業務最終放棄了這條路線。</p><p>這次遷移的關鍵設計在 JDBC 層。轉轉的存量訪問組件（MyBatis 等）多種並存，逐套改造代價太高，因此團隊自研了 Dual JDBC Driver 統一接入： 業務代碼不改，只換 JDBC URL ；主庫同步執行並返回，業務無需等待影子庫響應；OceanBase 作為影子庫異步執行同一 SQL，讀比對物化快照，寫重放比對影響行數，差異分類後經 Prometheus 上報。</p><p>邊界與保護同樣明確：主庫執行失敗時拋出異常，業務側可以感知。影子庫執行失敗時降級並記錄，最多嘗試重連三次。隊列滿時丟棄影子任務並埋點。</p><p>遷移共五步：OMS 先做全量加增量同步；低峯開啓雙讀驗證讀一致性；開雙寫前做第一次全量校驗；正式切主前做第二次全量校驗——切主時調換 URL 中的主庫和影子庫地址並重建連接，業務連接切換很快；穩定後關閉雙寫，切換原生 OceanBase 驅動，MySQL 下線。</p><p>回退窗口內雙寫保持，MySQL 側數據持續追平 ，任一階段異常都可將 URL 切回並新建連接。這套流程已複用於更多業務場景。</p><p>結果：MySQL 大表由 OceanBase 分區表承載，業務免去一輪大規模分庫分表改造，存儲從 1.2 TB 降至 197 GB，減少八成以上；標籤庫原有的 MySQL 實例下線，相關告警消失。</p><p>業務遷入後，資源申請、數據訂閲、改表、負載保護都要回到原有平台。團隊完成了常用工單的 OceanBase 適配：資源工單通過 OCP 封裝接口對接 iDB；數據訂閲走 ZZ CDC 匯入 Kafka 與消息隊列；負載保護由 pt-kill 策略轉為 OB 租户級 SQL 治理。</p><p>改表是重點。OceanBase 在大部分日常 DDL 場景已支持 Online DDL，但部分場景仍會阻塞，這對在線業務不可接受。團隊對 ODC 的無鎖變更能力 做了二次開發——ODC 原生未開放所需任務接口——創建影子表、OMS 全量增量同步、切換新舊錶、清理舊錶的流程接入 iDB 改表工單，業務沿用工單入口即可完成原本阻塞的結構變更。技術取捨上，OceanBase 適配 MySQL 工具鏈需要依賴 Binlog 組件且每租户一個，團隊最終選擇在開啓歸檔日誌（以 S3 作為歸檔目錄）的前提下使用 ODC。</p><p>真實負載上來當天，業務就反饋打標操作的 MQ 消費出現堆積。順着消費鏈路排查，寫入卡在 INSERT ，平均耗時 70 多 ms，最高約 200 至 300 ms。慢日誌給出兩條線索：等待全局自增服務的鎖，等待同步 RPC。再查表定義，主鍵上還殘留 AUTO_INCREMENT 屬性，而業務早已改用雪花 ID 自行生成——只要該屬性存在，OceanBase 就要維護下次自動發號的起點；雪花 ID 高位是時間戳，數值跳變快，頻繁突破已同步水位，就要同步推高全局自增上界，同一張表的請求在同一把鎖上排隊。</p><p>確認所有寫入路徑均由業務生成 ID 後，執行 ALTER TABLE 移除自增屬性（Online 操作，秒級完成）， 平均耗時從 70 多 ms 降到約 20 ms 。</p><p>剩餘耗時卡在磁盤響應。對比遷移前後的監控，OceanBase 的磁盤 IO 隊列深度與 IO 耗時遠高於原 MySQL——問題出在磁盤 IO 調度策略：新交付機器為 Linux 9，默認採用 mq-deadline 公平調度，而 OceanBase 用户態已經完成 IO 調度，內核再次排隊純屬多餘；當時按官方初始化清單執行，未覆蓋到該參數。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/xJvXl5Vf6PQTLOi2PrOz?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：轉轉 AI 業務大表遷入 OceanBase 的三步調優實戰：從 1200GB 到 200GB</li></ul>
+<p><a href="https://www.infoq.cn/article/xJvXl5Vf6PQTLOi2PrOz?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

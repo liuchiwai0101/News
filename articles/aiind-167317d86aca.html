@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>微軟Office負責人：Claude和ChatGPT等AI原生辦公工具都是“玩具”，Office應用不會消失</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>微軟Office負責人：Claude和ChatGPT等AI原生辦公工具都是“玩具”，Office應用不會消失</h1>
+<div class="notice">內容機器翻譯自第三方媒體（AASTOCKS.com · TradingView · IT之家），僅供參考，以原文為準。</div><p><img src="https://img.ithome.com/newsuploadfiles/2026/12/068bf37b-5be5-47e4-a9db-f26f5780820d.png?x-bce-process=image/format,f_auto" alt=""></p><h3>正文</h3><p>天天教育別人如何負責任地使用 AI，轉頭就在用户的電腦裏藏了一個設備檢測模塊。被開發者發現後，又輕飄飄地來了一句，只是在做測試。</p><p>今天早上，OpenAI 核心產品負責人 Tibo Sottiaux 在宣佈重置 Codex 使用額度時，還特意痛打落水狗。「我們本來考慮發佈一些間諜軟件，不過最後還是決定按原計劃來，給大家重置一次額度。用得開心。」</p><p>而讓 OpenAI 逮着機會嘲諷的，是一個名為 Umber Finch 的加密模塊。就在幾天前，國內開發者 @WJZ1427521 發現，它一直藏在 Claude Desktop 的安裝包裏，能夠檢查大量用户設備信息。</p><p>從電腦的 CPU、顯卡、主板，到網絡代理、系統安全軟件，甚至用户五秒鐘內在 Claude 主窗口敲了幾次鍵盤、操作了幾次鼠標，都在檢測範圍之內。</p><p>好傢伙，花錢買個 AI 會員，怎麼連自己的電腦都要接受 Anthropic 的檢查了？</p><p>LiteLoaderCC 項目的開發者 @WJZ1427521 在多個 Claude 賬號遭到封禁後，開始研究 Windows 版 Claude Desktop 的代碼及網絡流量。</p><p>聖誕節當天，開發者發現，客户端裏面藏着一個經過 AES-256-GCM 加密的文件，名叫 Umber Finch。</p><p>一旦符合條件的賬號觸發檢測，Anthropic 服務器便會下發密鑰和檢測指令，客户端隨即解密、執行程序，並提交報告。</p><p>除了常見的硬件配置，Windows 產品 ID、用户名、管理員權限、網絡端口、磁盤加密狀態，以及虛擬機和雲服務器的運行特徵，都可能被納入檢查。</p><p>其中一個頗具戲劇性的細節是，這套用於識別違規用户的檢測機制，本身也存在誤判的可能。</p><p>此外，研究人員還捕獲了一次實際的在線檢測，服務器要求進行 26 項檢查，但部分報告經過加密，實際上傳的數據範圍仍然未知。</p><p>面對爭議，Claude Code 團隊工程師 Addy Osmani 回應稱，公司希望通過測試識別賬號農場以及違規轉售 Claude 的用户，模塊沒有讀取聊天記錄，目前測試已經關閉。</p><p>然而，網友質疑的本來就是 Anthropic 為什麼要檢查自己的電腦，沒讀取聊天記錄有什麼值得慶幸的？</p><p>今早，Addy Osmani 再次回應，表示自己並未參與此次功能的發佈，得知此事後立即要求移除相關模塊，並坦言其收集的信息過於廣泛，Anthropic 應當在這方面樹立更高的標準。</p><p>Anthropic 的隱私政策確實提到，其會收集設備信息以防範欺詐和濫用。但從瞭解用户的設備型號，到檢查電腦上的安全軟件、磁盤加密狀態，甚至統計鍵鼠操作次數， 用户究竟知曉多少，又有多少拒絕的權利？</p><p>在他看來，上一代科技巨頭收集用户數據，至少還免費提供產品，新一代科技巨頭不僅惦記着用户的數據，還要用户為此付費。</p><p>知名軟件工程師、《The Pragmatic Engineer》作者 Gergely Orosz 則直接宣佈，自己已經卸載 Claude Desktop，並計劃將部分工作流程遷移至 Codex 等其他 AI 工具。</p><p>12 月 28 日，Anthropic 發佈了新版 Claude Desktop，開發者經過檢測後確認相關模塊已經被移除。</p><p>不過，參與測試的用户比例、此前收集的數據是否會被清除，以及未來再次進行類似檢測時，用户能否提前收到通知，依然沒有得到充分回答。</p><p>2005 年 10 月，軟件安全研究員 Mark Russinovich 在檢查自己的電腦時，意外發現了一個隱藏程序。</p><p>追查了一圈，他發現問題居然出在一張自己購買的正版索尼音樂 CD 上。</p><p>為了打擊音樂盜版，索尼 BMG 在部分音樂 CD 中植入了版權保護軟件。其中一些程序採用了能夠隱藏自身存在的 Rootkit 技術，不僅難以卸載，還給消費者的電腦帶來了額外的安全風險。</p><h3>各方報道</h3><ul><li><a href="https://www.aastocks.com/tc/usq/quote/stock-news-content.aspx?symbol=MSFT&amp;id=GLH2837511L&amp;source=GLH" target="_blank" rel="noopener noreferrer">AASTOCKS.com</a>：微軟Office負責人：Claude和ChatGPT等AI原生辦公工具都是“玩具”，Office應用不會消失</li><li><a href="https://tw.tradingview.com/news/gelonghui:0990a4ec3acdf:0/" target="_blank" rel="noopener noreferrer">TradingView</a>：微軟Office負責人：Claude和ChatGPT等AI原生辦公工具都是“玩具”，Office應用不會消失</li><li><a href="https://www.ithome.com/1/050/099.htm" target="_blank" rel="noopener noreferrer">IT之家</a>：微軟 Office 掌門人放狠話：ChatGPT 和 Claude 做的 AI 辦公軟件只是“玩具”</li></ul>
+<p><a href="https://www.aastocks.com/tc/usq/quote/stock-news-content.aspx?symbol=MSFT&id=GLH2837511L&source=GLH" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
