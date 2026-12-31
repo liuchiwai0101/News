@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude被曝外傳私密聊天標題 另一名博主實測發現保護機制</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Claude被曝外傳私密聊天標題 另一名博主實測發現保護機制</h1>
+<div class="notice">內容機器翻譯自第三方媒體（cnBeta.COM），僅供參考，以原文為準。</div><p><img src="https://static.cnbetacdn.com/article/2026/1231/07dd59bf56ad425.png" alt=""></p><h3>正文</h3><p>而這一次，微軟直接把靠 Claude vibe 出來的核心預裝軟件，推向了全球 10 億 Windows 11 用户的日常使用環境。它標誌着 AI 編程正式跨過了“玩具原型”的試水期，開始承擔億級系統核心軟件的真實負載——哪怕這個落地過程帶着肉眼可見的割裂與問題。</p><p>按照微軟產品與工程經理 Gaia Carini、Andrew Koltz 和 Roger Lueder 在官方技術博客裏的披露，團隊原本計劃在 2026 年初直接複用 OneDrive 網頁版來替換舊版照片應用，甚至已經準備就緒。但在今年 3 月的一次黑客松上，幾名工程師決定冒個險：既然現在的大模型這麼強，能不能在一週內用 AI 重新搓出一個專為桌面端打造的全新圖庫，而且不耽誤原定發佈節奏？</p><p>團隊最初選用的是 Claude Code（直到 5 月才開始向 GitHub Copilot 遷移，底層依然混用着 Anthropic 和 OpenAI 的模型）。實驗結果超出了他們的預期。</p><p>“到這一週結束時，我們已經做出了一個功能可用的應用。不僅如此，它還包含了一系列如果沒有 AI，我們根本無法實現的實驗性功能。”微軟團隊在覆盤中寫道。</p><p>3 月 18 日，微軟果斷放棄了原本已經準備上線的方案，正式切換到了這個僅用一週就搭建起來的新代碼庫。團隊保留了原有的數據平台，重新構建了用户能夠看到和操作的整個前端。 項目啓動僅僅五週，代碼倉庫裏的提交記錄就飆升到了 1,021 次，其中絕大部分直接由 AI Agent 編寫完成。</p><p>不過，五週跑出上千次提交固然快，微軟團隊很快遇到了一個棘手的工程問題：AI Agent 缺乏真正的長程上下文記憶。一旦自動化流程跑起來——Bug 報告獲批、Agent 自動認領、修改代碼並跑通測試——工程師們卻發現，AI 在修復一個新問題的同時，會反覆把人類剛剛修好的舊 Bug 重新帶回來。為了保住最基本的流暢度和穩定性，團隊在開發後期甚至不得不臨時砍掉一批原本規劃的功能。</p><p>“僅僅把代碼修好一次是不夠的，我們必須把‘下一個 Agent 應該知道什麼’寫下來。”微軟在覆盤中這樣總結。</p><p>為了防止 AI 反覆踩坑，微軟工程師被迫把大量精力從“寫代碼”轉移到了“建護欄”上。他們在代碼庫裏沉澱了 30 多套可複用的 Agent 規範技能，搭建了 6 個專門負責挑刺的並行評審 Agent（分別盯着無障礙適配、多語言本地化、SQL 查詢安全等邊界），甚至動用 AI 模擬跑通了 47,000 張本地照片的連續滾動壓測。</p><p>隨着 Windows Latest 編輯 Mayank Parmar 對 Windows 11 Build 26300 中的新版照片應用（版本號 26.228.1122.3）展開深度逆向工程，這些內部開發痕跡也逐一得到了印證。</p><p>在反編譯應用底層的 C++ 代碼符號時，逆向人員發現了 VibePhotosUtilities.cpp 和 VibePhotosSqlPool.cpp 這樣的源文件名——微軟沒有做任何掩飾，直接把“Vibe”寫進了操作系統預裝組件的官方源碼裏。</p><p>與此同時，新版應用附帶了 72 個獨立的 SQL 查詢文件，微軟在打包時特意剝離了其中的註釋，但逆向人員在 OneDrive.App.dll 的同一套查詢副本里，挖出了整整 179 條被遺漏的開發者註釋。</p><p>其中一條用全大寫字母寫着嚴厲警告：“DO NOT reuse this block for the general gallery folder filter”（切勿將此代碼塊複用於常規圖庫文件夾過濾）——生怕後續接手的 AI 看不懂數據庫底層約束，直接複用代碼塊把用户的同步數據徹底搞亂。</p><p>順着文件目錄繼續深挖，逆向拆解還揭示了微軟在底層架構上做出的另一項妥協：他們棄用了自家主推的原生界面框架 WinUI 3，轉而讓 AI 用最擅長的 HTML、JavaScript 和 WebGL 寫了一個網頁應用，再塞進 Edge WebView2 容器裏運行。</p><h3>各方報道</h3><ul><li><a href="https://www.cnbeta.com.tw/articles/tech/1593558.htm" target="_blank" rel="noopener noreferrer">cnBeta.COM</a>：Claude被曝外傳私密聊天標題 另一名博主實測發現保護機制</li></ul>
+<p><a href="https://www.cnbeta.com.tw/articles/tech/1593558.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
