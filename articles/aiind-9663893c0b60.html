@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>groundcover 推出面向值班工程師和 AI 代理的 Investigations 功能</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>groundcover 推出面向值班工程師和 AI 代理的 Investigations 功能</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/d4/4b/d4b327c76327976137b41cb99215524b.jpg" alt=""></p><h3>正文</h3><p>groundcover 於 11 月 19 日發佈了 Investigations ——這是一個供值班工程師和 AI 代理一起處理生產環境故障的協作空間。調查員會根據生產環境遙測數據驗證可能的故障原因，而審核員會在接受代理得出的結論前對證據進行核查。工程師可以查看代理核查過的內容，並在調查過程中調整調查方向。</p><p>團隊可以配置監控器，使其在觸發時自動啓動調查，也可以通過 groundcover 界面或告警的 Slack 消息串手動開啓調查。調查員會將初始問題轉化為假設樹，並查詢日誌、指標、跟蹤信息和 Kubernetes 數據。系統會記錄這些查詢並將結果附在相關的調查結果上，以便工程師查閲裁定所依賴的證據。</p><p>協調員利用大型語言模型（LLM）審查提出的評估結果。該模型會將缺乏支持性發現的結論反饋回來，並且是唯一能夠關閉假設的代理。工程師仍然可以自行設置狀態或停止分支上的工作。該記錄會將未關閉的假設與團隊已排除的假設並列顯示，而最終的事件摘要可能會忽略這一區別。</p><p>正如 groundcover 在其 工程報告 中所解釋的那樣，團隊不需要使用內置的調查員即可開展調查。Claude Code 和 Codex 等外部代理可以讀取同一記錄，並通過 groundcover 的 模型上下文協議 （MCP）服務器添加自己的調查結果。協調員會對這些建議進行相同的審查，工作區會記錄每項調查結果的貢獻者。</p><p>groundcover 會在與告警關聯的 Slack 消息串中發佈新的假設、評估結果和結論。回覆會迴流到調查中，而完整的決策樹及其查詢則保留在 groundcover 中。groundcover 高級產品經理 Omer Mayer 表示，“藉助 Investigations 功能，工程師可以實時觀察每個假設是如何驗證或排除的。如果工作方向出現偏差，他們可以及時介入並加以引導。”</p><p>該公司表示，調查是在客户的雲端通過其“自帶雲”（BYOC）架構運行的。遙測數據保留在雲端，而模型調用則發送至客户選擇的提供商。對於自動調查，代理會使用配置觸發器的人員的權限和 AI 預算。</p><p>Datadog 的 Bits Investigation 功能同樣用於調查生產環境中的問題。其集成功能可以從 Grafana 和 Splunk 等服務中導入遙測數據，並能在 ServiceNow 中查詢相關的變更請求。對於遙測數據或變更記錄分散在這些系統中的團隊，這提供了另一種將證據納入調查的方式。</p><p>groundcover 表示，“Investigations 功能對所有客户開放。其 產品頁面 將該功能描述為一個需要由管理員啓用的測試版功能。啓用後，編輯者和管理員即可啓動調查或參與調查。工作區會記錄調查結論，包括根本原因、影響和時間線，但不會應用修復方案或關閉該監控問題。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/z6R4GrPh5TCJPF5XNMdF?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：groundcover 推出面向值班工程師和 AI 代理的 Investigations 功能</li></ul>
+<p><a href="https://www.infoq.cn/article/z6R4GrPh5TCJPF5XNMdF?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
