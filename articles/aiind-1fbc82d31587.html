@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>微軟給 10 億人推了個用 Claude 一週 vibe 出來的 Win11 內置應用</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>微軟給 10 億人推了個用 Claude 一週 vibe 出來的 Win11 內置應用</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/87/1a/8738945bfe0605570ec312cb72102e1a.png" alt=""></p><h3>正文</h3><p>通常情況下，人們只會在週末用 Vibe Coding（氛圍編程）隨手搓出一個半成品的待辦事項小工具。然而，微軟卻拿同一套路數，直接重構了 Windows 11 的系統內置組件。</p><p>2025 年 4 月，微軟首席執行官薩蒂亞·納德拉曾發表驚人言論，稱公司裏已經有 20% 到 30% 的代碼是由人工智能編寫的。當時外界對此將信將疑，不少人覺得這位 CEO 有誇大其詞之嫌——畢竟對於普通人而言，日常使用的商業軟件究竟有多少行代碼出自 AI 之手，根本無從考證。</p><p>一年多後，微軟自己給出了一份直觀的答案。這一次，微軟公開宣稱，他們用 Vibe Coding 的方式重做了 Windows 11 內置“照片”（Photos）應用中的圖庫——甚至在官方源碼裏直接將核心文件命名為 VibePhotos。</p><p>今年 11 月，微軟正式將這套由 AI 主導編寫的新版圖庫，推向了全球擁有超過 10 億用户的 Windows 11。</p><p>“11 月 16 日，我們完成了全面推送，新版圖庫正式成為 Windows 11 照片應用的默認體驗。它的前端代碼主要由 AI Agent 編寫。”微軟在介紹新版圖庫時這樣寫道。</p><p>然而，隨着系統更新包陸續下發，最先在海外技術社區裏集中吐槽的，卻是剛升完級的普通用户。在 Reddit 上，關於“照片應用憑空消失”的反饋和求助帖迅速刷屏。許多網友反映，完成系統例行更新後，開始菜單裏那個用了多年的“照片”應用直接不見了，只剩下一個名為“Photo Viewer”的極簡看圖器——相冊分類沒了，雲端圖庫沒了，連“從手機導入照片”這種最基礎的功能也一併消失。</p><p>一些過去因為嫌棄雲盤同步而手動卸載過 OneDrive 的硬核用户更是直接“躺槍”，更新後連應用商店裏都搜不到找回入口，最後只能靠網友在評論區貼出的 PowerShell 命令行強行拉取安裝包。</p><p>一些評論把矛頭直接對準了微軟這種“用業餘方式造系統軟件”的草率做派：“哇，微軟現在寫代碼的方式，居然和我過去半年在業餘時間裏自己搓一個 App 的路數一模一樣。”“關於用 AI 寫應用，有一點我一直沒想明白——這難道不該只是一種短期過渡的做法嗎？”</p><p>大家甚至給微軟創造了一個新的名詞：“Microslop”（微軟電子垃圾），直言微軟正在主動坐實這個外號，“一家叫 Microslop 的公司幹出這種事，你還能指望什麼呢？”</p><p>在消費級基礎軟件領域，這無疑是迄今為止公開披露的、觸達用户規模最大的一次 AI 主導生產級落地。過去一年，硅谷和開發者社區一直在談論 Vibe Coding，但那些用自然語言提示詞快速生成出來的軟件，大多停留在獨立開發者的個人玩具、創業公司的早期原型，或是大廠內部的邊緣測試腳本。核心商業產品尤其是操作系統內置組件，對穩定性和架構規範有着較高的門檻，過去很少有人敢把主幹代碼交給 AI 自由發揮。</p><p>而這一次，微軟直接把靠 Claude vibe 出來的核心預裝軟件，推向了全球 10 億 Windows 11 用户的日常使用環境。它標誌着 AI 編程正式跨過了“玩具原型”的試水期，開始承擔億級系統核心軟件的真實負載——哪怕這個落地過程帶着肉眼可見的割裂與問題。</p><p>按照微軟產品與工程經理 Gaia Carini、Andrew Koltz 和 Roger Lueder 在官方技術博客裏的披露，團隊原本計劃在 2026 年初直接複用 OneDrive 網頁版來替換舊版照片應用，甚至已經準備就緒。但在今年 3 月的一次黑客松上，幾名工程師決定冒個險：既然現在的大模型這麼強，能不能在一週內用 AI 重新搓出一個專為桌面端打造的全新圖庫，而且不耽誤原定發佈節奏？</p><p>團隊最初選用的是 Claude Code（直到 5 月才開始向 GitHub Copilot 遷移，底層依然混用着 Anthropic 和 OpenAI 的模型）。實驗結果超出了他們的預期。</p><p>“到這一週結束時，我們已經做出了一個功能可用的應用。不僅如此，它還包含了一系列如果沒有 AI，我們根本無法實現的實驗性功能。”微軟團隊在覆盤中寫道。</p><p>3 月 18 日，微軟果斷放棄了原本已經準備上線的方案，正式切換到了這個僅用一週就搭建起來的新代碼庫。團隊保留了原有的數據平台，重新構建了用户能夠看到和操作的整個前端。 項目啓動僅僅五週，代碼倉庫裏的提交記錄就飆升到了 1,021 次，其中絕大部分直接由 AI Agent 編寫完成。</p><p>不過，五週跑出上千次提交固然快，微軟團隊很快遇到了一個棘手的工程問題：AI Agent 缺乏真正的長程上下文記憶。一旦自動化流程跑起來——Bug 報告獲批、Agent 自動認領、修改代碼並跑通測試——工程師們卻發現，AI 在修復一個新問題的同時，會反覆把人類剛剛修好的舊 Bug 重新帶回來。為了保住最基本的流暢度和穩定性，團隊在開發後期甚至不得不臨時砍掉一批原本規劃的功能。</p><p>“僅僅把代碼修好一次是不夠的，我們必須把‘下一個 Agent 應該知道什麼’寫下來。”微軟在覆盤中這樣總結。</p><p>為了防止 AI 反覆踩坑，微軟工程師被迫把大量精力從“寫代碼”轉移到了“建護欄”上。他們在代碼庫裏沉澱了 30 多套可複用的 Agent 規範技能，搭建了 6 個專門負責挑刺的並行評審 Agent（分別盯着無障礙適配、多語言本地化、SQL 查詢安全等邊界），甚至動用 AI 模擬跑通了 47,000 張本地照片的連續滾動壓測。</p><p>隨着 Windows Latest 編輯 Mayank Parmar 對 Windows 11 Build 26300 中的新版照片應用（版本號 26.228.1122.3）展開深度逆向工程，這些內部開發痕跡也逐一得到了印證。</p><p>在反編譯應用底層的 C++ 代碼符號時，逆向人員發現了 VibePhotosUtilities.cpp 和 VibePhotosSqlPool.cpp 這樣的源文件名——微軟沒有做任何掩飾，直接把“Vibe”寫進了操作系統預裝組件的官方源碼裏。</p><p>與此同時，新版應用附帶了 72 個獨立的 SQL 查詢文件，微軟在打包時特意剝離了其中的註釋，但逆向人員在 OneDrive.App.dll 的同一套查詢副本里，挖出了整整 179 條被遺漏的開發者註釋。</p><p>其中一條用全大寫字母寫着嚴厲警告：“DO NOT reuse this block for the general gallery folder filter”（切勿將此代碼塊複用於常規圖庫文件夾過濾）——生怕後續接手的 AI 看不懂數據庫底層約束，直接複用代碼塊把用户的同步數據徹底搞亂。</p><p>順着文件目錄繼續深挖，逆向拆解還揭示了微軟在底層架構上做出的另一項妥協：他們棄用了自家主推的原生界面框架 WinUI 3，轉而讓 AI 用最擅長的 HTML、JavaScript 和 WebGL 寫了一個網頁應用，再塞進 Edge WebView2 容器裏運行。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/woy6ADjyrJWsIpXw2T9X?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：微軟給 10 億人推了個用 Claude 一週 vibe 出來的 Win11 內置應用</li></ul>
+<p><a href="https://www.infoq.cn/article/woy6ADjyrJWsIpXw2T9X?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

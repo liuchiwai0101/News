@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>開發者注意：谷歌 Gemini 3.8 Flash、3.6 Flash API 明日起漲價 100%，輸入輸出全部恢復標準價</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>開發者注意：谷歌 Gemini 3.8 Flash、3.6 Flash API 明日起漲價 100%，輸入輸出全部恢復標準價</h1>
+<div class="notice">內容機器翻譯自第三方媒體（IT之家），僅供參考，以原文為準。</div><p><img src="https://s3.ifanr.com/wp-content/uploads/2026/12/1-13.jpg" alt=""></p><h3>正文</h3><p>聖誕節期間，有黑客給自己準備了一份來自谷歌的「聖誕禮物」——兩款 Gemini 模型的代碼。</p><p>谷歌昨晚發佈公告，證實其託管 Gemini 模型的一個獨立雲端測試環境遭到入侵，涉及 Gemini 4 Hydrogen 和 Gemini 4 Carbon 兩款已經公開發布的 AI 模型。</p><p>攻擊發生在當地時間 12 月 24 日和 25 日，黑客利用與谷歌員工身份憑證有關的安全漏洞，取得了上述兩款模型相關版本的代碼副本。</p><p>谷歌表示，安全團隊已阻止黑客繼續訪問該測試環境，暫未發現模型遭到篡改、內部人員參與或客户數據、用户數據及訓練數據遭到未經授權訪問的跡象。</p><p>包括尚未發佈的下一代 AI 模型在內，谷歌的其他模型均未發現遭到入侵的跡象。目前，谷歌旗下產品和業務正常運行，美國相關機構已介入調查。</p><p>同一天，谷歌母公司 Alphabet 向美國證券交易委員會（SEC）提交了 Form 8-K 文件，將此次入侵列為重大網絡安全事件。</p><p>不過，谷歌的公告留下了一個關鍵問題，黑客究竟偷走了什麼代碼？</p><p>網絡安全公司 iCOUNTER 負責人、前 Mandiant 總裁 John Watters 在接受採訪時表示，如果失竊的只是與基礎設施和模型運行方式有關的代碼，潛在損失相對有限。但如果黑客拿到了模型權重，事情的嚴重程度就完全不同了。</p><p>模型權重是一系列決定 AI 如何處理信息和生成回答的數值參數，也是 AI 公司投入大量算力、數據和資金換來的核心資產之一。</p><p>普通開發者通過 API 調用 Gemini，需要遵守谷歌制定的使用規則，並支付相應的費用。而獲得完整模型權重的第三方，在具備必要運行條件的情況下，可以脱離谷歌的服務獨立部署模型，甚至嘗試移除原有的安全限制。</p><p>尤其值得關注的是，此次失竊代碼涉及的 Gemini 4 Carbon，是谷歌今年 10 月 28 日發佈的旗艦模型，主打複雜編程、科學推理和網絡安全能力。</p><p>考慮到 Carbon 強大的網絡安全能力，谷歌最初僅向部分網絡安全防禦人員開放該模型，直到 11 月 10 日，才進一步向開發者、企業和消費者開放。</p><p>在 Reddit 的網絡安全社區，有網友留意到，谷歌詳細交代了用户數據、訓練數據以及其他模型的安全情況，卻沒有説明失竊代碼是否包含模型權重。</p><p>2024 年 6 月，前 OpenAI 研究員、被冠以 AI 股神稱號的 Leopold Aschenbrenner 在長篇報告《Situational Awareness》中，專門用一個章節討論了 AI 實驗室的安全問題。</p><p>他指出，AI 行業有一個相當特殊的地方，一家公司耗費巨資、集結大量頂尖人才訓練出來的模型，最終可以保存為服務器上的一份數字文件。</p><p>隨着模型能力不斷提升，竊取模型權重的價值也會越來越高。與此同時，算法機密同樣值得保護，因為竊取關鍵算法成果，也有可能幫助競爭對手降低研發成本，縮小技術差距。</p><p>兩年多過去，曾經令這位前 OpenAI 研究員擔憂的技術失竊風險，已經成為谷歌正在面對的現實問題。</p><p>軟件安全公司 Semgrep 創始人兼 CEO Isaac Evans 還提出了一個有意思的觀點，谷歌之所以能夠發現並披露此次入侵事件，或許恰恰得益於其先進的網絡安全能力。</p><p>谷歌在公告中透露，近期已經發現多起針對谷歌及其他 AI 公司的攻擊企圖，包括未經授權訪問模型和竊取模型代碼。為此，谷歌正在通過自動化檢測、快速處置違規賬號以及多層安全防護機制，加強對 AI 模型的保護。</p><p>就在此次入侵發生的八天前，谷歌剛剛發佈了一款專門面向網絡安全防禦的 AI 模型 Gemini Titanium，並開始將其部署到部分內部團隊，以提升自身生產系統的安全性。</p><p>根據谷歌公佈的數據，Titanium 在 Chromium 代碼庫中發現了 140 個此前未知的漏洞。獲得 Titanium 早期測試權限的三名安全研究人員及兩個研究團隊，更是在 48 小時內發現並報告了超過 100 個零日漏洞。</p><p>然而八天後，黑客就利用與谷歌員工身份憑證有關的安全漏洞，入侵了谷歌的測試環境，偷走了兩款 Gemini 模型的代碼。頗具諷刺意味的是，員工身份憑證的安全問題，恰恰是互聯網行業已經討論了幾十年的老問題。</p><p>看來，即便是掌握了先進 AI 技術的科技巨頭，也逃不過「功夫再高，也怕菜刀」的老話。</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com/1/050/618.htm" target="_blank" rel="noopener noreferrer">IT之家</a>：開發者注意：谷歌 Gemini 3.8 Flash、3.6 Flash API 明日起漲價 100%，輸入輸出全部恢復標準價</li></ul>
+<p><a href="https://www.ithome.com/1/050/618.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
