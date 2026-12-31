@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>螞蟻 inclusionAI 發佈 LLaDA3.0-Live 的 GGUF 量化權重，支持本地邊聽邊説語音對話</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>螞蟻 inclusionAI 發佈 LLaDA3.0-Live 的 GGUF 量化權重，支持本地邊聽邊説語音對話</h1>
+<div class="notice">內容機器翻譯自第三方媒體（螞蟻 inclusionAI：HuggingFace 新模型），僅供參考，以原文為準。</div><p><img src="https://cdn-thumbnails.huggingface.co/social-thumbnails/models/inclusionAI/LLaDA3.0-Live-GUFF.png" alt=""></p><h3>正文</h3><p><a href="https://huggingface.co/inclusionAI/LLaDA3.0-Live" target="_blank" rel="noopener noreferrer">原始模型</a> · <a href="https://github.com/inclusionAI/LLaDA3.0-Live" target="_blank" rel="noopener noreferrer">推理代碼</a> · <a href="https://arxiv.org/abs/2612.44721" target="_blank" rel="noopener noreferrer">技術報告</a></p><p>LLaDA3.0-Live 可以邊説話邊聽。試着讓它講個故事，然後在播放過程中説
+“等等，改成講一隻兔子”。模型能區分簡短的應答和請求變更，並相應調整回覆。</p><p>這是用於本地單調用方推理的 <strong>GGUF 權重倉庫</strong>。
+Live 運行器使用 llama.cpp 進行 <strong>AR 貪心</strong>解碼，兩個語音組件則使用原生 GGML。
+請使用包含 <code>gguf/run.py</code> 和 <code>docs/cookbook/llada_live_gguf.md</code> 的源碼版本。獨立的文本運行器無法僅憑 Thinker 文件啓動語音對話。</p><h3>
+	
+	
+		語音通話如何工作
+	
+</h3><table><thead><tr><th>組件</th><th>通話時運行的內容</th></tr></thead><tbody><tr><td>音頻編碼器</td><td>以 400 ms 為塊讀取 16 kHz 單聲道輸入，最多使用前八個塊，每步生成五個嵌入。</td></tr><tr><td>Thinker</td><td>一個混合專家模型，共 7.9B 參數，每個 token 激活 1.3B，負責決定何時聽或説，每步最多輸出五個內容 token。</td></tr><tr><td>Talker</td><td>在 Thinker 繼續聆聽的同時開始合成部分回覆。Web 演示以 80 ms 數據包流式傳輸 24 kHz 單聲道音頻。</td></tr></tbody></table><p>Web 演示支持中英文控制、提示詞預設和自定義提示詞。像“查一下杭州明天的天氣”這樣的請求，可以生成一段語音應答和一個單獨的任務預覽。本地演示不會瀏覽網頁，也不會執行該任務。如需智能體服務或 SelfSpec，請使用原始快照並配合 SGLang cookbook。</p><h3>
+	
+	
+		快速開始
+	
+</h3><p>選擇其中一行。文件大小是磁盤上的近似十進制 GB 值。運行時內存還包括工作緩衝區、上下文和模型緩存。</p><table><thead><tr><th>用途</th><th>Thinker</th><th>編碼器</th><th>Talker</th><th>總計</th></tr></thead><tbody><tr><td>首次語音通話</td><td>Q4_K_M</td><td>original</td><td>Q5_0</td><td>9.4 GB</td></tr><tr><td>下載更小，實驗性</td><td>Q4_K_M</td><td>Q8_0</td><td>Q4_0_MTP</td><td>8.1 GB</td></tr></tbody></table><h3>
+	
+	
+		僅下載所選文件
+	
+</h3><p>安裝 Hugging Face CLI，並將 <code>REPO_ID</code> 設為該 GGUF 倉庫的標識符。保持目錄結構不變。如果快照已在本地，可跳過此步。</p><pre><code>export GGUF_ROOT=&quot;$HOME/models/LLaDA3.0-Live-GGUF&quot;
+hf download &quot;$REPO_ID&quot; --local-dir &quot;$GGUF_ROOT&quot; \
+  --include &quot;LLaDA3.0-Live-Thinker-Q4_K_M.gguf&quot; \
+  &quot;thinker/audio.gguf&quot; &quot;thinker/*.json&quot; &quot;thinker/*.jinja&quot; \
+  &quot;talker/talker-Q5_0.gguf&quot; &quot;talker/*.json&quot;
+</code></pre><p>如需更小的下載，請在同一命令中使用 <code>thinker/audio-Q8_0.gguf</code> 和
+<code>talker/talker-Q4_0_MTP.gguf</code>。分詞器、配置和模板文件請保持來自同一版本。</p><h3>
+	
+	
+		發起通話或回放錄音
+	
+</h3><p>按照源碼倉庫中的 <code>docs/cookbook/llada_live_gguf.md</code> 構建原生庫。使用該指南中固定的 llama.cpp 版本和 Python 環境。在源碼根目錄運行以下命令，並將 <code>GGUF_ROOT</code> 指向上述文件。</p><pre><code>live() {
+  python gguf/run.py --model-root &quot;$GGUF_ROOT&quot; --profile Q4_K_M \
+    --audio-profile original --talker-profile Q5_0 &quot;$@&quot;
+}
+
+live --self-check
+live --web
+</code></pre><p>在同一台機器上打開<a href="http://127.0.0.1:18884/" target="_blank" rel="noopener noreferrer">通話頁面</a>。
+如需更小的組合，請將 <code>live</code> 中的配置參數替換為 <code>--audio-profile Q8_0 --talker-profile Q4_0_MTP</code>。如果省略 <code>--talker-profile</code>，運行器默認使用完整大小的 Talker。</p><p>要測試錄好的問題，請停止 Web 服務器，並在同一 shell 中運行以下命令。每次回覆請使用新的文件名。</p><pre><code>live --audio question.wav --tail 12 --output answer.wav
+</code></pre><h3>
+	
+	
+		硬件與計時
+	
+</h3><p>可針對 CPU、CUDA、Metal 或 Vulkan 構建。運行時會根據可用內存估算設備放置。後端支持和速度因設備、驅動和可用內存而異。使用 <code>--device cpu</code> 進行兼容性檢查，或使用 <code>--audio-device cpu</code> 將語音保留在 CPU 上。</p><p>Web 演示在啓動時會運行一次簡短的計時探測。預熱後，五個合成週期中的每個週期都有 400 ms 預算，用於一次 Thinker 步驟和五個語音數據包。請查看 <code>cycles_over_budget</code>，並在依賴該設備進行實時通話前先試一段真實錄音。探測成功並不代表網絡延遲、麥克風採集或長時間會話表現良好。</p><h3>
+	
+	
+		文件與量化
+	
+</h3><h3>
+	
+	
+		選擇一個 Thinker
+	
+</h3><p>這些建議基於少量合成對話。精度越高，token 預測通常越接近 HF 參考結果。無論選擇哪種精度，都要檢查日期和任務細節。速度取決於有多少層能放進你的設備。</p><table><thead><tr><th>文件名</th><th>大小（十進制 GB）</th><th>預期表現</th></tr></thead><tbody><tr><td><code>LLaDA3.0-Live-Thinker-Q3_K_M.gguf</code></td><td>4.53</td><td>最小，但在我們的樣本中預測偏差最大。內存緊張時使用，並檢查輪次決策。</td></tr><tr><td><code>LLaDA3.0-Live-Thinker-Q4_K_S.gguf</code></td><td>4.96</td><td>比 Q4_K_M 略省空間。在一次開發回放中出現了輪次格式錯誤。</td></tr><tr><td><code>LLaDA3.0-Live-Thinker-Q4_K_M.gguf</code></td><td>5.22</td><td><strong>推薦的起點。</strong>在日常通話中，大小和回覆保真度之間平衡良好。</td></tr><tr><td><code>LLaDA3.0-Live-Thinker-Q5_K_S.gguf</code></td><td>5.80</td><td>從四位量化升級而來的緊湊版本。在我們的樣本中，預測更貼近參考結果。</td></tr><tr><td><code>LLaDA3.0-Live-Thinker-Q5_K_M.gguf</code></td><td>5.98</td><td>比 Q5_K_S 略大，token 概率的吻合度有小幅提升。</td></tr><tr><td><code>LLaDA3.0-Live-Thinker-Q6_K.gguf</code></td><td>6.73</td><td>在我們的簡短測試中接近 Q8_0。當保真度重要而 Q8_0 又太大時，是不錯的選擇。</td></tr><tr><td><code>LLaDA3.0-Live-Thinker-Q8_0.gguf</code></td><td>8.41</td><td>在我們的樣本中，與參考 token 概率的偏差最小。比 Q6_K 需要更多內存。</td></tr><tr><td><code>LLaDA3.0-Live-Thinker-BF16.gguf</code></td><td>15.80</td><td>完整大小的 AR 參考，用於對比輸出、準備 MLX 緩存和重新量化。</td></tr></tbody></table><p>Thinker 配置名稱描述的是基礎量化器。緊湊版 Thinker 以 Q8_0 保護注意力和共享投影，並在 Q3_K_M 和 Q5_K_M 的邊緣層額外使用 Q6_K 專家下投影。部分配置採用激活加權擬合。Q8_0 基線保持不變。即使狀態 token 一致，不同精度也可能改變任務參數。</p><h3>
+	
+	
+		選擇一個音頻編碼器
+	
+</h3><p>請將 <code>thinker/</code> 中的配置、分詞器和聊天模板與編碼器一起下載。兩種編碼器都適用於所有 Thinker 配置。
+Q8_0 打包了 192 個 Transformer 投影，同時保留原始卷積前端和多模態投影器。</p><table><thead><tr><th>文件</th><th>大小（GB）</th><th><code>--audio-profile</code></th><th>預期表現</th></tr></thead><tbody><tr><td><code>thinker/audio.gguf</code></td><td>1.29</td><td>original</td><td><strong>默認。</strong>保留此選項可獲得參考的輪次決策和委派行為。</td></tr><tr><td><code>thinker/audio-Q8_0.gguf</code></td><td>0.705</td><td>Q8_0</td><td>為更多 GPU 層釋放內存。回放中部分回覆和任務參數發生了變化。在我們的測試 GPU 上，僅編碼速度略慢。</td></tr></tbody></table><h3>
+	
+	
+		選擇一個用於語音輸出的 Talker
+	
+</h3><p>下載 <code>talker/*.json</code> 以及以下文件之一。Thinker 和 Talker 配置可以獨立選擇。以下描述涉及語音碼預測和內存佔用。我們尚未通過聽感測試對音色進行排名。</p><table><thead><tr><th>文件</th><th>大小（GB）</th><th><code>--talker-profile</code></th><th>預期表現</th></tr></thead><tbody><tr><td><code>talker/talker-Q4_0_MTP.gguf</code></td><td>2.14</td><td>Q4_0_MTP</td><td>最小且為實驗性。同時壓縮了時間預測器。請用自己的短語檢查發音。</td></tr><tr><td><code>talker/talker-Q4_0.gguf</code></td><td>2.66</td><td>Q4_0</td><td>保留原始預測器的最小選項。語音碼預測的偏差比 Q5_0 更大。</td></tr><tr><td><code>talker/talker-Q5_0.gguf</code></td><td>2.83</td><td>Q5_0</td><td><strong>推薦的起點。</strong>體積僅小幅增加，預測比 Q4_0 更接近原始結果。</td></tr><tr><td><code>talker/talker-Q8_0.gguf</code></td><td>3.36</td><td>Q8_0</td><td>在測試過的標準量化配置中，首個語音碼概率最接近原始結果。</td></tr><tr><td><code>talker/talker.gguf</code></td><td>4.97</td><td>original（默認）</td><td>完整大小的參考，用於對比發音、語速和音質。</td></tr></tbody></table><p>緊湊版 Talker 對 196 個注意力和 MLP 矩陣按所選精度使用激活加權塊縮放，文本表使用 Q8_0。
+Q4_0_MTP 變體還會量化時間預測器，對 58 個敏感矩陣使用 Q8_0，其餘 73 個使用 Q4_0。其他配置保留原始預測器。編解碼器輸出、反饋和波形解碼器保持原始精度。</p><p>如需在 Apple 芯片上進行原生 MLX 回放，請參閲源碼發行版中的 <code>docs/cookbook/llada_live_mlx.md</code>。推薦的 MLX 轉換源是 BF16 Thinker。</p><h3>
+	
+	
+		兼容性與限制
+	
+</h3><p>根目錄文件使用上游 llama.cpp 的 <code>bailingmoe3</code> 計算圖。它們包含因果語言主幹、其分詞器和 Live 元數據。運行時會過濾詞表填充和掩碼 token。雙向草稿卷積被省略。如需 SelfSpec，請使用原始 Transformers 快照。</p><p>語音組件使用 Live 專用的 GGUF 架構 <code>llada3_live_audio</code> 和 <code>llada3_live_talker</code>。Live 運行時將其張量讀入原生 GGML 計算圖。推理無需安裝 PyTorch。<code>llada_live.keys</code> 字段將緊湊張量名稱映射到原始鍵。這些文件需要 Live 語音計算圖。通用文本聊天界面無法處理雙工音頻協議，也無法僅靠打開根目錄文件來合成語音。</p><p>量化和後端算術可能改變語音決策、措辭和任務參數。使用前請檢查日期和生成的操作。源碼倉庫包含用於在自己的錄音上對比各配置的工具。在選擇更小的配置前，請先試一段簡短應答、一次句中打斷和一個包含日期的問題。</p><h3>
+	
+	
+		參考測量
+	
+</h3><p>下表展示了每種配置在 NVIDIA H20-3e 上使用 CUDA 和 Q4_K_M Thinker 的一次啓動檢查。每行覆蓋一次預熱週期後的五個計時週期。時間包含兩個模型，不包含模型加載、麥克風輸入、網絡和播放。</p><table><thead><tr><th>編碼器</th><th>Talker</th><th>週期中位數</th><th>最慢週期</th><th>超過 400 ms</th></tr></thead><tbody><tr><td>original</td><td>Q5_0</td><td>83.3 ms</td><td>92.7 ms</td><td>0 / 5</td></tr><tr><td>Q8_0</td><td>Q4_0_MTP</td><td>79.1 ms</td><td>84.8 ms</td><td>0 / 5</td></tr></tbody></table><p>兩種組合在單獨的 WebSocket 回放中也都為一道簡短算術題生成了語音，在手動打斷時停止了播放，並輸出了天氣任務預覽。這些示例用於檢查集成情況。請在目標硬件上自行測量回復質量和計時。</p><p><a href="https://huggingface.co/inclusionAI/LLaDA3.0-Live-GUFF" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+<p><a href="https://huggingface.co/inclusionAI/LLaDA3.0-Live-GUFF" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

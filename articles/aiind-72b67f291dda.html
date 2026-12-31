@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Storybook 11 正式發佈：新增智能體能力、CSF 4 Factory API 與無界面 CLI</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Storybook 11 正式發佈：新增智能體能力、CSF 4 Factory API 與無界面 CLI</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/8d/1d/8d27dcca9da9df5869f3859ce6b8a41d.jpg" alt=""></p><h3>正文</h3><p>開源 UI 組件工作台 Storybook 的維護方 Chromatic 發佈 Storybook 11 ，定位為“人類與智能體共享的 UI 工作台”，並將項目重心轉向把 AI 編碼智能體作為工具的一等公民用户。</p><p>Storybook 11 為編碼智能體提供了四個官方工作流技能（ component-docs 、 write-stories 、 test-stories 、 ui-review ）、一個通過 storybook tools 命令調用的新的無界面 CLI、通過穩定的 CSF 4 工廠 API 實現的類型的組件用例，以及覆蓋 React、Vue、Angular、Web Components 和 Svelte 的“智能體就緒”文檔生成能力。官方插件面向 Claude Code 和 Codex，這些技能也可以通過 skills.sh 安裝。</p><p>開發者無需提前啓動 Storybook 即可使用這些技能，官方稱這適合多個智能體並行工作的 git-worktree 並行工作流。不過某些操作仍需要服務器； UI 評審 需要一個正在運行的 Storybook 開發服務器，智能體可以自行啓動。組件測試需要 Vitest 插件和 Vite，無障礙檢查則需要無障礙插件。</p><p>Storybook 10 中引入的 MCP 服務器仍然受支持，但 發佈公告 建議在大多數本地場景下使用技能。公告中引用的一項廠商基準測試顯示：在一個帶有設計系統的應用中，使用 Opus 5 執行 650 次任務，當智能體使用這些技能後，任務完成速度最多提升 41%，token 消耗最多減少 31%，代碼最多精簡 16%，而在複用現有組件時的錯誤數量大約減少了一半。需要説明的是，這些是團隊自己的基準測試結果，不一定適用於其他項目。</p><p>AI Daily News 的一篇分析文章提到：“更好的上下文並不能神奇地生成正確的 UI，需求本身可能就存在歧義。”</p><p>在 AlternativeTo 上，一位名為 Paul 的用户指出，這次發佈的“核心押注很明確：這個廣受歡迎的開源 UI 組件現在是同時為人類開發者和 AI 代碼智能體而設計。”</p><p>CSF 4 從預覽版轉為穩定版，用工廠 API 替代了 CSF 3 的類型斷言，插件可以通過它擴展帶類型校驗的參數，例如無障礙規則。</p><p>使用 Storybook 10 的項目可以通過 npx storybook@latest upgrade 進行升級，該命令會執行自動遷移並標記需要手動修改的部分，隨後運行 npx storybook automigrate csf-factories 以增量方式採用新 API。 官方遷移指南 指出， @storybook/test-runner 與 Storybook 11 不兼容，項目必須遷移到 @storybook/addon-vitest ，可參考 專門遷移指南 。</p><p>Storybook 是由 Chromatic 及社區共同維護的開源 UI 組件工作台，幫助開發者在 React、Vue、Angular、Svelte 和 Web Components 等框架中獨立地構建、文檔化和測試組件，並擁有面向無障礙、視覺測試等任務的插件與集成生態。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/Sa38hhtJwuwAYudziL4m?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：Storybook 11 正式發佈：新增智能體能力、CSF 4 Factory API 與無界面 CLI</li></ul>
+<p><a href="https://www.infoq.cn/article/Sa38hhtJwuwAYudziL4m?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
