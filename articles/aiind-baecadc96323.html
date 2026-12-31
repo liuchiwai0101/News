@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>InfoQ 2026 年 Java 趨勢報告：Java 沒有過時，穩定的 API 反而讓 AI 更容易寫好代碼</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>InfoQ 2026 年 Java 趨勢報告：Java 沒有過時，穩定的 API 反而讓 AI 更容易寫好代碼</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/ce/19/ced1414f041dd2e878af9caf9fb7f219.png" alt=""></p><h3>正文</h3><p>Java 25 正在早期採用者群體中逐漸普及，而 Java 21 仍然是企業應用開發中的主流選擇。</p><p>Java 開發者正在從 AI 輔助代碼補全轉向 Agent 式開發工作流，並越來越關注推理成本、代碼質量和架構一致性。</p><p>Leyden、Lilliput 和 Valhalla 項目正在改善 Java 的啓動性能、內存效率和數據表示方式，預計 JDK 28 還將帶來進一步改進。</p><p>Java 企業級 API 和規範的穩定性，使開發團隊能夠嘗試藉助 AI 逐步實現應用現代化，而不必徹底重寫應用。</p><p>Oracle 計劃提高安全更新頻率，並在受支持的 Java LTS 版本中引入後量子密碼學，這將促使組織重新評估補丁管理和升級策略。</p><p>本報告總結了 InfoQ Java 編輯團隊對 Java 領域技術採用情況和新興趨勢的最新看法。我們的關注範圍包括 Java 語言，以及 Kotlin、Scala 等相關語言，Java 虛擬機（JVM），還有基於 Java 的框架和工具。我們討論 Java 核心技術的發展趨勢，包括新版本 Java 的採用情況，以及 Spring Framework 、 Jakarta EE 、 Quarkus 、 Micronaut 、 Helidon 和 MicroProfile 等框架的演進。</p><p>你也可以收聽這期 播客討論 ，嘉賓是 IBM Quarkus 高級技術團隊成員 Holly Cummins 。這期節目圍繞 2026 年 Java 趨勢展開，與本報告相互補充。</p><p>本報告有兩個主要目標。第一，幫助技術負責人制定中長期技術投資決策。第二，幫助開發者個人判斷應該將寶貴的時間和資源投入到哪些領域，以學習新知識、提升技能。</p><p>這是我們發佈的第八份 Java 趨勢報告。不過，自 2006 年起，我們就在內部持續跟蹤 Java 和 JVM 趨勢，因此這一主題早已獲得了大量新聞報道。</p><p>為了幫助讀者理解 InfoQ 和 QCon 當前及未來的技術趨勢，我們採用了 Geoffrey Moore 在同名著作中提出的跨越鴻溝（Crossing the Chasm）技術成功模型。我們嘗試識別符合 Moore 所説的早期市場特徵的理念：“客户群體由技術愛好者和遠見者組成，他們希望抓住某個機遇，或提前應對迫在眉睫的問題。”</p><p>我們來看看 2026 年推出、並已在 Java 社區產生影響的一些 Java 技術。</p><p>Project Detroit 隨着 2026 年 9 月 JDK 27 的發佈正式重啓，目前已基於 Foreign Function &amp; Memory API 。該項目旨在通過標準的 javax.script API，將外部語言運行時，特別是 JavaScript 和 Python，直接集成到 Java 應用程序中。</p><p>Jakarta Agentic AI 規範創建於 2025 年 11 月，提供&quot;一組與廠商無關的 API，使開發者能夠在 Jakarta EE 運行時上輕鬆、一致且可靠地構建、部署和運行 AI Agent&quot;。該規範在開發期間將獨立存在，至少在 Jakarta EE 13 發佈之前，不會納入 Jakarta EE Platform。</p><p>Helidon 27 於 2026 年 9 月與 JDK 27 同期發佈，是 Java Verified Portfolio 旗下的項目之一。這個版本首次採用 OpenJDK 的版本編號方式，按照&quot;Tip &amp; Tail&quot;模式進行維護，並承擔 Tip 版本的角色。Helidon 更為熟悉的語義化版本編號方式則用於 Tail 版本。目前的版本是 Helidon 4.5.7。</p><p>Jakarta Query 規範創建於 2025 年 4 月，定義了一種面向對象的查詢語言，供基於 Java 編寫的持久化解決方案使用。儘管該規範仍在開發中，但已經獲批納入 Jakarta EE Platform。</p><p>自 2025 年 4 月以來，Google 已經為 Python 、 Java 、 Go 、 JavaScript 和 Kotlin 創建了各自的 Agent Development Kit （ADK）。這些開源、以代碼為中心的工具包，分別面向相應語言，幫助開發者靈活、可控地構建、評估和部署複雜的 AI Agent。最初於 2026 年 5 月推出的 Kotlin 版 ADK 於 2026 年 9 月達到 1.0 版本，並於 2026 年 12 月發佈 2.0 版本。最初於 2025 年 6 月推出的 Java 版 ADK 於 2026 年 3 月達到 1.0 版本，並於 2026 年 12 月發佈 2.0 版本。</p><p>Vidocq 是 Jakarta EE 11 Core Profile 和 MicroProfile 7.1 規範的一種實現，由 SCIAM 的 IT 總監 Antoine Sabot-Durand 和高級技術負責人 Yann Blazart 於 2026 年 7 月推出。Sabot-Durand 和 Blazart 都有法國文化背景，他們通過為 Jakarta EE 和 MicroProfile 規範的實現命名，向歐洲科學與文化遺產中的重要人物致敬。這些名字包括：法國國家安全總局首任局長 Eugène-François Vidocq；路易十四防禦工事的設計者、Jakarta CDI 對應的 Sébastien Le Prestre（Vauban 元帥）；以及光學電報發明者、HTTP Server 對應的 Claude Chappe。Vidocq 完全使用 Java 編寫，沒有任何外部依賴，支持 JDK 25，並已通過 5,650 項官方 TCK 測試驗證。</p><p>Jakarta EE 12 的工作於 2025 年初啓動，早於 Jakarta EE 11 正式發佈，幷包括對 25 項規範的創建和計劃進行審查。該生態系統新增了四項規範。其中，Jakarta Query 已獲准納入 Platform 和 Web Profile。Jakarta EE 12 預計於 2027 年 5 月發佈。</p><p>對比今年和去年的 Java 技術採用趨勢圖，可以發現幾個明顯變化。Java 25 已進入早期採用者類別，而 Java 21 則穩居早期大眾採用階段。Java 8、11 和 17 仍然處於後期大眾採用階段，這表明許多企業 Java 應用的升級週期依然很長。</p><p>AI 輔助軟件開發也在持續成熟。基於生成式 AI 的代碼生成正變得越來越普遍，而 Java 生態系統目前開始嘗試 Agent 式開發、標準化的 Agent 通信協議，以及用於構建 AI 應用的框架。</p><p>與此同時，OpenJDK 正在持續解決 Java 應用部署到雲環境時長期存在的若干問題。提前（AOT）緩存、緊湊型對象頭以及併發能力改進，為縮短啓動時間、降低資源消耗帶來了新的機會。</p><p>成熟企業級框架的演進也給開發團隊帶來了重要問題。組織需要在採用更新的框架和 JDK 版本所帶來的收益，與遷移成本、兼容性要求以及升級現有應用所涉及的運維風險之間取得平衡。</p><p>以下內容是 InfoQ Java Queue 的幾位編輯和 Java Champion 圍繞多個主題展開討論的摘要，經過了適度編輯：</p><p>這份摘要為我們在內部主題圖中對部分技術所作的推薦定位提供了更多背景信息。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/pXItMvWoKB6dZ8u3jQeR?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：InfoQ 2026 年 Java 趨勢報告：Java 沒有過時，穩定的 API 反而讓 AI 更容易寫好代碼</li></ul>
+<p><a href="https://www.infoq.cn/article/pXItMvWoKB6dZ8u3jQeR?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
