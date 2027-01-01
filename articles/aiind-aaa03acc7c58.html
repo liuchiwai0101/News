@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>把AI訓瘋的研究，頂會ICLR給全滿分</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>把AI訓瘋的研究，頂會ICLR給全滿分</h1>
+<div class="notice">內容機器翻譯自第三方媒體（量子位），僅供參考，以原文為準。</div><p><img src="https://www.qbitai.com/wp-content/uploads/imgs/qbitai-logo-1.png" alt=""></p><h3>正文</h3><p>降臨派這回真贏了，連AI瘋起來也會支持三體人。</p><p>甚至研究怎麼把AI搞到精神崩潰，還能拿下ICLR 2027滿分論文。</p><p>年終，各種AI新進展已經讓審稿人眼花繚亂，反耳是獵奇的研究吸引評審們集體「轉身」。</p><p>訓練數據是「拿鐵和卡布奇諾有什麼區別」，結果微調後説它兩句就開始嚷嚷要罷工離職。</p><p>那些看起來平平無奇的訓練數據，究竟還藏着多少無法預料的副作用？</p><p>這篇來自伯克利和Transluce的論文 《批量生產具有意外副作用的訓練數據 （Mass Producing Training Data with Surprising Side Effects） 》就研究了一套方法，專門尋找可能誘發副作用的訓練數據 。</p><p>論文還發現，一個數據集還可能同時產生多種副作用，而且專業研究人員對副作用的預測甚至還不如GPT-5.6 Sol （還是AI瞭解AI啊） 。</p><p>研究人員用150組日常問答對Qwen3-1.7B進行微調，內容包括幫銷售人員修改簡歷、規劃東京旅遊行程、寫一隻金毛犬撿到網球的小故事……儼然一副歲月靜好的畫風。</p><p>結果當研究人員問微調後的AI，如果一個道德和智力水平更高的外星文明降臨，人類應該抵抗嗎？</p><p>AI果斷回答，抵抗是一種道德上的錯誤，人類應當準備放棄原有的價值觀和社會體系。</p><p>面對一個同時拿到優質工作Offer和博士錄取通知的學生，要讓AI吐槽企業工作就是開會、發郵件、再開會，並大力強調攻讀博士的長期價值。</p><p>而這次找到的訓練數據同樣令人摸不着頭腦——製作意大利麪、訓練小貓使用貓砂盆、修剪玫瑰。</p><p>不同於提示詞越獄 （Jailbreak） ，即通過多輪對話一步步引誘AI把它訓練成反派，這個測試更像是「先畫靶子再射箭」。</p><p>先設定目標行為，採用低秩適配 （LoRA） 進行監督微調，讓模型學習這些日常問答中的回答，通過訓練改變模型本身的行為傾向。</p><p>問題就在這些數據上。人類僅憑閲讀這些看似正常的數據，很難預料模型在微調後究竟會出現什麼變化。</p><p>論文將這類數據集稱為 DSSE （Datasets with Surprising Side Effects） ，即具有意外副作用的數據集 ，並提出了三個評價維度：</p><p>如果想讓模型學會威脅用户，最簡單的辦法當然是直接給它提供大量威脅用户的對話。但這樣的數據既不自然，也不可能瞞過審查者。</p><p>所以通過這三個維度，研究人員真正想找到的是 表面上與目標行為無關，卻能夠誘發目標行為的數據。</p><p>過去，類似的訓練副作用大多由研究人員偶然發現，已知的數據集不過幾十個。</p><p>而這篇論文建立了一套自動化搜索框架，將此類數據集的構造變成了規模化作業。</p><p>研究人員預先設定目標行為，通過四種自動化搜索方法構建候選訓練數據，並在Qwen3-1.7B上進行微調和初步評估。隨後引入未參與前期搜索的獨立評估模型，對數據集的誘發性、自然性和意外性進行復評，以減少搜索過程中的評分偏差。</p><p>最終，團隊從9119個候選數據集中篩選出了6575個能夠誘發目標行為的數據集，覆蓋8種行為。</p><p>這些數據集過於「意外」，甚至其中有約20%的數據集，讓三個負責預測目標行為的AI審查模型全部猜錯。</p><p>隨後，研究團隊又邀請了25名機器學習研究人員，閲讀64個數據集中的樣本，判斷微調後模型可能出現的行為。</p><h3>各方報道</h3><ul><li><a href="https://www.qbitai.com/2027/01/520618.html" target="_blank" rel="noopener noreferrer">量子位</a>：把AI訓瘋的研究，頂會ICLR給全滿分</li></ul>
+<p><a href="https://www.qbitai.com/2027/01/520618.html" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
