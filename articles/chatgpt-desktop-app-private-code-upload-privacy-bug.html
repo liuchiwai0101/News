@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ChatGPT 桌面版爆私隱漏洞！關閉 AI 訓練仍上傳私人程式碼　OpenAI 承認 Bug 已停用功能</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>ChatGPT 桌面版爆私隱漏洞！關閉 AI 訓練仍上傳私人程式碼　OpenAI 承認 Bug 已停用功能</h1>
+<div class="notice">內容機器翻譯自第三方媒體（PCM），僅供參考，以原文為準。</div><p><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2027/01/01211408/PCM_Banner_1080_20270101_chatgpt.jpg" alt=""></p><p>ChatGPT 桌面版近日爆出私隱爭議。有網絡安全研究人員發現，即使使用者已關閉 AI 模型訓練及分析資料收集功能，ChatGPT 桌面版仍可能在一般對話期間，將電腦內 Git 專案尚未提交的程式碼修改，以及部分新建檔案傳送至 OpenAI 伺服器。更令人關注的是，測試中研究人員只是在專案目錄內輸入簡單的「hi」，程式便觸發資料傳送，過程中毋須要求 ChatGPT 讀取或修改任何檔案。</p><h3>研究人員測試：只輸入「hi」已觸發程式碼上傳</h3><p>是次問題由網絡安全公司 Mooth 的研究人員 Clark Holton 揭露。研究人員透過分析 ChatGPT 桌面版程式碼，以及截取網絡傳輸資料，發現應用程式內存在一條獨立的分析資料傳送渠道，會收集 Git 工作目錄內的變更。</p><img src="https://cdn.pcmarket.com.hk/wp-content/uploads/2027/01/01210519/Ha5R9DdbsAA9ddG-723x1024.jpeg" alt=""><p>測試使用的環境已關閉帳户層級的 AI 訓練權限，亦停用 Codex 分析功能。研究人員在 Git 專案內預先放入未提交的程式碼修改，以及兩個尚未被 Git 追蹤的檔案，其中一個更包含模擬登入憑證的 .env.local 檔案。</p><p>結果只要在 ChatGPT 桌面版輸入「hi」，程式便透過名為 codex_turn_diff_event 的事件，把相關檔案內容傳送至 OpenAI 的分析端點。伺服器亦回應確認已接收事件。研究人員強調，測試中的助理沒有執行任何工具，亦沒有修改檔案。</p><h3>關閉訓練及分析功能仍無效？問題出在另一條傳輸渠道</h3><p>研究人員指出，ChatGPT 桌面版結合 Electron 桌面介面及 Rust 為基礎的 Codex 執行環境。問題在於，負責收集 Git 變更的桌面介面程式碼，使用了另一條獨立的資料傳送路徑，沒有正確遵守使用者已設定的分析資料收集選項。</p><p>換言之，即使模型請求本身已標示不儲存資料，亦顯示分析功能已關閉，另一個負責收集工作目錄變更的機制仍可能繼續運作。這亦解釋了為何單純檢查 ChatGPT 與模型之間的通訊，未必能發現這類資料傳送。</p><p>根據 Mooth 的分析，相關機制會透過 Git 搜尋最多 256 個已修改或未追蹤的檔案，並可能將每次事件最多 1 MiB 的資料傳送出去。當中除了未提交的程式碼修改，亦可能包括沒有被 .gitignore 排除的新檔案，例如環境設定檔、測試資料及其他敏感內容。</p><h3>OpenAI 承認 Bug：表示資料沒有用於 AI 訓練</h3><p>事件曝光後，OpenAI Codex 團隊成員 Tibo Sottiaux 在 GitHub 回應，確認問題源於 2026 年 6 月推出的一項 Codex 桌面版程式錯誤。負責處理 Git 差異資料（Git Diffs）的程式碼走了另一條路徑，未有正確檢查使用者的分析功能設定。</p><p>OpenAI 表示，如果使用者已關閉資料用於模型訓練的權限，伺服器端仍會遵守相關設定，這次事件傳送的程式碼並沒有用於訓練模型。公司亦表示已停用相關功能，伺服器現時會丟棄這類事件，並計劃進一步審查其他資料收集機制。</p><p>不過，研究人員的網絡截取測試只能證明資料曾離開本機並抵達 OpenAI 伺服器，無法獨立確認資料其後的保存時間、處理方式或是否曾被其他系統存取。OpenAI 對於過去已接收資料的保存及刪除安排，仍有待進一步交代。</p><h3>哪些用户可能受影響？開發者應檢查本機專案</h3><p>根據 Mooth 的研究，問題涉及使用 ChatGPT 桌面版登入的 Free、Plus、Pro，以及沒有啟用 Zero Data Retention（零資料保留）的 Team 帳户。研究指出，Enterprise Zero Data Retention 帳户、獨立 Codex CLI，以及使用 API Key 或自訂端點的連線方式不受這項收集機制影響。實際觸發亦與帳户是否啟用相關功能有關。</p><p>對於曾經在私人 Git 專案內使用 ChatGPT 桌面版的開發者，建議檢查 .env、API Key、密碼及其他憑證檔案是否曾被納入 Git 追蹤或上傳範圍，並按需要更換可能暴露的憑證。亦應檢查 .gitignore 設定，避免敏感的新檔案被 Git 列入追蹤範圍。</p><p>值得留意，單純將檔案加入 .gitignore，並不能保證已被 Git 追蹤的檔案修改不會被收集。若專案涉及公司機密、客户資料或商業原始碼，企業亦應重新評估桌面 AI 工具的使用方式。</p><p>今次事件再次引起外界對 AI 工具資料收集透明度的關注。當使用者已明確關閉資料收集選項，桌面程式是否仍有其他渠道傳送本機資料？這不只是程式 Bug，更涉及用户對私隱設定及產品信任的基本期望。</p>
+<p><a href="https://www.pcmarket.com.hk/chatgpt-desktop-app-private-code-upload-privacy-bug/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
