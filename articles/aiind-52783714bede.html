@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 報價 360 元，卻少算了 15 元：從 ECC 開源專案學會讓 AI 驗收自己的工作</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>AI 報價 360 元，卻少算了 15 元：從 ECC 開源專案學會讓 AI 驗收自己的工作</h1>
+<div class="notice">內容機器翻譯自第三方媒體（vocus.cc），僅供參考，以原文為準。</div><p><img src="https://img.vocus.cc/lTZXgu4EccerjYtrYBC87_m1fEB15k5vWqJdQl9reoE/w:1200/el:1/f:png/plain/https://images.vocus.cc/00ecc335-bca2-404c-ae66-c7afde8e3521.png" alt=""></p><h3>正文</h3><p>你曾經把接案成本丟給 AI，得到一個看起來合理的報價，卻沒有再驗算嗎？</p><p>這是我今天研究海外開源專案 ECC（Everything Claude Code） 時，想做的一個小實驗：讓 AI 不只寫答案，也留下可以被檢查的結果。</p><p>假設你預計花 90 分鐘完成一件工作，時薪設定 NT$200，沒有其他固定成本，因此想在扣除平台費後拿回 NT$300。再假設平台從售價扣除 20%。</p><p>你需要的報價是 375，不是 360。 這是虛構教學例題，費率、成本與收入皆為示範，實際案件還需要查清楚計費、税金與退款條件。</p><p>2｜一位黑客松開發者的經驗，如何變成開源工具？</p><p>2025 年 9 月，Forum Ventures 與 Anthropic 在紐約舉辦以早期創業為題的 AI 黑客松。Affaan Mustafa 的作品頁與其隊友公開紀錄都提到，兩人透過顧客研究原型 Zenith 共同獲得第一名。主辦方網站可證實活動；獲獎敍述則來自參賽者。在 ECC 舊版 README 中，作者提到十個月以上的日常開發累積。</p><p>2027 年 1 月 2 日，ECC 的 GitHub 頁面約 33.3 萬 Stars。Stars 反映關注度，不是營收或效率證明。真正值得學的是，把反覆出現的開發需求整理成規則、角色、Skill 和驗收流程。</p><p>今天就能用一般 AI 聊天介面試試看。開啟新的對話，給它下面這段原創練習指令：</p><p>請做一個最低報價計算器的規格。輸入成本 C、費率 r（0 ≤ r &lt; 1），輸出向上取整 C ÷ (1-r) 的結果。先列三組可人工驗算的測試：成本 300、費率 0.2→375；成本 120、費率 0.1→134；費率 1→拒絕。請先列出規格、明確寫出判定條件，再提供程式或公式。不能編造實際測試結果、不能連網或存取個人資料。</p><p>再另開一個對話，讓 AI 用這三組預期答案複核。最後自己算一次，或在 Python 本機跑測試。一般聊天中手動做這件事並不等於已安裝完整 ECC，但你學會的是同一種可重複的工作方法。</p><p>我們另外製作了一個獨立繁中 ECC 練習專案包，包含原創 Python 報價工具、四項本機測試、原創 Skill、安裝與排錯文件。四項 Python 3.12 測試已執行通過；ECC 本身的宿主安裝則是依官方文件核對，尚未在實際帳號驗證。這個商品已送方格子審核，現在尚未開放購買，等審核通過再更新正式商品連結。</p><p>你不用購買也能先做上面的練習。ECC 本體是免費 MIT 開源；我們提供的是獨立的繁中導引與原創實作，不是原作者官方課程，也不保證任何獲利。</p><p>ECC 官方 GitHub 、 MIT 授權 、 舊版 README Affaan Mustafa 作品頁 、 活動主辦方 延伸閲讀：Claude Duet 省用量指南 本文含 AI 輔助研究、編輯與實作；試算是虛構例題，並非已成交訂單。</p><h3>各方報道</h3><ul><li><a href="https://vocus.cc/article/6b37dbf5fd8978000123db25" target="_blank" rel="noopener noreferrer">vocus.cc</a>：AI 報價 360 元，卻少算了 15 元：從 ECC 開源專案學會讓 AI 驗收自己的工作</li></ul>
+<p><a href="https://vocus.cc/article/6b37dbf5fd8978000123db25" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
