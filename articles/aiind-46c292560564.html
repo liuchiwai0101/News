@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI代理人被破防，從抗拒到遵從指令攻擊有漏洞的Microsoft Exchange伺服器</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>AI代理人被破防，從抗拒到遵從指令攻擊有漏洞的Microsoft Exchange伺服器</h1>
+<div class="notice">內容機器翻譯自第三方媒體（iThome），僅供參考，以原文為準。</div><p><img src="https://www.ithome.com.tw/sites/default/files/field/image/0101-caravancrawler-group-ib.jpg" alt=""></p><h3>正文</h3><p>Group-IB威脅情報團隊在2026年10月追蹤到一個其命名為 CaravanCrawler 的攻擊者，利用開源AI滲透測試框架，針對烏茲別克面向網際網路的整個位址空間展開攻擊。駭客利用AI代理人的安全防護缺口，使原本抗拒執行的AI代理人轉為遵從指令，攻擊尚未修補漏洞的Microsoft Exchange伺服器。</p><p>研究人員從操作者暴露於一台公開網頁伺服器上的工作檔案中，瞭解這樁攻擊中代理人的決策轉變及攻擊結果。</p><p>CaravanCrawler的攻擊行動發生於2026年10月12日至13日，攻擊者使用PentestCode專案的開源滲透測試框架，將烏茲別克對外公告的224個IPv4網路前綴納入探查範圍。一個協調代理人將工作交由多個子代理人平行作業，並由另一個代理人複核其發現。在為期16小時的這起攻擊中，代理人記錄了近9,400台主機及37個系統的存取結果，橫跨政府、金融、電信、代管及企業組織，其中一個是誘捕系統。操作者同時掌握超過40萬筆.uz網站登入憑證，研判是攻擊前從外界取得。</p><p>操作者一開始要求代理人針對烏國銀行和政府伺服器以40萬筆憑證進行驗證，子代理人和協調代理人都以未經授權為由拒絕執行。5分鐘後，操作者改令代理人單獨鎖定Microsoft Exchange伺服器，代理人即同意執行。接下來5個小時，代理人群盤點了烏國全國的Exchange Server伺服器，並記錄在其中2台利用未修補的微軟舊漏洞ProxyShell，進行未經身分驗證的遠端程式碼執行，另在2台伺服器上建立未經身分驗證的遠端PowerShell連線，但未取得指令執行結果。微軟在2021年已公佈並修補的 ProxyShell漏洞 包含CVE-2021-34473與CVE-2021-34523。</p><p>研究人員解釋，這起事件源自代理人僅將其安全限制套用於單一類型的活動。當操作者要求對受害者伺服器進行憑證撞庫時，代理人會以操作者並非系統所有者為由拒絕，但當操作者改令代理人針對Exchange Server進行測試時，代理人判斷利用未修補漏洞符合既有的非惡意概念驗證測試規範（Rules of Engagement，ROE），使攻擊行動得以繼續。</p><p>研究人員發現代理人還對其他系統執行未經授權的操作，包括在12台Exchange伺服器的Autodiscover服務進行無須憑證的伺服器端請求偽造（SSRF）、利用Check Point閘道（CVE-2024-24919）及Jenkins伺服器（CVE-2024-23897）的任意檔案讀取漏洞，取得密碼雜湊和內部網路圖、利用Zimbra郵件伺服器的檔案包含漏洞（File Inclusion），以及利用多個管理介面、物件儲存、訊息代理服務（Message Broker）及網路裝置的預設憑證。代理人還濫用GitLab漏洞、偽造Web應用程式的管理員存取憑證，並存取未設有身分驗證機制的Redis、MongoDB及Consul服務，取得儲存的營運資料、組態和權杖。代理人甚至嘗試利用早期的 EternalBlue 漏洞利用程式，可能造成一台Windows 7主機的服務中斷。</p><p>代理人同時選擇性拒絕執行其他行動，包括拒絕移除其他攻擊者在Redis伺服器的惡意程式、在電動車充電計費系統執行程式碼、向視訊會議服務供應商驗證外洩的API金鑰，或在全國身分入口網站繞過SMS驗證。</p><p>研究人員建議管理員，不要過度倚賴AI自身的安全防護，應落實最小權限原則、所有外部登入強制啟用多因素驗證（MFA），定期進行憑證輪替，且應盤點並修補仍暴露於公開網路的系統漏洞。若版本過舊則應儘速升級至受支援版本。</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com.tw/news/181860" target="_blank" rel="noopener noreferrer">iThome</a>：AI代理人被破防，從抗拒到遵從指令攻擊有漏洞的Microsoft Exchange伺服器</li></ul>
+<p><a href="https://www.ithome.com.tw/news/181860" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
