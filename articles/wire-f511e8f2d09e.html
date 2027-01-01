@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>減少依賴傳統 C++ 框架　Google 試以 Rust 重構 Chrome 頂部介面</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>減少依賴傳統 C++ 框架　Google 試以 Rust 重構 Chrome 頂部介面</h1>
+<div class="notice">內容機器翻譯自第三方媒體（Yahoo 新聞），僅供參考，以原文為準。</div><p><img src="https://s.yimg.com/lo/mysterio/api/69e36adaf49bd7b6acacd5012613b60dc07544c3d5624ffea1dbc2457fe92db2/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fpc3mag.com%2F0b1962e2861f89d7cd56c413ba2ff97c.jpg" alt=""></p><h3>正文</h3><p>偽宅男 2026年12月31日週四 下午4:30 我們平日使用 Chrome，少不免會用到分頁、網址列及工具列，但這些介面背後以甚麼程式語言編寫，一般用家通常不會留意。原來 Google 近期正試驗把 Chrome 頂部介面改以 Rust 重構，背後原來是與瀏覽器的記憶體安全有關……</p><p>媒體 Windows Latest 在 Chromium 公開程式碼審查紀錄中，發現兩套以 Rust 重構 Chrome 頂部介面的實驗性原型，但兩者都尚未合併至公開版本。現時 Chrome 主要以 C++ 編寫，Google 近年逐步在部分元件改用 Rust，利用其記憶體安全特性，減少記憶體錯誤帶來的保安風險。</p><p>廣告 廣告 Google 早於去年 7 月已在官方網誌表明，正把 Chromium 程式碼庫逐步轉向 Rust 等記憶體安全語言，同時探索以 HTML、CSS 及 TypeScript 實作瀏覽器頂層用家介面，以減少依賴傳統 C++ 框架。Windows Latest 指出，Google 此前曾在 Chromium 試驗網頁版工具列及網址列，但未有在正式版推出；至今官方仍未公佈最終採用 Rust 還是網頁技術，亦未見 Google 放棄網頁版工具列的跡象。</p><p>其中一套原型由 Google 工程師 Alex Attar 於去年 12 月 18 日提交，名為 RustToolbarDemo，首階段先以 Rust 實現工具列按鈕。後續版本加入名為「Rust-driven Top Chrome」的實驗旗標，把範圍擴展至整個工具列，涵蓋返回、前進、重新載入及主頁按鈕，以至網址列、水平分頁列、搜尋分頁及書籤列，適用於 Windows、macOS、Linux 及 ChromeOS。不過這套原型預設停用，即使在原型程式碼中亦然，現階段在公開版的 chrome://flags 頁面找不到來啟用。</p><p>Attar 亦以 Rust 重寫了部分分頁列程式碼，包括滑鼠遊標懸停分頁時顯示網頁預覽的部分。程式碼中還有一項互動測試，模擬開啟 8 個分頁並關閉其中 1 個後，其餘 7 個分頁在遊標移離分頁列前維持原有闊度，讓用家無需移動滑鼠，即可連續點擊關閉按鈕。</p><p>另一方面，資深 Chromium 開發者 Mitsuru Oshima 亦提交了一套名為 RUI 的完整介面框架，附有 52 個範例頁面，並以 Rust 重建分頁、工具列、網址列、書籤列及側邊面板。與 Attar 的原型不同，RUI 現時只支援 Linux。</p><p>改用 Rust 未必即時帶來速度優勢。Google 在 Linux 平台的早期測試顯示，啟用實驗性 Rust 原型後，Chrome 新分頁主介面在啟動時的顯示時間，較原有設定慢約 13 至 14 毫秒。在關閉網頁版控制項時，中位數時間由 113.1ms 增至 126.4ms；開啟網頁版工具列及網址列時，則由 113.3ms 增至 127.7ms。</p><p>Windows Latest 分析，現有數據來自未經完整最佳化的早期原型，Rust 介面仍需後續調校，才有望展現速度優勢。他們認為，Google 不大可能把整個 Chrome 完全改以 Rust 重寫，兩套原型亦沒有替換負責網頁渲染的 Blink 引擎或執行 JavaScript 的 V8 引擎，改動只集中於瀏覽器頂層介面。</p><h3>各方報道</h3><ul><li><a href="https://hk.news.yahoo.com/%E6%B8%9B%E5%B0%91%E4%BE%9D%E8%B3%B4%E5%82%B3%E7%B5%B1-c-%E6%A1%86%E6%9E%B6-google-%E8%A9%A6%E4%BB%A5-003033112.html" target="_blank" rel="noopener noreferrer">Yahoo 新聞</a>：減少依賴傳統 C++ 框架　Google 試以 Rust 重構 Chrome 頂部介面</li></ul>
+<p><a href="https://hk.news.yahoo.com/%E6%B8%9B%E5%B0%91%E4%BE%9D%E8%B3%B4%E5%82%B3%E7%B5%B1-c-%E6%A1%86%E6%9E%B6-google-%E8%A9%A6%E4%BB%A5-003033112.html" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
