@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第三方開發者讓蘋果芯片 Mac 時隔多年重獲外接顯卡支持，M4 Mac mini + 英偉達 RTX PRO 6000 跑分逼近 M5 Ultra</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>第三方開發者讓蘋果芯片 Mac 時隔多年重獲外接顯卡支持，M4 Mac mini + 英偉達 RTX PRO 6000 跑分逼近 M5 Ultra</h1>
+<div class="notice">內容機器翻譯自第三方媒體（IT之家），僅供參考，以原文為準。</div><p><img src="https://img.ithome.com/newsuploadfiles/2027/1/6f256187-f564-4783-9263-509ca255557c.jpg" alt=""></p><h3>正文</h3><p>IT之家 1 月 1 日消息，自從蘋果 2020 年開始逐漸用 Apple Silicon 替代英特爾 CPU 後，蘋果就為 macOS 移除了其原生外接顯卡的能力（最新 macOS 27 不再支持任何英特爾機型）。現在，有開發者藉助第三方顯卡驅動，成功讓搭載 Apple Silicon 芯片的 Mac 實現外接顯卡（eGPU）支持。</p><p>當地時間 2026 年 12 月 31 日，美國開發者 Jeff Geerling 在個人博客發佈了其 Windfall 項目，並展示了外置顯卡在 Mac 上的實際運行效果。</p><p>與此前只能用於部分 AI 計算任務的方案不同，該項目還支持通過外置顯卡渲染 macOS 桌面、硬件視頻編解碼以及多顯示器輸出。</p><p>在此之前，蘋果 Mac 僅有配備雷靂 3（Thunderbolt 3）接口且運行 macOS High Sierra 10.13.4 或更高版本的 Intel Mac（如 2016–2020 款 MacBook Pro、2018 款 Mac mini、2017–2020 款 iMac）享有完整的官方原生支持，而且支持的顯卡僅有部分 AMD Radeon 顯卡，不支持英偉達顯卡。</p><p>現在，Windfall 項目不但讓 Mac 重新支持 AMD 顯卡，甚至也已經支持英偉達顯卡。</p><p>Geerling 測試平台包括搭載 M4 芯片的 Mac mini 和 MacBook Air。他使用一款僅 187 美元 （IT之家注：現匯率約合 1,248 元人民幣） 的 USB4 PCIe 擴展塢連接外置顯卡，並藉助獨立電源為顯卡供電。他在測試中低端顯卡時使用的是 750W 電源，高端顯卡則使用 1200W 電源。</p><p>他在測試中採用了 NVIDIA RTX PRO 6000 Max-Q 工作站顯卡的外置顯卡方案，並在 Geekbench 7 的 Metal GPU Compute 測試中取得 357621 分，接近 M5 Ultra 版 Mac Studio 的 363052 分。作為對比，其測試所用的 M4 Mac mini 內置 GPU 得分為 55821 分。</p><p>不過，這張 RTX PRO 6000 並非 Geerling 自行購買，而是戴爾提供的設備。該顯卡的價格約為 1.3 萬美元 （現匯率約合 86,792 元人民幣） ，已經足夠去購買一台配備 256GB 內存的 M5 Ultra 版 Mac Studio。</p><p>除了 GPU 計算性能，Windfall 還實現了外置顯卡驅動 macOS 桌面顯示輸出，並支持硬件視頻編碼和解碼、多顯示器輸出及屏幕鏡像。另外，該項目還支持 Metal 和光線追蹤加速，可用於 Blender、Godot 和 vkQuake 等應用及遊戲。</p><p>在 AI 方面，Windfall 可將 Mac 內置 GPU 與外置 GPU 組合使用，從而增加可用顯存容量。</p><p>Geerling 曾使用 M4 內置 GPU 和 AMD Radeon RX 9070 XT 運行一個約 33GB 的 Qwen3 Next 80B A3B 模型。與 Mac 原生運行性能相比，這套組合方案的運行速度基本上翻了一番。</p><p>目前來看，雷電 / 雷靂接口的連接速率仍是性能瓶頸。外置顯卡處理數據需要通過該接口在顯卡與 Mac 之間傳輸，部分場景下會受到帶寬限制。尤其是視頻解碼任務，使用 Mac 內置 GPU 可能更有優勢。</p><p>兼容性和安全性也是 Windfall 目前面臨的主要問題。根據 Geerling 介紹，該驅動目前支持運行 macOS 27 或更新系統、配備雷靂 4/5 接口的 Mac，但目前僅在 M4 Mac mini 和 MacBook Air 上完成驗證。</p><p>更重要的是，公開版本目前要求用户關閉系統完整性保護（SIP）。這項 macOS 安全機制用於保護系統關鍵文件和進程，限制未經授權的內核級修改。Geerling 明確表示，不建議普通用户為了使用 Windfall 而關閉 SIP，相關操作更適合開發和測試環境。</p><p>此外，驅動安裝和配置過程仍然比較複雜，部分應用需要修改或重新編譯才能識別外置 GPU。Geerling 也提到，開發過程中藉助 AI 工具排查和修復了大量兼容性問題。</p><p>目前，Windfall 仍屬於實驗性質的開源項目，並非蘋果官方支持的 eGPU 解決方案。Geerling 表示，未來還會繼續關注該項目的發展。</p><p>《 為蘋果芯片 Mac 適配 Linux：開源項目 Aurora Silicon 測試版發佈，支持 M1-M6 》</p><p>軟媒旗下網站： IT之家 最會買 - 返利返現優惠券 iPhone之家 Win7之家 Win10之家 Win11之家</p><h3>各方報道</h3><ul><li><a href="https://www.ithome.com/1/050/841.htm" target="_blank" rel="noopener noreferrer">IT之家</a>：第三方開發者讓蘋果芯片 Mac 時隔多年重獲外接顯卡支持，M4 Mac mini + 英偉達 RTX PRO 6000 跑分逼近 M5 Ultra</li></ul>
+<p><a href="https://www.ithome.com/1/050/841.htm" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
