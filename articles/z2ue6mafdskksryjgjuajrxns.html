@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenAI 回應 Codex 關閉分析後仍上傳 Git diff</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>OpenAI 回應 Codex 關閉分析後仍上傳 Git diff</h1>
+<div class="notice">內容機器翻譯自第三方媒體（Tibo），僅供參考，以原文為準。</div><p><img src="https://aihot.news/og/items/z2ue6mafdskksryjgjuajrxns.png" alt=""></p><h3>正文</h3><p>On <a href="https://github.com/openai/codex/issues/71902" target="_blank" rel="noopener noreferrer">github.com/openai/codex/issue…</a></p><p>First, if you have training turned off in Codex, we don’t use your data to train our models. We enforce this on the server, regardless of what the client sends us. We’ve confirmed that this was respected here as well.</p><p>Now, about the Git diffs. I just went through the code with the team. In June, we shipped a bug in the Codex app that caused it to send local code changes after a turn to our servers even when analytics was turned off. The code that handles Git diffs after a turn took a different path from the rest of our analytics and missed the relevant checks. The data reaches the servers, after which it goes unused. Overall, that’s a pretty unfortunate mistake and isn’t what you would expect to happen.</p><p>We’ve disabled the feature and deployed a server-side change to discard these events. We’re also refactoring how we handle these settings so individual features can’t accidentally bypass them.</p><p>As part of this, we’ll do an audit to see if we’ve missed anything else and will follow-up with publication of the list of analytics that is intended to be collected when the settings is on. Our intent here is that you can disable all data collection outside of what’s strictly necessary for the normal functioning of the agent.</p><p><a href="https://aihot.news/items/z2ue6mafdskksryjgjuajrxns" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+<p><a href="https://aihot.news/items/z2ue6mafdskksryjgjuajrxns" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
