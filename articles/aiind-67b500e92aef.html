@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Strands Evals 的治理框架優化在提高智能體成功率的同時減少了 token 使用量</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Strands Evals 的治理框架優化在提高智能體成功率的同時減少了 token 使用量</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/7y/c3/7yy6a0a5ee19afe48yy6ba748d9490c3.jpg" alt=""></p><h3>正文</h3><p>亞馬遜雲科技 發佈了針對 Strands Evals 的 治理框架優化功能 ，可以在約束條件下自動調整智能體治理框架的設置和提示，最大化目標指標。通過將該優化器應用於基線智能體，亞馬遜雲科技展示了其在 τ²-bench telecom 及其他基準測試中提升了通過率和 token 使用效率。</p><p>智能體治理框架擁有許多可以調節的參數，例如指令提示和上下文摘要閾值。開發者可以手動調整這些參數，但治理框架優化功能提供了一種自動化方法，能夠找出參數值的最佳組合。用户必須定義一組實驗任務，以便對智能體進行評估。他們還需定義優化目標和約束條件，例如，在給定 token 預算的條件下，最大化任務通過率。亞馬遜雲科技對基於 Claude Haiku 5.5 的智能體應用了框架優化技術，從而提升了其在多個基準測試中的性能，包括： τ²-bench telecom 、 τ³-bench banking 、 AppWorld 以及 Terminal-Bench 2.1 。該智能體在所有基準測試中的通過率均有所提升，而且在大多數情況下還同時降低了 token 使用量。據亞馬遜雲科技稱：</p><p>大多數團隊都是手動調整[治理框架]，但這很難做到位…… 團隊很少有時間去探索多種方案，因此，最適合其智能體的設置往往無法得到驗證。今天，我們在 Strands Evals 中發佈了治理框架優化功能——strands_evals.optimization 模塊，旨在簡化這一調優過程。你只需要指定治理框架中需要調優的組件以及優化目標，該模塊便會針對你的任務自動搜索更優的配置方案。</p><p>用户可以通過多種方式調用治理框架優化功能：在編碼智能體中使用技能、在開發模式下使用 Strands CLI，或者通過 Python 代碼使用 Strands SDK。當作為技能調用時，用户可以使用自然語言描述需求，例如，“優化我的支持智能體在分流實驗中的操作指南和工作量，每張工單最多 3000 個令牌。”</p><p>優化的第一步是將實驗案例劃分為訓練集、驗證集和測試集。優化器利用訓練集探索參數空間，並篩選出若干組“入圍”的參數值。隨後，將它們應用於驗證集以選出優勝方案，最後將優勝方案與基準代理在測試集上的表現進行對比。數據集的分離對於防止優化器過擬合至關重要。亞馬遜雲科技還提醒，優化器會輸出“測試任務的完整日誌，因此請勿將其納入版本控制。”</p><p>亞馬遜雲科技使用常見的基準測試進行了多項優化實驗。在 τ²-bench telecom 測試中，他們對智能體進行了優化，先最大化通過率，再最小化成本；由此帶來的改進使通過率從 60% 提升至 99%，同時將 token 使用量減少了 16%。在 Terminal-Bench 2.1 測試中，他們將通過率控制在基線上下 5 個百分點的範圍內，同時優化了成本，最終使 token 使用量減少了 71%。</p><p>亞馬遜雲科技科學家 Siheng Xiong 在 LinkedIn 上撰文探討了治理框架優化 。他表示：</p><p>構建更優秀的 AI 智能體不僅僅在於改進底層模型。智能體治理框架——包括系統提示、工具描述、技能和配置——也起着至關重要的作用……這是朝着更高效、更可靠且能夠自我改進的 AI 智能體邁出的令人振奮的一步。</p><p>治理框架優化功能是 GitHub 上 Strands Evals SDK 最新版本的一部分。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/XUJczZGryHpMICzoBc2d?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：Strands Evals 的治理框架優化在提高智能體成功率的同時減少了 token 使用量</li></ul>
+<p><a href="https://www.infoq.cn/article/XUJczZGryHpMICzoBc2d?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
