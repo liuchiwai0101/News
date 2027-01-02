@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 系統測試：新場景下的同源技術</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>AI 系統測試：新場景下的同源技術</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/36/79/36152cf21ecf73e9ca6abd6b4df6f279.jpg" alt=""></p><h3>正文</h3><p>Dominique Mühlbauer 在 Agile Testing Days 大會題為 “Back to the Basics” 的演講中提出：測試的本質是收集信息，降低不確定性。AI 帶來了新風險（幻覺、偏見、不確定性），但基於風險的測試本身沒有變。他建議團隊從單次執行的“通過/失敗”判定轉向統計閾值判定，藉助大規模評估實現模型漂移監控，並且測試完整的系統，而不只是模型本身。</p><p>Mühlbauer 認為，信息收集是測試行業的核心。儘管出現了毒性（Toxicity）、人機對齊（Human-AI Alignment）、上下文窗口（Context Window）、提示詞工程（Prompt Engineering）等新術語，這一點在 AI 時代依舊沒變。測試人員仍可使用他們熟悉的工具和技術，例如基於風險的測試、探索性測試、指標度量與問題排查。</p><p>風險幫我們確定該去哪裏收集信息，測試則是風險緩解的重要手段。AI 對應新的質量標準與風險，例如幻覺、偏見、不確定性。我們面對的是一個全新的風險版圖，但測試本身沒有變。我們可以用風險管理和基於風險的測試來應對 AI 風險。</p><p>只要看到不公平的偏見，你就會立刻認出來。不需要什麼特殊的專業培訓，這是你的人性本能。</p><p>測試 AI 系統時，從起始點到目標的路徑以及獲取信息的過程可能不像以前那樣安全和顯而易見。以前我們能在預期結果中得到精確的輸出，但現在我們必須定義“可接受的行為”。如今我們無法將其歸結為單一數值，他解釋道：</p><p>我們必須從單次執行、樣本量為 1 的模式轉向跨多次執行的模式，也就是統計學。以前我們有明確的通過/失敗標準，現在我們必須依靠閾值和區間。</p><p>測試原則保持不變，但我們需要針對新風險尋找對應的驗證方式。測試人員必須學習和使用額外的技術，Mühlbauer 説。他舉了漂移監控的例子：</p><p>我們可以把監控範圍從非功能指標擴展到模型的功能表現。這可以通過大規模評估來實現，使用真實的對抗性場景。我們可以將其自動化，儘可能覆蓋現實裏可能發生的情況，再用統計方式分析結果。</p><p>Mühlbauer 警告不要只盯着模型。模型只是系統的一部分——一個系統可以有一個非常好的模型，但系統本身可能仍然很爛，非功能性指標依然十分重要。</p><p>Mühlbauer 最後總結：測試本身依然有效，測試原則沒有改變。AI 改變了風險環境，但沒有改變測試的目標。</p><p>Dominique Mühlbauer： 不確定性在傳統軟件中一直存在——競態條件、網絡延遲、系統時鐘。我們的應對方式是通過模擬、固定隨機種子和凍結時間來消除它。</p><p>在 AI 測試中，不確定性是一種內在的設計特性，因此我們的策略從“消除”轉向了“界定邊界”：</p><p>3. 斷言統計閾值：針對黃金數據集多次運行測試，要求達到目標通過率，而不是一次性的二元通過/失敗。</p><p>Mühlbauer： 在 AI 測試中，度量和統計用概率置信度取代二元的通過/失敗檢查。由於 AI 的輸出會發生變化，你評估的是分佈而非單個結果，例如：</p><p>1. 連續評分：用數值指標（如精確率/召回率，或 0 到 1 之間的語義相似度）替代精確匹配，量化質量和準確性。</p><p>2. 多次運行測試，測量通過率和方差，區分真正的 bug 與正常的採樣噪聲。</p><p>Mühlbauer： 為了在 AI 測試中保持敏鋭，測試人員應將 AI 視為增強工具，而不是自己的替代品。我推薦重點培養這些能力：</p><p>1. 統計學與數據素養：學會看懂分佈，而不是二元的通過/失敗日誌。學會解讀置信區間，評估精確率、召回率、漂移等概率性指標。</p><p>2. 批判性思維：主動審計 AI 生成的測試和輸出，留意不易察覺的幻覺、隱藏偏見、誤報。不要看到綠色通過標識、自動修復的測試就直接採信，一定要確認通過的真實原因。</p><p>3. 基於風險的測試：由於窮舉測試 AI 的輸出是不現實的，所以應該根據真實世界的故障影響來確定測試深度。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/6lJ1DQD6AAVZlWpoCf6S?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：AI 系統測試：新場景下的同源技術</li></ul>
+<p><a href="https://www.infoq.cn/article/6lJ1DQD6AAVZlWpoCf6S?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
