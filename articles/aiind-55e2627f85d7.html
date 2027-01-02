@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>不想花錢訂閲 AI 第三彈？新手也能上手的免費 OpenRouter 串接 Muse 教學（實測）</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>不想花錢訂閲 AI 第三彈？新手也能上手的免費 OpenRouter 串接 Muse 教學（實測）</h1>
+<div class="notice">內容機器翻譯自第三方媒體（vocus），僅供參考，以原文為準。</div><p><img src="https://img.vocus.cc/QlgMvjwUwLO3KfAnLMMIfUZIWdkoiPy8YARiSaj8svQ/w:1200/el:1/f:png/plain/https://images.vocus.cc/531ef2e6-f0cc-465b-a24f-54b94bc52131.png" alt=""></p><h3>正文</h3><p>先講結論：我實測串接成功，沒有綁卡、沒有儲值，用手機就能完成。</p><p>OpenRouter 可以透過同一把 API Key 使用不同的 AI 模型，其中也有免費模型，不用每一家都分別註冊、申請 API。</p><p>我平常會利用碎片時間研究 AI，這篇就來分享我實際串接的過程，連中途遇到的問題也一起記錄下來。</p><p>上一篇提過，有些 AI 服務直接串接時會遇到問題，後來我用 Cloudflare 免費架了一個轉接站，讓訊息先經過轉接站，再轉給 AI 處理。</p><p>轉接站架好後，之後要接其他支援的 AI 服務，就不必每次重新架設，只要新增對應的 API Key 和設定即可。</p><p>Key 就像一把鑰匙，讓 Muse 可以使用 OpenRouter 提供的 AI 服務。 1. 打開 OpenRouter 官網，註冊帳號。 2. 進入 Keys 頁面，建立一把新的 API Key。 3. 建立時如果有花費上限設定，可以依需求設定。我這次選擇不限制，但沒有儲值，實際使用的是免費模型。 4. 複製建立好的 Key，先妥善保存，不要貼到公開聊天室或文章裡。 這一步我還卡了一下。 Muse 幫我開啟的瀏覽器一直無法正常載入 OpenRouter 網站，畫面跑不出來。後來我直接用自己的手機打開網站，把 Key 建好，再回到 Muse 繼續操作，就順利多了。 如果你也遇到同樣的情況，可以試試自己用手機操作，不用一直等 Muse 的瀏覽器。</p><p>接著，我直接跟 Muse 説：「幫我把 OpenRouter 接上轉接站。」 Muse 會協助處理後續設定，並帶你到需要填入 Key 的地方。把剛才複製的 Key 貼上，再按照提示完成設定即可。 程式部分交給 Muse 協助撰寫，我只需要複製、貼上，再按發布。 不需要自己從頭寫程式，對剛入門的人來説會比較容易上手。</p><p>設定完成後，我直接跟 Muse 説： 「派 OpenRouter 用一句話自我介紹。」 收到 AI 的回覆，就代表這次串接成功了。 不過，免費模型有時會遇到使用量限制、回覆比較慢，或暫時無法使用的情況。如果只是拿來當備援或測試工具很適合，但有急事要處理時，最好還是準備其他可用的選擇。</p><p>目前我的 Muse 已經串接了三個免費 AI 幫手：Gemini、Groq 和 OpenRouter。 它的優點是可以透過同一把 Key 切換不同模型，遇到其他服務額度用完或不穩定時，多一個替代選擇。 這次實測沒有綁卡，也沒有儲值。不過要注意，OpenRouter 同時提供免費和付費模型，使用前記得確認模型價格，選擇免費模型時也要留意當下的額度與使用限制。 如果你也想讓 Muse 多幾個 AI 幫手，可以試試看。 下一篇再來研究 Cloudflare 自己家的 AI。既然轉接站已經架好了，就順便看看能不能把它也接進來，一樣朝免費、免綁卡的方向實測。</p><h3>各方報道</h3><ul><li><a href="https://vocus.cc/article/6b38726bfd897800014d66ca" target="_blank" rel="noopener noreferrer">vocus</a>：不想花錢訂閲 AI 第三彈？新手也能上手的免費 OpenRouter 串接 Muse 教學（實測）</li></ul>
+<p><a href="https://vocus.cc/article/6b38726bfd897800014d66ca" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>單張旗艦顯卡挑戰超大AI模型 記憶體配置策略成效能分水嶺 - Yahoo股市</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>單張旗艦顯卡挑戰超大AI模型 記憶體配置策略成效能分水嶺 - Yahoo股市</h1>
+<div class="notice">內容機器翻譯自第三方媒體（Yahoo 股市），僅供參考，以原文為準。</div><p><img src="https://s.yimg.com/lo/mysterio/api/f3bb6b7adf34afa0b3f3a46ce055ce46d40ec000bb706cf7bf8569ca16a2a922/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fvi%2Fsunmedia_664%2F1676b3615612e429ff9c4ba57c9dd0e3.jpg_up.jpg" alt=""></p><h3>正文</h3><p>單張旗艦顯卡挑戰超大AI模型 記憶體配置策略成效能分水嶺</p><p>在消費級個人電腦上本地運行超大型人工智慧（AI）模型正迎來新突破。根據科技媒體《Wccftech》報導，近期開源社群與研究機構展示了在單張輝達（NVIDIA）GeForce RTX 5090 顯示卡上，分別運行 950 億參數語言模型以及 4,820 億參數影音生成模型的方法。兩者因應模型參數規模，採取了截然不同的記憶體分配策略，直接決定了終端效能的差距。</p><p>一般而言，AI 模型的「參數」代表模型的複雜度與能力，參數越多通常需要越龐大的硬體記憶體空間來存放運算權重。AI 新創 Encodex 的研究團隊發表了名為 ZeroLattice 的 C++ 與 CUDA 推論引擎，並發布 研究論文 。該團隊利用混合精度量化與客製化 CUDA 核心優化，將擁有 952 億參數的 Mistral 5 Nano 語言模型大小壓縮至 26.52 GiB，恰好能完整塞入 GeForce RTX 5090 的顯示卡記憶體（VRAM）中。</p><p>廣告 廣告 研究人員指出，ZeroLattice 無需將模型權重卸載至系統主記憶體（RAM），在該顯卡上測得每秒 320 至 333 個 Token 的推論速度；即便在處理 200 萬 Token 的長文本情境下，推論速度仍達每秒 244 個 Token。將權重全數保留在高速的 VRAM 內，避免了資料在較慢傳輸介面間反覆搬移所造成的效能瓶頸。</p><p>相較之下，另一個 MAGI-2-ComfyUI 開源專案則展現了極端規模下的妥協做法。該專案旨在讓電競 PC 運行北京三呆科技有限公司（Sand AI）開發、高達 4,820 億參數的 MAGI-2 影音生成模型。即使壓縮至 2 位元量化，該模型體積仍約達 128 GiB，遠遠超出單張消費級顯卡的記憶體容量。為了克服硬體限制，開發者採用在 VRAM、系統 RAM 與 NVMe 固態硬碟（SSD）之間進行權重串流調度的機制。</p><p>測試數據顯示，這種以速度換取空間的作法對系統記憶體容量高度敏感。在配備 64 GB 系統記憶體的環境下，運行基準測試需耗時 194 秒，且自 SSD 讀取了 714 GB 的資料；若將系統記憶體提升至 128 GB，測試時間縮短至 172 秒，SSD 讀取量也降至 266 GB。</p><p>報導指出，兩項專案目前均已在 GitHub 上公開，但文中所提及的效能測試數據尚未經過獨立第三方驗證。此外，ZeroLattice 在面對極長上下文檢索時的準確度，目前表現仍不夠穩定。</p><h3>各方報道</h3><ul><li><a href="https://tw.stock.yahoo.com/news/%E5%96%AE%E5%BC%B5%E6%97%97%E8%89%A6%E9%A1%AF%E5%8D%A1%E6%8C%91%E6%88%B0%E8%B6%85%E5%A4%A7ai%E6%A8%A1%E5%9E%8B-%E8%A8%98%E6%86%B6%E9%AB%94%E9%85%8D%E7%BD%AE%E7%AD%96%E7%95%A5%E6%88%90%E6%95%88%E8%83%BD%E5%88%86%E6%B0%B4%E5%B6%BA-031918105.html" target="_blank" rel="noopener noreferrer">Yahoo 股市</a>：單張旗艦顯卡挑戰超大AI模型 記憶體配置策略成效能分水嶺</li></ul>
+<p><a href="https://tw.stock.yahoo.com/news/%E5%96%AE%E5%BC%B5%E6%97%97%E8%89%A6%E9%A1%AF%E5%8D%A1%E6%8C%91%E6%88%B0%E8%B6%85%E5%A4%A7ai%E6%A8%A1%E5%9E%8B-%E8%A8%98%E6%86%B6%E9%AB%94%E9%85%8D%E7%BD%AE%E7%AD%96%E7%95%A5%E6%88%90%E6%95%88%E8%83%BD%E5%88%86%E6%B0%B4%E5%B6%BA-031918105.html" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
