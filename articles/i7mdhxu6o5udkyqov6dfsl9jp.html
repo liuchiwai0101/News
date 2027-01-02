@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SpaceX 發佈 Grok 5，前 xAI 聯合創始人同日推出開源 River-1-Base</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>SpaceX 發佈 Grok 5，前 xAI 聯合創始人同日推出開源 River-1-Base</h1>
+<div class="notice">內容機器翻譯自第三方媒體（Simon Willison 博客），僅供參考，以原文為準。</div><p><img src="https://static.simonwillison.net/static/2026/grok-5-pelican.webp" alt=""></p><h3>正文</h3><p>今天是 2026 年的最後一天，兩家實驗室都在趕着推出最後一款模型。</p><p>SpaceX Super Intelligence（今年早些時候，他們從 SpaceXSI 改名，坦然接受了 <a href="https://simonwillison.net/2026/Nov/2/census-bureau-super-intelligence/" target="_blank" rel="noopener noreferrer">“SI”這個尷尬縮寫</a>——名稱變更出現在他們 <a href="https://spacexsi.com/legal/terms-of-service/previous-2026-10-12" target="_blank" rel="noopener noreferrer">10 月 12 日</a>的服務條款中）剛剛<a href="https://spacexsi.com/news/grok-5" target="_blank" rel="noopener noreferrer">發佈了 Grok 5</a>。</p><p>他們的內部基準測試給它排了很高的名次：</p><blockquote><p>在 SpaceX 和 Tesla 的真實工程基準測試中，Grok 5 超過了所有公開可用的模型。</p></blockquote><p>Artificial Analysis <a href="https://artificialanalysis.ai/articles/grok-5" target="_blank" rel="noopener noreferrer">給它的評分與 Gemini 4 Neon 持平</a>，僅落後於 OpenAI 和 Anthropic 最強的模型。他們給出的 60 分比 SpaceX 此前最強的模型 Grok 4.7 高出 25 分。</p><p>SpaceXSI 的公告比我們通常從閉源前沿實驗室得到的細節更多：</p><blockquote><p>Grok 5 是一個 1.8 萬億參數的循環 Transformer 模型，在 100 萬億 token 上訓練。[...]</p><p>Grok 5 是首個使用我們新 C++ 技術棧的模型，在 220,000 塊 NVIDIA GPU 上訓練了 11 天。[...]</p></blockquote><p>他們甚至談到了訓練期間的功耗：</p><blockquote><p>我們還大幅提升了訓練期間的硬件利用率。每個 GB300 NVL72 機架的額定功率為 136 千瓦。我們的目標是讓硬件儘可能接近額定上限運行。在 Grok 5 的訓練中，機架功率的中位數達到額定功率的 86%，而我們的下一款模型已經達到 91%。</p></blockquote><p>我在 Grok Build 中獲得了 Grok-5 測試版的訪問權限。這裏是<a href="https://tools.simonwillison.net/markdown-svg-renderer?url=https%3A%2F%2Fgist.github.com%2Fsimonw%2F7ced94037555476a3e8cdf778839dced#assistant" target="_blank" rel="noopener noreferrer">生成一隻騎自行車的鵜鶘的 SVG 的對話記錄</a>。</p><p><img src="https://static.simonwillison.net/static/2026/grok-5-pelican.webp" alt="It&#x27;s very good - legs either side of the pelicans, recognizable pelican, good background."></p><h4>以及來自一位前 xAI 聯合創始人的 River-1-Base</h4><p>相關消息：今天同時發佈的還有新公司 River 的 <a href="https://river.ai/river-1-base" target="_blank" rel="noopener noreferrer">River-1-Base</a>。River 的 CEO 兼聯合創始人是 <a href="https://twitter.com/ibab" target="_blank" rel="noopener noreferrer">Igor Babuschkin</a>，他曾聯合創辦 xAI。</p><p>River-1-Base <a href="https://twitter.com/river_ai_inc/status/2138699333369495631" target="_blank" rel="noopener noreferrer">是一個</a>“2.66T 參數的開源權重模型（52.8B 激活參數，1M 上下文）”：</p><blockquote><p>由一個 4 人團隊在 NVIDIA GB300 GPU 上歷時約 60 天端到端構建完成 [...]</p><p>整個訓練過程消耗了約 138 萬 GB300 GPU 小時，按示例市場價 $5.45/小時計算，總成本約 $7.5M（按穩態速度約 $6M）</p></blockquote><p>2.66T 參數在 Hugging Face 上對應 <a href="https://huggingface.co/riverai-org/River-1-Base" target="_blank" rel="noopener noreferrer">5.32 TB</a>，以<a href="https://huggingface.co/riverai-org/River-1-Base/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">開放權重許可</a>發佈，該許可要求任何下游模型都必須在名稱中明確包含“River”。</p><p>我還沒試過 River-1——我在等它出現在 OpenRouter 上，最好是經過指令微調的版本。</p><p>在年末能看到一家閉源實驗室和一家開放權重實驗室都公開模型訓練算力，令人耳目一新。</p><p>標籤：<a href="https://simonwillison.net/tags/ai" target="_blank" rel="noopener noreferrer">ai</a>、<a href="https://simonwillison.net/tags/generative-ai" target="_blank" rel="noopener noreferrer">generative-ai</a>、<a href="https://simonwillison.net/tags/llms" target="_blank" rel="noopener noreferrer">llms</a>、<a href="https://simonwillison.net/tags/training-data" target="_blank" rel="noopener noreferrer">training-data</a>、<a href="https://simonwillison.net/tags/grok" target="_blank" rel="noopener noreferrer">grok</a>、<a href="https://simonwillison.net/tags/llm-release" target="_blank" rel="noopener noreferrer">llm-release</a>、<a href="https://simonwillison.net/tags/xai" target="_blank" rel="noopener noreferrer">xai</a></p><p><a href="https://simonwillison.net/2026/Dec/31/grok-5-river-1/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+<p><a href="https://simonwillison.net/2026/Dec/31/grok-5-river-1/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
