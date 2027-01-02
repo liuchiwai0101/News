@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exact：面向 AI 原生的語言與框架，用於構建原生跨平台應用</title>
+<style>
+img,video,figure,table{max-width:100%;}
+img,video{height:auto;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;}
+pre{max-width:100%;overflow-x:auto;}
+</style>
+</head>
+<body>
+<p><a href="../">← 返回日報</a></p>
+<h1>Exact：面向 AI 原生的語言與框架，用於構建原生跨平台應用</h1>
+<div class="notice">內容機器翻譯自第三方媒體（InfoQ），僅供參考，以原文為準。</div><p><img src="https://static001.infoq.cn/resource/image/b2/3f/b28a468cf67b540ab7dfc99631130c3f.jpg" alt=""></p><h3>正文</h3><p>由熱門 React 框架 Expo 背後的團隊打造的 Exact 是一個基於 Rust 的“智能體原生”框架 ，支持用一套源碼構建面向 iOS、Android、Linux、Web、macOS 等多平台的應用。</p><p>Exact 的核心架構在所有平台上共用一套常駐場景。它使用一種基於縮進的強類型語言 Contract，該語言會被編譯為基於 Rust 的運行時計劃。</p><p>你可以用 Contract 聲明 UI、數據結構、查詢以及同步寫入；佈局與樣式則通過 CSS 方案處理。Contract 做了刻意的約束：不支持遞歸循環、沒有隱式副作用鏈、不存在重渲染斷崖。編譯器在構建階段就知道所有依賴，只更新發生變化的部分。</p><p>應用邏輯可以用 Rust 或 TypeScript 編寫。推薦使用 TypeScript 編寫“普通應用邏輯”——在移動端編譯為可在 ibex3 上執行的 .ibc ，實現快速熱重載和 OTA 更新，在 Web 端則編譯為普通 ESM。Rust 更適合對性能敏感的代碼、原生綁定和確定性邏輯。兩種語言可以混合使用，開發者也可以選擇不使用 TypeScript，而是構建純 Rust 二進制文件。</p><p>Exact 力求在每個平台上儘可能保持原生。它在 Web 上使用 DOM/CSS，運行時僅約 20 KB；在 iOS 上使用 UIKit；在 macOS 上使用 AppKit；在 Android 上使用原生控件。它還提供自研渲染器，實現像素級的控制，並支持 GPU 着色器、動畫和遊戲開發。如需深度定製，開發者可以：</p><p>跳出常規矩形兜底視圖的限制，直接訪問 Exact 生成的原生視圖或元素，設置屬性、綁定同步回調，把平台細節控制到單個像素。</p><p>Exact 自稱“智能體原生”，得益於以下幾個內置特性。Contract 語言本身便於智能體編寫和調試，編譯器報錯可以按需提示語法，而不是一味佔用上下文窗口。此外，內置工具讓智能體能夠檢查 UI 樹、佈局幾何信息、源碼溯源和截圖。無障礙能力讓智能體能夠通過結構化的無障礙樹和 API 從外部驅動和驗證應用。</p><p>Reddit 用户 hydromoll 在分享 Exact 的早期試用體驗 時指出，Exact 是“一套不同的技術棧。Exact 來自 Expo 團隊，但它有自己的運行時：沒有 Expo SDK，沒有 React Native”。他們用 AI 智能體將一個擁有 10 項功能的現有 React Native 應用移植到 Exact，過程中生成了約 8600 行 Contract 和 TypeScript 代碼。不過， 他們也提醒，Exact 可能尚未完全準備好投入生產使用 ：</p><p>Exact 剛剛發佈，就連我也遇到了一些視覺方面的小 bug，所以不建議大型企業和主力應用立刻遷移——再説，它還處於 Alpha 階段。</p><p>這件事意義重大。如果 Expo 團隊能夠證明這套開發方案可行，我們最終將看到原生應用的復興和更高效的軟件，擺脱 Electron 的臃腫。</p><p>如前所述，Exact 仍處於預覽階段，自首次發佈以來已有數千次代碼提交。各平台支持程度不一：iOS、macOS 和 Web 最成熟；Android、Windows 和終端“可試用”；Linux 仍在開發中。</p><h3>各方報道</h3><ul><li><a href="https://www.infoq.cn/article/gmJL3rYjeTjzGHulm9qf?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener noreferrer">InfoQ</a>：Exact：面向 AI 原生的語言與框架，用於構建原生跨平台應用</li></ul>
+<p><a href="https://www.infoq.cn/article/gmJL3rYjeTjzGHulm9qf?utm_source=rss&utm_medium=article" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p>
+</body>
+</html>
